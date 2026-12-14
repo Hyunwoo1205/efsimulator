@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
   "operation": "data_update",
-  "observedAt": "2026-12-14T13:55:07.271Z",
-  "sourceCommit": "0d2ddc8a4099925f7ba715d16ca5268d7c0f9255",
-  "runtimeVersion": "e108a513444584b4e4e7f822a810aef65f2f13a4e4ae976b8f815f1984b47dd1",
-  "publicationVersion": "9811f8a2d3b5b35ba272b1f8503d7da536c7611984bdd1aea23ea88cce7ecdaa",
+  "observedAt": "2026-12-14T14:58:28.440Z",
+  "sourceCommit": "a12566b46a9572f8d4257d9fb4186a0b3c5f3524",
+  "runtimeVersion": "f4a8060157ff342cdec1aff38de1cef6beddb852c63fa669de226ed129901900",
+  "publicationVersion": "94d6487a252775d9044946c2f8ed3b2fc41e9097cb454dbf80a45c3372521d95",
   "rulesIdentity": {
-    "version": "catalog-rules-1.10.1",
-    "sha256": "995a43c1a7dbbe3db479d41c213b6d1089e8fd7a841dc432987ddbcd79635801"
+    "version": "catalog-rules-1.10.2",
+    "sha256": "81d2072d5cf00aca1399cafdd8100342ae0f435ba726a0f6c8c4f7bbf0afd7d4"
   },
   "counts": {
-    "rawPlayers": 47731,
-    "rawPacks": 1725,
-    "players": 393,
-    "packs": 33,
-    "live": 6,
+    "rawPlayers": 47746,
+    "rawPacks": 1727,
+    "players": 408,
+    "packs": 35,
+    "live": 8,
     "archive": 27
   },
   "changes": {
-    "rawPlayersAdded": 56,
-    "rawPacksAdded": 5,
-    "playersAdded": 56,
+    "rawPlayersAdded": 15,
+    "rawPacksAdded": 2,
+    "playersAdded": 15,
     "playersUpdated": 0,
-    "packsAdded": 5,
+    "packsAdded": 2,
     "packsUpdated": 0,
     "archivedPacks": 0,
     "targetFiles": [
@@ -43,11 +43,11 @@
     "github": "pending"
   },
   "evidence": {
-    "bundleSha256": "f43abbd7015d328c111aa01d8c0443e459599f545549b124cd16f932da51cdc9",
-    "sourceReceiptSha256": "928a86444ad1a5b5a98a1f1c0bf7afdb10563297194348904289a3400344ea99",
-    "sitesReceiptSha256": "305c8f16a3d79b29245efe57dec5f66866615542e964c9b853989e76ffb78ca3",
+    "bundleSha256": "cacdea5986d8a773826e159626b19e51f6fd323025bcbd3ba3ae6591093705ba",
+    "sourceReceiptSha256": "52aa00f3284cfe7845fb5c1be61fb84da7f1ffa4fdf70c9dd5c0851cb9a2f8a6",
+    "sitesReceiptSha256": "99e1e4b8e596c13df316cb42e929a2321ed108fd9a60ed02ec5e4ecba0097b2c",
     "officialHtmlSha256": "428e90e983ccdd174e5b520d83b44139c2bf235219f513f3956755d5eef004c8",
     "efhubHtmlSha256": "f61664dcf3d7b1bf4a9cb9b946f91e89e9122b53894bd31801d7ad3d19d19204"
   },
-  "runId": "b92dfc04b2482a62ac19e7c89b11ab362a81c55b2f25efc56627aea558e678ef"
+  "runId": "51e798b2199c34ac7bc3a5be706cb1bf692e2a5e2d6b7485e8b86a88729935df"
 }
