@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "catalog-rules-1.10.1",
-  "reviewId": "T056-Dec14-active-round-roster-review",
+  "version": "catalog-rules-1.10.2",
+  "reviewId": "T057-Dec14-Munich-Alex-approved-counts",
   "files": [
     {
       "path": "lib/catalog-contract.mjs",
@@ -49,7 +49,7 @@
     },
     {
       "path": "policy/approved-mappings.json",
-      "sha256": "c90abf76a6cc121e084c9a25e30e2cf71a642d0b5b26aa076dc70fa56ea58e53"
+      "sha256": "ac7cd0dad58eaf73b724c7a040041bb21f9d37a7caa559f76089c422cbff6ec8"
     }
   ]
 }

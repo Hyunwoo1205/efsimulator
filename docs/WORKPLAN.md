@@ -3935,3 +3935,33 @@ Epic: München RW 상세 8장·완전 명단 11장, Epic: Alex 상세 3장·완�
 | `docs/ROADMAP.md` | 수정 | 제품 작업 위치를 유지하고 별도 유지보수 결과 기록 |
 | `docs/FILE_SYNC.json` | 수정 | 갱신 경로에 대한 파일 검토 작업 연결 |
 | `data/updates/catalog-latest.json` | 수정 | 저장·발행·사이트 검증 후 실제 변경 영수증 기록 |
+
+## T057 — 뮌헨과 Alex 특수 카드 보정
+
+- 단계: R6
+- 상태: 진행 중
+- 이전: T056
+- 다음: T018
+
+사용자가 T056의 두 보류 회차에 대해 “그렇게 반영해. 뮌헨 11 알렉스 4”로 특수 카드 수량을 확정했다. 데이터 묶음 v39에 보존된 공식 확률표·EFHub 신규 목록·팩과 선수 상세 DOM을 잠긴 수집기로 재실행하고, PESDB의 전체 카드 ID와 대조한다. 상세에서 빠진 네 장은 개별 선수 원문에서 정확한 문자열 ID와 원본 `playerType=5`를 확인했다.
+
+| 공식 상품 | EFHub 팩 | 상세 관측 | 승인된 특수 / 공식 전체 | 공식 종료 UTC |
+| --- | --- | --- | --- | --- |
+| Epic: München RW | `european-clubs-selection-10-dec-26` | 8장 | 11 / 150 | 2026-12-17 01:59:59 |
+| Epic: Alex | `trendyol-s-per-lig-selection-10-dec-26` | 3장 | 4 / 50 | 2026-12-24 01:59:59 |
+
+두 상세 명단은 각각 전체 목록의 정확한 부분집합이다. 상세 관측 8장·3장은 보정 근거에 보존하고, 검증된 특수 수량 11장·4장을 새 매핑에 연결했다. 승인 레지스트리의 해시를 `catalog-rules-1.10.2`에 고정하고 기존 CURRENT를 검증한 뒤 명시적으로 채택했다. 새 raw 선수 15명과 팩 2개를 추가했다. 기존 raw 구간과 판매 중 6팩·보관 27팩의 내용을 전량 대조했다. 로컬 발행 `94d6487a252775d9044946c2f8ed3b2fc41e9097cb454dbf80a45c3372521d95`의 결과는 가공 선수 408명과 팩 35개, 판매 중 8개와 보관 27개다.
+
+2026-12-14 13:52~13:55 UTC에 관측한 DOM을 같은 날 14:58:28 UTC에 재실행했다. 검증 영수증 `52aa00f3284cfe7845fb5c1be61fb84da7f1ffa4fdf70c9dd5c0851cb9a2f8a6`에서 8개 후보를 다시 대조했다. 두 번째 검증에서는 추가 카드·팩과 판매 상태 변경이 모두 0건이고 발행 버전이 일치했다. 실제 저장·발행·세 사이트 대조·GitHub CI 결과는 모니터에 기록한다.
+
+### 파일 최신화 검토
+
+| 파일 | 결과 | 근거 |
+| --- | --- | --- |
+| `data/research/catalog-sale-mappings.json` | 수정 | 두 정확한 회차의 전체 카드 ID·원문 관측·사용자 확정 수량 |
+| `services/catalog-api/policy/approved-mappings.json` | 수정 | 두 매핑의 검토 출처·직접 승인·내용 해시 등록 |
+| `services/catalog-api/policy/rules.lock.json` | 수정 | 승인 레지스트리 해시와 규칙 버전 갱신 |
+| `docs/WORKPLAN.md` | 수정 | 두 보정의 근거와 로컬 검증 범위 기록 |
+| `docs/ROADMAP.md` | 수정 | 별도 유지보수 T057 기록 |
+| `docs/FILE_SYNC.json` | 수정 | 갱신 경로의 최근 검토 작업 연결 |
+| `data/updates/catalog-latest.json` | 수정 | 저장·발행·사이트 검증 후 변경 요약 기록 |

@@ -370,6 +370,28 @@
         "https://efhub.com/packs/european-clubs-selection-3-dec-26 DOM SHA256 44f45992886ba0d4d3fc6459dabd1087fc57fde8b1498c480ab0e43fc9cc45b7",
         "https://pesdb.net/efootball/packs/european-clubs-selection-2026-12-03"
       ]
+    },
+    {
+      "saleId": "european-clubs-selection-10-dec-26::2026-12",
+      "reviewId": "T057-Dec14-Munich-Alex-approved-counts",
+      "authority": "direct_user_confirmation_with_verified_source_roster",
+      "mappingSha256": "f84ae232d2ed543fd20c8782e3f5a3484fd05cda9b7d3af90af856f48326e26b",
+      "evidenceRefs": [
+        "private catalog-runtime/reviewed-evidence/T057/approval.json SHA256 c7225cd5b40468ed90b4b9cef21047f8171ba32d0a96b6ee3bd5f1b110e4447b",
+        "https://efhub.com/packs/european-clubs-selection-10-dec-26 DOM SHA256 2764408697b6994fbba741c250827195a667d87e211a8de0fde4a0cfb6d1aaab",
+        "https://pesdb.net/efootball/packs/munchen-rw-2026-12-10"
+      ]
+    },
+    {
+      "saleId": "trendyol-s-per-lig-selection-10-dec-26::2026-12",
+      "reviewId": "T057-Dec14-Munich-Alex-approved-counts",
+      "authority": "direct_user_confirmation_with_verified_source_roster",
+      "mappingSha256": "6b90d7da6a7e10838a698ccca5255daf636e0a48de962fe0a49a84cb6771be8d",
+      "evidenceRefs": [
+        "private catalog-runtime/reviewed-evidence/T057/approval.json SHA256 c7225cd5b40468ed90b4b9cef21047f8171ba32d0a96b6ee3bd5f1b110e4447b",
+        "https://efhub.com/packs/trendyol-s-per-lig-selection-10-dec-26 DOM SHA256 d75e7e4f6dd7d4134c369a10d90292dfb112260d9f26f9da27f0c63968712d4d",
+        "https://pesdb.net/efootball/packs/alex-2026-12-10"
+      ]
     }
   ]
 }

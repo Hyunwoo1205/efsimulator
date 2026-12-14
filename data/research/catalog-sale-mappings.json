@@ -1821,6 +1821,137 @@
           "documentSha256": "c8cfc5c49b418180886f49593d7e8528e2a6b0c2a524b186a4b788f7aa69cad7"
         }
       }
+    },
+    {
+      "saleId": "european-clubs-selection-10-dec-26::2026-12",
+      "packSlug": "european-clubs-selection-10-dec-26",
+      "officialTitle": "Epic: München RW",
+      "newPlayersSection": "München RW",
+      "expectedEndsAt": "2026-12-17T01:59:59Z",
+      "expectedTotalPlayerCount": 150,
+      "expectedSpecialCount": 11,
+      "memberIds": [
+        "105901545526823",
+        "105901545549290",
+        "105901545602610",
+        "105901545618399",
+        "105901545623251",
+        "105901545623252",
+        "105901545632050",
+        "105901545640076",
+        "88046292703425",
+        "88046292706217",
+        "88046292740128"
+      ],
+      "matchEvidence": {
+        "status": "user_authorized_source_roster_review",
+        "sourceKind": "browser_dom",
+        "httpStatus": null,
+        "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T057/approval.json",
+        "sourceEvidenceSha256": "c7225cd5b40468ed90b4b9cef21047f8171ba32d0a96b6ee3bd5f1b110e4447b",
+        "official": {
+          "url": "https://efootball-web.konami.net/probability_kr.php",
+          "observedAt": "2026-12-14T13:52:33.272Z",
+          "sha256": "428e90e983ccdd174e5b520d83b44139c2bf235219f513f3956755d5eef004c8",
+          "bytes": 10374,
+          "totalPlayerCount": 150,
+          "endsAt": "2026-12-17T01:59:59Z"
+        },
+        "newPlayers": {
+          "url": "https://efhub.com/new-players",
+          "observedAt": "2026-12-14T13:52:33.136Z",
+          "sha256": "f61664dcf3d7b1bf4a9cb9b946f91e89e9122b53894bd31801d7ad3d19d19204",
+          "bytes": 432964,
+          "section": "München RW",
+          "completeCount": 11
+        },
+        "pack": {
+          "url": "https://efhub.com/packs/european-clubs-selection-10-dec-26",
+          "observedAt": "2026-12-14T13:53:33.857Z",
+          "sha256": "2764408697b6994fbba741c250827195a667d87e211a8de0fde4a0cfb6d1aaab",
+          "bytes": 168399,
+          "name": "European Clubs Selection 10 Dec '26",
+          "rawDate": "2026-12-10",
+          "originalPlayerCount": 8,
+          "verifiedCardIds": 8
+        },
+        "independentRoster": {
+          "url": "https://pesdb.net/efootball/packs/munchen-rw-2026-12-10",
+          "documentSha256": "c8cfc5c49b418180886f49593d7e8528e2a6b0c2a524b186a4b788f7aa69cad7"
+        },
+        "countConfirmation": {
+          "userQuote": "그렇게 반영해. 뮌헨 11 알렉스 4",
+          "reported": 8,
+          "effectiveCount": 11
+        }
+      },
+      "countCorrection": {
+        "status": "user_confirmed",
+        "effectiveCount": 11,
+        "reason": "Pack detail is an exact subset of the independently corroborated full listing; the user explicitly confirmed the effective count."
+      }
+    },
+    {
+      "saleId": "trendyol-s-per-lig-selection-10-dec-26::2026-12",
+      "packSlug": "trendyol-s-per-lig-selection-10-dec-26",
+      "officialTitle": "Epic: Alex",
+      "newPlayersSection": "Trendyol Süper Lig Selection 10 Dec '26",
+      "expectedEndsAt": "2026-12-24T01:59:59Z",
+      "expectedTotalPlayerCount": 50,
+      "expectedSpecialCount": 4,
+      "memberIds": [
+        "105900471864977",
+        "105900471899709",
+        "105900471901736",
+        "88046561134183"
+      ],
+      "matchEvidence": {
+        "status": "user_authorized_source_roster_review",
+        "sourceKind": "browser_dom",
+        "httpStatus": null,
+        "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T057/approval.json",
+        "sourceEvidenceSha256": "c7225cd5b40468ed90b4b9cef21047f8171ba32d0a96b6ee3bd5f1b110e4447b",
+        "official": {
+          "url": "https://efootball-web.konami.net/probability_kr.php",
+          "observedAt": "2026-12-14T13:52:33.272Z",
+          "sha256": "428e90e983ccdd174e5b520d83b44139c2bf235219f513f3956755d5eef004c8",
+          "bytes": 10374,
+          "totalPlayerCount": 50,
+          "endsAt": "2026-12-24T01:59:59Z"
+        },
+        "newPlayers": {
+          "url": "https://efhub.com/new-players",
+          "observedAt": "2026-12-14T13:52:33.136Z",
+          "sha256": "f61664dcf3d7b1bf4a9cb9b946f91e89e9122b53894bd31801d7ad3d19d19204",
+          "bytes": 432964,
+          "section": "Trendyol Süper Lig Selection 10 Dec '26",
+          "completeCount": 4
+        },
+        "pack": {
+          "url": "https://efhub.com/packs/trendyol-s-per-lig-selection-10-dec-26",
+          "observedAt": "2026-12-14T13:53:12.934Z",
+          "sha256": "d75e7e4f6dd7d4134c369a10d90292dfb112260d9f26f9da27f0c63968712d4d",
+          "bytes": 149735,
+          "name": "Trendyol Süper Lig Selection 10 Dec '26",
+          "rawDate": "2026-12-10",
+          "originalPlayerCount": 3,
+          "verifiedCardIds": 3
+        },
+        "independentRoster": {
+          "url": "https://pesdb.net/efootball/packs/alex-2026-12-10",
+          "documentSha256": "c8cfc5c49b418180886f49593d7e8528e2a6b0c2a524b186a4b788f7aa69cad7"
+        },
+        "countConfirmation": {
+          "userQuote": "그렇게 반영해. 뮌헨 11 알렉스 4",
+          "reported": 3,
+          "effectiveCount": 4
+        }
+      },
+      "countCorrection": {
+        "status": "user_confirmed",
+        "effectiveCount": 4,
+        "reason": "Pack detail is an exact subset of the independently corroborated full listing; the user explicitly confirmed the effective count."
+      }
     }
   ],
   "pendingOfficialTitles": [],
