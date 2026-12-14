@@ -11,7 +11,7 @@
 - 다음 작업: 없음 — T018 이후 범위는 별도 결정한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
-- 현재 조건: T043이 T041의 선수 정렬을 화면 범위별로 구분한다. Epic5→Show Time8→Trend3→Highlight6 우선, 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
+- 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
 ### 압축 재시작 체크포인트 — C109/C111/C112/C113 / Stage17 동결 파일 개별 보존
 
@@ -40,6 +40,7 @@ C114는 11월5일 세 공식 상품과 EFHub 팩의 identity 확인 및 반영 �
 
 | 조건 ID | 최신 결정 | 영향 단계 / 선행 조건 / 처리 순서 | 상태 |
 | --- | --- | --- | --- |
+| C115 | Arsenal FC 팩의 티에리 앙리 사례에 따라 Big Time을 모든 표시 정렬에서 첫 등급으로 지정 | T058/R6. 정확한 선수 ID의 API 타입 확인 → 팩·선수·시뮬레이터 표시와 회귀 검사 → 실제 사이트 배포 및 확인 | 두 사이트 배포 성공. 운영 화면과 원격 CI 확인 진행 |
 | C114 | 11월5일 세 신규 공식 상품과 EFHub 팩의 대응을 각각 확인 | T050~T051/R6 별도 데이터 유지보수. identity3건·European 원본11/상세누락3 사용자 확인→전체33ID/원본/타입·공식N/종료 DOM검증→18승인/rules1.9.0 채택→고정수입/저장/API/세사이트→GitHub/CI. 정확 section11/상세8 부분집합·승인명단·N150 외에는 보정하지 않음 | 데이터 반영 완료: 세 팩33명, 저장v25/API/세사이트 verified. GitHub 고정영수증/ref/CI 최종 확인 중 |
 | C113 | Windows 미저장 자료의 재추출 가능 여부 확인·재추출 요청 | T018/R6; 검증된 원native/백업→새정적수집/읽기검토→실제checkpoint저장, 원IPA/선택raw복원→후기입력연결. C109/거부우회금지유지 | 기존 원native/동결 입력으로 Stage17 source 검증·nonempty264개 저장/원빈script8개 선언·별도 인계 보존. Windows 실제 작업/newLinux0·새 통합ZIP/복원 미확정 |
 | C112 | 연결 해제로 중단된 작업 현황 복구 후 계속 지시 | T018/R6; remote/도구실제상태확인→완료/pending/재접근불가분리→원격인계보존→환경재연결후원본/동결입력대조·후기추출재개 | Stage17 분석·264개별파일/8빈script선언/인계저장·관리검사와 문서검토 후 Windows 재단절·현재 unavailable. 로컬재확인/Git정렬미완료·원격인계계속/newLinux0 |
@@ -3965,3 +3966,46 @@ Epic: München RW 상세 8장·완전 명단 11장, Epic: Alex 상세 3장·완�
 | `docs/ROADMAP.md` | 수정 | 별도 유지보수 T057 기록 |
 | `docs/FILE_SYNC.json` | 수정 | 갱신 경로의 최근 검토 작업 연결 |
 | `data/updates/catalog-latest.json` | 수정 | 저장·발행·사이트 검증 후 변경 요약 기록 |
+
+## T058 — Big Time 카드 최우선 정렬
+
+- 단계: R6
+- 상태: 완료
+- 이전: T057
+- 다음: T018
+
+사용자는 2026-12-15 KST에 Big Time & Epic: Arsenal FC 팩의 티에리 앙리가 마지막에 표시된 사례를 알려 주고, Big Time을 모든 표시 정렬에서 첫 번째로 배치하도록 지시했다(C115). 해당 티에리 앙리 카드 ID는 `89139361874801`이다. 최신 카탈로그의 원본·가공·아카이브 명단에서 같은 ID와 `playerType=7`을 확인했다.
+
+공개 앱과 검토 앱은 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류 순으로 표시한다. 팩 내부는 등급 내 OVR 내림차순, 전체 선수 목록과 검색·필터는 최초 유효 연결팩 날짜 최신순 → OVR 내림차순, 팩과 관련 팩은 대표 등급 내 날짜 최신순이다. 팩 미리보기는 최고 확인 등급의 OVR 상위 최대 3장을 선택한다. 기존 저장 세션의 명단과 개봉 결과·획득 내역은 사본을 표시 순서로 정렬한다. 시뮬레이터는 기존 확정 `DrawBatch`와 추첨·비용·획득 기록을 사용한다. Pages 호환본은 확인된 분류의 Big Time을 앞에 표시하고 그 밖의 카드·팩에 기존 순서를 적용한다.
+
+실제 카탈로그를 사용한 두 앱의 정렬·미리보기 검사와 공개 앱의 배치 표시 검사에서 앙리가 첫 번째인 것을 확인했다. 공개 앱 테스트 106건과 검토 앱 테스트 38건, 두 앱의 타입 검사와 공식 Worker 빌드를 통과했다. Pages 호환본은 Big Time이 포함된 혼합 테스트 자료의 화면 코드 경로와 생성된 공개 사본 7개를 확인했다.
+
+공개 앱과 비공개 검토 앱의 저장 소스 일치 및 운영 배포 성공을 확인했다. 두 배포의 환경 변수 리비전은 1이다.
+
+| 사이트 | 소스 커밋 | 저장 버전 | 배포 ID |
+| --- | --- | --- | --- |
+| 공개 eFsimulator | `708e11d1ca61a471fa3b2d823e8a8227adafa6ef` | `appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_f06f1e48ec2881918cdc10b0c2c541b1` | `appgdep_6b2007eff9bc81919742023d579007ed` |
+| 비공개 검토 앱 | `47e713d87663e6184e4545c8af6d13398c1b86db` | `appgprj_6ae0d64b624c8191b6266b96d48111f3~appgver_410c6346f0408191affa02b0223e6dd2` | `appgdep_6b2007d5e40c8191a8a63102d6d6261e` |
+
+공개 운영에서 Arsenal FC의 26장 명단, 대표 미리보기, 전체 선수 목록, 시뮬레이터의 펼친 명단을 직접 확인했다. 네 화면 모두 티에리 앙리의 Big Time 카드가 첫 번째로 표시됐다. GitHub 검증은 해당 변경 커밋의 CI 결과에서 확인한다.
+
+### 파일 최신화 검토
+
+| 파일 | 결과 | 근거 |
+| --- | --- | --- |
+| `AGENTS.md` | 수정 | Big Time 최우선이라는 사용자 결정과 이전 정렬 문구의 우선순위 기록 |
+| `docs/WORKPLAN.md` | 수정 | C115의 사용자 요구, 원본 카드 대조와 구현·검증 상태 기록 |
+| `docs/ROADMAP.md` | 수정 | 독립 표시 유지보수 T058 기록 |
+| `docs/SIMULATOR_PLAN.md` | 수정 | 팩 선택과 결과 표시의 현행 등급 우선순위 기록 |
+| `docs/FILE_SYNC.json` | 수정 | 영향 경로의 역할과 이번 검토 연결 |
+| `services/catalog-view/README.md` | 수정 | 검토 앱의 현재 등급 순서 안내 |
+| `services/catalog-view/lib/catalog-order.mjs` | 수정 | 원본 타입 7의 Big Time 표시 및 최우선 정렬 |
+| `services/catalog-view/tests/pack-preview.test.mjs` | 수정 | Big Time 카드·팩의 공통 정렬과 최고 등급 미리보기 회귀 |
+| `services/efsimulator-app/README.md` | 수정 | 공개 앱의 현행 등급 순서와 대표 카드 기준 안내 |
+| `services/efsimulator-app/lib/catalog-order.mjs` | 수정 | 원본 타입 7의 Big Time 표시 및 최우선 정렬 |
+| `services/efsimulator-app/app/components/simulator-page.tsx` | 수정 | 저장된 명단과 획득 내역의 표시 정렬에 공통 우선순위 사용 |
+| `services/efsimulator-app/tests/catalog-order.test.mjs` | 수정 | Big Time 우선과 목록별 기존 등급 내 정렬 회귀 |
+| `services/efsimulator-app/tests/pack-preview.test.mjs` | 수정 | 혼합 팩 미리보기에서 Big Time을 최고 등급으로 선택하는지 검사 |
+| `services/efsimulator-app/tests/simulator-result-order.test.mjs` | 수정 | 개봉 결과의 Big Time 우선 표시와 입력 보존 회귀 |
+| `web/app.js` | 수정 | Pages 호환 화면의 카드·팩·미리보기 Big Time 우선 표시 |
+| `app.js` | 수정 | Pages 공개 사본을 원본 변경으로 다시 생성 |

@@ -8,11 +8,14 @@ const standard = () => ({ kind: 'standard' });
 const ids = entries => entries.map(({ result }) => result.kind === 'special' ? result.cardId : 'standard');
 function freeze(value) { if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); } return value; }
 
-test('result cards follow exact API grade then OVR and put anonymous Standards last', () => {
+test('result cards put Big Time first, then exact API grade and OVR, with anonymous Standards last', () => {
   const players = [player('highlight', 6, 120), player('epic-low', 5, 80), player('show', 8, 100),
-    player('trend', 3, 110), player('epic-high', 5, 99), player('unknown', 777, 150)];
-  const results = [standard(), special('highlight'), special('unknown'), special('trend'), special('epic-low'), standard(), special('show'), special('epic-high')];
-  assert.deepEqual(ids(orderSimulatorResults(results, players)), ['epic-high', 'epic-low', 'show', 'trend', 'highlight', 'unknown', 'standard', 'standard']);
+    player('trend', 3, 110), player('epic-high', 5, 99), player('unknown', 777, 150), player('big-time', 7, 79)];
+  const results = [standard(), special('highlight'), special('unknown'), special('trend'), special('epic-low'), standard(), special('show'), special('epic-high'), special('big-time')];
+  const ordered = orderSimulatorResults(results, players);
+  assert.deepEqual(ids(ordered), ['big-time', 'epic-high', 'epic-low', 'show', 'trend', 'highlight', 'unknown', 'standard', 'standard']);
+  assert.equal(ordered[0].acquisitionIndex, 8);
+  assert.equal(ordered[0].result, results[8]);
 });
 
 test('same-grade OVR beats acquisition order, missing OVR follows known values, exact IDs break ties', () => {

@@ -49,7 +49,12 @@ function timestamp(value) {
   const parsed = new Date(value);
   return Number.isNaN(parsed.getTime()) ? '관찰 시각 미확인' : `${dateTime.format(parsed)} (UTC+9)`;
 }
-function typeLabel(type) { return typeLabels[type.label.toLowerCase()] ?? type.label; }
+function isBigTimeType(type) { return /^big\s*time$/i.test(type.label.trim()); }
+function typeLabel(type) { return isBigTimeType(type) ? 'Big Time' : typeLabels[type.label.toLowerCase()] ?? type.label; }
+function isBigTimeCard(card) { return card?.types.some(isBigTimeType) ?? false; }
+function bigTimeFirst(items, isBigTime) {
+  return [...items].sort((left, right) => Number(isBigTime(right)) - Number(isBigTime(left)));
+}
 function imageAsset(entity, kinds = ['card_image']) {
   return (entity.asset_ids ?? []).map(id => assets.get(id)).find(asset => asset && kinds.includes(asset.kind));
 }
@@ -71,6 +76,12 @@ function picture(entity, { className = '', decorative = false, eager = false } =
 function normalize(value) { return String(value).normalize('NFKD').replace(/\p{M}/gu, '').toLocaleLowerCase('ko-KR'); }
 function matches(entity, query) { return normalize([entity.name, ...entity.external_ids.map(id => id.value)].join(' ')).includes(normalize(query)); }
 function entriesOf(product, kind) { return product.entries.filter(entry => entry.kind === kind); }
+function productCards(product) {
+  return bigTimeFirst(entriesOf(product, 'card').map(entry => cards.get(entry.target_id)).filter(Boolean), isBigTimeCard);
+}
+function hasBigTimeCard(product) {
+  return product.entries.some(entry => entry.kind === 'card' && isBigTimeCard(cards.get(entry.target_id)));
+}
 function quantity(entries) { return entries.reduce((sum, entry) => sum + entry.quantity, 0); }
 function productsFor(kind, id) { return data.products.filter(product => product.entries.some(entry => entry.kind === kind && entry.target_id === id)); }
 function routeTab() {
@@ -90,7 +101,7 @@ function coverage() {
 }
 
 function intro() {
-  const sample = data.cards.filter(card => imageAsset(card, ['card_image'])).slice(0, 3);
+  const sample = bigTimeFirst(data.cards.filter(card => imageAsset(card, ['card_image'])), isBigTimeCard).slice(0, 3);
   return node('section', { class: 'intro' },
     node('div', { class: 'intro-copy' },
       node('span', { class: 'eyebrow' }, 'THE DETAILS BEHIND EVERY CARD'),
@@ -105,7 +116,7 @@ function intro() {
 }
 
 function productTile(product) {
-  const thumbnails = entriesOf(product, 'card').map(entry => cards.get(entry.target_id)).filter(Boolean).slice(0, 3);
+  const thumbnails = productCards(product).slice(0, 3);
   const target = `/${'products'}/${encodeURIComponent(product.id)}`;
   const priceSummary = product.price === null ? '가격 미확인' : product.price.amount !== undefined && product.price.amount !== null
     ? `${typeof product.price.amount === 'number' ? number.format(product.price.amount) : product.price.amount} ${product.price.currency ?? product.currency ?? '재화 미확인'}`
@@ -128,17 +139,20 @@ function cardTile(card) {
     node('div', { class: 'player-body' },
       node('div', { class: 'player-rating' }, node('span', {}, 'OVR'), card.overall.value === null ? unknown() : node('strong', {}, card.overall.value)),
       node('h3', {}, link('cards', card)),
-      node('div', { class: 'badge-row compact' }, card.types.length ? card.types.map(type => badge(typeLabel(type))) : badge('분류 미확인', 'muted'))));
+      node('div', { class: 'badge-row compact' }, card.types.length ? bigTimeFirst(card.types, isBigTimeType).map(type => badge(typeLabel(type))) : badge('분류 미확인', 'muted'))));
 }
 
 function catalog() {
   const url = new URL(location.href);
   const tab = routeTab();
   const query = url.searchParams.get('q') ?? '';
-  const types = tab === 'products' ? [...new Set(data.products.map(product => product.kind).filter(Boolean))].map(value => ({ value, label: kindLabels[value] ?? value })) : tab === 'cards' ? [...new Set(data.cards.flatMap(card => card.types.map(typeLabel)))].sort().map(value => ({ value, label: value })) : [];
+  const types = tab === 'products'
+    ? [...new Set(data.products.map(product => product.kind).filter(Boolean))].map(value => ({ value, label: kindLabels[value] ?? value }))
+    : bigTimeFirst([...new Set(data.cards.flatMap(card => card.types.map(typeLabel)))].sort(), label => label === 'Big Time').map(value => ({ value, label: value }));
   const requestedType = url.searchParams.get('type') ?? '';
   const selectedType = types.some(type => type.value === requestedType) ? requestedType : '';
-  const filtered = data[tab].filter(entity => matches(entity, query) && (!selectedType || (tab === 'products' ? entity.kind === selectedType : entity.types.some(type => typeLabel(type) === selectedType))));
+  const matching = data[tab].filter(entity => matches(entity, query) && (!selectedType || (tab === 'products' ? entity.kind === selectedType : entity.types.some(type => typeLabel(type) === selectedType))));
+  const filtered = bigTimeFirst(matching, tab === 'products' ? hasBigTimeCard : isBigTimeCard);
   const search = node('input', { type: 'search', name: 'q', id: 'catalog-search', value: query, placeholder: tab === 'products' ? '상품 이름 또는 출처 ID로 검색' : '선수 이름 또는 카드 ID로 검색', autocomplete: 'off', maxlength: '200' });
   const form = node('form', { class: 'search-form', action: '/', method: 'get', 'data-search': '' },
     node('input', { type: 'hidden', name: 'tab', value: tab }), node('label', { for: 'catalog-search', class: 'visually-hidden' }, `${tabs[tab]} 검색`),
@@ -220,7 +234,7 @@ function productDetail(product) {
     node('dl', { class: 'facts-grid' }, fact('확보한 선수 구성', `${number.format(quantity(cardEntries))}명`), fact('출처 표시 목록 수', product.source_listed_player_count === null ? null : `${number.format(product.source_listed_player_count)}명`, '전체 인원수와 다를 수 있습니다.'), fact('전체 선수 수', product.total_player_count === null ? null : `${number.format(product.total_player_count)}명`), fact('가격', product.price === null ? null : displayValue(product.price)), fact('사용 재화', product.currency), fact('구매 방식', ({ bundle: '구성품 일괄 지급', draw: '추첨' })[product.purchase_mode] ?? null)),
     node('aside', { class: 'composition-note' }, node('strong', {}, '아래 목록은 전체 구성이 아닐 수 있습니다.'), node('p', {}, '확보한 선수 카드만 표시합니다. 출처의 목록 수와 전체 선수 수를 동일하게 취급하지 않습니다.')),
     node('section', { class: 'detail-section' }, sectionTitle('COLLECTION', '확보한 선수 카드', node('span', { class: 'section-counter' }, `${number.format(quantity(cardEntries))} PLAYERS`)),
-      cardEntries.length ? node('div', { class: 'player-grid' }, cardEntries.map(entry => cards.get(entry.target_id)).filter(Boolean).map(cardTile)) : node('p', { class: 'empty-message' }, '확인한 선수 카드 연결이 없습니다.')),
+      cardEntries.length ? node('div', { class: 'player-grid' }, productCards(product).map(cardTile)) : node('p', { class: 'empty-message' }, '확인한 선수 카드 연결이 없습니다.')),
     node('section', { class: 'detail-section' }, sectionTitle('OTHER ITEMS & SERVICE SCOPE', '기타 구성과 지원 범위'),
       node('p', { class: 'service-scope-note' }, managerScopeNote),
       otherEntries.length ? node('ul', { class: 'item-list' }, otherEntries.map(entry => node('li', {}, `기타 구성품 · ${number.format(entry.quantity)}개`))) : node('p', { class: 'small-note' }, '기타 구성품은 미확인입니다.')),
@@ -229,17 +243,17 @@ function productDetail(product) {
 }
 
 function relatedProducts(entity, kind) {
-  const related = productsFor(kind, entity.id);
+  const related = bigTimeFirst(productsFor(kind, entity.id), hasBigTimeCard);
   return node('section', { class: 'detail-section' }, sectionTitle('IN THE COLLECTION', '포함 상품'), related.length ? node('div', { class: 'product-grid' }, related.map(productTile)) : node('p', { class: 'empty-message' }, '출처로 확인한 포함 상품 연결이 없습니다.'));
 }
 
 function cardDetail(card) {
-  const otherVersions = card.other_version_ids.map(id => cards.get(id)).filter(Boolean);
+  const otherVersions = bigTimeFirst(card.other_version_ids.map(id => cards.get(id)).filter(Boolean), isBigTimeCard);
   const asset = imageAsset(card);
   const composition = { combined: '카드 합성 이미지', separate: '분리 이미지 자산', unknown: '합성·분리 형태 미확인' }[asset?.composition] ?? '이미지 구성 미확인';
   return [breadcrumb('cards', card.name), coverage(),
     node('section', { class: 'entity-detail' }, node('div', { class: 'entity-portrait' }, picture(card, { eager: true }), composition ? node('span', { class: 'portrait-caption' }, composition) : null),
-      node('div', { class: 'entity-copy' }, node('span', { class: 'eyebrow' }, 'PLAYER CARD'), node('h1', { id: 'page-title', tabindex: '-1' }, card.name), node('div', { class: 'badge-row' }, card.types.length ? card.types.map(type => badge(typeLabel(type))) : badge('카드 분류 미확인', 'muted')),
+      node('div', { class: 'entity-copy' }, node('span', { class: 'eyebrow' }, 'PLAYER CARD'), node('h1', { id: 'page-title', tabindex: '-1' }, card.name), node('div', { class: 'badge-row' }, card.types.length ? bigTimeFirst(card.types, isBigTimeType).map(type => badge(typeLabel(type))) : badge('카드 분류 미확인', 'muted')),
         node('div', { class: 'overall-block' }, node('span', {}, '출처 표시 종합 능력'), node('strong', {}, card.overall.value === null ? '—' : card.overall.value), node('p', {}, card.overall.conditions ?? '능력치 적용 조건은 미확인입니다.')),
         node('p', { class: 'entity-note' }, '같은 선수의 카드라도 출시 버전은 별도의 카드로 관리합니다. 복수 분류와 출처에서 확인한 버전 연결을 보존합니다.'))),
     node('section', { class: 'detail-section' }, sectionTitle('OTHER VERSIONS', '확인된 다른 버전'), otherVersions.length ? node('div', { class: 'player-grid' }, otherVersions.map(cardTile)) : node('p', { class: 'empty-message' }, '확인된 다른 버전 연결이 없습니다. 다른 버전이 없다는 뜻은 아닙니다.')),

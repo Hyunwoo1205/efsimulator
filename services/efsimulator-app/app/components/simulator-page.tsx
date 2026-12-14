@@ -7,9 +7,11 @@ import { PackArtwork, PlayerCard } from "./catalog-ui";
 import { PackPicker } from "./pack-picker";
 import { StandardCard } from "./standard-card";
 import { SimulatorResults, type DrawBatch } from "./simulator-results";
+import { sortPlayers } from "../../lib/catalog-order.mjs";
 import { prepareSimulatorPack } from "../../lib/simulator/prepare.mjs";
 import { poolFingerprint } from "../../lib/simulator/session.mjs";
 import { secureRandomInt } from "../../lib/simulator/random.mjs";
+import { orderSimulatorResults } from "../../lib/simulator/result-order.mjs";
 import { createSimulatorStore } from "../../lib/simulator/storage.mjs";
 
 type Round = { id: string; number: number; remainingSpecialIds: string[]; remainingStandardCount: number; drawCount: number; coinCost: number };
@@ -137,7 +139,7 @@ function SimulatorSelection({ chosenId }: { chosenId: string }) {
   const title = pack ? packTitle(pack) : session?.snapshot.packTitle ?? "선수팩";
   const initial = session?.initial ?? (pack ? { totalPlayerCount: pack.totalPlayerCount, specialPlayerCount: pack.playerCount, standardPlayerCount: pack.standardPlayerCount } : null);
   const availableIds = new Set(round?.remainingSpecialIds ?? pack?.players.map(player => player.id) ?? []);
-  const displayPlayers = session?.snapshot.players ?? pack?.players ?? [];
+  const displayPlayers = sortPlayers(session?.snapshot.players ?? pack?.players ?? []);
 
   return <>
     <section className="page-intro simulator-intro"><h1 className="display-title">PACK OPENING SIMULATOR</h1></section>
@@ -165,7 +167,11 @@ function SimulatorSelection({ chosenId }: { chosenId: string }) {
             {rosterOpen && <div id="sim-special-roster" className="simulator-roster-grid">{displayPlayers.map(player => <div className={`sim-roster-card ${availableIds.has(player.id) ? "" : "is-acquired"}`} key={player.id}><PlayerCard player={player} />{!availableIds.has(player.id) && <span className="sim-acquired-tag">획득</span>}</div>)}</div>}
             {initial && initial.standardPlayerCount > 0 && <div className="simulator-standard-preview"><StandardCard /><div><h3>일반 선수 {round?.remainingStandardCount ?? initial.standardPlayerCount}명 남음</h3></div></div>}
           </section>
-          {session && session.batches.length > 0 && <details className="sim-history"><summary>획득 내역 · 총 {session.totals.drawCount}명</summary><ol>{session.batches.toReversed().map(batch => <li key={batch.id}><div><strong>{batch.roundNumber}회차 · {batch.count}명</strong><small>{dateTime(batch.createdAt)} · {batch.coinCost} 코인</small><p>{batch.results.map(result => result.kind === "special" ? session.snapshot.players.find(player => player.id === result.cardId)?.name ?? "특수 선수" : "일반 선수").join(" · ")}</p></div><button type="button" className="text-button" disabled={busy || Boolean(pending)} onClick={() => { setAnimateId(null); setReplayId(batch.id); }}>다시 보기</button></li>)}</ol></details>}
+          {session && session.batches.length > 0 && <details className="sim-history"><summary>획득 내역 · 총 {session.totals.drawCount}명</summary><ol>{session.batches.toReversed().map(batch => {
+            const names = orderSimulatorResults(batch.results, session.snapshot.players).map(({ result, player }) =>
+              result.kind === "special" ? player?.name ?? "특수 선수" : "일반 선수");
+            return <li key={batch.id}><div><strong>{batch.roundNumber}회차 · {batch.count}명</strong><small>{dateTime(batch.createdAt)} · {batch.coinCost} 코인</small><p>{names.join(" · ")}</p></div><button type="button" className="text-button" disabled={busy || Boolean(pending)} onClick={() => { setAnimateId(null); setReplayId(batch.id); }}>다시 보기</button></li>;
+          })}</ol></details>}
           {pack && <a className="text-button sim-pack-detail" href={packPath(pack.saleId)}>팩 상세 보기 ↗</a>}
           <p className="sim-storage-note">이 기기·브라우저에 저장됩니다. 브라우저 데이터 삭제나 기기 변경 시 기록을 복구할 수 없습니다.</p>
         </div>}

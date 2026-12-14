@@ -6,22 +6,24 @@ const player = (id, playerType, overallRating = 99) => ({ id, playerType, name: 
 const ids = values => values.map(value => value.id ?? value.saleId);
 const pack = (saleId, date, players, officialTitle = '') => ({ saleId, officialTitle, date, players });
 
-test('packs use Epic > Show Time > Trend > Highlight and newest date within each source grade', () => {
+test('packs use Big Time > Epic > Show Time > Trend > Highlight and newest date within each source grade', () => {
   const packs = [pack('new-highlight', '2026-12-01', [player('h', 6)]), pack('old-epic', '2026-09-01', [player('e', 5)]),
     pack('new-show', '2026-11-22', [player('s', 8)]), pack('new-epic', '2026-10-29', [player('x', 5)]),
     pack('trend', '2026-12-01', [player('t', 3)]), pack('unknown', '2027-01-01', [player('u', 999)]),
-    pack('bad-date-epic', '2026-02-30', [player('b', 5)])];
+    pack('bad-date-epic', '2026-02-30', [player('b', 5)]), pack('older-big-time', '2026-08-01', [player('bt1', 7)]),
+    pack('newer-big-time', '2026-09-01', [player('epic', 5), player('bt2', 7)])];
   const before = structuredClone(packs);
-  assert.deepEqual(ids(sortPacks(packs)), ['new-epic', 'old-epic', 'bad-date-epic', 'new-show', 'trend', 'new-highlight', 'unknown']);
+  assert.deepEqual(ids(sortPacks(packs)), ['newer-big-time', 'older-big-time', 'new-epic', 'old-epic', 'bad-date-epic', 'new-show', 'trend', 'new-highlight', 'unknown']);
   assert.deepEqual(packs, before);
 });
 
 test('pack players use exact API type, then OVR descending; parent titles cannot promote a Highlight', () => {
-  const players = [player('h', 6, 110), player('s', 8, 91), player('e-low', 5, 1), player('t', 3, 110), player('e-high', 5, 99), player('u', 999, 120)];
+  const players = [player('h', 6, 110), player('s', 8, 91), player('e-low', 5, 1), player('t', 3, 110), player('e-high', 5, 99), player('u', 999, 120),
+    player('bt-low', 7, 81), player('bt-high', 7, 88)];
   const before = structuredClone(players);
-  assert.deepEqual(ids(sortPlayers(players)), ['e-high', 'e-low', 's', 't', 'h', 'u']);
+  assert.deepEqual(ids(sortPlayers(players)), ['bt-high', 'bt-low', 'e-high', 'e-low', 's', 't', 'h', 'u']);
   assert.deepEqual(players, before);
-  assert.equal(packGrade(pack('mixed', '2026-10-29', players, 'Highlight: Wrong title')).label, 'Epic');
+  assert.equal(packGrade(pack('mixed', '2026-10-29', players, 'Highlight: Wrong title')).label, 'Big Time');
   assert.equal(playerGrade(players[0]).label, 'Highlight');
 });
 
@@ -33,9 +35,12 @@ test('equal OVR uses exact string IDs; absent/nonfinite OVR finishes its grade',
 
 test('new API IDs classify without a bundled registry; present unknown codes stay unknown', () => {
   assert.equal(playerGrade(player('new-unregistered-id', 5)).label, 'Epic');
+  assert.equal(playerGrade(player('new-big-time-id', 7)).label, 'Big Time');
+  assert.equal(playerGrade(player('not-a-numeric-type', '7')).label, '등급 미확인');
   assert.equal(playerGrade({ id: '88046024308919' }).label, '등급 미확인');
-  assert.equal(packGrade(pack('bad', '2026-10-29', [player('u', 999)], 'Epic: A misleading name')).label, '등급 미확인');
+  assert.equal(packGrade(pack('bad', '2026-10-29', [player('u', 999)], 'Big Time: A misleading name')).label, '등급 미확인');
   assert.equal(packGrade(pack('legacy', '2026-10-29', [{ id: 'untyped' }], 'Show Time: Legacy')).label, 'Show Time');
+  assert.equal(packGrade(pack('legacy-big-time', '2026-10-29', [{ id: 'untyped' }], 'Big Time & Epic: Legacy')).label, 'Big Time');
   assert.equal(packGrade(pack('false-prefix', '2026-10-29', [], 'Epicurious')).label, '등급 미확인');
 });
 
@@ -64,11 +69,12 @@ test('global search preserves grade priority, uses newest card release, then OVR
   const old = player('old', 5, 110), newerLow = player('new-low', 5, 80), newerHigh = player('new-high', 5, 90);
   const equalA = player('9007199254740992', 5, 90), equalB = player('9007199254740993', 5, 90);
   const missing = player('missing', 5, 120), invalid = player('invalid', 5, 130), show = player('show', 8, 140);
-  const players = [show, missing, old, newerLow, equalB, invalid, newerHigh, equalA];
+  const bigTime = player('big-time', 7, 80);
+  const players = [show, missing, old, newerLow, equalB, invalid, newerHigh, equalA, bigTime];
   const packs = [pack('archive', '2026-01-01', [old]), pack('recent', '2026-10-29', [newerLow, newerHigh, equalA, equalB]),
-    pack('reappearance', '2026-11-01', [old]), pack('invalid', '2026-02-30', [invalid]), pack('show', '2027-01-01', [show])];
+    pack('reappearance', '2026-11-01', [old]), pack('invalid', '2026-02-30', [invalid]), pack('show', '2027-01-01', [show]), pack('first-big-time', '2025-01-01', [bigTime])];
   const before = structuredClone({ players, packs });
-  assert.deepEqual(ids(sortGlobalPlayers(players, packs)), ['9007199254740992', '9007199254740993', 'new-high', 'new-low', 'old', 'invalid', 'missing', 'show']);
+  assert.deepEqual(ids(sortGlobalPlayers(players, packs)), ['big-time', '9007199254740992', '9007199254740993', 'new-high', 'new-low', 'old', 'invalid', 'missing', 'show']);
   assert.deepEqual({ players, packs }, before);
 });
 

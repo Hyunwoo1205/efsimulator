@@ -38,27 +38,36 @@ test('a single Epic is never padded with higher-OVR Highlight cards', () => {
   assert.deepEqual(ids(selectPackPreview(pack)), ['epic']);
 });
 
+test('Arsenal FC previews Big Time Thierry Henry ahead of Epic teammates', () => {
+  const pack = { officialTitle: 'Big Time & Epic: Arsenal FC', players: [
+    player('88046292697896', 5, 87, 'David Seaman'),
+    player('89139361874801', 7, 88, 'Thierry Henry'),
+  ] };
+  assert.deepEqual(ids(selectPackPreview(pack)), ['89139361874801']);
+});
+
 test('source grade precedes rating and known cards precede missing or future taxonomy', () => {
   const players = [player('future', 99, 150), player('highlight', 6, 120), player('trend', 3, 100),
-    player('show', 8, 90), player('epic-low', 5, 80), player('epic-high', 5, 99), { id: 'missing', overallRating: 160 }];
-  assert.deepEqual(ids(sortPlayers(players)), ['epic-high', 'epic-low', 'show', 'trend', 'highlight', 'missing', 'future']);
+    player('show', 8, 90), player('epic-low', 5, 80), player('epic-high', 5, 99), { id: 'missing', overallRating: 160 }, player('big-time', 7, 70)];
+  assert.deepEqual(ids(sortPlayers(players)), ['big-time', 'epic-high', 'epic-low', 'show', 'trend', 'highlight', 'missing', 'future']);
+  assert.equal(playerGrade(player('big-time', 7)).label, 'Big Time');
   assert.equal(playerGrade({ id: 'unregistered', playerType: 99 }).label, '등급 미확인');
-  assert.equal(playerGrade({ id: 'epic-name', name: 'Epic star', overallRating: 110 }).rank, 4);
+  assert.equal(playerGrade({ id: 'epic-name', name: 'Epic star', overallRating: 110 }).label, '등급 미확인');
 });
 
 test('pack class follows actual card types, then date descending; unknown types are not promoted by titles', () => {
   const pack = (saleId, date, type, officialTitle = '') => ({ saleId, date, officialTitle, players: [player(saleId, type)] });
   const packs = [pack('new-highlight', '2026-12-01', 6), pack('old-epic', '2026-10-01', 5),
     pack('new-epic', '2026-10-29', 5), pack('show', '2026-11-01', 8), pack('trend', '2026-11-02', 3),
-    pack('unknown', '2026-12-02', 99, 'Epic: Unverified')];
-  assert.deepEqual(sortPacks(packs).map(p => p.saleId), ['new-epic', 'old-epic', 'show', 'trend', 'new-highlight', 'unknown']);
+    pack('unknown', '2026-12-02', 99, 'Big Time: Unverified'), pack('old-big-time', '2025-12-01', 7)];
+  assert.deepEqual(sortPacks(packs).map(p => p.saleId), ['old-big-time', 'new-epic', 'old-epic', 'show', 'trend', 'new-highlight', 'unknown']);
 });
 
 test('catalog ordering reaches player tab and nested rosters without mutating the snapshot', () => {
-  const players = [player('highlight', 6, 120), player('epic-low', 5, 80), player('epic-high', 5, 99)];
+  const players = [player('highlight', 6, 120), player('epic-low', 5, 80), player('epic-high', 5, 99), player('big-time', 7, 70)];
   const catalog = { live: [{ saleId: 'mixed', date: '2026-10-29', players }], archive: [], players };
   const before = structuredClone(catalog); const result = orderCatalog(catalog);
-  assert.deepEqual(ids(result.players), ['epic-high', 'epic-low', 'highlight']);
+  assert.deepEqual(ids(result.players), ['big-time', 'epic-high', 'epic-low', 'highlight']);
   assert.deepEqual(ids(result.live[0].players), ids(result.players));
   assert.deepEqual(catalog, before);
 });

@@ -30,6 +30,15 @@ test('single Epic preview is not padded with two Highlight cards', () => {
   assert.deepEqual(ids(selectPackPreview(pack)), ['q']);
 });
 
+test('Arsenal FC previews the exact Big Time Thierry Henry card ahead of Epic teammates', () => {
+  const pack = { officialTitle: 'Big Time & Epic: Arsenal FC', players: [
+    player('88046292697896', 'David Seaman', 5, 87),
+    player('88046292831706', 'Dennis Bergkamp', 5, 87),
+    player('89139361874801', 'Thierry Henry', 7, 88),
+  ] };
+  assert.deepEqual(ids(selectPackPreview(pack)), ['89139361874801']);
+});
+
 test('Trend and Highlight pack previews follow OVR and preserve the source array', () => {
   const players = [player('a', 'A', 3, 90), player('b', 'B', 3, 88), player('c', 'C', 3, 92), player('d', 'D', 3, 91)];
   const before = structuredClone(players);

@@ -1,6 +1,12 @@
 /** Source taxonomy codes are supplied per card by the current catalog API. */
-const GRADES = new Map([[5, { rank: 0, label: 'Epic' }], [8, { rank: 1, label: 'Show Time' }], [3, { rank: 2, label: 'Trend' }], [6, { rank: 3, label: 'Highlight' }]]);
-const UNKNOWN_GRADE = Object.freeze({ rank: 4, label: '등급 미확인' });
+const GRADES = new Map([
+  [7, { rank: 0, label: 'Big Time' }],
+  [5, { rank: 1, label: 'Epic' }],
+  [8, { rank: 2, label: 'Show Time' }],
+  [3, { rank: 3, label: 'Trend' }],
+  [6, { rank: 4, label: 'Highlight' }],
+]);
+const UNKNOWN_GRADE = Object.freeze({ rank: 5, label: '등급 미확인' });
 
 /** A containing pack never changes an individual card's source type. */
 export function playerGrade(player) {
@@ -13,10 +19,11 @@ export function packGrade(pack) {
   const grades = players.map(playerGrade).filter(grade => grade.rank < UNKNOWN_GRADE.rank);
   if (grades.length) return grades.reduce((best, grade) => grade.rank < best.rank ? grade : best);
   // Immutable pre-type publications may still be read during staged rollout.
-  // A present but unrecognized code stays unknown, even under an Epic title.
+  // A present but unrecognized code stays unknown regardless of the title.
   if (players.some(player => Object.hasOwn(player, 'playerType'))) return UNKNOWN_GRADE;
   for (const title of [pack?.officialTitle, pack?.name]) {
     if (typeof title !== 'string') continue;
+    if (/^Big\s*Time\b/i.test(title)) return GRADES.get(7);
     if (/^Epic\b/i.test(title)) return GRADES.get(5);
     if (/^Show\s*Time\b/i.test(title)) return GRADES.get(8);
     if (/^Trend(?:ing)?\b/i.test(title)) return GRADES.get(3);
