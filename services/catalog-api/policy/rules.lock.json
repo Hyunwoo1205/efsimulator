@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "catalog-rules-1.10.0",
-  "reviewId": "T053-user-approved-Nov12-product-identities",
+  "version": "catalog-rules-1.10.1",
+  "reviewId": "T056-Dec14-active-round-roster-review",
   "files": [
     {
       "path": "lib/catalog-contract.mjs",
@@ -49,7 +49,7 @@
     },
     {
       "path": "policy/approved-mappings.json",
-      "sha256": "eb078c46f0dcccf8cd6177c418b333f953ced1e28b57e46e0bb786ac5773a353"
+      "sha256": "c90abf76a6cc121e084c9a25e30e2cf71a642d0b5b26aa076dc70fa56ea58e53"
     }
   ]
 }

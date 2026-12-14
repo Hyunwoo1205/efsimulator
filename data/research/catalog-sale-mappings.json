@@ -1533,6 +1533,294 @@
           }
         }
       }
+    },
+    {
+      "saleId": "english-league-selection-guardians-14-dec-26::2026-12",
+      "packSlug": "english-league-selection-guardians-14-dec-26",
+      "officialTitle": "Show Time: English League Guardians",
+      "newPlayersSection": "English League Guardians 14 Dec '26",
+      "expectedEndsAt": "2026-12-21T01:59:59Z",
+      "expectedTotalPlayerCount": 150,
+      "expectedSpecialCount": 11,
+      "memberIds": [
+        "105901814024240",
+        "105901814049901",
+        "105901814050266",
+        "105901814051500",
+        "105901814055905",
+        "105901814068269",
+        "105901814071074",
+        "105901814081096",
+        "106804025554930",
+        "106804025623648",
+        "106804025634652"
+      ],
+      "matchEvidence": {
+        "status": "user_authorized_source_roster_review",
+        "sourceKind": "browser_dom",
+        "httpStatus": null,
+        "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T056/source-observations.json",
+        "sourceEvidenceSha256": "ca4c71ba9f16ca2e2983591e009b43fdee67227e95de5bf5a88e053000433403",
+        "official": {
+          "url": "https://efootball-web.konami.net/probability_kr.php",
+          "observedAt": "2026-12-14T13:52:33.272Z",
+          "sha256": "428e90e983ccdd174e5b520d83b44139c2bf235219f513f3956755d5eef004c8",
+          "bytes": 10374,
+          "totalPlayerCount": 150,
+          "endsAt": "2026-12-21T01:59:59Z"
+        },
+        "newPlayers": {
+          "url": "https://efhub.com/new-players",
+          "observedAt": "2026-12-14T13:52:33.136Z",
+          "sha256": "f61664dcf3d7b1bf4a9cb9b946f91e89e9122b53894bd31801d7ad3d19d19204",
+          "bytes": 432964,
+          "section": "English League Guardians 14 Dec '26",
+          "completeCount": 11
+        },
+        "pack": {
+          "url": "https://efhub.com/packs/english-league-selection-guardians-14-dec-26",
+          "observedAt": "2026-12-14T13:52:57.494Z",
+          "sha256": "a6c2050b0fc088df13558679dff3d219e4f2f6ffc654688123980065db3e148c",
+          "bytes": 166087,
+          "name": "English League Selection Guardians 14 Dec '26",
+          "rawDate": "2026-12-11",
+          "originalPlayerCount": 11,
+          "verifiedCardIds": 11
+        },
+        "independentRoster": {
+          "url": "https://pesdb.net/efootball/packs/english-league-guardians-2026-12-14",
+          "documentSha256": "c8cfc5c49b418180886f49593d7e8528e2a6b0c2a524b186a4b788f7aa69cad7"
+        }
+      }
+    },
+    {
+      "saleId": "trendyol-s-per-lig-monthly-mvps-nov-26::2026-12",
+      "packSlug": "trendyol-s-per-lig-monthly-mvps-nov-26",
+      "officialTitle": "Show Time: Trendyol Süper Lig Monthly MVPs",
+      "newPlayersSection": "Trendyol Süper Lig Monthly MVPs Nov '26",
+      "expectedEndsAt": "2026-12-17T01:59:59Z",
+      "expectedTotalPlayerCount": 100,
+      "expectedSpecialCount": 11,
+      "memberIds": [
+        "105886244775254",
+        "105886244778560",
+        "105886244779476",
+        "105886244781470",
+        "105886244814938",
+        "105886244831957",
+        "105886244839470",
+        "106792482830455",
+        "106792482880131",
+        "106792482887854",
+        "106792482927039"
+      ],
+      "matchEvidence": {
+        "status": "user_authorized_source_roster_review",
+        "sourceKind": "browser_dom",
+        "httpStatus": null,
+        "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T056/source-observations.json",
+        "sourceEvidenceSha256": "ca4c71ba9f16ca2e2983591e009b43fdee67227e95de5bf5a88e053000433403",
+        "official": {
+          "url": "https://efootball-web.konami.net/probability_kr.php",
+          "observedAt": "2026-12-14T13:52:33.272Z",
+          "sha256": "428e90e983ccdd174e5b520d83b44139c2bf235219f513f3956755d5eef004c8",
+          "bytes": 10374,
+          "totalPlayerCount": 100,
+          "endsAt": "2026-12-17T01:59:59Z"
+        },
+        "newPlayers": {
+          "url": "https://efhub.com/new-players",
+          "observedAt": "2026-12-14T13:52:33.136Z",
+          "sha256": "f61664dcf3d7b1bf4a9cb9b946f91e89e9122b53894bd31801d7ad3d19d19204",
+          "bytes": 432964,
+          "section": "Trendyol Süper Lig Monthly MVPs Nov '26",
+          "completeCount": 11
+        },
+        "pack": {
+          "url": "https://efhub.com/packs/trendyol-s-per-lig-monthly-mvps-nov-26",
+          "observedAt": "2026-12-14T13:52:59.060Z",
+          "sha256": "c8c736e0c62cc243e4846b4d5556407973971512319861c7d8917ca2a4127bcd",
+          "bytes": 174703,
+          "name": "Trendyol Süper Lig Monthly MVPs Nov '26",
+          "rawDate": "2026-12-10",
+          "originalPlayerCount": 11,
+          "verifiedCardIds": 11
+        },
+        "independentRoster": {
+          "url": "https://pesdb.net/efootball/packs/trendyol-super-lig-monthly-mvps-2026-12-10",
+          "documentSha256": "c8cfc5c49b418180886f49593d7e8528e2a6b0c2a524b186a4b788f7aa69cad7"
+        }
+      }
+    },
+    {
+      "saleId": "potw-10-dec-26::2026-12",
+      "packSlug": "potw-10-dec-26",
+      "officialTitle": "POTW: Worldwide 10 Dec '26",
+      "newPlayersSection": "POTW 10 Dec '26",
+      "expectedEndsAt": "2026-12-17T01:59:59Z",
+      "expectedTotalPlayerCount": 11,
+      "expectedSpecialCount": 11,
+      "memberIds": [
+        "52906212519008",
+        "52906212573159",
+        "52906212586518",
+        "52906212591252",
+        "52906212595176",
+        "52906212600708",
+        "52906212600733",
+        "52906212601692",
+        "52906212605731",
+        "52906212606446",
+        "52906212607466"
+      ],
+      "matchEvidence": {
+        "status": "user_authorized_source_roster_review",
+        "sourceKind": "browser_dom",
+        "httpStatus": null,
+        "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T056/source-observations.json",
+        "sourceEvidenceSha256": "ca4c71ba9f16ca2e2983591e009b43fdee67227e95de5bf5a88e053000433403",
+        "official": {
+          "url": "https://efootball-web.konami.net/probability_kr.php",
+          "observedAt": "2026-12-14T13:52:33.272Z",
+          "sha256": "428e90e983ccdd174e5b520d83b44139c2bf235219f513f3956755d5eef004c8",
+          "bytes": 10374,
+          "totalPlayerCount": 11,
+          "endsAt": "2026-12-17T01:59:59Z"
+        },
+        "newPlayers": {
+          "url": "https://efhub.com/new-players",
+          "observedAt": "2026-12-14T13:52:33.136Z",
+          "sha256": "f61664dcf3d7b1bf4a9cb9b946f91e89e9122b53894bd31801d7ad3d19d19204",
+          "bytes": 432964,
+          "section": "POTW 10 Dec '26",
+          "completeCount": 11
+        },
+        "pack": {
+          "url": "https://efhub.com/packs/potw-10-dec-26",
+          "observedAt": "2026-12-14T13:53:11.554Z",
+          "sha256": "5a708b5a03f6a16714f49283e912b3819951ca6597433485a559c8b2d135192d",
+          "bytes": 224502,
+          "name": "POTW 10 Dec '26",
+          "rawDate": "2026-12-10",
+          "originalPlayerCount": 11,
+          "verifiedCardIds": 11
+        },
+        "independentRoster": {
+          "url": "https://pesdb.net/efootball/packs/worldwide-10-dec-26-2026-12-10",
+          "documentSha256": "c8cfc5c49b418180886f49593d7e8528e2a6b0c2a524b186a4b788f7aa69cad7"
+        }
+      }
+    },
+    {
+      "saleId": "unifi-liga-super-selection-7-dec-26::2026-12",
+      "packSlug": "unifi-liga-super-selection-7-dec-26",
+      "officialTitle": "Show Time: UNIFI LIGA SUPER Club Starts",
+      "newPlayersSection": "UNIFI LIGA SUPER Selection 7 Dec '26",
+      "expectedEndsAt": "2026-12-21T01:59:59Z",
+      "expectedTotalPlayerCount": 100,
+      "expectedSpecialCount": 12,
+      "memberIds": [
+        "105903961468837",
+        "105903961523067",
+        "105903961537320",
+        "105903961565258",
+        "105903961570246",
+        "105903961579118",
+        "105903961587590",
+        "105903961593794",
+        "106804830909514",
+        "106804830927668",
+        "106804830954125",
+        "106804830963910"
+      ],
+      "matchEvidence": {
+        "status": "user_authorized_source_roster_review",
+        "sourceKind": "browser_dom",
+        "httpStatus": null,
+        "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T056/source-observations.json",
+        "sourceEvidenceSha256": "ca4c71ba9f16ca2e2983591e009b43fdee67227e95de5bf5a88e053000433403",
+        "official": {
+          "url": "https://efootball-web.konami.net/probability_kr.php",
+          "observedAt": "2026-12-14T13:52:33.272Z",
+          "sha256": "428e90e983ccdd174e5b520d83b44139c2bf235219f513f3956755d5eef004c8",
+          "bytes": 10374,
+          "totalPlayerCount": 100,
+          "endsAt": "2026-12-21T01:59:59Z"
+        },
+        "pack": {
+          "url": "https://efhub.com/packs/unifi-liga-super-selection-7-dec-26",
+          "observedAt": "2026-12-14T13:53:15.962Z",
+          "sha256": "da48bf27f6a1a5ba6372fcc890453c7ddf5291eface2865383c1826ac5f793cb",
+          "bytes": 204078,
+          "name": "UNIFI LIGA SUPER Selection 7 Dec '26",
+          "rawDate": "2026-12-03",
+          "originalPlayerCount": 12,
+          "verifiedCardIds": 12
+        },
+        "independentRoster": {
+          "url": "https://pesdb.net/efootball/packs/unifi-liga-super-club-starts-2026-12-07",
+          "documentSha256": "c8cfc5c49b418180886f49593d7e8528e2a6b0c2a524b186a4b788f7aa69cad7"
+        }
+      }
+    },
+    {
+      "saleId": "european-clubs-selection-3-dec-26::2026-12",
+      "packSlug": "european-clubs-selection-3-dec-26",
+      "officialTitle": "Highlight: European Clubs Selection",
+      "newPlayersSection": "European Clubs Selection 3 Dec '26",
+      "expectedEndsAt": "2027-01-28T01:59:59Z",
+      "expectedTotalPlayerCount": 11,
+      "expectedSpecialCount": 11,
+      "memberIds": [
+        "105874970438631",
+        "105874970439912",
+        "105874970486932",
+        "105874970496075",
+        "105874970506960",
+        "105874970511219",
+        "105874970513108",
+        "105874970516724",
+        "105874970539507",
+        "105874970541278",
+        "105874970548180"
+      ],
+      "matchEvidence": {
+        "status": "user_authorized_source_roster_review",
+        "sourceKind": "browser_dom",
+        "httpStatus": null,
+        "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T056/source-observations.json",
+        "sourceEvidenceSha256": "ca4c71ba9f16ca2e2983591e009b43fdee67227e95de5bf5a88e053000433403",
+        "official": {
+          "url": "https://efootball-web.konami.net/probability_kr.php",
+          "observedAt": "2026-12-14T13:52:33.272Z",
+          "sha256": "428e90e983ccdd174e5b520d83b44139c2bf235219f513f3956755d5eef004c8",
+          "bytes": 10374,
+          "totalPlayerCount": 11,
+          "endsAt": "2027-01-28T01:59:59Z"
+        },
+        "newPlayers": {
+          "url": "https://efhub.com/new-players",
+          "observedAt": "2026-12-14T13:52:33.136Z",
+          "sha256": "f61664dcf3d7b1bf4a9cb9b946f91e89e9122b53894bd31801d7ad3d19d19204",
+          "bytes": 432964,
+          "section": "European Clubs Selection 3 Dec '26",
+          "completeCount": 11
+        },
+        "pack": {
+          "url": "https://efhub.com/packs/european-clubs-selection-3-dec-26",
+          "observedAt": "2026-12-14T13:53:14.352Z",
+          "sha256": "44f45992886ba0d4d3fc6459dabd1087fc57fde8b1498c480ab0e43fc9cc45b7",
+          "bytes": 201948,
+          "name": "European Clubs Selection 3 Dec '26",
+          "rawDate": "2026-12-03",
+          "originalPlayerCount": 11,
+          "verifiedCardIds": 11
+        },
+        "independentRoster": {
+          "url": "https://pesdb.net/efootball/packs/european-clubs-selection-2026-12-03",
+          "documentSha256": "c8cfc5c49b418180886f49593d7e8528e2a6b0c2a524b186a4b788f7aa69cad7"
+        }
+      }
     }
   ],
   "pendingOfficialTitles": [],

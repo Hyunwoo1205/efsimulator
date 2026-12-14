@@ -315,6 +315,61 @@
         "data/research/catalog-sale-mappings.json",
         "private catalog-runtime/reviewed-evidence/T055/source-observations.json SHA256 0528132823b942e141e9358abee5cadee6fc50d06f593e3bb2e980e764667816"
       ]
+    },
+    {
+      "saleId": "english-league-selection-guardians-14-dec-26::2026-12",
+      "mappingSha256": "b11f56b50919a82f6fd542009d5f15bc8f1cfde11a794b85be839870456804d2",
+      "reviewId": "T056-Dec14-active-round-roster-review",
+      "authority": "user_authorized_mapping_with_complete_source_review",
+      "evidenceRefs": [
+        "private catalog-runtime/reviewed-evidence/T056/source-observations.json SHA256 ca4c71ba9f16ca2e2983591e009b43fdee67227e95de5bf5a88e053000433403",
+        "https://efhub.com/packs/english-league-selection-guardians-14-dec-26 DOM SHA256 a6c2050b0fc088df13558679dff3d219e4f2f6ffc654688123980065db3e148c",
+        "https://pesdb.net/efootball/packs/english-league-guardians-2026-12-14"
+      ]
+    },
+    {
+      "saleId": "trendyol-s-per-lig-monthly-mvps-nov-26::2026-12",
+      "mappingSha256": "4357bbc3d12625f9051c2b3fbbef9cec6f108d739a48bfb9918739b1a6b2bbce",
+      "reviewId": "T056-Dec14-active-round-roster-review",
+      "authority": "user_authorized_mapping_with_complete_source_review",
+      "evidenceRefs": [
+        "private catalog-runtime/reviewed-evidence/T056/source-observations.json SHA256 ca4c71ba9f16ca2e2983591e009b43fdee67227e95de5bf5a88e053000433403",
+        "https://efhub.com/packs/trendyol-s-per-lig-monthly-mvps-nov-26 DOM SHA256 c8c736e0c62cc243e4846b4d5556407973971512319861c7d8917ca2a4127bcd",
+        "https://pesdb.net/efootball/packs/trendyol-super-lig-monthly-mvps-2026-12-10"
+      ]
+    },
+    {
+      "saleId": "potw-10-dec-26::2026-12",
+      "mappingSha256": "e808387d7d6b1257eaf872798c979b73d7778d8b32d65c2fefc59b1613de0178",
+      "reviewId": "T056-Dec14-active-round-roster-review",
+      "authority": "user_authorized_mapping_with_complete_source_review",
+      "evidenceRefs": [
+        "private catalog-runtime/reviewed-evidence/T056/source-observations.json SHA256 ca4c71ba9f16ca2e2983591e009b43fdee67227e95de5bf5a88e053000433403",
+        "https://efhub.com/packs/potw-10-dec-26 DOM SHA256 5a708b5a03f6a16714f49283e912b3819951ca6597433485a559c8b2d135192d",
+        "https://pesdb.net/efootball/packs/worldwide-10-dec-26-2026-12-10"
+      ]
+    },
+    {
+      "saleId": "unifi-liga-super-selection-7-dec-26::2026-12",
+      "mappingSha256": "69f199326a49e980fb7dde463c44d089ea431056fbadbb10c4331872d9c71194",
+      "reviewId": "T056-Dec14-active-round-roster-review",
+      "authority": "user_authorized_mapping_with_complete_source_review",
+      "evidenceRefs": [
+        "private catalog-runtime/reviewed-evidence/T056/source-observations.json SHA256 ca4c71ba9f16ca2e2983591e009b43fdee67227e95de5bf5a88e053000433403",
+        "https://efhub.com/packs/unifi-liga-super-selection-7-dec-26 DOM SHA256 da48bf27f6a1a5ba6372fcc890453c7ddf5291eface2865383c1826ac5f793cb",
+        "https://pesdb.net/efootball/packs/unifi-liga-super-club-starts-2026-12-07"
+      ]
+    },
+    {
+      "saleId": "european-clubs-selection-3-dec-26::2026-12",
+      "mappingSha256": "a61d385bf283baacc527e0295ed397293e0ba2bed1b316ce655a73b17002f7ba",
+      "reviewId": "T056-Dec14-active-round-roster-review",
+      "authority": "user_authorized_mapping_with_complete_source_review",
+      "evidenceRefs": [
+        "private catalog-runtime/reviewed-evidence/T056/source-observations.json SHA256 ca4c71ba9f16ca2e2983591e009b43fdee67227e95de5bf5a88e053000433403",
+        "https://efhub.com/packs/european-clubs-selection-3-dec-26 DOM SHA256 44f45992886ba0d4d3fc6459dabd1087fc57fde8b1498c480ab0e43fc9cc45b7",
+        "https://pesdb.net/efootball/packs/european-clubs-selection-2026-12-03"
+      ]
     }
   ]
 }

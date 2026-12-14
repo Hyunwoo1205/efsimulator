@@ -3899,3 +3899,39 @@ J.LEAGUE는 판매 당시 공식 확률표의 전체 100명과 종료 UTC, EFHub
 | `docs/FILE_SYNC.json` | 수정 | 변경 파일 검토 태그 |
 | `data/updates/catalog-latest.json` | 수정 | 실제 데이터 반영 후 고정 요약 영수증을 별도 갱신 |
 | `docs/AUTOMATION.md` | 검토 결과 변경 불필요 | 명시 수동 경로는 시간별 실행에 연결하지 않음 |
+
+## T056 — 12월 14일 판매 중 선수팩 회차 대조 및 연결
+
+- 단계: R6
+- 상태: 진행 중
+- 이전: T055
+- 다음: T018
+
+사용자 요청에 따라 12월 14일 공식 확률표의 판매 중 회차 전체를 검토했다. EFHub 팩의 정확한 카드 ID 명단을 독립 자료와 대조했다. 원문에 들어 있는 팩 날짜는 그대로 보존했다. Guardians와 UNIFI의 EFHub 날짜는 각각 12월 11일과 3일이고 제목과 PESDB의 회차 표기는 각각 12월 14일과 7일이다. 두 회차는 전체 카드 ID 일치와 공식 종료 UTC로 연결했다.
+
+| 공식 상품 | EFHub 팩 | 공식 전체 / 검증 특수 | 결과 |
+| --- | --- | --- | --- |
+| Show Time: English League Guardians | `english-league-selection-guardians-14-dec-26` | 150 / 11 | 정확한 명단 대조 및 로컬 반영 |
+| Epic: München RW | `european-clubs-selection-10-dec-26` | 150 / 11 | 팩 상세 누락 인원 보정 확인 대기 |
+| Epic: Alex | `trendyol-s-per-lig-selection-10-dec-26` | 50 / 4 | 팩 상세 누락 인원 보정 확인 대기 |
+| Show Time: Trendyol Süper Lig Monthly MVPs | `trendyol-s-per-lig-monthly-mvps-nov-26` | 100 / 11 | 정확한 명단 대조 및 로컬 반영 |
+| POTW: Worldwide 10 Dec '26 | `potw-10-dec-26` | 11 / 11 | 정확한 명단 대조 및 로컬 반영 |
+| Show Time: UNIFI LIGA SUPER Club Starts | `unifi-liga-super-selection-7-dec-26` | 100 / 12 | 정확한 명단 대조 및 로컬 반영 |
+| Highlight: European Clubs Selection | `european-clubs-selection-3-dec-26` | 11 / 11 | 정확한 명단 대조 및 로컬 반영 |
+| League Selection: Spanish Nov '26 | `spanish-league-selection-5-nov-26` | 11 / 11 | 기존 매핑과 전체 카드 ID 재검증 |
+
+Epic: München RW 상세 8장·완전 명단 11장, Epic: Alex 상세 3장·완전 명단 4장이다. 신규 목록·PESDB·개별 선수 상세로 누락 카드의 정확한 ID와 원본 타입을 대조했고, 명시적인 개수 보정을 기다리는 회차는 로컬 가공에서 보류했다.
+
+규칙 `catalog-rules-1.10.1`과 잠긴 수집기로 확인한 로컬 발행은 가공 선수 393명, 팩 33개, 판매 중 6개, 보관 27개다. 새 raw 선수 56명과 팩 5개를 추가하고 기존 raw 접두 구간을 전량 대조했다. 데이터 저장·원격 API·세 사이트·GitHub 확인은 모니터의 단계별 결과로 판단한다.
+
+### 파일 최신화 검토
+
+| 파일 | 결과 | 근거 |
+| --- | --- | --- |
+| `data/research/catalog-sale-mappings.json` | 수정 | 공식 회차·종료 UTC·전체 인원 및 정확한 특수 카드 ID 연결 |
+| `services/catalog-api/policy/approved-mappings.json` | 수정 | 검토된 사용자 요청 범위와 매핑 해시 등록 |
+| `services/catalog-api/policy/rules.lock.json` | 수정 | 검토 레지스트리 해시와 규칙 버전 갱신 |
+| `docs/WORKPLAN.md` | 수정 | 판매 중 회차의 검토 결과와 반영 단계 기록 |
+| `docs/ROADMAP.md` | 수정 | 제품 작업 위치를 유지하고 별도 유지보수 결과 기록 |
+| `docs/FILE_SYNC.json` | 수정 | 갱신 경로에 대한 파일 검토 작업 연결 |
+| `data/updates/catalog-latest.json` | 수정 | 저장·발행·사이트 검증 후 실제 변경 영수증 기록 |
