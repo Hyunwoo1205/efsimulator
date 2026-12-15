@@ -1,4 +1,4 @@
-<!-- project-state: {"stage":"R6","previous":"T048","current":"T018","next":"없음"} -->
+<!-- project-state: {"stage":"R6","previous":"T048","current":"T059","next":"없음"} -->
 
 # efsimulator 작업 계획과 이력
 
@@ -7,11 +7,16 @@
 ## 현재 작업과 매 작업 갱신
 
 - 이전 작업: T048 — 단일 ‘선수팩 선택’ 버튼으로 통합하고 판매중/종료 전환은 창 안에 유지했다.539회귀·관리/타입/공식빌드·v17 실제 단일버튼/탭/선택복귀/초점·원격 동일tree와 구현CI2건 성공을 확인했다.
-- 현재 작업: T018 — 진행 중. Stage17에서 binding helper의 등록·인자·필드·원초기화 source18함수/2,278word와 원근거134개를 검증했다. 기존16package의 Blueprint script129개/91,144B·opcode53종·호출1,004개와 framing 오류 입력49건 거부 검사, 개봉 selector4호출·인덱스를 쓰는 원대안3개를 연결했다. 실제 분기·binding 입력은 미선택이며 새 원자산 raw0, 원본 실행·새 pose/GLB/영상0/BLOCKED다. 동결268canonical+4manifest=272논리파일/16,226,553B 중 nonempty264개를 각각 비공개 저장하고 원길이0 script8개는 고정 manifest의 정확한 빈파일 선언으로 보존했다. 별도 인계 파일을 저장했으며 새 통합ZIP의 최종 build·archive·복원은 미확정·새ZIP 저장0이다. 개별보존·문서 검토 뒤 Windows 연결이 해제돼 현재 로컬 확인/Git 정렬은 미완료다. 다음 한 작업: 현재 개봉 Blueprint의 원호출 인덱스 생산자와 native 획득 대상 목록의 writer를 정적으로 연결해 scene/actor 선택 입력 경로를 검증한다. 자동승인 거부된 수집의 재실행과 분리하고, 탐색 probe는 정식 수집·독립 검토 전 확정 근거로 승격하지 않는다.
-- 다음 작업: 없음 — T018 이후 범위는 별도 결정한다.
+- 현재 작업: T059 — 자체 3D 개봉 개발 계획과 1단계 영상 분석. 4개 영상의 78개 시점을 기록했다. 다음은 공통 무대의 카메라·카드 영역 비교다.
+- 별도 연구 이력: T018 — 진행 중. Stage17에서 binding helper의 등록·인자·필드·원초기화 source18함수/2,278word와 원근거134개를 검증했다. 기존16package의 Blueprint script129개/91,144B·opcode53종·호출1,004개와 framing 오류 입력49건 거부 검사, 개봉 selector4호출·인덱스를 쓰는 원대안3개를 연결했다. 실제 분기·binding 입력은 미선택이며 새 원자산 raw0, 원본 실행·새 pose/GLB/영상0/BLOCKED다. 동결268canonical+4manifest=272논리파일/16,226,553B 중 nonempty264개를 각각 비공개 저장하고 원길이0 script8개는 고정 manifest의 정확한 빈파일 선언으로 보존했다. 별도 인계 파일을 저장했으며 새 통합ZIP의 최종 build·archive·복원은 미확정·새ZIP 저장0이다. 개별보존·문서 검토 뒤 Windows 연결이 해제돼 현재 로컬 확인/Git 정렬은 미완료다. 다음 한 작업: 현재 개봉 Blueprint의 원호출 인덱스 생산자와 native 획득 대상 목록의 writer를 정적으로 연결해 scene/actor 선택 입력 경로를 검증한다. 자동승인 거부된 수집의 재실행과 분리하고, 탐색 probe는 정식 수집·독립 검토 전 확정 근거로 승격하지 않는다.
+- 다음 작업: 없음 — 2단계는 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
+
+### T059 재시작 · C116
+
+[자체 개발 계획](OPENING_3D.md) → 이 문서 T059 → [근거](../data/research/opening-reference-T059.json) 순으로 확인한다. 화면 시각을 원본 재생 길이로 이식하지 않는다. 공통 무대와 가상 선수의 자리부터 검증한다. 아래 T018 기록은 별도 연구 재개용이다.
 
 ### 압축 재시작 체크포인트 — C109/C111/C112/C113 / Stage17 동결 파일 개별 보존
 
@@ -4009,3 +4014,51 @@ Epic: München RW 상세 8장·완전 명단 11장, Epic: Alex 상세 3장·완�
 | `services/efsimulator-app/tests/simulator-result-order.test.mjs` | 수정 | 개봉 결과의 Big Time 우선 표시와 입력 보존 회귀 |
 | `web/app.js` | 수정 | Pages 호환 화면의 카드·팩·미리보기 Big Time 우선 표시 |
 | `app.js` | 수정 | Pages 공개 사본을 원본 변경으로 다시 생성 |
+
+## T059 — 자체 3D 개봉 시스템
+
+- 단계: R6
+- 상태: 진행 중
+- 이전: T048
+- 다음: 없음
+
+### C116 · 2026-12-15 KST · 개발 계획과 1단계 분석
+
+사용자는 자체 시스템의 전체 개발 계획을 세우고 첫 단계부터 진행하도록 요청했다. T048은 기존 제품 흐름의 이전 완료 작업이며 T058의 Big Time 최우선 표시를 유지한다. 기존 IPA 연구 T018은 미완료 상태로 독립 보존한다. 이 작업의 선행 조건은 저장된 결과를 재생하는 T017의 계약과 확인 가능한 영상이다. T018 원본 재구성 완료는 필요하지 않다.
+
+1. 기존 T017 화면 근거와 T018의 재시작 지점을 검토했다. 로컬 ba1e755에는 Stage17 문서 4개가 선행 수정돼 있었다. GitHub 작업 브랜치는 시작 시 58b533ea5a1c18d017fd4a4115609c3f646f507a로 24개 커밋 앞서 있었다. 원격 최신본의 9필드, 등급 7 우선순위, 세션 스냅샷, 결과 표시 사본과 2D 재생 구간을 대조했다. 원격 변경은 해당 선행 작업 위에서 검토한다.
+2. [자체 개발 계획](OPENING_3D.md)에 공통 무대, 모델, 동작, 공개 효과, 대표 장면, 비교, 모바일, 제품 통합까지 9단계의 순서·산출물·검증 조건을 작성했다. 6초와 화면 배치·성능 수치는 시제품 목표다.
+3. [관측표](../data/research/opening-reference-T059.json)에 공개 영상 A 32개, B 23개, C 17개, D 6개로 총 78개 시점을 기록했다. 사용자 링크 2개는 이번에 본편을 실제로 판독했다. 이전 T017의 실패는 당시 이력으로 유지한다. B의 8개 미세 이동은 고유 원프레임 수가 아니다. 삭제된 후보와 화면 실패는 제외했다. 영상·오디오·스크린샷·게임 자산 원본을 수록하지 않았다.
+4. 1단계의 첫 표본은 확보했다. A의 좌측 카드와 C의 우측 카드, D의 손에 든 카드에서 각기 다른 공개 구도를 확인했다. C의 6장 결과를 제품 규칙으로 채택하지 않는다. 실제 스킵 조작과 같은 빌드의 10회 전체, Show Time 단독 확인, 원본 재생 시간, 음향·모션 자연스러움은 미확인이다. 정적 분석 재개, 3D 구현·배포, API·원본·가격·규칙·예약 변경은 수행하지 않았다.
+
+### 검증 및 다음 한 작업
+
+로컬 Windows에서 지정 Node 24.19.0·npm 11.9.0을 찾지 못했다. `npm run project:check`와 `npm test`는 npm 명령 부재로 실행되지 않았다. Node 24.24.0으로 같은 명령의 본문을 직접 실행했다. `node scripts/project-check.mjs`와 `--base ba1e755`가 385개 파일·51개 작업·변경 8경로 기준으로 통과했다. `git diff --check` 통과. 관측표·추첨·세션·준비 판정·결과·정렬 45개 검사는 통과했다. 전체 `node --test`는 변경 전 526개 중 441개 통과, 변경 후 528개 중 443개 통과다. 두 실행의 실패 85개는 이름 대조에서 추가·제외 0개였다. 기존 규칙 파일 해시 검사, fake-indexeddb 부재, Windows 경로·파일 권한 오류 등이 남았다. 로컬 결과와 GitHub 최신 소스의 CI를 구분한다. Git 전송은 기존 작업 브랜치의 최신 원격 트리에 이번 8개 경로만 적용하고 원격 내용·CI를 별도 검증한다.
+
+다음은 2단계 독립 무대에서 임시 인체와 카드 영역을 두고 두 카메라 경로를 16:9·4:3·9:16에서 비교하는 작업이다. 첫 시제품 전까지 T059는 진행 중이다. 기존 T018을 재개할 때만 그 절과 Stage17 인계 기준을 사용한다.
+
+### 파일 최신화 검토
+
+| 파일 | 결과 | 근거 |
+| --- | --- | --- |
+| `AGENTS.md` | 수정 | C116의 독립 제작 범위, 원본 연구 분리, 확정 결과 유지 |
+| `docs/ROADMAP.md` | 수정 | R6 현재 위치를 T059로 전환하고 T018 별도 보존 |
+| `docs/WORKPLAN.md` | 수정 | 선행 조건, 영상 판독 근거, 후속 작업과 미확인 항목 기록 |
+| `docs/FILE_SYNC.json` | 수정 | 신규 경로 3개와 관련 문서의 역할·조건·검토 작업 연결 |
+| `docs/SIMULATOR_PLAN.md` | 수정 | 원본 재구성과 독립 제작의 선행 조건 및 계약 분리 |
+| `docs/OPENING_3D.md` | 수정 | 9단계 계획과 장면별 근거·설계안·품질 기준 신설 |
+| `data/research/opening-reference-T059.json` | 수정 | 원본 파일 없이 관측 위치·장면·한계·전환만 등록 |
+| `tests/opening-reference.test.mjs` | 수정 | 영상별 관측 범위·링크·전환 순서와 참조 무결성 검사 |
+| `data/research/simulator-ui-reference-T017.json` | 검토 결과 변경 불필요 | 과거 정지 화면과 당시 영상 재생 실패 이력을 보존 |
+| `docs/ARCHITECTURE.md` | 검토 결과 변경 불필요 | 운영 구조와 서버 책임 불변 |
+| `docs/DEPLOYMENT.md` | 검토 결과 변경 불필요 | 호스팅·접근 대상·배포 절차 변경 없음 |
+| `services/efsimulator-app/README.md` | 검토 결과 변경 불필요 | 실행 중인 기능과 3D 계획을 분리 |
+| `services/efsimulator-app/app/components/simulator-page.tsx` | 검토 결과 변경 불필요 | 저장 성공 후 확정 결과·해당 회차의 선수 전달 유지 |
+| `services/efsimulator-app/app/components/simulator-results.tsx` | 검토 결과 변경 불필요 | 기존 2D 타이머·스킵·결과 처리 유지 |
+| `services/efsimulator-app/lib/catalog-order.mjs` | 검토 결과 변경 불필요 | GitHub T058 등급 정렬 사용 예정 |
+| `services/efsimulator-app/lib/simulator/prepare.mjs` | 검토 결과 변경 불필요 | 외형·모션 필드 없는 기존 선수 9필드 유지 |
+| `services/efsimulator-app/lib/simulator/result-order.mjs` | 검토 결과 변경 불필요 | 표시 사본과 익명 일반·누락 특수 구분 유지 |
+| `services/efsimulator-app/lib/simulator/session.mjs` | 검토 결과 변경 불필요 | 확정 결과·비용·잔여풀 저장 계약 유지 |
+| `services/efsimulator-app/tests/simulator-result-order.test.mjs` | 검토 결과 변경 불필요 | 정렬과 원래 획득 순서 보존 검사 유지 |
+| `scripts/project-check.mjs` | 검토 결과 변경 불필요 | 기존 경로 검토 및 상태 포인터 검사 사용 |
+| `package.json` | 검토 결과 변경 불필요 | Node 기본 테스트로 검증 가능, 의존성 변경 없음 |
