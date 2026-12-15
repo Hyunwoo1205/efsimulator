@@ -1,0 +1,329 @@
+// Original uniform and athletic body for the T059 reference rig.
+// Coordinates are millimetres, with +Y up and the player's left at +X.
+// The two detail levels retain the same joint centres and sole contacts.
+const navy = '#163149', ink = '#0a1b30', midnight = '#102840', blue = '#21435d';
+const teal = '#269e9c', mint = '#81f3ca', frost = '#e5fff5';
+const white = '#f1f8f5', shorts = '#d7e5eb', stone = '#b8ccd7', lace = '#dce6ec';
+const skin = '#bb8062', shadow = '#985e47', nail = '#d89d81';
+const tau = Math.PI * 2;
+const clamp = x => Math.min(1, Math.max(0, x));
+const mix = (a, b, f) => a + (b - a) * f;
+const identity = p => p;
+
+function quad(draw, a, b, c, d, color) {
+  draw(a, b, c, color);
+  draw(a, c, d, color);
+}
+
+// Rows ascend from the soles to the shoulders. Columns are height, x/z
+// centre, x/z radii, fabric on the following band and optional detail flag.
+function loft(draw, low, sides, rows, deform = identity) {
+  const n = sides[low ? 1 : 0];
+  const out = [];
+  let last;
+  for (const [y, cx, cz, rx, rz, tint, detail] of rows) {
+    if (low && detail) continue;
+    const ring = Array.from({length:n}, (_, i) => {
+      const a = tau * i / n;
+      return deform([cx + rx * Math.sin(a), y, cz + rz * Math.cos(a)], a, y);
+    });
+    if (last) {
+      for (let i = 0; i < n; i++) {
+        const k = (i + 1) % n;
+        const color = typeof last.tint === 'function' ? last.tint(tau * (i + .5) / n) : last.tint;
+        quad(draw, last.ring[i], last.ring[k], ring[k], ring[i], color);
+      }
+    }
+    last = {ring, tint};
+    out.push(last);
+  }
+  for (const end of [out[0], out.at(-1)]) {
+    const {ring, tint} = end;
+    const mid = [0,1,2].map(j => ring.reduce((sum, p) => sum + p[j], 0) / n);
+    for (let i = 0; i < n; i++) {
+      const a = ring[i], b = ring[(i + 1) % n];
+      const color = typeof tint === 'function' ? tint(tau * (i + .5) / n) : tint;
+      if (end === out[0]) draw(mid, b, a, color);
+      else draw(mid, a, b, color);
+    }
+  }
+}
+
+function boot(draw, low, z0) {
+  const turn = .19, c = Math.cos(turn), s = Math.sin(turn);
+  const point = ([x,y,z]) => [192 + x*c + z*s, y, z0 + z*c - x*s];
+  // Rounded forefoot, narrow heel, darker outsole and instep lining.
+  loft(draw,low,[22,12],[
+    [8,0,53,46,128,ink], [12,0,54,50,131,teal,1],
+    [16,0,54,52,132,mint], [21,0,55,53,132,stone],
+    [24,0,56,53,132,white,1], [35,0,56,53,132,white],
+    [46,0,51,51,126,white,1], [54,0,42,49,113,white],
+    [64,0,26,46,94,white,1], [75,0,10,45,77,white],
+    [84,0,1,44,66,lace,1], [93,0,-4,43,57,navy],
+    [98,0,-7,43,52,ink,1], [102,0,-7,42,50,ink],
+  ], ([x,y,z]) => point([x * (.82 + .24 * clamp((z + 47) / 120)), y, z]));
+  for (const z of [-40,72,141]) {
+    for (const x of [-24,24]) {
+      loft(draw,low,[6,4],[
+        [0,x,z,6,7,ink], [3,x,z,6,7,navy,1], [10,x,z,8,9,navy]
+      ],point);
+    }
+  }
+  // Crossed lacing over the inclined tongue.
+  const tongue = (x,z,h) => point([x,123 - .50*z + h - .012*x*x,z]);
+  for (let i = 0; i < (low ? 3 : 6); i++) {
+    const z = 48 + i * (low ? 20 : 10);
+    for (const sign of [-1,1]) {
+      const left = z - sign*5, right = z + sign*5;
+      const h = sign > 0 ? 2 : 0;
+      quad(draw,tongue(-17,left-2,h),tongue(-17,left+2,h),
+        tongue(17,right+2,h),tongue(17,right-2,h),sign > 0 ? navy : teal);
+    }
+  }
+  // A pair of angular, wraparound inserts on the outer quarter.
+  const shell = (x,y,z) => point([x,y,z]);
+  quad(draw,shell(46,26,3),shell(48,54,16),shell(55,42,68),shell(56,28,83),navy);
+  draw(shell(57,32,64),shell(55,46,66),shell(54,30,108),teal);
+}
+
+function leg(part, low, ankle, knee) {
+  const shin = (x,z,rx,rz,y,color,detail) => [y,x,ankle+z,rx,rz,color,detail];
+  loft(part('sock'),low,[18,10],[
+    shin(194,0,34,37,79,ink), shin(193,0,37,42,106,navy),
+    shin(193,-1,36,41,120,midnight,1), shin(192,-2,35,42,136,navy),
+    shin(191,-3,36,43,153,navy,1), shin(188,-3,38,47,201,navy,1),
+    shin(186,-2,42,54,240,navy), shin(182,-1,50,62,283,navy,1),
+    shin(178,0,57,68,320,navy), shin(175,2,60,69,344,navy,1),
+    shin(173,4,60,69,363,navy), shin(170,12,57,65,391,navy,1),
+    shin(169,17,56,63,405,ink), shin(168,21,57,63,417,mint),
+    shin(167,23,56,62,425,ink), shin(166,26,55,61,434,teal,1),
+    shin(165,27,55,61,438,ink,1), shin(164,31,54,59,452,ink),
+  ], ([x,y,z],a) => {
+    const calf = Math.sin(clamp((y-144)/280)*Math.PI);
+    return [x-4*calf, y, z-6*calf*Math.max(0,-Math.cos(a))**2];
+  });
+  // Extra loops at the kneecap and flexion crease soften knee bends.
+  loft(part('leg'),low,[18,10],[
+    [432,165,ankle+27,51,56,shadow], [457,163,ankle+33,52,55,skin],
+    [481,160,knee-7,51,54,skin], [495,158,knee-3,54,57,skin,1],
+    [512,156,knee,57,60,skin], [526,153,knee,58,60,skin,1],
+    [541,151,knee-1,59,61,skin], [566,146,knee-4,61,65,skin,1],
+    [595,141,knee-5,70,72,skin], [627,137,knee-10,74,79,skin,1],
+    [663,131,knee-15,77,84,shadow], [703,125,knee-19,80,87,shadow,1],
+    [755,117,knee-27,81,90,shadow],
+  ], ([x,y,z],a) => {
+    const patella = Math.exp(-(((y-513)/27)**2));
+    const vastus = Math.exp(-(((y-590)/54)**2));
+    return [x-6*vastus*Math.max(0,-Math.sin(a))**3, y,
+      z+6*patella*Math.max(0,Math.cos(a))**5+3*vastus*Math.sin(a*2)];
+  });
+  const sidePanel = a => Math.sin(a) > .954 ? navy : Math.sin(a) > .83 ? stone : shorts;
+  loft(part('shorts'),low,[20,12],[
+    [682,127,knee-17,93,103,navy], [689,126,knee-18,93,104,mint],
+    [695,125,knee-19,93,104,sidePanel], [713,122,knee-22,93,105,sidePanel,1],
+    [740,117,knee-24,97,110,sidePanel], [781,110,.58*knee-17,96,116,sidePanel,1],
+    [810,104,.42*knee-13,100,122,sidePanel], [850,99,.25*knee-12,103,125,sidePanel,1],
+    [888,95,.12*knee-13,103,124,sidePanel], [923,90,-14,96,109,sidePanel],
+    [955,80,-11,83,85,stone],
+  ], ([x,y,z],a) => {
+    const fold = Math.sin(a*8+(y-690)*.012)*3 + Math.sin(a*5)*2;
+    const hem = clamp((810-y)/90);
+    return [x+fold*Math.sin(a), y+hem*(15*Math.sin(a)+3*Math.cos(a*3)),
+      z+fold*Math.cos(a)-9*clamp((y-760)/110)*Math.max(0,-Math.sin(a))**2];
+  });
+}
+
+function hand(part, low) {
+  loft(part('hand'),low,[12,8],[
+    [852,352,79,19,39,skin], [865,354,78,21,45,skin],
+    [882,354,75,22,45,skin,1], [903,353,72,23,43,skin],
+    [922,351,65,26,37,skin,1], [944,349,57,27,32,skin],
+    [956,349,53,26,31,skin,1],
+  ], ([x,y,z],a) => [x-4*Math.max(0,-Math.sin(a))**2*Math.cos(a*2),y,z]);
+  for (const [i,name] of ['pinky','ring','middle','index'].entries()) {
+    const z = 50 + i*19, tip = [802,788,779,784][i], bend = [835,826,821,824][i];
+    const radius = [8,9,9.5,9][i], draw = part(name);
+    loft(draw,low,[8,5],[
+      [tip,325,z+10,4,4,skin], [tip+4,330,z+10,7,7,skin,1],
+      [tip+11,336,z+9,radius-.7,radius-.6,skin],
+      [tip+18,340,z+7,radius-1,radius-.8,skin,1],
+      [bend,347,z+5,radius,radius,skin],
+      [bend+6,349,z+4,radius-.7,radius-.5,skin,1],
+      [858,353,z+1,radius+.4,radius+.5,skin],
+      [872,352,z,radius,radius,skin,1],
+    ]);
+    if (!low) quad(draw,[337,tip+4,z+12],[343,tip+10,z+13],
+      [343,tip+10,z+5],[337,tip+4,z+7],nail);
+  }
+  loft(part('thumb'),low,[9,6],[
+    [837,326,130,5,6,skin], [841,327,130,9,9,skin,1],
+    [855,329,128,11,11,skin], [871,331,123,12,13,skin,1],
+    [886,335,116,13,15,skin], [899,339,106,15,17,skin,1],
+    [910,348,97,15,16,skin], [921,350,88,10,11,skin,1],
+  ]);
+}
+
+function arm(part, low, sign) {
+  function shape([x,y,z]) {
+    return [x,y,z - sign*12*clamp((y-933)/187)];
+  }
+  loft(part('arm'),low,[16,9],[
+    [928,349,62,27,33,skin], [944,349,57,29,34,skin],
+    [962,348,49,28,35,skin,1], [984,347,42,31,38,skin,1],
+    [1016,343,30,35,41,skin], [1065,337,14,41,48,skin,1],
+    [1107,330,4,46,52,skin], [1133,326,-1,47,53,skin,1],
+    [1156,321,-4,44,50,skin], [1180,315,-7,41,45,skin,1],
+    [1196,312,-8,40,45,skin], [1215,307,-7,42,47,skin,1],
+    [1240,303,-5,47,52,skin], [1274,296,-3,52,61,skin,1],
+    [1304,289,-4,54,62,shadow], [1354,277,-7,54,64,shadow],
+  ], ([x,y,z],a) => {
+    const point = shape([x,y,z]);
+    const press = (at,span) => Math.exp(-(((y-at)/span)**2));
+    point[0] += 3*press(1115,66)*Math.sin(2*a);
+    point[2] += 4*press(1270,43)*Math.max(0,Math.cos(a))**2 -
+      4*press(1196,19)*Math.max(0,-Math.cos(a))**2;
+    return point;
+  });
+  if (sign < 0) {
+    loft(part('tape'),low,[14,8],[
+      [941,350,58,32,37,lace], [952,349,54,32,38,white],
+      [964,348,49,33,39,lace,1], [968,348,48,33,39,white,1],
+      [977,348,44,33,40,white],
+    ], ([x,y,z],a) => shape([x,y+Math.sin(a)*3,z]));
+  }
+  const cuff = a => Math.cos(a) < -.6 ? ink : navy;
+  const yoke = a => Math.sin(a) > .81 ? blue : navy;
+  loft(part('sleeve'),low,[20,12],[
+    [1309,286,-7,64,75,ink], [1319,284,-7,65,76,mint],
+    [1327,281,-7,65,76,teal], [1331,280,-7,65,76,cuff,1],
+    [1341,276,-7,65,77,cuff], [1366,269,-5,69,83,cuff,1],
+    [1391,261,-4,73,86,yoke], [1415,251,-6,75,88,yoke,1],
+    [1443,238,-7,75,86,yoke], [1464,223,-9,71,80,blue,1],
+    [1482,207,-9,61,70,blue], [1496,190,-10,47,55,blue,1],
+    [1504,173,-10,31,36,blue],
+  ], ([x,y,z],a) => {
+    const top = clamp((y-1410)/90), bottom = clamp((1385-y)/48);
+    const fold = Math.sin(a*6 + y*.019) * (1-top) * 2;
+    return shape([x+fold*Math.sin(a),y+(16*bottom-8*top)*Math.sin(a),z+fold*Math.cos(a)]);
+  });
+  hand(part,low);
+}
+
+// Intersect vertical logo strips with the actual front or back triangles.
+// A 2.5 mm standoff prevents depth flicker under the same skinning weights.
+function printKit(draw, surface, low) {
+  for (const sign of [1,-1]) {
+    const point = (x,y) => {
+      x *= sign;
+      let depth = -Infinity;
+      for (const [a,b,c] of surface) {
+        const u = b[0]-a[0], v = b[1]-a[1], r = c[0]-a[0], s = c[1]-a[1];
+        const den = u*s-v*r;
+        if (Math.abs(den) < 1e-7) continue;
+        const i = ((x-a[0])*s-(y-a[1])*r)/den, j = ((y-a[1])*u-(x-a[0])*v)/den;
+        if (i < -1e-6 || j < -1e-6 || i+j > 1.000001) continue;
+        const z = a[2]+i*(b[2]-a[2])+j*(c[2]-a[2]);
+        depth = Math.max(depth,sign*z);
+      }
+      if (!Number.isFinite(depth)) throw new Error('Uniform graphic outside torso');
+      return [x,y,sign*(depth+2.5)];
+    };
+    const strip = (a,b,bands,color) => {
+      const n = low ? 1 : 2;
+      for (let j = 0; j < n; j++) {
+        const x0 = mix(a,b,j/n), x1 = mix(a,b,(j+1)/n);
+        for (let i = 1; i < bands.length; i++) {
+          const y = bands[i-1], top = bands[i];
+          quad(draw,point(x0,y),point(x1,y),point(x1,top),point(x0,top),color);
+        }
+      }
+    };
+    const front = sign === 1;
+    const rows = front ? [1189,1225,1278,1300,1330] : [1130,1170,1225,1278,1321,1365,1390];
+    const top = rows.at(-1), width = front ? 22 : 41;
+    for (const centre of (front ? [-24,26] : [-48,51])) {
+      const x = centre-width/2;
+      strip(x,x+width,rows,frost);
+      // Follow the shoulder curvature under each diagonal serif.
+      const flag = (u,v) => point(x-width*.66*(1-u),
+        top-width*mix(mix(1.35,.92,u),.56*(1-u),v));
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+        quad(draw,flag(i/3,j/3),flag((i+1)/3,j/3),
+          flag((i+1)/3,(j+1)/3),flag(i/3,(j+1)/3),mint);
+      }
+    }
+    if (!front) {
+      strip(-45,45,[1424,1433],mint);
+      continue;
+    }
+    // Club badge with an inset diamond and the stylised wing opposite.
+    const l = point(72,1416), r = point(118,1416), tip = point(95,1362);
+    const bl = point(76,1384), br = point(114,1384);
+    quad(draw,bl,br,r,l,mint);
+    draw(tip,br,bl,teal);
+    if (!low) {
+      const inset = (x,y) => {const p=point(x,y); p[2]+=2; return p;};
+      quad(draw,inset(95,1386),inset(107,1401),inset(95,1410),inset(84,1401),navy);
+    }
+    draw(point(-120,1387),point(-94,1387),point(-82,1411),frost);
+    draw(point(-125,1404),point(-114,1393),point(-96,1404),mint);
+  }
+}
+
+function jersey(part,low) {
+  loft(part('waist'),low,[22,12],[
+    [836,0,-10,105,65,shorts], [862,0,-12,165,102,shorts],
+    [913,0,-13,194,125,shorts],
+    [945,0,-9,189,123,shorts,1], [970,0,-7,184,117,stone],
+    [1014,0,-4,173,111,stone],
+  ]);
+  const side = a => Math.abs(Math.sin(a)) > .93 ? blue : navy;
+  const dark = a => Math.abs(Math.sin(a)) > .93 ? teal : midnight;
+  const light = a => Math.abs(Math.sin(a)) > .93 ? mint : navy;
+  const body = part('kit'), surface = [];
+  function record(a,b,c,color) {
+    surface.push([a,b,c]);
+    body(a,b,c,color);
+  }
+  loft(record,low,[28,16],[
+    [981,0,0,190,130,ink], [993,0,0,191,130,teal],
+    [997,0,0,191,130,navy], [1014,0,0,188,128,side,1],
+    [1028,0,-1,180,121,side], [1047,0,2,179,124,side,1],
+    [1056,0,1,174,118,dark], [1075,0,-1,168,113,side,1],
+    [1105,0,1,163,109,side], [1130,0,0,162,108,side,1],
+    [1170,0,1,164,112,side], [1225,0,1,177,117,side],
+    [1278,0,0,193,122,light], [1321,0,1,206,132,light,1],
+    [1365,0,1,219,142,navy], [1390,0,0,227,142,navy,1],
+    [1417,0,-2,233,137,navy], [1435,0,-2,236,131,navy,1],
+    [1452,0,-3,238,120,blue], [1467,0,-4,237,111,blue,1],
+    [1492,0,-7,203,96,blue], [1510,0,-8,148,84,midnight,1],
+    [1518,0,-8,114,78,ink], [1528,0,-9,81,73,ink],
+  ], ([x,y,z],a) => {
+    const hem = clamp((1165-y)/105), drape = clamp((1465-y)/120);
+    const wave = Math.sin(8*a+.018*y)*4 + Math.sin(5*a+.02*y)*3;
+    const fold = (hem*.9+.18)*wave*drape;
+    const seam = Math.exp(-(((y-1455)/34)**2))*Math.cos(a)**4;
+    return [x+fold*Math.sin(a), y-10*seam+4*hem*Math.sin(3*a), z+fold*Math.cos(a)];
+  });
+  loft(part('collar'),low,[28,16],[
+    [1506,0,-7,104,95,teal], [1516,0,-7,98,92,mint],
+    [1521,0,-7,94,88,midnight], [1528,0,-7,90,84,ink,1],
+    [1535,0,-7,80,77,ink],
+  ], ([x,y,z],a) => [x,y-34*Math.max(0,Math.cos(a))**7,z+12*Math.cos(a)]);
+  printKit(part('print'),surface,low);
+}
+
+export function makeBody(emit, low = false) {
+  jersey(tag => (a,b,c,color) => emit(tag,a,b,c,color),low);
+  for (const sign of [1,-1]) {
+    // Restore winding when mirroring the right side.
+    const mirror = ([x,y,z]) => [-x,y,z];
+    const part = tag => sign > 0
+      ? (a,b,c,color) => emit(tag+'.L',a,b,c,color)
+      : (a,b,c,color) => emit(tag+'.R',mirror(a),mirror(c),mirror(b),color);
+    const ankle = sign > 0 ? -56 : 52, knee = sign > 0 ? 3 : 84;
+    boot(part('boot'),low,ankle);
+    leg(part,low,ankle,knee);
+    arm(part,low,sign);
+  }
+}

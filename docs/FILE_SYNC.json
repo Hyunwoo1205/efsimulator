@@ -261,7 +261,8 @@
         "services/efsimulator-app/app/components/simulator-results.tsx",
         "services/efsimulator-app/app/globals.css",
         "docs/OPENING_3D.md",
-        "prototypes/opening-stage2/build.mjs"
+        "prototypes/opening-stage2/build.mjs",
+        "prototypes/opening-stage3/build.mjs"
       ],
       "update_when": [
         "사용자 요구·작업 절차·검증 명령·제품 및 운영 원칙 변경",
@@ -277,7 +278,8 @@
         "C109/C111/C112 Stage14실제settings/stream/Skeleton/model/LOD/clock·container/version동결·장면template/constraint/physics추가추출과probe/미완료·격리18/33/137·후기읽기/자동승인거부·환경단절·정확저장0/복구다음한작업을갱신할때",
         "C113의별도native재추출382구간/31,338word·source100근거/읽기전용검토와실제부분checkpoint저장,원IPA256MB한도/브라우저URL거부·전송미확인/원raw미복원·다음재추출작업을갱신할때",
         "T059 자체 3D 계획·영상 관측·검증 상태 또는 T018과의 경계가 바뀔 때",
-        "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때"
+        "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때",
+        "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때"
       ],
       "reviewed_in": "T059"
     },
@@ -1040,7 +1042,16 @@
         "prototypes/opening-stage2/scene.mjs",
         "prototypes/opening-stage2/viewer.html",
         "tests/opening-stage2.test.mjs",
-        "tests/opening-viewer.test.mjs"
+        "tests/opening-viewer.test.mjs",
+        "prototypes/opening-stage3/body.mjs",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/rig.mjs",
+        "prototypes/opening-stage3/head.mjs",
+        "prototypes/opening-stage3/export.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage3/render.mjs",
+        "tests/opening-stage3-glb.test.mjs",
+        "tests/opening-stage3-motion.test.mjs"
       ],
       "update_when": [
         "파일 추가·삭제·이름 변경·역할/의존관계 변경·영향 검토",
@@ -1070,7 +1081,8 @@
         "T053의 매핑·규칙·작업 문서 변경과 실제 검증 단계를 연결할 때",
         "T054 대기 회차의 승인 매핑·검증·실제 발행 범위를 갱신할 때",
         "T059 자체 3D 계획·영상 관측·검증 상태 또는 T018과의 경계가 바뀔 때",
-        "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때"
+        "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때",
+        "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때"
       ],
       "reviewed_in": "T059"
     },
@@ -1148,7 +1160,8 @@
         "data/research/simulator-ui-reference-T017.json",
         "services/efsimulator-app/app/components/simulator-page.tsx",
         "docs/OPENING_3D.md",
-        "prototypes/opening-stage2/build.mjs"
+        "prototypes/opening-stage2/build.mjs",
+        "prototypes/opening-stage3/build.mjs"
       ],
       "update_when": [
         "단계 상태·현재/이전/다음 작업·완료 조건·추가 요구 변경",
@@ -1178,7 +1191,8 @@
         "T053의 독립 유지보수와 저장·발행·CI 상태를 갱신할 때",
         "T054 대기 회차의 승인 매핑·검증·실제 발행 범위를 갱신할 때",
         "T059 자체 3D 계획·영상 관측·검증 상태 또는 T018과의 경계가 바뀔 때",
-        "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때"
+        "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때",
+        "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때"
       ],
       "reviewed_in": "T059"
     },
@@ -1224,7 +1238,8 @@
         "docs/OPENING_3D.md",
         "data/research/opening-reference-T059.json",
         "tests/opening-reference.test.mjs",
-        "prototypes/opening-stage2/build.mjs"
+        "prototypes/opening-stage2/build.mjs",
+        "prototypes/opening-stage3/build.mjs"
       ],
       "update_when": [
         "해당 범위/입력/완료조건·관계·권한/운영 근거 변경. reference의 과거 관측값은 덮어쓰지 않음",
@@ -1248,7 +1263,8 @@
         "C109/C111/C112 Stage16 scene actor class/CDO·직렬화constraint와native등록/생성·Initialize분기/원입력연결·필요raw수집/한계·중간단절/재접근검증·독립읽기/private보존·다음한작업을갱신할때",
         "C109/C111/C112 Stage17 원입력/정적호출·개별동결파일보존과 자산조사/통합ZIP빌드 자동승인거부·전수/최종복원미검증·후기환경단절/로컬Git정렬미확인·다음한작업을갱신할때",
         "T059 자체 3D 계획·영상 관측·검증 상태 또는 T018과의 경계가 바뀔 때",
-        "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때"
+        "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때",
+        "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때"
       ],
       "reviewed_in": "T059"
     },
@@ -1298,7 +1314,16 @@
         "prototypes/opening-stage2/scene.mjs",
         "prototypes/opening-stage2/viewer.html",
         "tests/opening-stage2.test.mjs",
-        "tests/opening-viewer.test.mjs"
+        "tests/opening-viewer.test.mjs",
+        "prototypes/opening-stage3/body.mjs",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/rig.mjs",
+        "prototypes/opening-stage3/head.mjs",
+        "prototypes/opening-stage3/export.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage3/render.mjs",
+        "tests/opening-stage3-glb.test.mjs",
+        "tests/opening-stage3-motion.test.mjs"
       ],
       "update_when": [
         "매 작업 착수·추가 요구·파일 변경·검증 결과·작업 종료",
@@ -1328,7 +1353,8 @@
         "T053의 승인 범위·명단 검증·보류 근거와 실제 반영 단계를 갱신할 때",
         "T054 대기 회차의 승인 매핑·검증·실제 발행 범위를 갱신할 때",
         "T059 자체 3D 계획·영상 관측·검증 상태 또는 T018과의 경계가 바뀔 때",
-        "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때"
+        "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때",
+        "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때"
       ],
       "reviewed_in": "T059"
     },
@@ -6256,11 +6282,21 @@
         "prototypes/opening-stage2/scene.mjs",
         "prototypes/opening-stage2/viewer.html",
         "tests/opening-stage2.test.mjs",
-        "tests/opening-viewer.test.mjs"
+        "tests/opening-viewer.test.mjs",
+        "prototypes/opening-stage3/body.mjs",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/rig.mjs",
+        "prototypes/opening-stage3/head.mjs",
+        "prototypes/opening-stage3/export.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage3/render.mjs",
+        "tests/opening-stage3-glb.test.mjs",
+        "tests/opening-stage3-motion.test.mjs"
       ],
       "update_when": [
         "공통 무대·카드·모션·성능 목표나 검증 범위, 확정 결과 연동을 변경할 때",
-        "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때"
+        "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때",
+        "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때"
       ],
       "reviewed_in": "T059"
     },
@@ -6426,6 +6462,163 @@
       ],
       "update_when": [
         "뷰어 빌드·시간·제어·크기별 버튼 이동 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-stage3/body.mjs",
+      "role": "몸·손발·유니폼과 두 정밀도의 절차적 형상",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "docs/WORKPLAN.md",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/rig.mjs",
+        "prototypes/opening-stage3/render.mjs",
+        "tests/opening-stage3-motion.test.mjs"
+      ],
+      "update_when": [
+        "축구화 접점·의상·손가락·부위 태그 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-stage3/build.mjs",
+      "role": "부위별 정점·법선·가중치를 결합하고 GLB 두 개와 명세 생성",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "docs/WORKPLAN.md",
+        "prototypes/opening-stage3/body.mjs",
+        "prototypes/opening-stage3/rig.mjs",
+        "prototypes/opening-stage3/head.mjs",
+        "prototypes/opening-stage3/export.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage3/render.mjs",
+        "tests/opening-stage3-glb.test.mjs",
+        "tests/opening-stage3-motion.test.mjs"
+      ],
+      "update_when": [
+        "모델 조립·출력·뷰어 포함 범위 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-stage3/rig.mjs",
+      "role": "공용 뼈대 42개, 관절별 가중치와 두 확인 동작",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "docs/WORKPLAN.md",
+        "prototypes/opening-stage3/body.mjs",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/head.mjs",
+        "prototypes/opening-stage3/export.mjs",
+        "tests/opening-stage3-motion.test.mjs"
+      ],
+      "update_when": [
+        "기준 자세·관절·접지·동작 키 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-stage3/head.mjs",
+      "role": "가상 선수의 얼굴·시선·귀·헤어와 목 형상",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "docs/WORKPLAN.md",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/rig.mjs",
+        "tests/opening-stage3-motion.test.mjs"
+      ],
+      "update_when": [
+        "정밀도·부위·목 결합부 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-stage3/export.mjs",
+      "role": "스킨과 회전 채널을 포함하는 GLB 2.0 직렬화",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "docs/WORKPLAN.md",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "tests/opening-stage3-glb.test.mjs"
+      ],
+      "update_when": [
+        "버퍼 형식·인덱스·애니메이션 저장 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-stage3/player.mjs",
+      "role": "자체 GLB 재판독과 계층 회전·정점 변형",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "docs/WORKPLAN.md",
+        "prototypes/opening-stage3/rig.mjs",
+        "prototypes/opening-stage3/export.mjs",
+        "prototypes/opening-stage3/render.mjs",
+        "tests/opening-stage3-motion.test.mjs"
+      ],
+      "update_when": [
+        "출력 형식·관절 변형·보간 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-stage3/render.mjs",
+      "role": "재판독한 모델의 회전 관찰·뼈대·경기장 투영",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "docs/WORKPLAN.md",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "tests/opening-stage3-motion.test.mjs",
+        "prototypes/opening-stage2/camera.mjs",
+        "prototypes/opening-stage2/arena.mjs"
+      ],
+      "update_when": [
+        "카메라·구도·시안·깊이·조명 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-stage3-glb.test.mjs",
+      "role": "모델 두 종류의 구조·기준 행렬·스킨과 동작 키 독립 검사",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "docs/WORKPLAN.md",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/export.mjs"
+      ],
+      "update_when": [
+        "GLB 구조·테스트 자산·저장 기준 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-stage3-motion.test.mjs",
+      "role": "발 접점·지면·첫끝 자세와 공개 여백 회귀 검사",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "docs/WORKPLAN.md",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/rig.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage3/render.mjs",
+        "prototypes/opening-stage2/camera.mjs",
+        "prototypes/opening-stage2/arena.mjs"
+      ],
+      "update_when": [
+        "가중치·동작·카드 위치·수치 기준 변경 시"
       ],
       "reviewed_in": "T059"
     }

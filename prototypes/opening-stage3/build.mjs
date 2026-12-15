@@ -1,0 +1,97 @@
+import { makeBody } from './body.mjs';
+import { makeHead } from './head.mjs';
+import { skeleton, weightField, motion } from './rig.mjs';
+import { encodeGLB } from './export.mjs';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const linear = v => v<=.04045 ? v/12.92 : ((v+.055)/1.055)**2.4;
+
+export function assemble(low=false) {
+  const bones=skeleton(), weights=weightField(bones);
+  const groups=new Map();
+  function emit(name,a,b,c,hex) {
+    if(!/^#[0-9a-f]{6}$/i.test(hex))throw Error('Invalid colour '+hex);
+    const [u,v,w]=b.map((x,i)=>x-a[i]),[x,y,z]=c.map((x,i)=>x-a[i]);
+    const n=[v*z-w*y,w*x-u*z,u*y-v*x],len=Math.hypot(...n);
+    if(len<1e-7)return;
+    if(!groups.has(name))groups.set(name,{name,positions:[],indices:[],colors:[],normals:[],
+      weights:[],joints:[],vertices:new Map(),smooth:new Map(),refs:[]});
+    const g=groups.get(name);
+    for(const point of [a,b,c]) {
+      const key=point.map(v=>Math.round(v*1e5)).join(',');
+      const id=key+hex;
+      if(!g.smooth.has(key))g.smooth.set(key,[0,0,0]);
+      const normal=g.smooth.get(key);
+      for(let i=0;i<3;i++)normal[i]+=n[i]/len;
+      if(!g.vertices.has(id)){
+        g.vertices.set(id,g.positions.length/3);
+        g.positions.push(...point.map(v=>v/1000));
+        for(let j=1;j<=5;j+=2)g.colors.push(linear(parseInt(hex.slice(j,j+2),16)/255));
+        g.refs.push(normal);
+        const pairs=weights(name,point);
+        for(let j=0;j<4;j++){
+          const [index,value]=pairs[j]||[0,0];
+          g.joints.push(index);g.weights.push(value);
+        }
+      }
+      g.indices.push(g.vertices.get(id));
+    }
+  }
+  makeBody(emit,low);
+  makeHead(emit,low);
+  const parts=[];
+  for(const {vertices,smooth,refs,...part} of groups.values()){
+    for(const normal of refs){
+      const n=Math.hypot(...normal);
+      part.normals.push(...(n<1e-8?[0,1,0]:normal.map(v=>v/n)));
+    }
+    parts.push(part);
+  }
+  return {bones,parts,clips:motion(bones),low};
+}
+export function buildGLB(low=false) {
+  return encodeGLB(assemble(low));
+}
+const read = async file => (await readFile(new URL(file,import.meta.url),'utf8')).replaceAll('\r\n','\n');
+export async function buildViewer(files) {
+  // Inline only our fixed list of scene modules. Both meshes are decoded from
+  // the same binary files that open in glTF tools, without web requests.
+  const modules=[];
+  for(const p of ['../opening-stage2/camera','../opening-stage2/arena','player','render']){
+    const name=p.split('/').at(-1),source=await read(p+'.mjs');
+    const exports=[...source.matchAll(/^export (?:function|const) (\w+)/gm)].map(m=>m[1]);
+    const body=source.replace(/^import (\{[^\n]+\}) from '[^']*\/(\w+)\.mjs';/gm,'const $1=$2;')
+      .replace(/^export /gm,'');
+    modules.push('const '+name+'=(()=>{\n'+body+'\nreturn {'+exports.join(',')+'};\n})();');
+  }
+  return (await read('viewer.html')).replace('/* MODULES */',()=>modules.join('\n'))
+    .replace('/* MODELS */',()=>JSON.stringify(files.map(f=>f.toString('base64'))));
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  const dir=new URL('../../artifacts/stage3/',import.meta.url);
+  await mkdir(dir,{recursive:true});
+  const files=[buildGLB(),buildGLB(true)];
+  const manifest={author:'eFsimulator / Studio XI',source:'Original procedural figure, rig and two test clips (T059 C118)',
+    units:'metres',axes:'Y up, +Z forward',models:[]};
+  for(const [index,file] of files.entries()){
+    const name=index?'StudioXI_Lite.glb':'StudioXI.glb';
+    await writeFile(new URL(name,dir),file);
+    const json=JSON.parse(file.toString('utf8',20,20+file.readUInt32LE(12)));
+    const props=json.meshes[0].primitives;
+    manifest.models.push({name,sha256:createHash('sha256').update(file).digest('hex'),bytes:file.length,
+      bones:json.skins[0].joints.length,clips:json.animations.map(a=>a.name),
+      vertices:props.reduce((n,p)=>n+json.accessors[p.attributes.POSITION].count,0),
+      triangles:props.reduce((n,p)=>n+json.accessors[p.indices].count/3,0)});
+  }
+  const report=JSON.stringify(manifest,null,2)+'\n';
+  console.log(report);
+  await writeFile(new URL('StudioXI.json',dir),report);
+  // The stage 3 viewer is a separate work item. GLB and manifest export
+  // must also be usable without a browser template.
+  if(process.argv.includes('--viewer')){
+    await writeFile(new URL('eFsimulator_Stage3.html',dir),await buildViewer(files));
+  }
+}
