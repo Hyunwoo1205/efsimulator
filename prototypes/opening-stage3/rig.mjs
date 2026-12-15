@@ -88,7 +88,7 @@ export function weightField(bones) {
   };
 }
 
-function rotation(x=0,y=0,z=0) {
+export function rotation(x=0,y=0,z=0) {
   const half=Math.PI/360;
   const [a,b,c]=[x,y,z].map(v=>Math.sin(v*half));
   const [u,v,w]=[x,y,z].map(v=>Math.cos(v*half));

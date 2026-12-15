@@ -56,18 +56,24 @@ export function buildGLB(low=false) {
   return encodeGLB(assemble(low));
 }
 const read = async file => (await readFile(new URL(file,import.meta.url),'utf8')).replaceAll('\r\n','\n');
-export async function buildViewer(files) {
+export function buildViewer(files) {
+  return inlineViewer(files);
+}
+
+export async function inlineViewer(files,stage4=false) {
   // Inline only our fixed list of scene modules. Both meshes are decoded from
   // the same binary files that open in glTF tools, without web requests.
   const modules=[];
-  for(const p of ['../opening-stage2/camera','../opening-stage2/arena','player','render']){
+  const sources=['../opening-stage2/camera','../opening-stage2/arena','player','render'];
+  if(stage4)sources.push('../opening-stage4/scene');
+  for(const p of sources){
     const name=p.split('/').at(-1),source=await read(p+'.mjs');
     const exports=[...source.matchAll(/^export (?:function|const) (\w+)/gm)].map(m=>m[1]);
     const body=source.replace(/^import (\{[^\n]+\}) from '[^']*\/(\w+)\.mjs';/gm,'const $1=$2;')
       .replace(/^export /gm,'');
     modules.push('const '+name+'=(()=>{\n'+body+'\nreturn {'+exports.join(',')+'};\n})();');
   }
-  return (await read('viewer.html')).replace('/* MODULES */',()=>modules.join('\n'))
+  return (await read(stage4?'../opening-stage4/viewer.html':'viewer.html')).replace('/* MODULES */',()=>modules.join('\n'))
     .replace('/* MODELS */',()=>JSON.stringify(files.map(f=>f.toString('base64'))));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

@@ -1168,7 +1168,8 @@
         "prototypes/opening-stage2/build.mjs",
         "prototypes/opening-stage3/build.mjs",
         "prototypes/opening-stage3/viewer.html",
-        "docs/OPENING_FRAME_ANALYSIS.md"
+        "docs/OPENING_FRAME_ANALYSIS.md",
+        "prototypes/opening-stage4/build.mjs"
       ],
       "update_when": [
         "단계 상태·현재/이전/다음 작업·완료 조건·추가 요구 변경",
@@ -1249,7 +1250,8 @@
         "prototypes/opening-stage2/build.mjs",
         "prototypes/opening-stage3/build.mjs",
         "prototypes/opening-stage3/viewer.html",
-        "docs/OPENING_FRAME_ANALYSIS.md"
+        "docs/OPENING_FRAME_ANALYSIS.md",
+        "prototypes/opening-stage4/build.mjs"
       ],
       "update_when": [
         "해당 범위/입력/완료조건·관계·권한/운영 근거 변경. reference의 과거 관측값은 덮어쓰지 않음",
@@ -1338,7 +1340,14 @@
         "prototypes/opening-stage3/viewer.html",
         "tests/opening-stage3-viewer.test.mjs",
         "tests/opening-stage3-fit.test.mjs",
-        "docs/OPENING_FRAME_ANALYSIS.md"
+        "docs/OPENING_FRAME_ANALYSIS.md",
+        "prototypes/opening-stage4/build.mjs",
+        "prototypes/opening-stage4/motion.mjs",
+        "prototypes/opening-stage4/scene.mjs",
+        "prototypes/opening-stage4/viewer.html",
+        "tests/opening-stage4-motion.test.mjs",
+        "tests/opening-stage4-framing.test.mjs",
+        "tests/opening-stage4-viewer.test.mjs"
       ],
       "update_when": [
         "매 작업 착수·추가 요구·파일 변경·검증 결과·작업 종료",
@@ -6315,7 +6324,14 @@
         "data/research/opening-screen-T059.json",
         "tests/opening-screen.test.mjs",
         "prototypes/opening-stage3/review.mjs",
-        "tests/opening-stage3-review.test.mjs"
+        "tests/opening-stage3-review.test.mjs",
+        "prototypes/opening-stage4/build.mjs",
+        "prototypes/opening-stage4/motion.mjs",
+        "prototypes/opening-stage4/scene.mjs",
+        "prototypes/opening-stage4/viewer.html",
+        "tests/opening-stage4-motion.test.mjs",
+        "tests/opening-stage4-framing.test.mjs",
+        "tests/opening-stage4-viewer.test.mjs"
       ],
       "update_when": [
         "공통 무대·카드·모션·성능 목표나 검증 범위, 확정 결과 연동을 변경할 때",
@@ -6357,17 +6373,19 @@
     },
     {
       "path": "prototypes/opening-stage2/arena.mjs",
-      "role": "피치·관중석·조명·입자와 발밑 그림자의 원근 투영",
+      "role": "경기장과 광원 투영, 기본 그림자와 보행용 그림자 선택",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
         "docs/WORKPLAN.md",
         "prototypes/opening-stage2/camera.mjs",
         "prototypes/opening-stage2/scene.mjs",
-        "prototypes/opening-stage2/build.mjs"
+        "prototypes/opening-stage2/build.mjs",
+        "prototypes/opening-stage4/scene.mjs"
       ],
       "update_when": [
-        "경기장 좌표·색·광량 또는 효과의 시간 변경 시"
+        "경기장 좌표·색·광량 또는 효과의 시간 변경 시",
+        "발밑 그림자 계산과 외부 투영 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -6512,7 +6530,7 @@
     },
     {
       "path": "prototypes/opening-stage3/build.mjs",
-      "role": "GLB 두 종류와 명세 생성, 선택적 오프라인 뷰어 조립",
+      "role": "공용 선수와 명세 생성, 3·4단계 독립 HTML 모듈 조립",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -6527,16 +6545,20 @@
         "tests/opening-stage3-motion.test.mjs",
         "prototypes/opening-stage3/viewer.html",
         "tests/opening-stage3-viewer.test.mjs",
-        "tests/opening-stage3-fit.test.mjs"
+        "tests/opening-stage3-fit.test.mjs",
+        "prototypes/opening-stage4/build.mjs",
+        "prototypes/opening-stage4/viewer.html",
+        "tests/opening-stage4-viewer.test.mjs"
       ],
       "update_when": [
-        "모델 조립·출력·뷰어 포함 범위 변경 시"
+        "모델 조립·출력·뷰어 포함 범위 변경 시",
+        "입장용 템플릿·인라인 모듈 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-stage3/rig.mjs",
-      "role": "공용 뼈대 42개, 관절별 가중치와 두 확인 동작",
+      "role": "공용 뼈대 42개와 가중치, 두 시험 동작과 보행에 공유하는 회전 함수",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -6546,10 +6568,13 @@
         "prototypes/opening-stage3/head.mjs",
         "prototypes/opening-stage3/export.mjs",
         "tests/opening-stage3-motion.test.mjs",
-        "tests/opening-stage3-fit.test.mjs"
+        "tests/opening-stage3-fit.test.mjs",
+        "prototypes/opening-stage4/motion.mjs",
+        "tests/opening-stage4-motion.test.mjs"
       ],
       "update_when": [
-        "기준 자세·관절·접지·동작 키 변경 시"
+        "기준 자세·관절·접지·동작 키 변경 시",
+        "공용 회전 순서 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -6571,23 +6596,27 @@
     },
     {
       "path": "prototypes/opening-stage3/export.mjs",
-      "role": "스킨과 회전 채널을 포함하는 GLB 2.0 직렬화",
+      "role": "스킨과 관절 회전·선택적 루트 이동의 GLB 2.0 직렬화",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
         "docs/WORKPLAN.md",
         "prototypes/opening-stage3/build.mjs",
         "prototypes/opening-stage3/player.mjs",
-        "tests/opening-stage3-glb.test.mjs"
+        "tests/opening-stage3-glb.test.mjs",
+        "prototypes/opening-stage4/motion.mjs",
+        "prototypes/opening-stage4/build.mjs",
+        "tests/opening-stage4-motion.test.mjs"
       ],
       "update_when": [
-        "버퍼 형식·인덱스·애니메이션 저장 변경 시"
+        "버퍼 형식·인덱스·애니메이션 저장 변경 시",
+        "루트 이동 채널 규약 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-stage3/player.mjs",
-      "role": "자체 GLB 재판독과 계층 회전·정점 변형",
+      "role": "자체 GLB의 루트 이동 보간과 회전·계층·정점 변형",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -6598,16 +6627,21 @@
         "tests/opening-stage3-motion.test.mjs",
         "prototypes/opening-stage3/viewer.html",
         "tests/opening-stage3-viewer.test.mjs",
-        "tests/opening-stage3-fit.test.mjs"
+        "tests/opening-stage3-fit.test.mjs",
+        "prototypes/opening-stage4/scene.mjs",
+        "tests/opening-stage4-viewer.test.mjs",
+        "tests/opening-stage4-motion.test.mjs",
+        "tests/opening-stage4-framing.test.mjs"
       ],
       "update_when": [
-        "출력 형식·관절 변형·보간 변경 시"
+        "출력 형식·관절 변형·보간 변경 시",
+        "회전과 이동의 공통 시간표 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-stage3/render.mjs",
-      "role": "두 정밀도의 회전 관찰·확대 초점·뼈대·왼발 밑면과 경기장 투영",
+      "role": "스튜디오·경기장·고정 격자에서 공통 자세, 뼈대와 시안 카드 렌더링",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -6618,10 +6652,13 @@
         "prototypes/opening-stage2/camera.mjs",
         "prototypes/opening-stage2/arena.mjs",
         "prototypes/opening-stage3/viewer.html",
-        "tests/opening-stage3-viewer.test.mjs"
+        "tests/opening-stage3-viewer.test.mjs",
+        "prototypes/opening-stage4/scene.mjs",
+        "tests/opening-stage4-viewer.test.mjs"
       ],
       "update_when": [
-        "카메라·구도·시안·깊이·조명 변경 시"
+        "카메라·구도·시안·깊이·조명 변경 시",
+        "외부 자세·시점·검수 배경 연결 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -6785,6 +6822,125 @@
       ],
       "update_when": [
         "고정 자세·카드 시계·경계값과 비교 시안 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-stage4/build.mjs",
+      "role": "일반형·경량형 입장 GLB와 명세 생성, 독립 HTML 선택 빌드",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/export.mjs",
+        "prototypes/opening-stage4/motion.mjs",
+        "prototypes/opening-stage4/viewer.html",
+        "prototypes/opening-stage4/scene.mjs",
+        "tests/opening-stage4-motion.test.mjs",
+        "tests/opening-stage4-viewer.test.mjs"
+      ],
+      "update_when": [
+        "입장 파일명·GLB 구성·모듈 결합·출력 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-stage4/motion.mjs",
+      "role": "6초 지면 이동, 두 다리 역운동학과 체중·시선·호흡·오른손 포즈 키",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "docs/OPENING_FRAME_ANALYSIS.md",
+        "prototypes/opening-stage3/rig.mjs",
+        "prototypes/opening-stage2/camera.mjs",
+        "prototypes/opening-stage4/build.mjs",
+        "tests/opening-stage4-motion.test.mjs"
+      ],
+      "update_when": [
+        "스텝별 접지 구간·관절·신발·입장 궤적·공개 시계 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-stage4/scene.mjs",
+      "role": "걸음과 연동한 그림자, 10cm 격자와 공개 구도 보정",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-stage2/camera.mjs",
+        "prototypes/opening-stage2/arena.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage3/render.mjs",
+        "prototypes/opening-stage4/viewer.html",
+        "tests/opening-stage4-framing.test.mjs",
+        "tests/opening-stage4-viewer.test.mjs"
+      ],
+      "update_when": [
+        "보행·그림자·검수 시점·화면비·카드 영역 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-stage4/viewer.html",
+      "role": "동일 시점에서 카메라·모델·뼈대·발 접지를 전환하는 오프라인 뷰어",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-stage4/build.mjs",
+        "prototypes/opening-stage4/scene.mjs",
+        "tests/opening-stage4-viewer.test.mjs"
+      ],
+      "update_when": [
+        "입장 표시·탐색·배속·주요 시점·화면 크기 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-stage4-motion.test.mjs",
+      "role": "저장된 GLB의 루트·관절·포즈, 30/60/240Hz 접지와 이전 해시 회귀",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-stage4/motion.mjs",
+        "prototypes/opening-stage4/build.mjs",
+        "prototypes/opening-stage4/scene.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage3/build.mjs"
+      ],
+      "update_when": [
+        "관절 키·보행·보간·정지 및 신발 형상 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-stage4-framing.test.mjs",
+      "role": "A/B 카메라·공개 시계, 두 모델·세 비율별 카드와 화면 가장자리 검사",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-stage4/scene.mjs",
+        "prototypes/opening-stage4/build.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage2/camera.mjs"
+      ],
+      "update_when": [
+        "카메라·카드·투영 또는 인물 형상과 동작 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-stage4-viewer.test.mjs",
+      "role": "4단계 HTML 내장 GLB, 재생·정지·탐색과 카메라·뼈대 동기화 회귀",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-stage4/viewer.html",
+        "prototypes/opening-stage4/build.mjs",
+        "prototypes/opening-stage4/scene.mjs",
+        "prototypes/opening-stage3/player.mjs"
+      ],
+      "update_when": [
+        "오프라인 조립·재생 시계·설정 전환 변경 시"
       ],
       "reviewed_in": "T059"
     }

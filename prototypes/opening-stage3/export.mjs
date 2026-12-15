@@ -104,7 +104,17 @@ export function encodeGLB({ bones, parts, clips = [], low = false }) {
       t >= 0 && (!i || Math.fround(t) > Math.fround(times[i-1]))), 'invalid animation times');
     const input = put(times, 'SCALAR', FLOAT, undefined, true);
     const channels = [], samplers = [], seen = new Set();
-    for (const { bone, rotation } of tracks) {
+    for (const { bone, rotation, translation } of tracks) {
+      // The entrance carries world travel on a single root channel. Older
+      // rotation-only clips keep the exact same serialized bytes.
+      if (translation !== undefined) {
+        check(bone===0 && !rotation && !seen.has('root-position'), 'expected one root translation');
+        check(translation.length===times.length*3, 'translation key count mismatch');
+        seen.add('root-position');
+        channels.push({ sampler:samplers.length, target:{ node:0, path:'translation' } });
+        samplers.push({ input, output:put(translation, 'VEC3'), interpolation:'LINEAR' });
+        continue;
+      }
       check(Number.isInteger(bone) && bone >= 0 && bone < bones.length && !seen.has(bone),
         'invalid or repeated rotation channel');
       seen.add(bone);

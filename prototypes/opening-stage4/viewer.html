@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b111b">
+<title>Studio XI · 4단계 입장과 포즈</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111b;--panel:#101a26;--line:#263344;--text:#f1f6fc;--sub:#adbed0;--mint:#78f2d2;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--head:74px;--pad:22px;--gap:14px;--row:41px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;letter-spacing:-.025em;color:var(--text);word-break:keep-all}
+button,select,input{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;touch-action:manipulation;margin:0}
+button,select{border:1px solid transparent;background:none;border-radius:7px;font-weight:600;min-height:36px;padding:0 10px;white-space:nowrap}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:disabled{opacity:.38;cursor:default}
+@media(hover:hover){button:not(:disabled):hover,select:hover{color:white;background-color:#243547}}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+svg{width:18px;height:18px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+header,main{max-width:2048px;margin:auto}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:0 26px;height:var(--head);border-bottom:1px solid var(--line)}
+h1,.brand,.bar,.seg,.buttons,.label,h2,.time,.line,#rig{display:flex;align-items:center}
+h1,h2{margin:0;font-size:14px}
+h1{gap:16px;font-weight:600;color:#cedbea}
+.brand{font:italic 900 21px/1 Arial,sans-serif;color:var(--text);letter-spacing:-.06em;white-space:nowrap;gap:5px}
+.brand svg{width:34px;height:28px;stroke:none;fill:var(--mint);margin-right:5px}
+.brand b{font-weight:900;color:var(--mint)}
+.title{padding-left:16px;border-left:1px solid #3b4957}
+.title small{font-size:12px;color:var(--mint);margin-right:8px}
+#reset{justify-self:end;color:var(--sub);font-size:13px}
+.seg{background:#080f19;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{flex:1;min-height:33px;font-size:13px;color:var(--sub)}
+.seg button[aria-pressed=true]{background:#28394b;color:white;box-shadow:0 2px 6px #0002}
+#angles{background:none;border:none;gap:5px;padding:0}
+#angles button{padding-inline:16px;min-height:38px;font-size:14px}
+#angles [aria-pressed=true]{background:#183736;color:var(--mint)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(282px,22vw,335px);min-height:calc(100vh - var(--head));min-height:calc(100dvh - var(--head))}
+.viewer{display:flex;flex-direction:column;min-width:0;align-self:start;position:sticky;top:0;height:calc(100vh - var(--head));height:calc(100dvh - var(--head));min-height:340px}
+#screen{position:relative;display:grid;place-items:center;flex:1;background:#050a11}
+#canvas{position:absolute;display:block}
+.bar{padding:20px 24px;gap:22px;border-top:1px solid var(--line);min-height:100px}
+.buttons{gap:4px}
+.buttons button{min-width:36px;padding:0;color:#d9e6f1}
+#play{color:#09261f;background:var(--mint);border-radius:50%;width:46px;height:46px;margin:0 4px}
+#play:hover{background:#a6ffea}
+#play svg{fill:currentColor;stroke:none;width:21px;height:21px}
+.timeline{flex:1;min-width:0}
+.line,.label,h2,#rig{justify-content:space-between;gap:8px}
+.line{font-size:13px;font-weight:600}
+#phase{display:flex;align-items:center;gap:8px}
+#phase:before{content:"";height:7px;width:7px;border-radius:50%;background:var(--mint)}
+.time{font:13px var(--mono);color:var(--sub);gap:7px;letter-spacing:0}
+#now{color:var(--mint)}
+#seek{appearance:none;-webkit-appearance:none;display:block;width:100%;height:26px;padding:0;touch-action:none;background:linear-gradient(to right,var(--mint) var(--progress),#354459 var(--progress)) no-repeat center/100% 4px}
+#seek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:var(--mint);box-shadow:0 0 0 4px #78f2d222;border-radius:50%}
+#seek::-moz-range-thumb{width:14px;height:14px;border:none;background:var(--mint);border-radius:50%}
+#speed{font:13px var(--mono);background:var(--panel);border-color:#354459;padding-inline:8px}
+aside{border-left:1px solid var(--line);background:var(--panel);font-size:13px}
+section{display:grid;gap:var(--gap);padding:var(--pad)}
+section+section{border-top:1px solid var(--line)}
+h2{justify-content:start;gap:9px}
+h2 svg{color:var(--sub)}
+#count{font:12px var(--mono);margin-left:auto;letter-spacing:-.03em;color:var(--sub)}
+.label,#rig{color:#bfcede;font-weight:500}
+.label>span{white-space:nowrap}
+.label .seg{width:72%}
+.label .seg button{padding-inline:4px;font:600 13px var(--mono)}
+#sides button{font-family:inherit;letter-spacing:inherit}
+#position{color:var(--sub);min-height:41px;display:flex;align-items:center}
+#rig{padding:0 2px;min-height:32px}
+#rig span{background:#44556b;border-radius:20px;padding:3px;width:36px}
+#rig span:before{content:"";display:block;background:#fff;border-radius:50%;width:15px;height:15px}
+#rig[aria-pressed=true] span{background:var(--mint)}
+#rig[aria-pressed=true] span:before{margin-left:auto;background:#0c302c}
+.mark{width:100%;min-height:var(--row);justify-content:start;font-weight:500;color:#c6d4e4;gap:14px}
+.mark:before{content:"";width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 1px #7590ab}
+.mark time{font:13px var(--mono);letter-spacing:0;color:var(--sub)}
+.mark[aria-pressed=true]{background:#163634;color:var(--mint);border-color:#285651}
+.mark[aria-pressed=true]:before{background:var(--mint);box-shadow:0 0 0 3px #78f2d220}
+.mark[aria-pressed=true] time{color:inherit}
+#failure,noscript{display:block;padding:18px;color:#ffe7b1;text-align:center}
+@media(max-height:845px){:root{--head:64px;--pad:16px;--gap:10px;--row:38px}.bar{min-height:86px;padding:14px 18px}}
+@media(max-height:735px){:root{--head:58px;--pad:12px;--gap:7px;--row:34px}.bar{min-height:76px;padding-block:12px}}
+@media(max-width:1120px){.title small{display:none}#angles button{padding-inline:12px;font-size:13px}header{padding-inline:18px}.bar{gap:12px;padding-inline:16px}}
+@media(max-width:960px){
+  :root{--head:62px;--pad:15px;--gap:10px;--row:36px}
+  header{grid-template-columns:1fr auto auto}.title{display:none}
+  main{display:block;min-height:0}.viewer{position:static;min-height:0;height:auto}
+  #screen{flex:none;aspect-ratio:var(--ratio,16/9);width:100%;max-height:64vh;max-height:64dvh}
+  .bar{min-height:80px;padding:12px 18px}
+  aside{border:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
+  section{align-content:start}section+section{border:none;border-left:1px solid var(--line)}
+  section:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+  .marks{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .mark{gap:10px}.label .seg{width:76%}
+}
+@media(max-width:720px){
+  :root{--row:38px;--pad:12px;--gap:7px}
+  header{grid-template-columns:1fr auto;height:auto;padding:8px 12px 6px;gap:5px}
+  h1{gap:11px}.brand{font-size:18px}.brand svg{width:27px;margin-right:2px}.title{display:block;font-size:12px;padding-left:11px}
+  #angles{grid-area:2/1/3/-1;gap:2px}#angles button{padding:0 5px;min-height:36px}
+  #angles svg{display:none}#reset{padding:0 5px;font-size:12px}
+  #screen{max-height:54vh;max-height:54dvh}
+  .bar{display:grid;grid-template-columns:1fr auto auto auto 1fr;gap:3px;padding:10px 14px 12px}
+  .buttons{display:contents}.timeline{grid-area:1/1/2/-1}#restart{justify-self:start}
+  #play{width:42px;height:42px}#speed{justify-self:end;font-size:12px;padding:0 4px}
+  aside{display:block}section+section{border-left:0;border-top:1px solid var(--line)}
+  #camera{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:14px}
+  #camera h2,#display h2{font-size:13px}
+  h2 svg{display:none}.label{display:contents}.label .seg{width:auto}
+  #display{grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+  #count{display:none}#rig{gap:6px;min-height:40px}#rig span{width:32px}
+  .marks{grid-template-columns:repeat(2,1fr)}.mark{gap:9px;padding:0 7px}
+  .mark time{font-size:12px}.mark:before{width:5px;height:5px}
+  aside{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:375px){.mark:before{display:none}.mark{gap:6px;padding:0 4px;font-size:12px}#models button{padding:0 6px}#display{gap:6px}.seg button{font-size:12px}#angles button{padding:0 2px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="start" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q1.6 1 0 2L8 21q-2 1-2-1z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+</svg>
+<header>
+  <h1>
+    <span class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="m1 27 12-14-6-10h8l3 5 4-5h9L20 16l7 11h-9l-3.4-6-5.1 6zM33 3h7l-9 24h-2l-3.5-6z"/></svg>STUDIO <b>XI</b></span>
+    <span class="title"><small>04</small>입장과 포즈</span>
+  </h1>
+  <div class="seg" id="angles" role="group" aria-label="관찰 시점">
+    <button data-view="arena"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8" rx="10" ry="4"/><path d="m2 8 2 10c5 2 11 2 16 0l2-10M8 12l.5 7m7.5-7-.5 7"/></svg>경기장</button>
+    <button data-view="front">정면</button><button data-view="side">측면</button><button data-view="rear">후면</button><button data-view="feet">발 접지</button>
+  </div>
+  <button id="reset" title="기본 구도와 시점으로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .4 6"/></svg>초기화</button>
+</header>
+<noscript>자바스크립트를 지원하는 브라우저에서 HTML 파일을 열어 주세요.</noscript>
+<div id="failure" role="alert" hidden></div>
+<main>
+  <div class="viewer">
+    <div id="screen"><canvas id="canvas" role="img" aria-label="선수 입장과 포즈"></canvas></div>
+    <div class="bar">
+      <div class="buttons">
+        <button id="restart" aria-label="처음부터 재생" title="처음부터 재생"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/><path d="m11 9 5 3-5 3z" fill="currentColor"/></svg></button>
+        <button id="prev" aria-label="1/60초 뒤로" title="1/60초 뒤로 (←)"><svg viewBox="0 0 24 24"><path d="M5 5v14m14 0L9 12l10-7z"/></svg></button>
+        <button id="play" aria-label="재생"><svg><use id="playIcon" href="#start"/></svg></button>
+        <button id="nextFrame" aria-label="1/60초 앞으로" title="1/60초 앞으로 (→)"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 19l10-7L5 5z"/></svg></button>
+      </div>
+      <div class="timeline">
+        <div class="line"><span id="phase"></span><span class="time"><span id="now">4.53</span> / 6.00 s</span></div>
+        <input id="seek" type="range" aria-label="재생 시점" min="0" max="6" step="0.001" value="4.53">
+      </div>
+      <select id="speed" aria-label="재생 속도">
+        <option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option>
+      </select>
+    </div>
+  </div>
+  <aside aria-label="장면 설정">
+    <section id="camera">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4z"/></svg>경기장 카메라</h2>
+      <div class="seg" role="group" aria-label="경기장 카메라">
+        <button data-path="A" title="한 장면으로 이어집니다">A · 연속</button><button data-path="B" title="2.10초에 원경으로 전환합니다">B · 컷 전환</button>
+      </div>
+      <div class="label"><span>화면비</span>
+        <div class="seg" role="group" aria-label="화면비">
+          <button data-aspect="16:9">16:9</button><button data-aspect="4:3">4:3</button><button data-aspect="9:16">9:16</button>
+        </div>
+      </div>
+      <div class="label"><span>카드 위치</span>
+        <div class="seg" id="sides" role="group" aria-label="카드 위치"><button data-side="left">왼쪽</button><button data-side="right">오른쪽</button></div>
+        <span id="position" hidden></span>
+      </div>
+    </section>
+    <section id="display">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5V14"/></svg>모델<span id="count"></span></h2>
+      <div class="seg" id="models" role="group" aria-label="선수 모델"><button data-model="full">일반형</button><button data-model="lite">경량형</button></div>
+      <button id="rig" aria-pressed="false">뼈대 표시<span aria-hidden="true"></span></button>
+    </section>
+    <section>
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg>주요 시점</h2>
+      <div class="marks" role="group" aria-label="선택한 시점에서 일시정지">
+        <button class="mark" data-mark="0.80"><time datetime="PT0.80S">0.80 s</time>걸음 시작</button>
+        <button class="mark" data-mark="1.40"><time datetime="PT1.40S">1.40 s</time>발 교대</button>
+        <button class="mark" data-mark="2.10"><time datetime="PT2.10S">2.10 s</time>체중 이동</button>
+        <button class="mark" data-mark="3.75"><time datetime="PT3.75S">3.75 s</time>포즈 유지</button>
+        <button class="mark" data-mark="4.53"><time datetime="PT4.53S">4.53 s</time>카드 공개</button>
+        <button class="mark" data-mark="5.60"><time datetime="PT5.60S">5.60 s</time>마무리</button>
+      </div>
+    </section>
+  </aside>
+</main>
+<script>
+'use strict';
+/* MODULES */
+
+function mount(models,draw) {
+  const $ = id => document.getElementById(id);
+  const screen = $('screen'), canvas = $('canvas'), speed = $('speed'), seek = $('seek');
+  const initial = () => ({t:4.53,model:'full',view:'arena',path:'A',side:'left',aspect:'16:9',rig:false});
+  const duration = 6;
+  const pressed = (button,value) => button.setAttribute('aria-pressed',String(value));
+  const marks = [...document.querySelectorAll('[data-mark]')];
+  const choices = [];
+  let state = initial(), running = false, last = null, request = 0;
+  const model = () => models[state.model==='full'?0:1];
+
+  function layout() {
+    const [x,y] = state.aspect.split(':').map(Number);
+    screen.style.setProperty('--ratio',x+'/'+y);
+    const unit = Math.min(screen.clientWidth/x,screen.clientHeight/y);
+    // Keep a precise integer aspect ratio at either rendering resolution.
+    const density = Math.min(2,Math.max(1.5,window.devicePixelRatio||1));
+    const scale = Math.max(1,Math.round(Math.min(unit*density,
+      (running?960:1728)/Math.max(x,y),Math.sqrt((running?530000:1650000)/(x*y)))));
+    canvas.style.width = unit*x+'px';
+    canvas.style.height = unit*y+'px';
+    if (canvas.width!==scale*x) canvas.width=scale*x;
+    if (canvas.height!==scale*y) canvas.height=scale*y;
+  }
+
+  function phase(t) {
+    if (t<.8) return '입장 준비';
+    if (t<2.1) return '두 걸음';
+    if (t<3.3) return '체중 이동과 정지';
+    if (t<3.75) return '포즈 전환';
+    if (t>=5.6) return '마무리';
+    if (state.view==='arena' && t>=3.82) return t<4.53?'카드 등장':'카드 공개';
+    return '포즈 유지';
+  }
+
+  function paint() {
+    const {t,path,view,side,rig} = state;
+    draw(canvas,model(),{t,path,side,rig,view});
+    $('phase').textContent = phase(t);
+    $('now').textContent = t.toFixed(2);
+    seek.value = t.toFixed(3);
+    seek.setAttribute('aria-valuetext',t.toFixed(3)+'초');
+    seek.style.setProperty('--progress',(100*t/duration)+'%');
+    $('prev').disabled = t<=0;
+    $('nextFrame').disabled = t>=duration;
+    for (const mark of marks) pressed(mark,Math.abs(t-Number(mark.dataset.mark))<.0005);
+  }
+
+  function refresh() {
+    const arena = state.view==='arena', sides = arena && state.aspect!=='9:16';
+    for (const {button,key,value} of choices) {
+      pressed(button,state[key]===value && (key!=='path'||arena));
+      if (key==='side') button.disabled=!sides;
+    }
+    $('sides').hidden = !sides;
+    $('position').hidden = sides;
+    $('position').textContent = arena?'하단 고정':'경기장에서만 표시';
+    $('count').textContent = model().triangles.toLocaleString('en-US')+' tris';
+    pressed($('rig'),state.rig);
+    const label = running?'일시정지':state.t>=duration?'다시 재생':'재생';
+    $('play').setAttribute('aria-label',label);
+    $('play').title = label+' (Space)';
+    $('playIcon').setAttribute('href',running?'#pause':'#start');
+    layout();
+    paint();
+  }
+
+  function stop() {
+    running=false;
+    last=null;
+    cancelAnimationFrame(request);
+    request=0;
+  }
+  function tick(ms) {
+    request=0;
+    if (!running || document.hidden) return;
+    if (last!==null) state.t=Math.min(duration,state.t+(ms-last)*Number(speed.value)/1000);
+    last=ms;
+    if (state.t>=duration) { stop(); refresh(); return; }
+    paint();
+    request=requestAnimationFrame(tick);
+  }
+  function play() {
+    stop();
+    if (document.hidden) return;
+    if (state.t>=duration) state.t=0;
+    running=true;
+    refresh();
+    request=requestAnimationFrame(tick);
+  }
+  function pause() {
+    if (running) { stop(); refresh(); }
+  }
+  function toggle() { if (running) pause(); else play(); }
+  function jump(t) {
+    stop();
+    state.t=Math.min(duration,Math.max(0,t));
+    refresh();
+  }
+  function step(direction) {
+    // Both milliseconds and 1/60 s map to whole ticks at 3000 Hz. Avoid
+    // drifting a frame past the camera cut after repeated manual steps.
+    const ticks = state.t*3000+direction*50;
+    const nearest = Math.round(ticks);
+    jump((Math.abs(ticks-nearest)<1e-8?nearest:ticks)/3000);
+  }
+
+  for (const key of ['view','path','aspect','side','model']) {
+    for (const button of document.querySelectorAll('[data-'+key+']')) {
+      const value = button.dataset[key];
+      choices.push({button,key,value});
+      button.onclick = () => {
+        state[key]=value;
+        if (key==='path') state.view='arena';
+        refresh();
+      };
+    }
+  }
+  for (const button of marks) button.onclick=()=>{
+    jump(Number(button.dataset.mark));
+    if (screen.getBoundingClientRect().top<0) screen.scrollIntoView({block:'start'});
+  };
+  $('rig').onclick = () => { state.rig=!state.rig; refresh(); };
+  $('reset').onclick = () => { stop(); state=initial(); speed.value='1'; refresh(); };
+  $('play').onclick = toggle;
+  $('restart').onclick = () => { state.t=0; play(); };
+  $('prev').onclick = () => step(-1);
+  $('nextFrame').onclick = () => step(1);
+  seek.oninput = () => jump(Number(seek.value));
+  speed.onchange = () => { last=null; };
+  document.addEventListener('keydown',event=>{
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches('select')) return;
+    if (event.key==='ArrowRight' || event.key==='ArrowLeft') step(event.key==='ArrowRight'?1:-1);
+    else if (event.key==='Escape') pause();
+    else if (event.code==='Space' && !event.target.matches('button') && !event.repeat) toggle();
+    else return;
+    event.preventDefault();
+  });
+  // Playback is always opt-in, including after a tab switch or a preference change.
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) pause(); });
+  window.addEventListener('pagehide',pause);
+  window.matchMedia?.('(prefers-reduced-motion: reduce)')?.addEventListener?.('change',event=>{
+    if (event.matches) pause();
+  });
+  const resize = () => { layout(); paint(); };
+  if (typeof ResizeObserver!=='undefined') new ResizeObserver(resize).observe(screen);
+  else window.addEventListener('resize',resize);
+  refresh();
+}
+
+try {
+  const files = /* MODELS */;
+  const models = files.map(data=>player.decode(Uint8Array.from(atob(data),c=>c.charCodeAt(0))));
+  const draw = scene.createOpening((w,h)=>{
+    const canvas = document.createElement('canvas');
+    canvas.width=w;
+    canvas.height=h;
+    return canvas;
+  });
+  mount(models,draw);
+} catch (error) {
+  document.getElementById('failure').hidden=false;
+  document.getElementById('failure').textContent='장면을 열 수 없습니다. 저장한 HTML 파일을 브라우저에서 다시 열어 주세요.';
+  console.error(error);
+}
+</script>
+</body>
+</html>

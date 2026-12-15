@@ -183,8 +183,11 @@ function field(g,C) {
       g.fillStyle=ramp(g.createRadialGradient(0,0,0,0,0,r),[[0,'rgba(0,8,17,'+opacity+')'],[1,'#00101700']]);
       g.fillRect(-r,-r,r*2,r*2);g.restore();
     };
-    shadow(0,0,scale*.95,.89);
-    shadow(-.16,.035,scale*.28,.99);shadow(.16,.035,scale*.28,.99);
+    if(C.contactShadow)C.contactShadow(g,C,flat);
+    else {
+      shadow(0,0,scale*.95,.89);
+      shadow(-.16,.035,scale*.28,.99);shadow(.16,.035,scale*.28,.99);
+    }
     for(let i=0;i<24;i++){
       const a=i*TAU/24,r=1.25, pos=ring(a,r),q=p(pos[0],.005,pos[1]);
       if(q[2]<.18)continue;

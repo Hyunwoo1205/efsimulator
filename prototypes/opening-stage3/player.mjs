@@ -1,5 +1,5 @@
 // Reader for our own GLBs (one mesh, one skin, ordered joints and rotation
-// tracks). No model-generation inputs are used to reconstruct the pose.
+// tracks with optional root travel). No model-generation inputs are used to reconstruct the pose.
 export function decode(bytes) {
   const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   const u=i=>view.getUint32(i,true);
@@ -31,7 +31,14 @@ export function decode(bytes) {
   });
   const clips=doc.animations.map(a=>{
     const times=table[a.samplers[0].input];
-    const tracks=a.channels.map(c=>({id:c.target.node,keys:table[a.samplers[c.sampler].output]}));
+    const tracks=a.channels.map(c=>{
+      const {node:id,path}=c.target, sampler=a.samplers[c.sampler];
+      if (sampler.input!==a.samplers[0].input || sampler.interpolation!=='LINEAR' ||
+          !(path==='rotation' || (path==='translation' && id===0))) throw Error('Unsupported Studio XI track');
+      const keys=table[sampler.output];
+      if (keys.length!==times.length*(path==='translation'?3:4)) throw Error('Invalid key count');
+      return {id,path,keys};
+    });
     return {name:a.name,times,duration:times.at(-1),tracks};
   });
   const triangles=parts.reduce((n,p)=>n+p.indices.length/3,0);
@@ -64,17 +71,21 @@ function compose(parent,[x,y,z,w],offset) {
 }
 export function pose(model,index=-1,seconds=0) {
   const {clips,bones,inverse}=model,clip=clips[index],rotations=[];
+  let root=bones[0].local;
   if(clip) {
     const t=Math.max(0,Math.min(clip.duration,seconds));
     const times=clip.times;
     let j=0;
     while(j<times.length-2&&t>times[j+1])j++;
     const k=(t-times[j])/(times[j+1]-times[j]);
-    for(const {id,keys} of clip.tracks)rotations[id]=interpolate(keys,j,k);
+    for(const {id,path,keys} of clip.tracks) {
+      if(path==='translation')root=[0,1,2].map(i=>keys[3*j+i]*(1-k)+keys[3*j+3+i]*k);
+      else rotations[id]=interpolate(keys,j,k);
+    }
   }
   const global=[],skin=[],points=[];
   bones.forEach((b,i)=>{
-    const m=compose(global[b.parent],rotations[i]||[0,0,0,1],b.local);
+    const m=compose(global[b.parent],rotations[i]||[0,0,0,1],i===0?root:b.local);
     global.push(m);points.push([m[3],m[7],m[11]]);
     const a=m.slice();
     const f=i*16+12;

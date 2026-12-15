@@ -159,14 +159,14 @@ export function createRenderer(makeCanvas) {
     g.shadowBlur=h*.05;g.shadowColor='#001420cd';g.drawImage(portraits.get(model),-w/2,-h/2,w,h);
     g.restore();
   }
-  return function draw(canvas,model,{clip=-1,t=0,yaw=0,zoom=1,aim=.923,focusZ=0,rig=false,path='',side='left',time=t}={}){
+  return function draw(canvas,model,{clip=-1,t=0,yaw=0,zoom=1,aim=.923,focusZ=0,rig=false,path='',side='left',time=t,
+    camera,frame=pose(model,clip,t),backdrop=studio}={}){
     const {width:w,height:h}=canvas;
-    const C=path?framing(w,h,time,path,side):orbit(w,h,yaw,zoom,aim,focusZ);
+    const C=camera??(path?framing(w,h,time,path,side):orbit(w,h,yaw,zoom,aim,focusZ));
     const g=canvas.getContext('2d');
     g.save();
-    if(path)drawArena(g,C);else studio(g,C);
+    if(path)drawArena(g,C);else backdrop(g,C);
     if(!buffers.has(model))buffers.set(model,[]);
-    const frame=pose(model,clip,t);
     const mesh=deform(model,frame,buffers.get(model));
     raster(g,C,mesh,cache);
     if(rig)overlay(g,C,model,frame);
