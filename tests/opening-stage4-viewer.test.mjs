@@ -4,6 +4,8 @@ import { runInNewContext } from 'node:vm';
 import { pose } from '../prototypes/opening-stage3/player.mjs';
 import { buildEntrance, buildViewer } from '../prototypes/opening-stage4/build.mjs';
 import { framing4 } from '../prototypes/opening-stage4/scene.mjs';
+import { identify } from '../prototypes/opening-stage4/build-venue.mjs';
+import { venueCamera } from '../prototypes/opening-stage4/venue-camera.mjs';
 
 const files = [buildEntrance(),buildEntrance(true)];
 const html = await buildViewer(files);
@@ -17,7 +19,7 @@ test('T059 stage 4 inlines both entrance GLBs deterministically with no external
 
 // Run the bundled UI, GLB decoder and scene. Intercept only the rasterizer
 // to inspect the actual camera and skeletal pose without a canvas package.
-function start() {
+function start(venue=null) {
   const ui = {}, events = {}, buttons = [], queue = new Map();
   let id = 0, last;
   const element = () => ({
@@ -35,9 +37,12 @@ function start() {
     addEventListener(k,fn){events[k]=fn;},
     matchMedia:q=>q==='(prefers-reduced-motion: reduce)'?document:null
   };
+  if (venue) document.body={classList:{add(){}}};
   const script = html.match(/<script>([\s\S]+)<\/script>/)[1];
-  runInNewContext(script.replace(/const draw\s*=\s*createRenderer\(makeCanvas\);/,'const draw=record;'),{
-    document,window:document,TextDecoder,atob,console:{error(e){throw e;}},
+  const source=venue?script.replace('mount(models,draw);',
+    'mount(models,scene.createOpening(document.createElement,venue),venue);'):script;
+  runInNewContext(source.replace(/const draw\s*=\s*createRenderer\(makeCanvas\);/,'const draw=record;'),{
+    venue,document,window:document,TextDecoder,atob,console:{error(e){throw e;}},
     requestAnimationFrame(fn){queue.set(++id,fn);return id;},
     cancelAnimationFrame(i){queue.delete(i);},
     record(canvas,model,options){last={canvas,model,...options};}
@@ -52,7 +57,8 @@ function start() {
     const {canvas,model,frame,camera}=last;
     assert.equal(ui.now.textContent,t.toFixed(2));
     assert.deepEqual([...frame.points.flat()],pose(model,0,t).points.flat());
-    const expected=framing4(canvas.width,canvas.height,t,path,side,view);
+    const cameraFor=venue && ['arena','top','circle','bowl'].includes(view)?venue.camera:framing4;
+    const expected=cameraFor(canvas.width,canvas.height,t,path,side,view);
     assert.deepEqual([...camera.project(.25,1,.15)],expected.project(.25,1,.15));
     if (view==='arena') {
       assert.deepEqual([camera.t,camera.path,camera.side,camera.reveal],[t,path,side,expected.reveal]);
@@ -120,4 +126,34 @@ test('T059 playback stops on hide, reduced motion, manual seek, pause, end and r
   ui.rig.onclick();ui.reset.onclick();stopped(4.53);
   assert.equal(check(4.53).rig,false);
   assert.equal(ui.speed.value,'1');
+});
+
+test('T059 private venue starts wide, shares the stage clock, and resets without altering the simple viewer',()=>{
+  // The offline venue adapter can be exercised without the owner's GLB or a GPU.
+  const venue={camera:venueCamera,draw(){},label:'Test ground',detail:'Test'};
+  const {ui,queue,tick,choose,check}=start(venue);
+  assert.equal(ui.venueName.textContent,venue.label);
+  assert.equal(ui.play['aria-label'],'개봉 재생');
+  assert.equal(check(0,'bowl').camera.drawArena,venue.draw);
+  assert.equal(queue.size,0);
+  ui.play.onclick();
+  check(0);
+  tick(0);tick(1250);
+  ui.play.onclick();check(1.25);
+  for (const view of ['top','circle','bowl']) {
+    choose('view',view);
+    const {camera}=check(1.25,view);
+    assert.equal(camera.view,view);
+    assert.equal(camera.reveal,0);
+  }
+  choose('path','B');choose('mark','4.53');
+  check(4.53,'arena','B');
+  choose('view','top');check(4.53,'top','B');
+  ui.reset.onclick();
+  check(0,'bowl');
+  assert.equal(start().check(4.53).camera.drawArena,undefined);
+});
+
+test('T059 venue allowlist rejects player files and malformed input before bundling',()=>{
+  for(const bad of [...files,Buffer.from('glTF')])assert.throws(()=>identify(bad),/Expected r0006/);
 });

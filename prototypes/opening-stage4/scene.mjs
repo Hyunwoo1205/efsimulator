@@ -78,11 +78,18 @@ function floor(g,C){
   contactShadow(g,C,C.flat);
 }
 
-export function createOpening(makeCanvas){
+export function createOpening(makeCanvas,venue=null){
   const draw=createRenderer(makeCanvas);
   return (canvas,model,{t=0,path='A',side='left',rig=false,view='arena'}={})=>{
     const frame=pose(model,0,t);
-    const C=framing4(canvas.width,canvas.height,t,path,side,view);
+    const onPitch=venue && ['arena','bowl','top','circle'].includes(view);
+    const C=(onPitch?venue.camera:framing4)(canvas.width,canvas.height,t,path,side,view);
+    if(onPitch){
+      C.view=view;
+      C.drawArena=venue.draw;
+      C.keyLight=view==='arena' ? .66+.34*clamp((t-1.6)/2.12) : 1;
+      if(view!=='arena')C.reveal=0;
+    }
     C.root=frame.points[0];
     C.soles=[];
     for(const suffix of ['.L','.R']){
@@ -94,6 +101,6 @@ export function createOpening(makeCanvas){
       }
     }
     C.contactShadow=contactShadow;
-    return draw(canvas,model,{camera:C,frame,backdrop:floor,path:view==='arena'?path:'',rig});
+    return draw(canvas,model,{camera:C,frame,backdrop:floor,path:onPitch||view==='arena'?path:'',rig});
   };
 }

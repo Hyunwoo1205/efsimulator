@@ -52,7 +52,7 @@ function raster(g,C,parts,cache) {
   const depth=cache.z, pixels=cache.image.data;
   depth.fill(0);pixels.fill(0);
   const stage=C.shot!==undefined;
-  const level=stage?.22+.78*ease(2.12,3.96,C.t):1;
+  const level=C.keyLight??(stage?.22+.78*ease(2.12,3.96,C.t):1);
   const a=Math.atan2(eye[0],eye[2]),sn=Math.sin(a),cs=Math.cos(a);
   for(const {positions:pos,normals,rgb,indices} of parts){
     if(!cache.verts||cache.verts.length<pos.length*2)cache.verts=new Float32Array(pos.length*2);
@@ -165,7 +165,7 @@ export function createRenderer(makeCanvas) {
     const C=camera??(path?framing(w,h,time,path,side):orbit(w,h,yaw,zoom,aim,focusZ));
     const g=canvas.getContext('2d');
     g.save();
-    if(path)drawArena(g,C);else backdrop(g,C);
+    if(path)(C.drawArena??drawArena)(g,C);else backdrop(g,C);
     if(!buffers.has(model))buffers.set(model,[]);
     const mesh=deform(model,frame,buffers.get(model));
     raster(g,C,mesh,cache);

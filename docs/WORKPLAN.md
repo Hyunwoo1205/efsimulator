@@ -7,14 +7,18 @@
 ## 현재 작업과 매 작업 갱신
 
 - 이전 작업: T048 — 단일 ‘선수팩 선택’ 버튼으로 통합하고 판매중/종료 전환은 창 안에 유지했다.539회귀·관리/타입/공식빌드·v17 실제 단일버튼/탭/선택복귀/초점·원격 동일tree와 구현CI2건 성공을 확인했다.
-- 현재 작업: T059 — 자체 3D 개봉 4단계 두 걸음·정지·포즈 독립 검증 통과(C122). 다음은 5단계 빛과 카드 진입 비교다.
+- 현재 작업: T059 — 자체 3D 개봉 4단계 보행에 실척 피치와 토트넘 경기장 모델 연결 확인(C123). 다음은 5단계 빛과 카드 진입 비교다.
 - 별도 연구 이력: T018 — 진행 중. Stage17에서 binding helper의 등록·인자·필드·원초기화 source18함수/2,278word와 원근거134개를 검증했다. 기존16package의 Blueprint script129개/91,144B·opcode53종·호출1,004개와 framing 오류 입력49건 거부 검사, 개봉 selector4호출·인덱스를 쓰는 원대안3개를 연결했다. 실제 분기·binding 입력은 미선택이며 새 원자산 raw0, 원본 실행·새 pose/GLB/영상0/BLOCKED다. 동결268canonical+4manifest=272논리파일/16,226,553B 중 nonempty264개를 각각 비공개 저장하고 원길이0 script8개는 고정 manifest의 정확한 빈파일 선언으로 보존했다. 별도 인계 파일을 저장했으며 새 통합ZIP의 최종 build·archive·복원은 미확정·새ZIP 저장0이다. 개별보존·문서 검토 뒤 Windows 연결이 해제돼 현재 로컬 확인/Git 정렬은 미완료다. 다음 한 작업: 현재 개봉 Blueprint의 원호출 인덱스 생산자와 native 획득 대상 목록의 writer를 정적으로 연결해 scene/actor 선택 입력 경로를 검증한다. 자동승인 거부된 수집의 재실행과 분리하고, 탐색 probe는 정식 수집·독립 검토 전 확정 근거로 승격하지 않는다.
 - 다음 작업: 없음 — 5단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
-### T059 재시작 · C122
+### T059 재시작 · C123
+
+[경기장과 축척 11절](OPENING_3D.md) → [보행과 포즈 10절](OPENING_3D.md) → 아래 T059 C123을 확인한다. 4단계 기본 빌드에는 간소화 경기장을 사용한다. 토트넘 전용 뷰어는 저장소 밖의 r0006 GLB를 `node prototypes/opening-stage4/build-venue.mjs`에 공급한다. 5단계에서는 같은 경기장·보행·화면비를 고정하고 조명과 카드 진입에 따른 가림을 비교한다. 기존 운영 앱과 T018은 유지한다.
+
+### C122 당시 재시작 기록
 
 [보행과 포즈 10절](OPENING_3D.md) → [영상 분석 11절](OPENING_FRAME_ANALYSIS.md) → 아래 T059 C122를 확인한다. `node prototypes/opening-stage4/build.mjs --viewer`로 4단계 두 GLB와 단일 HTML을 만든다. 다음 한 작업은 5단계에서 같은 인물·보행·카메라에 조명과 카드 진입 두 안을 적용해 얼굴·손·이름·등급·OVR 가독성을 비교하는 것이다. 4단계의 시안 카드와 숫자 11은 장식이다. 운영 2D·자동화와 T018은 별도 유지한다.
 
@@ -4106,7 +4110,15 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 - **수정과 판정** 처음에 발끝 지지 중 밑창이 약 1.47mm 파고들어 각도를 줄였다. 최종 240Hz 표본의 최대 수평 변위 0.02143mm 이내, 수직 오차 0.079mm 이내다. 완전 공개와 자세 유지가 1.07초 겹친다. A의 오른발 화면 여백을 18.86→24.62px, 4:3의 완성 크기 카드 예약 여백을 45.92→94.65px로 늘렸다. 전용 검수 기준으로 4단계를 통과했다. T059는 진행 중이다.
 - **검증** Khronos GLB 진단 0건, Blender 4.3.2 두 모델과 각 361시점, 3,168개 공개 구도, Chromium 143 브라우저의 화면 크기 5종과 비율 3종, FFmpeg 전체 540프레임 디코딩을 확인했다. Node 24.24.0과 npm 11.21.3에서 개봉 37/37, 전체 585/585 통과. 관리 검사 417파일·60작업과 C121 기준 19경로를 확인했다. 원격 작업 브랜치와 CI는 커밋 생성 후 별도 확인한다.
 - **남은 한계** 일반형 손가락 뿌리의 기존 겹침, 오른손에 가려지는 작은 가슴 장식, CPU 렌더링의 불균일한 표시 간격을 남겼다. 연속 충돌 검증·실기기·카드 정보·실제 건너뛰기는 미확인이다. 원본 게임의 속도·조명·동작 수치로 해석하지 않는다. T018·추첨·저장·가격·갱신·운영 배포는 그대로다.
-- **다음 한 작업** 5단계에서 조명 요소를 독립 제어하고 기존 확대안과 빠르게 진입한 뒤 감속하는 안을 같은 보행에 적용해 시안의 이름·등급·OVR과 얼굴·손의 가림 시간을 대조한다.
+- **C122 당시 다음 작업** 5단계에서 조명 요소를 독립 제어하고 기존 확대안과 빠르게 진입한 뒤 감속하는 안을 같은 보행에 적용해 시안의 이름·등급·OVR과 얼굴·손의 가림 시간을 대조한다.
+
+### C123 · 2026-12-16 KST · T059 4단계 경기장 실척
+
+- **요청과 선행 조건** 선수 크기에 대한 확인과 실제 크기 경기장·이전에 제작한 토트넘 모델 재사용 요청이다. api-server-setup의 C122 `e65dde99f59a38a7de6b3430cd21789fff10e9ac`에서 작업을 시작했다. 기존 4단계 선수와 두 걸음·카드 공개 시계는 유지했다.
+- **검토와 처리** r0006 일반형·경량형을 해제해 직접 측정하고 피치·마킹·골대 규격과 대조했다. 잔디와 선의 높이 차로 최대 16.02mm 묻히던 발을 지면 y=0에 맞추고 105×68m, 센터서클 바깥 반경 9.15m, 골대 안쪽 7.32×2.44m를 적용했다. 기존 선수 기준 높이는 1.839m다. 상세 측정값과 재현 방법은 [11절](OPENING_3D.md)에 기록했다.
+- **검증** 공개 전 2,760개 구도와 공개 중 3,168개 구도를 검사했다. Chromium 143에서 일반·경량 경기장과 WebGL 2 비활성화 경로를 확인했다. 개봉 검사 46/46, 전체 회귀 594/594 통과. Node 24.24.0과 npm 11.21.3을 사용했다. 관리 검사 422파일·60작업, 시작 커밋 기준 16경로 및 공백 검사 통과. 원격 반영과 CI는 커밋 후 별도로 확인한다.
+- **결과와 한계** 경량형 경기장을 포함한 단일 HTML과 A/B 비교 영상 15초를 비공개 검토용으로 생성하고 전체 450프레임을 디코딩했다. 피치와 달리 관중석·지붕의 개별 치수는 근사다. HTML 8,123,613B는 초기 전송 목표보다 크다. 실기기 성능과 일반 배포 조건은 미확인이다. T018, 추첨·가격·저장·갱신·API·운영 사이트를 변경하지 않았다.
+- **다음 한 작업** 5단계에서 같은 경기장·보행과 카메라에 두 가지 조명·카드 진입안을 적용하고 얼굴·손·이름·등급·OVR의 가림 시간을 비교한다.
 
 ### 파일 최신화 검토
 
@@ -4119,30 +4131,35 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `tests/opening-stage3-review.test.mjs` | 수정 | 두 GLB와 3개 화면비의 고정 포즈·구도 가림 후보 비교 회귀 |
 | `prototypes/opening-stage4/build.mjs` | 수정 | 일반형·경량형 입장 GLB와 명세 생성, 독립 HTML 선택 빌드 |
 | `prototypes/opening-stage4/motion.mjs` | 수정 | 6초 지면 이동, 두 다리 역운동학과 체중·시선·호흡·오른손 포즈 키 |
-| `prototypes/opening-stage4/scene.mjs` | 수정 | 걸음과 연동한 그림자, 10cm 격자와 공개 구도 보정 |
-| `prototypes/opening-stage4/viewer.html` | 수정 | 동일 시점에서 카메라·모델·뼈대·발 접지를 전환하는 오프라인 뷰어 |
+| `prototypes/opening-stage4/scene.mjs` | 수정 | 보행 그림자·격자·공개 구도와 선택형 경기장 카메라 및 광량 연결 |
+| `prototypes/opening-stage4/viewer.html` | 수정 | 선수 비교와 전경·피치 전체·센터서클·개봉 전환을 지원하는 독립 뷰어 |
 | `tests/opening-stage4-motion.test.mjs` | 수정 | 저장된 GLB의 루트·관절·포즈, 30/60/240Hz 접지와 이전 해시 회귀 |
 | `tests/opening-stage4-framing.test.mjs` | 수정 | A/B 카메라·공개 시계, 두 모델·세 비율별 카드와 화면 가장자리 검사 |
-| `tests/opening-stage4-viewer.test.mjs` | 수정 | 4단계 HTML 내장 GLB, 재생·정지·탐색과 카메라·뼈대 동기화 회귀 |
-| `AGENTS.md` | 수정 | C116~C122 화면 관찰·독립 제작, 기준본 보존과 보행 검증 범위, 원본 연구 분리 |
-| `docs/ROADMAP.md` | 수정 | R6 T059 4단계 판정과 5단계 빛·카드 비교 명시, T018 별도 보존 |
-| `docs/WORKPLAN.md` | 수정 | C122 재시작 위치·검사 결과·산출물·미확인 항목 기록 |
-| `docs/FILE_SYNC.json` | 수정 | C116 경로 3개, C117 경로 8개, C118~119 경로 9개, C120 뷰어·검사 3개, C121 관찰·실험·회귀 5개, C122 보행·뷰어·검사 7개와 연관 파일·갱신 조건 등록 |
-| `docs/SIMULATOR_PLAN.md` | 수정 | 검증용 뷰어와 실제 앱의 스킵·결과 계약 분리 |
-| `docs/OPENING_3D.md` | 수정 | 9단계 계획, C121 관측에 따른 4단계 접지·구도·포즈 실측과 5단계 검증안 |
+| `tests/opening-stage4-viewer.test.mjs` | 수정 | 기본 뷰어와 경기장 선택 시 재생·초기화·시점 연동 및 오입력 거부 검사 |
+| `prototypes/opening-stage4/venue-camera.mjs` | 수정 | 경기장 전경·피치 전체·센터서클과 입장 카메라 A/B의 공통 투영 |
+| `prototypes/opening-stage4/venue.mjs` | 수정 | 개인 경기장 GLB의 오프라인 판독, 실척 잔디·선·골대와 WebGL 2 렌더링 및 간소화 전환 |
+| `prototypes/opening-stage4/build-venue.mjs` | 수정 | r0006 입력 검증과 Three.js·Draco·보행 파일 내장형 뷰어 선택 빌드 |
+| `tests/opening-pitch.test.mjs` | 수정 | 간소화 경기장의 실척·골대·근접 투영·세 가지 기준 시점 검사 |
+| `tests/opening-venue-camera.test.mjs` | 수정 | 경기장 카메라의 전신 여백·센터서클·컷·기존 카드 투영 유지 검사 |
+| `AGENTS.md` | 수정 | C116~C123 실척 경기장·화면 관찰·독립 제작, 기준본 보존과 보행 검증 범위, 원본 연구 분리 |
+| `docs/ROADMAP.md` | 수정 | R6 T059 4단계 실척 경기장 반영과 5단계 빛·카드 비교 명시, T018 별도 보존 |
+| `docs/WORKPLAN.md` | 수정 | C123 재시작 위치·검사 결과·산출물·미확인 항목 기록 |
+| `docs/FILE_SYNC.json` | 수정 | C116 경로 3개, C117 경로 8개, C118~119 경로 9개, C120 뷰어·검사 3개, C121 관찰·실험·회귀 5개, C122 보행·뷰어·검사 7개, C123 경기장과 검사 5개 및 연관 파일·갱신 조건 등록 |
+| `docs/SIMULATOR_PLAN.md` | 수정 | 검증용 경기장·뷰어와 실제 앱의 스킵·결과 계약 분리 |
+| `docs/OPENING_3D.md` | 수정 | 9단계 계획, C121 관측에 따른 4단계 접지·구도·포즈 및 경기장 실측과 5단계 검증안 |
 | `prototypes/opening-stage3/body.mjs` | 수정 | 두 정밀도에서 반바지 연결면·손목 단면·인쇄 분할 수정 |
 | `prototypes/opening-stage3/build.mjs` | 수정 | 공용 선수와 명세 생성, 3·4단계 독립 HTML 모듈 조립 |
 | `prototypes/opening-stage3/rig.mjs` | 수정 | 공용 뼈대 42개와 가중치, 두 시험 동작과 보행에 공유하는 회전 함수 |
 | `prototypes/opening-stage3/head.mjs` | 수정 | 가상 선수의 얼굴·시선·귀·헤어와 목 형상 |
 | `prototypes/opening-stage3/export.mjs` | 수정 | 스킨과 관절 회전·선택적 루트 이동의 GLB 2.0 직렬화 |
 | `prototypes/opening-stage3/player.mjs` | 수정 | 자체 GLB의 루트 이동 보간과 회전·계층·정점 변형 |
-| `prototypes/opening-stage3/render.mjs` | 수정 | 스튜디오·경기장·고정 격자에서 공통 자세, 뼈대와 시안 카드 렌더링 |
+| `prototypes/opening-stage3/render.mjs` | 수정 | 스튜디오·경기장 공통 자세와 카드 합성, 선택적 경기장 배경과 선수 광량 |
 | `prototypes/opening-stage3/viewer.html` | 수정 | 두 GLB 내장·동시 재생, 관절 검사와 A/B 시계 분리 |
 | `tests/opening-stage3-viewer.test.mjs` | 수정 | 내장 바이트·시간·재생 제어·화면 크기별 확대 대상 검사 |
 | `tests/opening-stage3-fit.test.mjs` | 수정 | 인쇄·팔꿈치·손목 보호대와 반바지 폐곡면 회귀 |
 | `tests/opening-stage3-glb.test.mjs` | 수정 | 모델 두 종류의 구조·기준 행렬·스킨과 동작 키 독립 검사 |
 | `tests/opening-stage3-motion.test.mjs` | 수정 | 발 접점·지면·첫끝 자세와 공개 여백 회귀 검사 |
-| `prototypes/opening-stage2/arena.mjs` | 수정 | 경기장과 광원 투영, 기본 그림자와 보행용 그림자 선택 |
+| `prototypes/opening-stage2/arena.mjs` | 수정 | 실척 피치·센터서클·골대를 갖춘 공용 간소화 무대와 조명·그림자 |
 | `prototypes/opening-stage2/build.mjs` | 수정 | 네 모듈과 UI를 오프라인 HTML 한 파일로 결합 |
 | `prototypes/opening-stage2/camera.mjs` | 수정 | 6초 A·B 카메라와 화면비별 카드·건너뛰기 영역 |
 | `prototypes/opening-stage2/figure.mjs` | 수정 | 제자리 가상 선수의 자체 형상과 자세·유니폼 |
