@@ -117,20 +117,82 @@ function leg(part, low, ankle, knee) {
     return [x-6*vastus*Math.max(0,-Math.sin(a))**3, y,
       z+6*patella*Math.max(0,Math.cos(a))**5+3*vastus*Math.sin(a*2)];
   });
-  const sidePanel = a => Math.sin(a) > .954 ? navy : Math.sin(a) > .83 ? stone : shorts;
-  loft(part('shorts'),low,[20,12],[
-    [682,127,knee-17,93,103,navy], [689,126,knee-18,93,104,mint],
-    [695,125,knee-19,93,104,sidePanel], [713,122,knee-22,93,105,sidePanel,1],
-    [740,117,knee-24,97,110,sidePanel], [781,110,.58*knee-17,96,116,sidePanel,1],
-    [810,104,.42*knee-13,100,122,sidePanel], [850,99,.25*knee-12,103,125,sidePanel,1],
-    [888,95,.12*knee-13,103,124,sidePanel], [923,90,-14,96,109,sidePanel],
-    [955,80,-11,83,85,stone],
-  ], ([x,y,z],a) => {
-    const fold = Math.sin(a*8+(y-690)*.012)*3 + Math.sin(a*5)*2;
-    const hem = clamp((810-y)/90);
-    return [x+fold*Math.sin(a), y+hem*(15*Math.sin(a)+3*Math.cos(a*3)),
-      z+fold*Math.cos(a)-9*clamp((y-760)/110)*Math.max(0,-Math.sin(a))**2];
-  });
+}
+
+// One fabric surface: each leg grows into a half ellipse. The remaining
+// quarter of each leg loop meets its mirror along a shared crotch seam.
+// The seam and waistband use identical vertices on both sides at x = 0.
+function makeShorts(draw, low) {
+  const n = low ? 16 : 24, outer = n * 3 / 4;
+  // Pin the edges of both coloured strips at the same angles at each LOD.
+  const column = i => {
+    if (i > outer) return i;
+    const mid = outer/2, d = Math.abs(i-mid);
+    const width = n/11;
+    return mid + Math.sign(i-mid) * (d <= 2 ? d*width/2 : mix(width,mid,(d-2)/(mid-2)));
+  };
+  const seam = i => {
+    const angle = Math.PI * column(i) / outer;
+    if (i <= outer) return [198*Math.sin(angle), 877, -11+134*Math.cos(angle)];
+    const a = Math.PI * (i-outer)/(n-outer);
+    return [0, 877-53*Math.sin(a), -11-134*Math.cos(a)];
+  };
+  const stripe = i => {
+    const d = Math.abs(i+.5-outer/2);
+    return d < 1 ? navy : d < 2 ? stone : shorts;
+  };
+  for (const sign of [1,-1]) {
+    const knee = sign > 0 ? 3 : 84;
+    const mirror = ([x,y,z]) => [-x,y,z];
+    const face = sign > 0 ? draw : (a,b,c,color) => draw(mirror(a),mirror(c),mirror(b),color);
+    let last;
+    function band(ring, color) {
+      for (let i = 0; i < ring.length; i++) {
+        const j = (i+1)%ring.length;
+        if (last) quad(face,last[i],last[j],ring[j],ring[i],color(i));
+        else face([127,682,knee-17],ring[j],ring[i],navy);
+      }
+      last = ring;
+    }
+    const hem = [
+      [682,127,knee-17,93,103,navy], [689,126,knee-18,93,104,mint],
+      [695,125,knee-19,93,104], [713,122,knee-22,93,105], [740,117,knee-24,97,110]
+    ];
+    let color;
+    for (const [y,cx,cz,rx,rz,tint] of hem) {
+      if (low && y === 713) continue;
+      band(Array.from({length:n}, (_, i) => {
+        const a = tau*column(i)/n - Math.PI/4;
+        const fold = Math.sin(a*8+(y-690)*.012)*3 + Math.sin(a*5)*2;
+        return [cx+(rx+fold)*Math.sin(a), y+clamp((810-y)/90)*(15*Math.sin(a)+3*Math.cos(a*3)),
+          cz+(rz+fold)*Math.cos(a)];
+      }), color);
+      color=tint ? () => tint : stripe;
+    }
+    const base = last;
+    const steps = low ? 3 : 5;
+    for (let j = 1; j <= steps; j++) {
+      const t = j/steps;
+      band(base.map((p,i) => {
+        const a = tau*column(i)/n - Math.PI/4;
+        const [x,y,z] = seam(i), round = 4*t*(1-t);
+        return [mix(p[0],x,t)+5*round*Math.max(0,Math.sin(a)), mix(p[1],y,t),
+          mix(p[2],z,t)+6*round*Math.cos(a)];
+      }),stripe);
+    }
+    for (const [y,cz,rx,rz,color] of [[913,-13,194,132,stripe],[945,-9,189,124,stripe],
+      [970,-7,184,117,stripe],[1014,-4,173,111,()=>stone]]) {
+      const ring = Array.from({length:outer+1},(_,i)=>{
+        const a = Math.PI*column(i)/outer;
+        return [rx*Math.sin(a),y,cz+rz*Math.cos(a)];
+      });
+      for (let i=0; i<outer; i++) {
+        quad(face,last[i],last[i+1],ring[i+1],ring[i],color(i));
+        if (y===1014) face([0,y,cz],ring[i],ring[i+1],stone);
+      }
+      last=ring;
+    }
+  }
 }
 
 function hand(part, low) {
@@ -169,7 +231,8 @@ function arm(part, low, sign) {
   }
   loft(part('arm'),low,[16,9],[
     [928,349,62,27,33,skin], [944,349,57,29,34,skin],
-    [962,348,49,28,35,skin,1], [984,347,42,31,38,skin,1],
+    // Retain the wrist rings under the wrap even on Lite.
+    [962,348,49,28,35,skin,sign>0], [984,347,42,31,38,skin,sign>0],
     [1016,343,30,35,41,skin], [1065,337,14,41,48,skin,1],
     [1107,330,4,46,52,skin], [1133,326,-1,47,53,skin,1],
     [1156,321,-4,44,50,skin], [1180,315,-7,41,45,skin,1],
@@ -185,7 +248,7 @@ function arm(part, low, sign) {
     return point;
   });
   if (sign < 0) {
-    loft(part('tape'),low,[14,8],[
+    loft(part('tape'),low,[14,9],[
       [941,350,58,32,37,lace], [952,349,54,32,38,white],
       [964,348,49,33,39,lace,1], [968,348,48,33,39,white,1],
       [977,348,44,33,40,white],
@@ -228,8 +291,7 @@ function printKit(draw, surface, low) {
       if (!Number.isFinite(depth)) throw new Error('Uniform graphic outside torso');
       return [x,y,sign*(depth+2.5)];
     };
-    const strip = (a,b,bands,color) => {
-      const n = low ? 1 : 2;
+    const strip = (a,b,bands,color,n = low ? 1 : 2) => {
       for (let j = 0; j < n; j++) {
         const x0 = mix(a,b,j/n), x1 = mix(a,b,(j+1)/n);
         for (let i = 1; i < bands.length; i++) {
@@ -253,30 +315,33 @@ function printKit(draw, surface, low) {
       }
     }
     if (!front) {
-      strip(-45,45,[1424,1433],mint);
+      strip(-45,45,[1424,1433],mint,2);
       continue;
     }
     // Club badge with an inset diamond and the stylised wing opposite.
     const l = point(72,1416), r = point(118,1416), tip = point(95,1362);
     const bl = point(76,1384), br = point(114,1384);
-    quad(draw,bl,br,r,l,mint);
-    draw(tip,br,bl,teal);
+    // Subdivide these wide panels on the actual jersey surface, including
+    // the Lite mesh whose facets can otherwise cut through the artwork.
+    function patch(a,b,c,tint) {
+      const mid=(p,q)=>point((p[0]+q[0])/2,(p[1]+q[1])/2);
+      const ab=mid(a,b),bc=mid(b,c),ca=mid(c,a);
+      draw(a,ab,ca,tint);draw(ab,b,bc,tint);
+      draw(ca,bc,c,tint);draw(ab,bc,ca,tint);
+    }
+    quad(patch,bl,br,r,l,mint);
+    patch(tip,br,bl,teal);
     if (!low) {
       const inset = (x,y) => {const p=point(x,y); p[2]+=2; return p;};
       quad(draw,inset(95,1386),inset(107,1401),inset(95,1410),inset(84,1401),navy);
     }
-    draw(point(-120,1387),point(-94,1387),point(-82,1411),frost);
-    draw(point(-125,1404),point(-114,1393),point(-96,1404),mint);
+    patch(point(-120,1387),point(-94,1387),point(-82,1411),frost);
+    patch(point(-125,1404),point(-114,1393),point(-96,1404),mint);
   }
 }
 
 function jersey(part,low) {
-  loft(part('waist'),low,[22,12],[
-    [836,0,-10,105,65,shorts], [862,0,-12,165,102,shorts],
-    [913,0,-13,194,125,shorts],
-    [945,0,-9,189,123,shorts,1], [970,0,-7,184,117,stone],
-    [1014,0,-4,173,111,stone],
-  ]);
+  makeShorts(part('shorts'),low);
   const side = a => Math.abs(Math.sin(a)) > .93 ? blue : navy;
   const dark = a => Math.abs(Math.sin(a)) > .93 ? teal : midnight;
   const light = a => Math.abs(Math.sin(a)) > .93 ? mint : navy;

@@ -3,12 +3,12 @@ import { framing, clamp, ease } from '../opening-stage2/camera.mjs';
 import { drawArena, halo } from '../opening-stage2/arena.mjs';
 
 // Orbit around the model without altering its world-space pose.
-export function orbit(w,h,yaw=0,zoom=1,aim=.923) {
+export function orbit(w,h,yaw=0,zoom=1,aim=.923,focusZ=0) {
   const s=Math.sin(yaw),c=Math.cos(yaw),distance=4.8,eye=[s*distance,aim,c*distance];
   const f=distance*Math.min(h*.468,w*.74)*zoom;
   function project(x,y,z){
     const d=distance-x*s-z*c;
-    return [w/2+(x*c-z*s)*f/d,h/2-(y-aim)*f/d,d];
+    return [w/2+(x*c-(z-focusZ)*s)*f/d,h/2-(y-aim)*f/d,d];
   }
   return {project,eye,w,h,f,unit:Math.min(h,w)};
 }
@@ -159,18 +159,25 @@ export function createRenderer(makeCanvas) {
     g.shadowBlur=h*.05;g.shadowColor='#001420cd';g.drawImage(portraits.get(model),-w/2,-h/2,w,h);
     g.restore();
   }
-  return function draw(canvas,model,{clip=-1,t=0,yaw=0,zoom=1,aim=.923,rig=false,path='',side='left',time=t}={}){
+  return function draw(canvas,model,{clip=-1,t=0,yaw=0,zoom=1,aim=.923,focusZ=0,rig=false,path='',side='left',time=t}={}){
     const {width:w,height:h}=canvas;
-    const C=path?framing(w,h,time,path,side):orbit(w,h,yaw,zoom,aim);
+    const C=path?framing(w,h,time,path,side):orbit(w,h,yaw,zoom,aim,focusZ);
     const g=canvas.getContext('2d');
     g.save();
     if(path)drawArena(g,C);else studio(g,C);
     if(!buffers.has(model))buffers.set(model,[]);
     const frame=pose(model,clip,t);
-    raster(g,C,deform(model,frame,buffers.get(model)),cache);
+    const mesh=deform(model,frame,buffers.get(model));
+    raster(g,C,mesh,cache);
     if(rig)overlay(g,C,model,frame);
     if(path&&C.reveal>0)card(g,C,model);
     g.restore();
-    return {C,frame};
+    // Report the actual skinned sole, including studs. The ankle pivot is higher.
+    let soleY=Infinity;
+    if(clip===1){
+      const boot=mesh.find(part=>part.name==='boot.L').positions;
+      for(let i=1;i<boot.length;i+=3)soleY=Math.min(soleY,boot[i]);
+    }
+    return {C,frame,soleY:clip===1?soleY:null};
   };
 }

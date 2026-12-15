@@ -74,7 +74,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const dir=new URL('../../artifacts/stage3/',import.meta.url);
   await mkdir(dir,{recursive:true});
   const files=[buildGLB(),buildGLB(true)];
-  const manifest={author:'eFsimulator / Studio XI',source:'Original procedural figure, rig and two test clips (T059 C118)',
+  const manifest={author:'eFsimulator / Studio XI',source:'Studio XI figure and fit (T059 C120), rig and two test clips (C118)',
     units:'metres',axes:'Y up, +Z forward',models:[]};
   for(const [index,file] of files.entries()){
     const name=index?'StudioXI_Lite.glb':'StudioXI.glb';
@@ -89,7 +89,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const report=JSON.stringify(manifest,null,2)+'\n';
   console.log(report);
   await writeFile(new URL('StudioXI.json',dir),report);
-  // The stage 3 viewer is a separate work item. GLB and manifest export
+  // Keep template errors isolated. GLB and manifest export
   // must also be usable without a browser template.
   if(process.argv.includes('--viewer')){
     await writeFile(new URL('eFsimulator_Stage3.html',dir),await buildViewer(files));

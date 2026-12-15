@@ -61,19 +61,23 @@ export function weightField(bones) {
         return pair('head');
       case 'neck':
         return y<1560?pair('chest','neck',fade(1510,1560,y)):pair('neck','head',fade(1560,1618,y));
-      case 'waist': case 'kit': case 'collar': case 'print':
+      case 'kit': case 'collar': case 'print':
         if(y<1140)return pair('hips','spine',fade(980,1110,y));
         return pair('spine','chest',fade(1140,1290,y));
       case 'hand': case 'tape': case 'arm':
         if(y<1080)return limb('hand','forearm',fade(908,990,y));
-        return limb('forearm','upperArm',fade(1138,1250,y));
+        return limb('forearm','upperArm',fade(1106,1286,y));
       case 'sleeve': {
         const u=fade(1490,1340,y)*.73+fade(144,258,Math.abs(x))*.27;
         if(u<.25)return pair('chest','clavicle'+d,u*4);
         return limb('clavicle','upperArm',fade(.25,.92,u));
       }
-      case 'shorts':
-        return pair('hips','thigh'+d,fade(947,733,y));
+      case 'shorts': {
+        // Keep the center seam at the pelvis while the rest follows each thigh.
+        if (y >= 980) return pair('hips','spine',fade(980,1110,y));
+        const seam = fade(746,820,y)*(1-fade(0,105,Math.abs(x)));
+        return pair('hips',x>0?'thigh.L':'thigh.R',fade(970,733,y)*(1-seam));
+      }
       case 'leg': case 'sock':
         if(y<200)return limb('foot','shin',fade(77,148,y));
         return limb('shin','thigh',fade(451,585,y));
