@@ -1167,7 +1167,8 @@
         "docs/OPENING_3D.md",
         "prototypes/opening-stage2/build.mjs",
         "prototypes/opening-stage3/build.mjs",
-        "prototypes/opening-stage3/viewer.html"
+        "prototypes/opening-stage3/viewer.html",
+        "docs/OPENING_FRAME_ANALYSIS.md"
       ],
       "update_when": [
         "단계 상태·현재/이전/다음 작업·완료 조건·추가 요구 변경",
@@ -1247,7 +1248,8 @@
         "tests/opening-reference.test.mjs",
         "prototypes/opening-stage2/build.mjs",
         "prototypes/opening-stage3/build.mjs",
-        "prototypes/opening-stage3/viewer.html"
+        "prototypes/opening-stage3/viewer.html",
+        "docs/OPENING_FRAME_ANALYSIS.md"
       ],
       "update_when": [
         "해당 범위/입력/완료조건·관계·권한/운영 근거 변경. reference의 과거 관측값은 덮어쓰지 않음",
@@ -1335,7 +1337,8 @@
         "tests/opening-stage3-motion.test.mjs",
         "prototypes/opening-stage3/viewer.html",
         "tests/opening-stage3-viewer.test.mjs",
-        "tests/opening-stage3-fit.test.mjs"
+        "tests/opening-stage3-fit.test.mjs",
+        "docs/OPENING_FRAME_ANALYSIS.md"
       ],
       "update_when": [
         "매 작업 착수·추가 요구·파일 변경·검증 결과·작업 종료",
@@ -6307,7 +6310,12 @@
         "tests/opening-stage3-motion.test.mjs",
         "prototypes/opening-stage3/viewer.html",
         "tests/opening-stage3-viewer.test.mjs",
-        "tests/opening-stage3-fit.test.mjs"
+        "tests/opening-stage3-fit.test.mjs",
+        "docs/OPENING_FRAME_ANALYSIS.md",
+        "data/research/opening-screen-T059.json",
+        "tests/opening-screen.test.mjs",
+        "prototypes/opening-stage3/review.mjs",
+        "tests/opening-stage3-review.test.mjs"
       ],
       "update_when": [
         "공통 무대·카드·모션·성능 목표나 검증 범위, 확정 결과 연동을 변경할 때",
@@ -6700,6 +6708,83 @@
       ],
       "update_when": [
         "의상과 관절 가중치·부위 태그·시험 동작·봉합선 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "docs/OPENING_FRAME_ANALYSIS.md",
+      "role": "공개 영상 A~E의 표본 시각·동작·화면상 속도·가림·효과와 후속 설계 근거",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "docs/WORKPLAN.md",
+        "data/research/opening-reference-T059.json",
+        "data/research/opening-screen-T059.json",
+        "tests/opening-screen.test.mjs",
+        "prototypes/opening-stage3/review.mjs",
+        "tests/opening-stage3-review.test.mjs"
+      ],
+      "update_when": [
+        "추가 원영상, 표시 시각 재검증, 장면 해석·설계 후보 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "data/research/opening-screen-T059.json",
+      "role": "영상 E의 표시 시각·화면 측정치·수동 관절 표식과 재생 구간",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_FRAME_ANALYSIS.md",
+        "docs/OPENING_3D.md",
+        "tests/opening-screen.test.mjs"
+      ],
+      "update_when": [
+        "관측 추가·프레임 시각 또는 좌표·측정 조건 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-screen.test.mjs",
+      "role": "표시 시계·반복 관찰·카드 경계·각도와 수동 표식의 정합성 검사",
+      "priority": "P1",
+      "related_paths": [
+        "data/research/opening-screen-T059.json",
+        "docs/OPENING_FRAME_ANALYSIS.md"
+      ],
+      "update_when": [
+        "영상 E 표본·측정 정의·주요 수치 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-stage3/review.mjs",
+      "role": "C120 자체 카메라·손목 높이와 고정 자세의 카드 가림 비교 실험",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "docs/OPENING_FRAME_ANALYSIS.md",
+        "prototypes/opening-stage2/camera.mjs",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage3/render.mjs",
+        "tests/opening-stage3-review.test.mjs"
+      ],
+      "update_when": [
+        "카드 위치·확대율·투영·애니메이션 또는 4:3 여백 후보 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-stage3-review.test.mjs",
+      "role": "두 GLB와 3개 화면비의 고정 포즈·구도 가림 후보 비교 회귀",
+      "priority": "P1",
+      "related_paths": [
+        "prototypes/opening-stage3/review.mjs",
+        "docs/OPENING_3D.md",
+        "docs/OPENING_FRAME_ANALYSIS.md"
+      ],
+      "update_when": [
+        "고정 자세·카드 시계·경계값과 비교 시안 변경 시"
       ],
       "reviewed_in": "T059"
     }

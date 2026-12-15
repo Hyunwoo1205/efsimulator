@@ -1,0 +1,1134 @@
+{
+  "task": "T059",
+  "review": "C121",
+  "observedKST": "2026-12-16",
+  "source": "E",
+  "url": "https://www.bilibili.com/video/BV1rhgH6oEqz/",
+  "durationSec": 42.80019,
+  "publicPreviewSec": 30,
+  "videoPx": [
+    640,
+    288
+  ],
+  "time": "HTML video.currentTime at pause, in seconds. Not source frame numbers or game time. Different passes may disagree. Exclude page overlays and discontinuities.",
+  "runs": {
+    "P": "initial sequence through raised boot",
+    "Q": "ball above head through next performer",
+    "I": "intro check",
+    "K": "kick check",
+    "R": "reveal check",
+    "X": "exit check",
+    "Z": "isolated checks only"
+  },
+  "units": "Coordinates in the measured crop, x right, y down, pixels. Luma proxies 0–255. Pct in 0–100. Angles clockwise in degrees. Null means absent or unmeasurable.",
+  "method": "../../docs/OPENING_FRAME_ANALYSIS.md",
+  "fields": [
+    "pass",
+    "t",
+    "imageGroup",
+    "cropX",
+    "cropY",
+    "w",
+    "h",
+    "Y",
+    "upperY",
+    "lowerY",
+    "upperHotPct",
+    "greenPct",
+    "limePct",
+    "bluePct",
+    "cyanPct",
+    "goldPct",
+    "whitePct",
+    "wingWhitePct",
+    "dots",
+    "mae",
+    "ballX",
+    "ballY",
+    "diameter",
+    "fitPct",
+    "gateLX",
+    "gateLY",
+    "gateRX",
+    "gateRY",
+    "tilt",
+    "beamL",
+    "beamR",
+    "left",
+    "top",
+    "right",
+    "bottom",
+    "railTL",
+    "railTR",
+    "railBL",
+    "railBR",
+    "shirtL",
+    "shirtR"
+  ],
+  "landmarks": {
+    "coordinates": "901×405 캡처에서 좌상단 (7,3)을 원점으로 한 894×398 영역. 오른쪽 +x, 아래 +y, 단위 px. 머리·공·신발·무릎·손의 보이는 윤곽 중심을 눈으로 추정했다. 손의 좌우는 화면 기준이며 두 다리가 함께 보이는 경우 비교할 다리에 ‘반대’를 붙였다. 보이지 않거나 판독이 어려운 점은 생략했다.",
+    "observations": [
+      {
+        "t": 8.875642,
+        "xy": {
+          "ball": [
+            422,
+            354
+          ],
+          "boot": [
+            452,
+            274
+          ]
+        },
+        "note": "화면 오른쪽 신발 밑에 공이 겹친다. 공 아래가 잘린다.",
+        "pass": "P"
+      },
+      {
+        "t": 9.265564,
+        "xy": {
+          "ball": [
+            377,
+            271
+          ],
+          "boot": [
+            480,
+            272
+          ]
+        },
+        "note": "같은 신발이 공 오른쪽에 나란히 보인다.",
+        "pass": "P"
+      },
+      {
+        "t": 11.275115,
+        "xy": {
+          "ball": [
+            415,
+            309
+          ],
+          "boot": [
+            508,
+            333
+          ],
+          "otherBoot": [
+            149,
+            220
+          ],
+          "knee": [
+            489,
+            127
+          ]
+        },
+        "note": "공 뒤쪽 발과 반대쪽 들린 발의 높이가 다르다.",
+        "pass": "P"
+      },
+      {
+        "t": 11.670653,
+        "xy": {
+          "head": [
+            350,
+            273
+          ],
+          "ball": [
+            265,
+            257
+          ],
+          "boot": [
+            176,
+            371
+          ]
+        },
+        "note": "위에서 본 몸통이 비스듬하다. 뻗은 팔이 공 앞을 가린다.",
+        "pass": "P"
+      },
+      {
+        "t": 14.470012,
+        "xy": {
+          "knee": [
+            437,
+            163
+          ],
+          "boot": [
+            416,
+            343
+          ],
+          "ball": [
+            407,
+            100
+          ]
+        },
+        "note": "무릎을 높이 굽힌 채 공이 무릎 위에 보인다.",
+        "pass": "P"
+      },
+      {
+        "t": 14.640767,
+        "xy": {
+          "head": [
+            547,
+            91
+          ],
+          "knee": [
+            445,
+            174
+          ],
+          "boot": [
+            314,
+            135
+          ],
+          "ball": [
+            345,
+            98
+          ],
+          "handL": [
+            395,
+            290
+          ],
+          "handR": [
+            708,
+            130
+          ]
+        },
+        "note": "정강이를 앞으로 펴고 팔을 좌우로 벌린다. 공과 발끝이 겹친다.",
+        "pass": "P"
+      },
+      {
+        "t": 15.089905,
+        "xy": {
+          "head": [
+            525,
+            196
+          ],
+          "ball": [
+            452,
+            72
+          ],
+          "handR": [
+            662,
+            342
+          ]
+        },
+        "note": "턱을 들어 공을 올려다본다.",
+        "pass": "Q"
+      },
+      {
+        "t": 15.267283,
+        "xy": {
+          "head": [
+            515,
+            231
+          ],
+          "ball": [
+            469,
+            190
+          ],
+          "handR": [
+            672,
+            343
+          ]
+        },
+        "note": "공이 화면상 얼굴 왼편의 어깨에 가까워진다.",
+        "pass": "Q"
+      },
+      {
+        "t": 15.489308,
+        "xy": {
+          "head": [
+            454,
+            234
+          ],
+          "ball": [
+            455,
+            109
+          ]
+        },
+        "note": "상체가 돌아간 채 공이 얼굴 위에 다시 보인다.",
+        "pass": "Q"
+      },
+      {
+        "t": 15.877004,
+        "xy": {
+          "ball": [
+            470,
+            83
+          ],
+          "handL": [
+            380,
+            293
+          ],
+          "handR": [
+            627,
+            191
+          ]
+        },
+        "note": "공이 얼굴 대부분을 가린다. 팔꿈치를 굽혀 양손을 띄운다.",
+        "pass": "Q"
+      },
+      {
+        "t": 16.067938,
+        "xy": {
+          "ball": [
+            496,
+            159
+          ],
+          "knee": [
+            430,
+            185
+          ],
+          "handL": [
+            372,
+            30
+          ]
+        },
+        "note": "하체로 구도가 옮겨진다. 공이 무릎 옆에 겹친다.",
+        "pass": "Q"
+      },
+      {
+        "t": 16.596383,
+        "xy": {
+          "ball": [
+            419,
+            287
+          ],
+          "boot": [
+            435,
+            146
+          ],
+          "otherBoot": [
+            626,
+            279
+          ]
+        },
+        "note": "들어 올린 신발 밑과 공 윗면 사이가 약 50px 벌어진다.",
+        "pass": "Q"
+      },
+      {
+        "t": 16.629329,
+        "xy": {
+          "ball": [
+            400,
+            297
+          ],
+          "boot": [
+            407,
+            212
+          ],
+          "otherBoot": [
+            627,
+            283
+          ]
+        },
+        "note": "밑창과 공의 실루엣이 맞닿는다.",
+        "pass": "Q"
+      },
+      {
+        "t": 17.089724,
+        "xy": {
+          "ball": [
+            358,
+            361
+          ],
+          "boot": [
+            374,
+            294
+          ],
+          "otherBoot": [
+            596,
+            350
+          ],
+          "knee": [
+            444,
+            54
+          ]
+        },
+        "note": "한 발은 공 위에, 다른 발은 옆에 둔 자세가 이어진다. 공 아래는 잘린다.",
+        "pass": "Q"
+      },
+      {
+        "t": 17.28075,
+        "xy": {
+          "knee": [
+            438,
+            148
+          ],
+          "otherKnee": [
+            605,
+            232
+          ],
+          "handL": [
+            502,
+            35
+          ],
+          "handR": [
+            653,
+            25
+          ]
+        },
+        "note": "양손이 허리에 보인다. 굽힌 무릎은 반대편보다 위에 있다.",
+        "pass": "Q"
+      },
+      {
+        "t": 17.867712,
+        "xy": {
+          "head": [
+            563,
+            59
+          ],
+          "handL": [
+            503,
+            295
+          ],
+          "handR": [
+            644,
+            285
+          ]
+        },
+        "note": "카드는 화면 왼쪽에 있다. 두 팔꿈치를 벌리고 양손은 허리에 둔다.",
+        "pass": "Q"
+      },
+      {
+        "t": 21.468846,
+        "xy": {
+          "head": [
+            568,
+            66
+          ],
+          "handL": [
+            509,
+            300
+          ],
+          "handR": [
+            651,
+            295
+          ]
+        },
+        "note": "상체가 같은 자세를 유지한다. 양발은 프레임 밖이다.",
+        "pass": "Q"
+      }
+    ],
+    "relative_motion": [
+      {
+        "start": 8.875642,
+        "end": 9.265564,
+        "point": "boot",
+        "reference": "ball",
+        "from_px": [
+          30,
+          -80
+        ],
+        "to_px": [
+          103,
+          1
+        ],
+        "delta_y_px": 81,
+        "mean_dy_px_s": 207.7,
+        "net_px_s": 279.6
+      },
+      {
+        "start": 14.470012,
+        "end": 14.640767,
+        "point": "boot",
+        "reference": "knee",
+        "from_px": [
+          -21,
+          180
+        ],
+        "to_px": [
+          -131,
+          -39
+        ],
+        "delta_y_px": -219,
+        "mean_dy_px_s": -1282.5,
+        "net_px_s": 1435.2
+      },
+      {
+        "start": 15.089905,
+        "end": 15.267283,
+        "point": "ball",
+        "reference": "head",
+        "from_px": [
+          -73,
+          -124
+        ],
+        "to_px": [
+          -46,
+          -41
+        ],
+        "delta_y_px": 83,
+        "mean_dy_px_s": 467.9,
+        "net_px_s": 492.1
+      },
+      {
+        "start": 15.267283,
+        "end": 15.489308,
+        "point": "ball",
+        "reference": "head",
+        "from_px": [
+          -46,
+          -41
+        ],
+        "to_px": [
+          1,
+          -125
+        ],
+        "delta_y_px": -84,
+        "mean_dy_px_s": -378.3,
+        "net_px_s": 433.5
+      },
+      {
+        "start": 16.596383,
+        "end": 16.629329,
+        "point": "boot",
+        "reference": "ball",
+        "from_px": [
+          16,
+          -141
+        ],
+        "to_px": [
+          7,
+          -85
+        ],
+        "delta_y_px": 56,
+        "mean_dy_px_s": 1699.8,
+        "net_px_s": 1721.6
+      },
+      {
+        "start": 16.629329,
+        "end": 17.089724,
+        "point": "boot",
+        "reference": "ball",
+        "from_px": [
+          7,
+          -85
+        ],
+        "to_px": [
+          16,
+          -67
+        ],
+        "delta_y_px": 18,
+        "mean_dy_px_s": 39.1,
+        "net_px_s": 43.7
+      },
+      {
+        "start": 17.867712,
+        "end": 21.468846,
+        "point": "head",
+        "reference": "hands",
+        "from_px": [
+          -10.5,
+          -231.0
+        ],
+        "to_px": [
+          -12.0,
+          -231.5
+        ],
+        "delta_y_px": -0.5,
+        "mean_dy_px_s": -0.1,
+        "net_px_s": 0.4
+      }
+    ]
+  },
+  "rows": [
+    ["P",3.626974,1,7,0,894,398,4.946,2.247,0.0,0.068,0.0,0.0,0.388,0.0,0.0,1.97,0.0,2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",3.750359,2,7,0,894,398,4.943,2.247,0.0,0.068,0.0,0.0,0.388,0.0,0.0,1.968,0.0,2,0.068,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",3.849711,3,7,0,894,398,4.758,2.247,0.0,0.068,0.0,0.0,0.388,0.0,0.0,1.866,0.0,2,0.207,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",3.950376,4,7,0,894,398,4.661,2.247,0.0,0.068,0.0,0.0,0.388,0.0,0.0,1.825,0.0,2,0.135,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",4.045999,5,7,0,894,398,4.661,2.247,0.0,0.068,0.0,0.0,0.388,0.0,0.0,1.825,0.0,2,0.001,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",4.138905,6,7,0,894,398,4.661,2.247,0.0,0.068,0.0,0.0,0.388,0.0,0.0,1.825,0.0,2,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",4.235804,7,7,0,894,398,4.66,2.247,0.0,0.068,0.0,0.0,0.388,0.0,0.0,1.825,0.0,2,0.001,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",4.331728,8,7,0,894,398,4.66,2.247,0.0,0.068,0.0,0.0,0.388,0.0,0.0,1.825,0.0,2,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",4.425764,9,7,0,894,398,4.66,2.247,0.0,0.068,0.0,0.0,0.388,0.0,0.0,1.825,0.0,2,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",4.519243,10,7,0,894,398,4.66,2.247,0.0,0.068,0.0,0.0,0.388,0.0,0.0,1.825,0.0,2,0.001,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",4.60787,11,7,0,894,398,4.66,2.247,0.0,0.068,0.0,0.0,0.388,0.0,0.0,1.825,0.0,2,0.001,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",4.698335,12,7,0,894,398,4.66,2.247,0.0,0.068,0.0,0.0,0.388,0.0,0.0,1.825,0.0,2,0.001,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",4.932522,13,0,0,886,395,4.766,1.822,0.0,0.019,0.0,0.0,0.255,0.0,0.0,1.906,0.0,13,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",5.024592,14,7,0,894,398,4.684,1.782,0.0,0.018,0.0,0.0,0.25,0.0,0.0,1.873,0.0,18,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",5.120532,15,7,0,894,398,4.657,1.675,0.0,0.004,0.0,0.0,0.202,0.0,0.0,1.861,0.0,12,0.099,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",5.218154,16,7,0,894,398,4.551,1.173,0.0,0.0,0.0,0.0,0.077,0.0,0.0,1.88,0.0,0,0.262,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",5.321377,17,7,0,894,398,4.204,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.902,0.0,0,0.697,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",5.417599,18,7,0,894,398,25.324,23.762,18.155,0.0,1.945,1.692,0.0,0.0,0.0,0.003,0.003,4,25.469,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",5.513531,19,7,0,894,398,45.165,47.555,29.942,3.565,5.284,4.106,0.0,0.002,0.022,7.663,11.755,222,30.088,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",5.611392,20,7,0,894,398,46.056,53.105,30.61,4.991,6.046,4.758,0.0,0.004,0.024,7.359,11.403,209,18.253,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",5.71123,21,7,0,894,398,43.924,53.55,31.234,4.623,6.553,5.472,0.002,0.0,0.033,6.14,9.582,169,22.66,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",5.808533,22,7,0,894,398,43.491,53.34,30.285,3.854,7.153,6.061,0.0,0.0,0.05,5.816,9.995,130,21.615,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",5.900895,23,7,0,894,398,43.701,52.708,29.631,3.672,6.756,5.687,0.0,0.0,0.046,6.01,9.88,151,14.474,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",5.99759,24,7,0,894,398,41.302,50.715,29.607,3.177,6.758,5.439,0.0,0.0,0.076,4.964,7.257,88,18.519,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",6.10205,25,7,0,894,398,44.335,53.042,30.041,3.259,7.857,6.173,0.0,0.0,0.026,5.448,8.527,107,15.314,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",6.199642,26,7,0,894,398,42.036,52.137,29.887,3.01,7.933,6.576,0.0,0.0,0.053,4.983,7.844,85,24.209,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",6.291358,27,7,0,894,398,42.15,54.44,29.746,3.082,7.656,6.08,0.0,0.001,0.019,4.43,7.019,88,18.025,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",6.387836,28,7,0,894,398,44.678,57.371,29.543,3.604,7.215,5.482,0.0,0.002,0.02,5.073,8.315,199,16.158,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",6.477,29,7,0,894,398,42.539,56.764,27.566,4.459,6.387,4.926,0.002,0.009,0.037,5.013,8.228,167,20.451,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",6.570734,30,7,0,894,398,45.095,62.576,27.265,7.876,4.871,3.544,0.0,0.014,0.009,6.941,9.224,174,23.402,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",6.698936,31,7,0,894,398,39.082,50.783,26.354,3.664,4.601,3.506,0.0,0.004,0.025,5.085,7.844,212,23.383,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",6.796087,32,7,0,894,398,35.661,45.622,25.953,2.314,4.796,3.823,0.0,0.0,0.013,4.19,6.532,139,16.759,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",6.902635,33,7,0,894,398,8.724,14.821,3.996,0.708,0.0,0.0,0.003,0.009,0.0,0.549,0.068,2,32.159,621.9,84.9,158.1,88.8,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",7.000574,34,7,0,894,398,9.634,14.112,5.603,0.343,0.0,0.0,0.0,0.0,0.0,0.485,0.353,3,9.426,625.2,108.1,167.6,71.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",7.094534,35,7,0,894,398,10.301,10.8,6.172,0.351,0.0,0.0,0.019,0.007,0.0,0.865,0.482,4,9.075,630.6,129.5,190.7,96.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",7.192229,36,7,0,894,398,11.546,16.563,6.186,0.642,0.0,0.0,0.038,0.026,0.0,0.909,0.594,3,10.475,619.8,122.0,205.9,83.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",7.298575,37,7,0,894,398,11.214,17.545,6.156,0.482,0.0,0.0,0.0,0.004,0.0,0.761,0.467,2,12.784,584.5,100.7,235.7,99.6,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",7.401155,38,7,0,894,398,11.778,19.352,5.404,0.322,0.0,0.0,0.053,0.001,0.0,0.391,0.134,4,11.133,553.7,92.7,259.0,72.3,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",7.503608,39,7,0,894,398,12.942,18.061,3.511,0.145,0.0,0.0,0.0,0.0,0.0,0.48,0.043,9,14.416,450.7,143.2,312.9,94.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",7.593965,40,7,0,894,398,13.415,11.334,4.862,0.08,0.0,0.0,0.058,0.001,0.0,0.525,0.38,7,11.64,434.0,177.9,316.5,91.1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",7.688237,41,7,0,894,398,12.928,10.862,4.346,0.089,0.0,0.0,0.041,0.001,0.0,0.547,0.378,7,4.448,434.6,176.6,315.7,92.7,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",7.772847,42,7,0,894,398,12.706,10.862,4.35,0.083,0.0,0.0,0.043,0.0,0.0,0.536,0.371,8,2.943,435.1,176.2,315.5,89.1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",7.876444,43,7,0,894,398,12.193,11.284,4.33,0.075,0.0,0.0,0.044,0.005,0.0,0.515,0.287,9,4.264,436.5,176.3,314.9,90.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",7.984186,44,7,0,894,398,11.846,11.501,4.088,0.065,0.0,0.0,0.039,0.001,0.0,0.491,0.266,9,3.53,437.6,175.5,314.7,100.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.082697,45,7,0,894,398,11.465,12.012,3.887,0.068,0.0,0.0,0.047,0.003,0.0,0.455,0.194,8,3.513,438.7,174.9,314.1,95.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.171753,46,7,0,894,398,11.331,12.589,3.739,0.07,0.0,0.0,0.041,0.009,0.0,0.427,0.184,8,3.36,439.8,173.6,313.6,98.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.271136,47,7,0,894,398,11.088,13.128,3.28,0.064,0.0,0.0,0.052,0.012,0.0,0.413,0.169,5,3.406,440.7,171.7,313.0,98.8,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.377319,48,7,0,894,398,10.995,13.702,3.107,0.062,0.0,0.0,0.041,0.017,0.0,0.392,0.171,3,3.204,441.8,169.8,312.1,100.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.481722,49,7,0,894,398,10.955,14.319,2.9,0.058,0.0,0.0,0.037,0.018,0.0,0.397,0.163,5,3.696,443.9,169.2,311.0,99.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.532115,50,7,0,894,398,11.046,15.123,3.025,0.096,0.0,0.0,0.025,0.004,0.0,0.384,0.16,11,2.85,445.0,168.6,310.4,99.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.57216,51,7,0,894,398,10.923,15.899,2.646,0.062,0.0,0.0,0.028,0.0,0.0,0.334,0.1,8,3.804,447.8,166.8,308.9,99.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.605642,51,7,0,894,398,10.923,15.899,2.646,0.062,0.0,0.0,0.028,0.0,0.0,0.334,0.1,8,0.0,447.8,166.8,308.9,99.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.637669,51,7,0,894,398,10.923,15.899,2.646,0.062,0.0,0.0,0.028,0.0,0.0,0.334,0.1,8,0.0,447.8,166.8,308.9,99.9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.676807,52,7,0,894,398,31.254,43.047,31.479,3.9,0.342,0.128,0.0,0.0,0.0,3.294,3.078,3,26.184,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.710472,53,7,0,894,398,24.637,22.989,19.114,1.223,0.0,0.0,0.0,0.0,0.0,1.018,1.368,4,24.946,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.746721,54,7,0,894,398,22.165,26.26,12.801,2.428,0.0,0.0,0.003,0.0,0.0,0.882,0.0,13,16.73,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.771767,55,7,0,894,398,17.197,19.433,13.043,1.226,0.0,0.0,0.014,0.006,0.0,0.479,0.0,4,13.586,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.805209,56,7,0,894,398,17.222,17.45,18.132,0.879,0.0,0.0,0.0,0.0,0.0,0.35,0.0,4,11.831,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.841257,57,7,0,894,398,16.36,16.813,17.757,0.604,0.0,0.0,0.012,0.0,0.0,0.24,0.0,2,9.877,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.875642,58,7,0,894,398,16.456,16.292,19.598,0.461,0.008,0.0,0.002,0.017,0.001,0.188,0.177,7,7.98,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.896736,59,7,0,894,398,17.738,17.806,22.622,1.315,0.001,0.0,0.02,0.083,0.012,0.482,1.107,10,6.843,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.921997,59,7,0,894,398,17.738,17.806,22.622,1.315,0.001,0.0,0.02,0.083,0.012,0.482,1.107,10,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",8.997137,60,7,0,894,398,17.918,16.44,23.144,0.956,0.001,0.0,0.004,0.081,0.011,0.367,0.873,12,7.301,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.046488,61,7,0,894,398,17.836,15.445,23.216,0.648,0.002,0.0,0.001,0.104,0.016,0.277,0.593,9,3.991,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.069959,62,7,0,894,398,17.92,15.284,23.269,0.517,0.001,0.0,0.0,0.104,0.018,0.222,0.458,7,4.09,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.107155,63,7,0,894,398,18.201,15.525,23.553,0.501,0.0,0.0,0.001,0.103,0.014,0.245,0.5,10,4.553,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.141025,64,7,0,894,398,18.095,15.796,22.99,0.547,0.002,0.0,0.001,0.12,0.016,0.235,0.464,12,4.571,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.176503,65,7,0,894,398,18.172,16.088,22.816,0.531,0.001,0.0,0.003,0.121,0.016,0.216,0.395,12,4.609,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.201626,66,7,0,894,398,20.5,16.169,25.079,0.429,0.108,0.0,0.0,0.117,0.02,0.884,2.185,10,6.63,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.221554,67,7,0,894,398,22.166,24.94,21.645,3.0,0.621,0.013,0.0,0.118,0.054,0.906,2.291,12,10.553,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.247176,68,7,0,894,398,24.001,20.452,23.809,2.252,0.018,0.0,0.0,0.107,0.011,2.661,6.974,11,14.27,null,null,null,null,null,null,null,null,null,807,866,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.265564,69,7,0,894,398,25.344,16.415,26.433,0.794,0.128,0.001,0.0,0.102,0.015,3.49,9.202,11,12.178,null,null,null,null,null,null,null,null,null,843,893,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.297504,69,7,0,894,398,25.344,16.415,26.433,0.794,0.128,0.001,0.0,0.102,0.015,3.49,9.202,11,0.0,null,null,null,null,null,null,null,null,null,843,893,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.33697,70,7,0,894,398,44.907,31.637,45.562,6.245,0.364,0.011,0.019,0.087,0.013,11.237,30.023,19,23.692,null,null,null,null,null,null,null,null,null,731,893,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.370051,71,7,0,894,398,55.496,51.839,51.425,16.19,0.152,0.003,0.016,0.044,0.005,16.532,43.4,9,16.191,null,null,null,null,null,null,null,null,null,714,893,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.439945,72,7,0,894,398,57.144,54.461,62.093,17.345,0.447,0.023,0.0,0.0,0.003,17.017,32.189,7,32.147,null,null,null,null,null,null,null,null,null,680,832,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.491801,73,7,0,894,398,66.251,66.319,62.283,22.945,0.53,0.024,0.001,0.0,0.001,20.99,29.695,4,32.838,null,null,null,null,null,null,null,null,null,597,756,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.523391,74,7,0,894,398,64.241,59.147,65.697,19.958,0.16,0.009,0.001,0.0,0.001,20.673,13.113,6,43.102,null,null,null,null,null,null,null,null,null,533,716,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.559983,74,7,0,894,398,64.241,59.147,65.697,19.958,0.16,0.009,0.001,0.0,0.001,20.673,13.113,6,0.0,null,null,null,null,null,null,null,null,null,533,716,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.591646,75,7,0,894,398,64.257,59.147,65.765,19.958,0.159,0.009,0.001,0.0,0.001,20.674,13.114,7,0.019,null,null,null,null,null,null,null,null,null,533,716,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.615282,76,7,0,894,398,68.862,74.541,61.507,26.025,0.48,0.031,0.0,0.0,0.006,22.667,0.164,8,102.395,null,null,null,null,null,null,null,null,null,309,555,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.651717,76,7,0,894,398,68.862,74.541,61.507,26.025,0.48,0.031,0.0,0.0,0.006,22.667,0.164,8,0.0,null,null,null,null,null,null,null,null,null,309,555,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.674021,76,7,0,894,398,68.862,74.541,61.507,26.025,0.48,0.031,0.0,0.0,0.006,22.667,0.164,8,0.0,null,null,null,null,null,null,null,null,null,309,555,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.710653,77,7,0,894,398,45.191,40.455,41.785,12.383,0.043,0.0,0.022,0.002,0.004,12.583,33.682,6,82.94,null,null,null,null,null,null,null,null,null,0,153,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.743772,78,7,0,894,398,16.021,11.435,17.991,0.251,0.009,0.0,0.001,0.004,0.004,0.118,0.236,8,35.772,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.78121,79,7,0,894,398,16.763,12.248,19.228,0.462,0.004,0.0,0.0,0.006,0.018,0.205,0.428,14,8.844,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.816766,79,7,0,894,398,16.763,12.248,19.228,0.462,0.004,0.0,0.0,0.006,0.018,0.205,0.428,14,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.850701,80,7,0,894,398,17.258,11.235,22.465,0.166,0.006,0.0,0.0,0.032,0.022,0.105,0.003,7,11.508,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.883768,81,7,0,894,398,17.604,10.582,24.293,0.041,0.004,0.0,0.001,0.046,0.024,0.073,0.084,14,9.699,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.909367,82,7,0,894,398,46.724,40.887,44.822,12.776,0.964,0.055,0.004,0.005,0.001,12.208,32.629,9,32.402,null,null,null,null,null,null,null,null,null,747,893,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.950077,83,7,0,894,398,47.718,44.815,51.206,15.246,0.009,0.0,0.0,0.014,0.015,13.296,0.098,8,61.887,null,null,null,null,null,null,null,null,null,341,490,null,null,null,null,null,null,null,null,null,null],
+    ["P",9.985732,84,7,0,894,398,47.728,44.815,51.247,15.246,0.009,0.0,0.0,0.014,0.015,13.296,0.098,8,0.012,null,null,null,null,null,null,null,null,null,341,490,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.007331,84,7,0,894,398,47.728,44.815,51.247,15.246,0.009,0.0,0.0,0.014,0.015,13.296,0.098,8,0.0,null,null,null,null,null,null,null,null,null,341,490,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.043618,83,7,0,894,398,47.718,44.815,51.206,15.246,0.009,0.0,0.0,0.014,0.015,13.296,0.098,8,0.012,null,null,null,null,null,null,null,null,null,341,490,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.070653,85,7,0,894,398,20.968,25.214,19.749,2.068,0.0,0.0,0.0,0.001,0.0,1.554,0.851,2,42.809,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.096746,86,7,0,894,398,30.033,32.139,24.139,4.907,0.072,0.063,0.001,0.0,0.005,5.286,11.712,1,15.895,null,null,null,null,null,null,null,null,null,813,893,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.150486,87,7,0,894,398,19.815,19.598,18.119,0.015,0.211,0.19,0.0,0.0,0.001,0.499,1.302,2,22.821,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.197193,88,7,0,894,398,22.107,22.707,22.235,0.986,0.482,0.456,0.0,0.0,0.001,0.445,0.957,5,17.428,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.219308,89,7,0,894,398,22.525,24.348,22.242,1.678,0.632,0.615,0.0,0.0,0.0,0.664,1.57,2,12.409,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.255642,90,7,0,894,398,21.323,21.667,20.597,2.463,0.095,0.074,0.046,0.004,0.0,0.98,2.249,0,13.083,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.288614,91,7,0,894,398,20.727,20.966,20.745,2.151,0.061,0.042,0.087,0.009,0.0,0.9,1.909,2,10.421,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.325939,92,7,0,894,398,20.28,22.48,20.57,2.719,0.031,0.006,0.005,0.0,0.0,1.735,0.761,4,16.324,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.360653,93,7,0,894,398,19.09,20.795,19.932,2.811,0.0,0.0,0.0,0.0,0.0,1.21,0.032,7,15.043,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.394241,94,7,0,894,398,20.588,22.456,19.582,2.687,0.0,0.0,0.0,0.0,0.0,1.716,0.009,15,16.479,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.458098,95,7,0,894,398,18.684,25.761,10.777,6.998,0.0,0.0,0.0,0.0,0.001,3.572,0.369,26,25.071,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.509306,96,7,0,894,398,19.535,25.369,12.725,6.739,0.0,0.0,0.0,0.0,0.0,3.799,1.567,24,24.047,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.545214,97,7,0,894,398,18.741,20.508,15.541,5.077,0.0,0.0,0.023,0.001,0.0,3.317,4.7,22,22.333,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.577919,98,7,0,894,398,18.957,20.751,16.831,5.041,0.0,0.0,0.06,0.005,0.0,3.313,4.533,24,16.043,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.612763,99,7,0,894,398,15.954,17.964,16.633,3.863,0.016,0.001,0.049,0.0,0.0,2.254,1.245,34,16.603,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.659881,100,7,0,894,398,16.848,17.364,18.212,3.392,0.016,0.002,0.012,0.0,0.0,2.038,0.421,34,9.207,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.704624,101,7,0,894,398,16.402,17.592,20.292,2.37,0.095,0.015,0.0,0.002,0.0,1.305,0.452,53,17.72,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.741537,102,7,0,894,398,14.906,12.698,20.466,0.611,0.008,0.0,0.0,0.035,0.0,0.725,0.468,51,9.381,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.777029,103,7,0,894,398,14.9,12.698,20.441,0.611,0.008,0.0,0.0,0.035,0.0,0.725,0.468,51,0.011,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.809108,104,7,0,894,398,14.059,11.896,20.697,0.076,0.045,0.0,0.0,0.006,0.0,0.355,0.549,50,7.362,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.844389,104,7,0,894,398,14.059,11.896,20.697,0.076,0.045,0.0,0.0,0.006,0.0,0.355,0.549,50,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.882423,105,7,0,894,398,15.692,13.755,22.899,1.043,0.001,0.0,0.0,0.028,0.0,1.072,0.691,75,13.764,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.908651,106,7,0,894,398,15.929,15.42,23.6,1.608,0.0,0.0,0.0,0.023,0.0,1.196,0.703,86,10.74,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.950107,107,7,0,894,398,16.294,17.423,23.359,2.26,0.0,0.0,0.0,0.026,0.0,1.365,0.611,83,11.429,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",10.986722,108,7,0,894,398,16.037,16.957,22.594,2.24,0.0,0.0,0.032,0.022,0.0,1.245,0.583,88,11.699,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.020653,109,7,0,894,398,16.009,16.073,23.182,2.14,0.0,0.0,0.0,0.025,0.0,1.115,0.868,67,11.374,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.05314,110,7,0,894,398,15.626,13.748,24.62,1.195,0.0,0.0,0.0,0.027,0.0,0.737,1.608,53,10.46,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.084069,111,7,0,894,398,17.54,14.729,25.901,1.217,0.009,0.0,0.0,0.037,0.0,1.198,2.801,55,10.965,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.136882,112,7,0,894,398,21.738,23.107,25.481,4.178,0.003,0.001,0.0,0.033,0.0,2.603,6.451,59,15.735,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.168582,113,7,0,894,398,21.103,21.515,24.561,4.064,0.0,0.0,0.0,0.029,0.0,2.352,5.72,63,18.02,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.206853,114,7,0,894,398,20.728,21.043,24.686,3.954,0.0,0.0,0.0,0.028,0.0,2.175,5.174,62,16.223,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.242241,115,7,0,894,398,19.835,19.773,24.289,3.153,0.0,0.0,0.03,0.021,0.0,1.763,4.318,64,15.249,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.275115,116,7,0,894,398,19.46,19.483,23.295,3.091,0.156,0.141,0.047,0.012,0.0,1.736,2.338,48,13.817,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.309293,117,7,0,894,398,19.326,19.25,22.882,2.82,0.25,0.233,0.0,0.005,0.0,1.569,0.525,60,13.706,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.344991,118,7,0,894,398,18.723,18.213,22.208,2.955,0.209,0.2,0.0,0.003,0.002,1.507,0.592,47,13.379,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.381951,119,7,0,894,398,17.956,16.663,21.787,2.859,0.052,0.039,0.0,0.0,0.016,1.351,0.465,35,12.675,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.416557,119,7,0,894,398,17.956,16.663,21.787,2.859,0.052,0.039,0.0,0.0,0.016,1.351,0.465,35,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.450664,120,7,0,894,398,31.669,33.329,27.453,0.0,0.0,0.0,0.011,0.001,0.0,0.014,0.002,6,27.113,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.483527,121,7,0,894,398,32.638,33.774,28.815,0.0,0.0,0.0,0.0,0.0,0.0,0.051,0.113,2,3.835,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.518795,122,7,0,894,398,33.349,33.719,30.397,0.0,0.0,0.0,0.0,0.0,0.0,0.029,0.056,3,4.09,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.551897,123,7,0,894,398,33.789,33.168,31.656,0.0,0.001,0.0,0.0,0.0,0.0,0.021,0.028,8,4.24,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.600448,124,7,0,894,398,33.945,32.265,32.872,0.0,0.0,0.0,0.0,0.002,0.0,0.046,0.087,3,4.529,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.634108,124,7,0,894,398,33.945,32.265,32.872,0.0,0.0,0.0,0.0,0.002,0.0,0.046,0.087,3,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.670653,125,7,0,894,398,33.408,28.011,38.234,0.002,0.0,0.0,0.0,0.0,0.0,0.414,0.981,7,10.286,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.71682,126,7,0,894,398,33.766,28.178,39.522,0.275,0.0,0.0,0.0,0.0,0.0,0.745,1.872,14,6.174,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.747154,126,7,0,894,398,33.766,28.178,39.522,0.275,0.0,0.0,0.0,0.0,0.0,0.745,1.872,14,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.784376,127,7,0,894,398,36.062,35.17,39.229,0.732,0.0,0.0,0.0,0.0,0.0,2.065,5.464,29,8.912,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.815136,128,7,0,894,398,37.442,39.198,38.399,1.264,0.0,0.0,0.285,0.278,0.0,2.66,7.105,44,9.601,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.856452,129,7,0,894,398,38.52,41.304,39.109,1.671,0.004,0.0,0.417,0.383,0.0,2.998,8.003,60,10.908,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.907186,130,7,0,894,398,37.86,38.996,38.986,2.165,0.009,0.0,0.34,0.327,0.0,4.09,7.748,100,23.828,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.949902,131,7,0,894,398,38.723,39.566,39.403,2.741,0.006,0.0,0.332,0.305,0.0,4.834,6.257,96,18.511,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",11.993962,132,7,0,894,398,40.042,41.66,39.437,4.005,0.003,0.0,0.305,0.3,0.0,5.926,5.932,130,22.363,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.026049,132,7,0,894,398,40.042,41.66,39.437,4.005,0.003,0.0,0.305,0.3,0.0,5.926,5.932,130,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.062724,133,7,0,894,398,49.874,61.473,39.197,6.575,0.114,0.071,0.601,0.527,0.0,10.256,8.411,233,37.988,null,null,null,null,291.754,89.706,632.527,188.506,16.168,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.09686,134,7,0,894,398,49.162,53.488,38.083,4.779,0.731,0.61,0.572,0.518,0.0,10.262,7.694,300,31.683,null,null,null,null,281.181,124.715,624.023,207.868,13.633,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.140718,135,7,0,894,398,49.889,51.236,38.624,4.175,1.788,1.531,0.604,0.512,0.0,10.387,8.41,256,32.283,null,null,null,null,273.979,157.954,618.198,226.129,11.203,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.175475,136,7,0,894,398,51.206,51.092,38.006,3.9,3.149,2.706,0.606,0.512,0.004,10.54,8.676,305,34.892,null,null,null,null,269.188,188.024,614.54,243.345,9.101,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.213785,137,7,0,894,398,53.625,51.082,38.314,3.376,4.613,3.808,0.611,0.508,0.004,11.201,11.094,230,37.291,null,null,null,null,266.823,214.783,612.584,257.983,7.122,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.245361,138,7,0,894,398,56.412,54.308,40.321,3.769,5.265,4.436,0.604,0.514,0.002,11.979,12.196,208,35.826,null,null,null,null,265.977,237.947,612.122,271.358,5.513,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.280855,139,7,0,894,398,57.402,56.836,42.543,3.48,6.087,4.659,0.594,0.501,0.002,11.667,11.826,192,35.707,null,null,null,null,266.159,257.204,612.366,281.479,4.011,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.316738,140,7,0,894,398,59.274,61.334,45.197,3.52,7.963,5.444,0.597,0.507,0.009,11.633,12.131,188,36.172,null,null,null,null,267.186,271.698,612.965,289.018,2.868,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.355749,141,7,0,894,398,60.865,66.199,46.522,3.738,9.154,5.623,0.611,0.53,0.01,11.527,12.289,197,32.743,null,null,null,null,268.071,281.387,613.584,295.062,2.267,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.390378,141,7,0,894,398,60.865,66.199,46.522,3.738,9.154,5.623,0.611,0.53,0.01,11.527,12.289,197,0.0,null,null,null,null,268.071,281.387,613.584,295.062,2.267,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.421185,142,7,0,894,398,61.362,67.27,46.056,3.664,9.62,5.672,0.596,0.516,0.017,11.688,12.773,208,25.265,null,null,null,null,268.811,286.313,613.773,297.643,1.881,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.459957,143,7,0,894,398,55.888,63.145,42.934,2.219,10.239,6.076,0.591,0.481,0.018,9.472,9.163,194,19.777,null,null,null,null,269.431,286.774,613.701,297.827,1.839,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.496642,144,7,0,894,398,60.964,69.272,46.067,3.953,10.03,5.387,0.596,0.514,0.001,10.888,11.995,258,26.797,null,null,null,null,270.478,289.809,613.383,298.384,1.432,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.525746,144,7,0,894,398,60.964,69.272,46.067,3.953,10.03,5.387,0.596,0.514,0.001,10.888,11.995,258,0.0,null,null,null,null,270.478,289.809,613.383,298.384,1.432,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.566211,145,7,0,894,398,60.395,70.748,45.445,4.176,10.152,5.315,0.598,0.511,0.005,10.367,11.977,201,14.804,null,null,null,null,271.083,290.45,613.407,298.31,1.315,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.625642,146,7,0,894,398,54.808,67.423,38.986,2.869,10.914,5.527,0.592,0.485,0.015,8.374,8.97,188,24.092,null,null,null,null,271.982,291.822,613.325,298.192,1.069,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.646015,147,7,0,894,398,54.603,67.398,38.298,2.662,11.227,5.678,0.574,0.489,0.012,8.314,8.835,207,13.501,null,null,null,null,272.436,293.372,613.334,297.569,0.705,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.680653,148,7,0,894,398,54.617,68.222,37.036,2.523,11.309,5.603,0.561,0.473,0.008,8.021,8.536,190,12.945,null,null,null,null,272.986,293.755,613.277,297.489,0.629,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.721694,149,7,0,894,398,56.603,69.375,38.521,2.405,11.316,5.33,0.576,0.479,0.013,8.072,8.552,207,14.332,null,null,null,null,273.275,294.568,613.25,297.454,0.486,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.776284,150,7,0,894,398,56.861,69.75,38.819,2.481,11.377,5.225,0.574,0.477,0.005,7.943,8.368,177,11.164,null,null,null,null,273.638,294.517,613.157,297.705,0.538,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.805563,151,7,0,894,398,56.818,69.654,38.289,2.613,11.518,5.35,0.569,0.469,0.005,8.088,8.684,222,10.513,null,null,null,null,273.909,294.853,612.797,298.141,0.556,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.85442,152,7,0,894,398,56.867,69.588,38.35,2.696,11.56,5.393,0.559,0.462,0.004,8.055,8.688,208,8.555,null,null,null,null,274.055,295.327,612.64,298.194,0.485,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.891577,153,7,0,894,398,63.827,74.359,45.954,3.974,11.065,5.281,0.568,0.573,0.005,10.01,11.223,318,18.287,null,null,null,null,274.26,295.47,612.502,297.965,0.423,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.923121,154,7,0,894,398,63.597,74.199,45.274,3.759,11.022,5.206,0.559,0.562,0.015,9.769,11.112,324,11.128,null,null,null,null,274.395,294.931,612.217,297.757,0.479,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",12.951337,155,7,0,894,398,63.427,73.549,45.144,3.939,10.545,4.972,0.556,0.565,0.018,10.136,11.735,326,11.668,null,null,null,null,274.552,294.935,612.037,298.255,0.564,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.005188,156,7,0,894,398,58.335,69.73,39.366,3.234,11.155,5.28,0.546,0.494,0.005,8.488,8.766,283,24.046,null,null,null,null,275.056,295.333,611.713,297.85,0.428,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.042258,157,7,0,894,398,63.809,73.243,45.297,4.384,10.9,4.898,0.55,0.539,0.021,10.294,11.433,297,20.061,null,null,null,null,275.249,296.063,611.145,298.28,0.378,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.074462,157,7,0,894,398,63.809,73.243,45.297,4.384,10.9,4.898,0.55,0.539,0.021,10.294,11.433,297,0.0,null,null,null,null,275.249,296.063,611.145,298.28,0.378,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.11117,158,7,0,894,398,64.103,73.494,45.742,4.397,10.97,4.928,0.544,0.532,0.024,10.191,11.058,263,9.366,null,null,null,null,275.412,296.04,611.353,297.686,0.281,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.141095,159,7,0,894,398,63.748,72.24,45.62,4.294,10.79,4.82,0.549,0.546,0.002,10.247,11.146,269,9.533,null,null,null,null,275.585,296.162,611.476,298.507,0.4,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.180653,160,7,0,894,398,64.151,72.597,46.117,4.043,11.244,5.2,0.538,0.51,0.013,10.398,11.159,319,19.567,null,null,null,null,275.582,295.78,610.93,298.742,0.506,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.22721,161,7,0,894,398,63.725,72.016,46.053,4.136,11.159,5.116,0.544,0.524,0.01,10.468,11.383,320,8.51,null,null,null,null,275.734,295.819,610.809,298.801,0.51,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.257495,162,7,0,894,398,64.208,72.431,45.91,3.999,11.209,5.194,0.543,0.515,0.0,10.426,11.086,308,9.019,null,null,null,null,275.922,295.788,610.69,299.21,0.586,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.306774,163,7,0,894,398,57.545,65.714,39.406,2.715,11.317,5.544,0.536,0.488,0.016,8.503,8.431,331,21.309,null,null,null,null,276.18,295.414,610.444,299.238,0.655,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.336667,164,7,0,894,398,57.338,65.434,38.645,2.869,11.145,5.398,0.538,0.492,0.019,8.544,8.364,337,9.67,null,null,null,null,276.496,295.825,610.326,298.738,0.5,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.38959,165,7,0,894,398,63.054,70.572,44.522,4.003,10.766,4.984,0.535,0.539,0.007,10.067,10.271,338,15.797,null,null,null,null,276.617,295.718,610.179,299.116,0.584,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.425444,166,7,0,894,398,62.902,69.925,45.072,3.93,10.815,5.069,0.535,0.543,0.017,10.048,10.214,317,9.698,null,null,null,null,276.722,295.634,609.898,298.145,0.432,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.461274,167,7,0,894,398,63.075,69.963,45.078,3.857,10.712,4.956,0.529,0.537,0.009,10.086,10.161,309,5.554,null,null,null,null,276.699,295.622,609.974,298.707,0.53,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.493988,167,7,0,894,398,63.075,69.963,45.078,3.857,10.712,4.956,0.529,0.537,0.009,10.086,10.161,309,0.0,null,null,null,null,276.699,295.622,609.974,298.707,0.53,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.527114,168,7,0,894,398,52.356,62.839,33.825,2.37,11.361,5.752,0.532,0.473,0.011,7.566,7.357,199,20.468,null,null,null,null,276.823,294.804,609.76,298.581,0.65,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.549693,168,7,0,894,398,52.356,62.839,33.825,2.37,11.361,5.752,0.532,0.473,0.011,7.566,7.357,199,0.0,null,null,null,null,276.823,294.804,609.76,298.581,0.65,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.575642,168,7,0,894,398,52.356,62.839,33.825,2.37,11.361,5.752,0.532,0.473,0.011,7.566,7.357,199,0.0,null,null,null,null,276.823,294.804,609.76,298.581,0.65,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.610007,168,7,0,894,398,52.356,62.839,33.825,2.37,11.361,5.752,0.532,0.473,0.011,7.566,7.357,199,0.0,null,null,null,null,276.823,294.804,609.76,298.581,0.65,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.644299,169,7,0,894,398,49.399,60.952,23.652,2.601,11.416,5.854,0.529,0.464,0.004,6.831,7.515,223,12.755,null,null,null,null,277.004,295.368,609.727,298.6,0.557,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.659349,170,7,0,894,398,49.4,60.987,23.585,2.604,11.43,5.877,0.529,0.464,0.003,6.834,7.499,227,0.301,null,null,null,null,277.004,295.368,609.72,298.647,0.565,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.718364,171,7,0,894,398,49.38,60.938,23.59,2.598,11.427,5.864,0.529,0.462,0.002,6.823,7.487,224,0.093,null,null,null,null,277.004,295.368,609.733,298.641,0.564,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.748503,172,7,0,894,398,49.328,60.845,23.559,2.581,11.421,5.874,0.529,0.461,0.002,6.817,7.48,228,0.108,null,null,null,null,277.016,295.361,609.691,298.646,0.566,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.781218,173,7,0,894,398,49.297,60.775,23.555,2.57,11.425,5.871,0.529,0.46,0.001,6.81,7.467,226,0.082,null,null,null,null,277.016,295.361,609.691,298.646,0.566,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.821828,174,7,0,894,398,49.001,60.279,23.635,2.456,11.406,5.853,0.533,0.459,0.002,6.7,7.346,226,0.605,null,null,null,null,277.01,295.379,609.667,298.643,0.562,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.852054,175,7,0,894,398,48.465,59.557,23.471,2.303,11.357,5.842,0.536,0.449,0.004,6.547,7.189,221,0.852,null,null,null,null,277.043,295.42,609.724,298.654,0.557,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.890653,175,7,0,894,398,48.465,59.557,23.471,2.303,11.357,5.842,0.536,0.449,0.004,6.547,7.189,221,0.0,null,null,null,null,277.043,295.42,609.724,298.654,0.557,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.905998,175,7,0,894,398,48.465,59.557,23.471,2.303,11.357,5.842,0.536,0.449,0.004,6.547,7.189,221,0.0,null,null,null,null,277.043,295.42,609.724,298.654,0.557,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.941109,175,7,0,894,398,48.465,59.557,23.471,2.303,11.357,5.842,0.536,0.449,0.004,6.547,7.189,221,0.0,null,null,null,null,277.043,295.42,609.724,298.654,0.557,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.96549,175,7,0,894,398,48.465,59.557,23.471,2.303,11.357,5.842,0.536,0.449,0.004,6.547,7.189,221,0.0,null,null,null,null,277.043,295.42,609.724,298.654,0.557,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",13.995677,176,7,0,894,398,45.477,49.856,31.507,0.042,7.597,2.878,0.058,0.041,0.0,1.516,1.117,226,17.874,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.026712,177,7,0,894,398,43.417,44.744,34.322,0.016,5.576,1.727,0.011,0.037,0.0,0.524,0.16,95,9.24,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.061826,178,7,0,894,398,41.662,40.386,34.163,0.0,2.203,0.768,0.003,0.038,0.0,0.378,0.011,52,10.51,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.088016,179,7,0,894,398,37.397,39.006,35.558,0.079,1.658,0.501,0.024,0.001,0.001,0.705,0.002,72,24.527,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.127715,179,7,0,894,398,37.397,39.006,35.558,0.079,1.658,0.501,0.024,0.001,0.001,0.705,0.002,72,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.153229,179,7,0,894,398,37.397,39.006,35.558,0.079,1.658,0.501,0.024,0.001,0.001,0.705,0.002,72,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.181462,180,7,0,894,398,31.847,43.524,29.275,0.835,4.004,2.514,0.061,0.044,0.037,2.708,0.047,57,33.15,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.216694,181,7,0,894,398,32.111,44.735,30.605,0.948,4.752,3.239,0.09,0.035,0.038,2.584,0.047,59,21.81,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.246273,181,7,0,894,398,32.111,44.735,30.605,0.948,4.752,3.239,0.09,0.035,0.038,2.584,0.047,59,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.270638,181,7,0,894,398,32.111,44.735,30.605,0.948,4.752,3.239,0.09,0.035,0.038,2.584,0.047,59,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.295642,181,7,0,894,398,32.111,44.735,30.605,0.948,4.752,3.239,0.09,0.035,0.038,2.584,0.047,59,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.33185,181,7,0,894,398,32.111,44.735,30.605,0.948,4.752,3.239,0.09,0.035,0.038,2.584,0.047,59,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.351016,181,7,0,894,398,32.111,44.735,30.605,0.948,4.752,3.239,0.09,0.035,0.038,2.584,0.047,59,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.370639,181,7,0,894,398,32.111,44.735,30.605,0.948,4.752,3.239,0.09,0.035,0.038,2.584,0.047,59,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.410763,181,7,0,894,398,32.111,44.735,30.605,0.948,4.752,3.239,0.09,0.035,0.038,2.584,0.047,59,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.433382,181,7,0,894,398,32.111,44.735,30.605,0.948,4.752,3.239,0.09,0.035,0.038,2.584,0.047,59,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.470012,182,7,0,894,398,37.222,57.985,26.439,1.893,9.362,7.667,0.158,0.115,0.168,1.464,0.057,42,35.665,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.512183,183,7,0,894,398,41.178,53.571,27.042,2.619,10.989,7.542,0.088,0.117,0.128,1.898,0.08,43,35.913,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.535526,183,7,0,894,398,41.178,53.571,27.042,2.619,10.989,7.542,0.088,0.117,0.128,1.898,0.08,43,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.561664,184,7,0,894,398,41.123,53.967,25.716,3.072,10.955,7.32,0.049,0.054,0.092,1.718,0.169,48,20.314,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.593209,184,7,0,894,398,41.123,53.967,25.716,3.072,10.955,7.32,0.049,0.054,0.092,1.718,0.169,48,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.616146,184,7,0,894,398,41.123,53.967,25.716,3.072,10.955,7.32,0.049,0.054,0.092,1.718,0.169,48,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.640767,184,7,0,894,398,41.123,53.967,25.716,3.072,10.955,7.32,0.049,0.054,0.092,1.718,0.169,48,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.660027,184,7,0,894,398,41.123,53.967,25.716,3.072,10.955,7.32,0.049,0.054,0.092,1.718,0.169,48,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.690194,184,7,0,894,398,41.123,53.967,25.716,3.072,10.955,7.32,0.049,0.054,0.092,1.718,0.169,48,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["P",14.708491,185,7,0,894,398,41.071,53.967,25.5,3.072,10.955,7.319,0.049,0.054,0.092,1.716,0.169,48,0.05,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",14.803084,186,7,0,894,398,52.697,76.906,33.601,3.872,19.044,12.353,0.004,0.029,0.259,0.589,0.181,15,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",14.860509,187,7,0,894,398,53.114,76.997,40.293,3.499,23.03,17.673,0.013,0.02,0.215,0.563,0.078,16,35.643,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",14.912326,188,7,0,894,398,53.663,75.182,41.807,3.209,23.251,18.06,0.002,0.017,0.223,0.578,0.08,11,21.398,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",14.97773,189,7,0,894,398,63.094,90.162,40.825,0.946,30.243,18.675,0.005,0.03,0.231,0.577,0.073,9,42.98,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.02907,190,7,0,894,398,66.09,94.166,40.318,0.394,32.901,18.959,0.002,0.029,0.263,0.601,0.091,8,28.444,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.089905,191,7,0,894,398,66.743,91.477,42.393,0.206,33.387,18.506,0.02,0.041,0.247,0.618,0.175,7,29.744,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.149889,192,7,0,894,398,76.479,104.248,42.677,0.044,39.373,16.999,0.03,0.019,0.164,0.603,0.475,10,51.936,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.200568,193,7,0,894,398,81.031,102.146,46.632,0.0,42.161,17.307,0.084,0.05,0.163,0.613,0.541,16,31.287,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.267283,194,7,0,894,398,81.223,77.25,51.157,1.058,40.09,14.568,0.138,0.093,0.141,1.099,0.834,14,47.875,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.324979,195,7,0,894,398,82.166,66.41,54.384,1.717,39.682,14.125,0.177,0.096,0.129,1.394,0.981,10,31.49,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.383555,196,7,0,894,398,85.215,60.224,64.959,3.824,40.609,12.653,0.165,0.107,0.137,2.15,1.613,11,47.272,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.441971,197,7,0,894,398,84.184,65.889,75.405,6.544,36.785,8.706,0.106,0.267,0.135,3.171,2.817,12,48.546,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.489308,198,7,0,894,398,84.451,65.889,76.526,6.544,36.818,8.719,0.105,0.267,0.149,3.17,2.817,11,0.256,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.526736,198,7,0,894,398,84.451,65.889,76.526,6.544,36.818,8.719,0.105,0.267,0.149,3.17,2.817,11,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.552144,198,7,0,894,398,84.451,65.889,76.526,6.544,36.818,8.719,0.105,0.267,0.149,3.17,2.817,11,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.570145,198,7,0,894,398,84.451,65.889,76.526,6.544,36.818,8.719,0.105,0.267,0.149,3.17,2.817,11,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.594569,198,7,0,894,398,84.451,65.889,76.526,6.544,36.818,8.719,0.105,0.267,0.149,3.17,2.817,11,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.627195,197,7,0,894,398,84.184,65.889,75.405,6.544,36.785,8.706,0.106,0.267,0.135,3.171,2.817,12,0.256,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.654923,197,7,0,894,398,84.184,65.889,75.405,6.544,36.785,8.706,0.106,0.267,0.135,3.171,2.817,12,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.673647,197,7,0,894,398,84.184,65.889,75.405,6.544,36.785,8.706,0.106,0.267,0.135,3.171,2.817,12,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.701372,197,7,0,894,398,84.184,65.889,75.405,6.544,36.785,8.706,0.106,0.267,0.135,3.171,2.817,12,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.736383,199,7,0,894,398,82.299,65.786,72.142,6.414,34.537,7.592,0.066,0.077,0.125,3.143,2.52,5,17.178,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.771859,200,7,0,894,398,71.832,104.51,36.823,0.198,29.549,8.061,0.024,0.208,0.12,0.676,0.055,15,69.165,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.787593,201,7,0,894,398,71.84,104.51,36.859,0.198,29.555,8.061,0.024,0.208,0.12,0.676,0.055,15,0.011,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.81328,202,7,0,894,398,71.938,104.51,37.269,0.198,29.564,8.061,0.028,0.208,0.12,0.676,0.055,15,0.101,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.85159,203,7,0,894,398,71.966,104.51,37.388,0.198,29.566,8.061,0.027,0.208,0.121,0.675,0.055,14,0.032,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.877004,204,7,0,894,398,72.004,104.51,37.547,0.198,29.563,8.061,0.027,0.208,0.121,0.675,0.055,14,0.037,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.895474,205,7,0,894,398,41.586,60.194,24.699,2.112,7.384,3.706,0.081,0.23,0.113,1.431,0.527,39,56.521,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.931392,205,7,0,894,398,41.586,60.194,24.699,2.112,7.384,3.706,0.081,0.23,0.113,1.431,0.527,39,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.95088,205,7,0,894,398,41.586,60.194,24.699,2.112,7.384,3.706,0.081,0.23,0.113,1.431,0.527,39,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",15.981372,205,7,0,894,398,41.586,60.194,24.699,2.112,7.384,3.706,0.081,0.23,0.113,1.431,0.527,39,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.012025,206,7,0,894,398,31.412,39.212,26.96,0.319,2.853,0.014,0.009,0.04,0.057,1.446,0.035,46,38.658,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.042695,206,7,0,894,398,31.412,39.212,26.96,0.319,2.853,0.014,0.009,0.04,0.057,1.446,0.035,46,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.067938,206,7,0,894,398,31.412,39.212,26.96,0.319,2.853,0.014,0.009,0.04,0.057,1.446,0.035,46,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.102043,206,7,0,894,398,31.412,39.212,26.96,0.319,2.853,0.014,0.009,0.04,0.057,1.446,0.035,46,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.127395,206,7,0,894,398,31.412,39.212,26.96,0.319,2.853,0.014,0.009,0.04,0.057,1.446,0.035,46,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.151481,207,7,0,894,398,35.832,26.301,48.767,0.442,1.267,0.074,0.097,0.051,0.035,1.557,0.017,30,33.012,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.183055,208,7,0,894,398,36.86,30.554,50.865,0.499,1.34,0.269,0.252,0.162,0.026,1.508,0.013,28,16.205,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.222145,208,7,0,894,398,36.86,30.554,50.865,0.499,1.34,0.269,0.252,0.162,0.026,1.508,0.013,28,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.252732,208,7,0,894,398,36.86,30.554,50.865,0.499,1.34,0.269,0.252,0.162,0.026,1.508,0.013,28,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.289919,208,7,0,894,398,36.86,30.554,50.865,0.499,1.34,0.269,0.252,0.162,0.026,1.508,0.013,28,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.316304,208,7,0,894,398,36.86,30.554,50.865,0.499,1.34,0.269,0.252,0.162,0.026,1.508,0.013,28,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.341159,209,7,0,894,398,39.404,29.585,47.44,0.232,1.616,0.134,0.399,0.188,0.003,1.376,0.0,15,24.267,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.369784,210,7,0,894,398,40.585,31.587,48.128,0.324,2.029,0.152,0.456,0.138,0.0,1.413,0.802,18,17.611,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.398196,210,7,0,894,398,40.585,31.587,48.128,0.324,2.029,0.152,0.456,0.138,0.0,1.413,0.802,18,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.419241,211,7,0,894,398,40.781,31.483,48.539,0.499,1.668,0.122,0.441,0.091,0.0,1.557,1.566,22,11.063,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.448996,212,7,0,894,398,40.641,32.024,47.574,0.673,1.29,0.158,0.465,0.127,0.0,2.044,1.85,14,11.344,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.491589,213,7,0,894,398,40.656,32.024,47.636,0.673,1.29,0.158,0.465,0.127,0.0,2.044,1.85,14,0.019,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.511329,212,7,0,894,398,40.641,32.024,47.574,0.673,1.29,0.158,0.465,0.127,0.0,2.044,1.85,14,0.019,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.535705,213,7,0,894,398,40.656,32.024,47.636,0.673,1.29,0.158,0.465,0.127,0.0,2.044,1.85,14,0.019,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.572029,212,7,0,894,398,40.641,32.024,47.574,0.673,1.29,0.158,0.465,0.127,0.0,2.044,1.85,14,0.019,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.596383,214,7,0,894,398,40.706,30.595,49.155,0.281,1.966,0.173,0.352,0.056,0.0,1.307,1.082,17,18.52,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.629329,215,7,0,894,398,41.428,32.283,50.729,0.117,2.637,0.125,0.277,0.034,0.027,0.863,0.002,11,12.559,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.663339,216,7,0,894,398,41.597,32.283,51.435,0.117,2.637,0.125,0.277,0.034,0.027,0.863,0.002,11,0.162,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.697516,216,7,0,894,398,41.597,32.283,51.435,0.117,2.637,0.125,0.277,0.034,0.027,0.863,0.002,11,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.714571,217,7,0,894,398,42.003,34.571,51.377,0.246,2.335,0.074,0.265,0.035,0.034,1.454,0.654,17,11.955,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.751978,217,7,0,894,398,42.003,34.571,51.377,0.246,2.335,0.074,0.265,0.035,0.034,1.454,0.654,17,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.77791,218,7,0,894,398,41.308,33.648,51.139,0.273,2.076,0.076,0.262,0.039,0.034,1.594,0.943,22,6.612,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.814406,218,7,0,894,398,41.308,33.648,51.139,0.273,2.076,0.076,0.262,0.039,0.034,1.594,0.943,22,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.832865,218,7,0,894,398,41.308,33.648,51.139,0.273,2.076,0.076,0.262,0.039,0.034,1.594,0.943,22,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.858457,218,7,0,894,398,41.308,33.648,51.139,0.273,2.076,0.076,0.262,0.039,0.034,1.594,0.943,22,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.886383,218,7,0,894,398,41.308,33.648,51.139,0.273,2.076,0.076,0.262,0.039,0.034,1.594,0.943,22,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.904205,218,7,0,894,398,41.308,33.648,51.139,0.273,2.076,0.076,0.262,0.039,0.034,1.594,0.943,22,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.930615,218,7,0,894,398,41.308,33.648,51.139,0.273,2.076,0.076,0.262,0.039,0.034,1.594,0.943,22,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.962196,218,7,0,894,398,41.308,33.648,51.139,0.273,2.076,0.076,0.262,0.039,0.034,1.594,0.943,22,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",16.991707,219,7,0,894,398,41.085,33.648,50.203,0.273,2.076,0.076,0.262,0.039,0.034,1.594,0.943,22,0.216,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.011878,218,7,0,894,398,41.308,33.648,51.139,0.273,2.076,0.076,0.262,0.039,0.034,1.594,0.943,22,0.216,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.033086,220,7,0,894,398,35.788,28.906,54.543,0.678,1.158,0.091,0.228,0.028,0.008,1.754,3.164,18,23.522,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.067899,220,7,0,894,398,35.788,28.906,54.543,0.678,1.158,0.091,0.228,0.028,0.008,1.754,3.164,18,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.089724,221,7,0,894,398,34.715,25.315,54.043,0.562,1.121,0.102,0.236,0.036,0.009,1.803,3.345,17,12.638,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.12441,222,7,0,894,398,33.439,22.394,54.162,0.388,1.032,0.077,0.225,0.028,0.009,1.62,2.892,21,13.296,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.144677,223,7,0,894,398,32.705,23.525,53.097,0.359,1.115,0.05,0.196,0.028,0.004,1.749,3.345,13,13.705,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.186244,224,7,0,894,398,32.053,23.271,50.899,0.378,1.226,0.048,0.078,0.021,0.004,1.88,3.99,19,13.708,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.221469,225,7,0,894,398,30.611,22.706,47.688,0.261,1.176,0.086,0.028,0.024,0.006,1.842,4.03,16,13.344,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.245363,226,7,0,894,398,29.993,24.655,41.63,0.15,1.588,0.648,0.01,0.01,0.006,1.856,4.611,14,13.305,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.28075,227,7,0,894,398,29.782,24.655,40.742,0.15,1.588,0.648,0.01,0.01,0.006,1.81,4.611,17,0.204,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.301779,228,7,0,894,398,29.151,25.62,35.072,0.106,1.552,0.771,0.001,0.008,0.005,2.175,5.706,13,12.836,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.322375,229,7,0,894,398,28.664,26.956,29.466,0.122,1.584,0.939,0.001,0.01,0.011,2.351,6.256,12,12.916,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.359558,230,7,0,894,398,30.837,36.258,24.851,0.558,3.037,2.326,0.0,0.007,0.014,2.471,6.611,11,15.317,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.37654,231,7,0,894,398,32.484,43.874,23.039,1.641,4.477,3.851,0.0,0.007,0.021,2.542,6.786,16,21.584,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.410072,232,7,0,894,398,32.491,43.874,23.066,1.641,4.477,3.851,0.0,0.007,0.021,2.542,6.786,16,0.012,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.436863,233,7,0,894,398,32.987,45.851,22.686,1.676,4.952,4.286,0.0,0.007,0.025,2.409,6.424,15,11.569,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.501236,234,7,0,894,398,38.323,54.821,19.965,0.715,11.91,11.3,0.006,0.021,0.026,1.287,3.434,9,32.532,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.542042,234,7,0,894,398,38.323,54.821,19.965,0.715,11.91,11.3,0.006,0.021,0.026,1.287,3.434,9,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.57013,235,7,0,894,398,40.188,56.385,20.143,0.778,13.531,13.0,0.001,0.02,0.023,1.119,2.977,12,14.465,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.586859,236,7,0,894,398,41.105,47.698,20.84,0.454,14.891,14.103,0.004,0.022,0.024,0.639,1.688,9,22.291,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.609933,237,7,0,894,398,41.319,46.663,21.05,0.596,15.303,14.539,0.006,0.022,0.025,0.507,1.342,10,9.817,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.649598,238,7,0,894,398,41.315,46.663,21.034,0.596,15.301,14.537,0.006,0.022,0.024,0.507,1.342,10,0.007,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.66814,239,7,0,894,398,41.388,46.664,21.339,0.596,15.315,14.543,0.006,0.022,0.027,0.506,1.342,9,0.081,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.711372,240,7,0,894,398,41.891,46.503,21.751,0.751,15.614,14.71,0.002,0.031,0.024,0.389,1.021,8,9.525,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",17.727967,241,7,0,894,398,42.713,54.01,24.129,1.719,9.941,8.938,0.129,0.165,0.07,1.357,3.17,33,29.89,null,null,null,null,null,null,null,null,null,null,null,null,50,199,324,47,53,327,321,449,734],
+    ["Q",17.764061,242,7,0,894,398,43.324,52.421,23.816,1.832,10.446,9.502,0.133,0.161,0.067,1.453,1.554,41,23.273,null,null,null,null,null,null,null,null,null,null,null,91,50,291,324,46,53,327,321,450,734],
+    ["Q",17.801798,243,7,0,894,398,44.517,48.057,25.714,2.027,12.277,11.145,0.123,0.148,0.055,1.409,0.545,40,21.343,null,null,null,null,null,null,null,null,null,null,null,158,50,354,324,46,53,327,322,450,734],
+    ["Q",17.842254,244,7,0,894,398,44.716,47.599,25.348,2.187,12.313,11.14,0.133,0.159,0.067,1.365,0.023,51,11.019,null,null,null,null,null,null,null,null,null,null,null,179,50,374,324,46,53,327,322,451,734],
+    ["Q",17.867712,245,7,0,894,398,45.848,48.428,26.628,2.465,12.808,11.509,0.125,0.165,0.076,1.409,0.009,36,13.801,null,null,null,null,null,null,null,null,null,null,null,193,50,387,324,47,53,327,322,451,734],
+    ["Q",17.906383,246,7,0,894,398,47.445,50.989,26.419,2.444,12.854,11.591,0.123,0.158,0.083,1.466,0.009,38,5.813,null,null,null,null,null,null,null,null,null,null,null,193,50,388,324,47,53,327,322,451,734],
+    ["Q",17.932064,247,7,0,894,398,47.605,50.956,26.514,2.341,12.862,11.53,0.125,0.154,0.079,1.365,0.009,40,2.239,null,null,null,null,null,null,null,null,null,null,null,194,50,389,324,47,53,327,322,451,734],
+    ["Q",17.946925,247,7,0,894,398,47.605,50.956,26.514,2.341,12.862,11.53,0.125,0.154,0.079,1.365,0.009,40,0.0,null,null,null,null,null,null,null,null,null,null,null,194,50,389,324,47,53,327,322,451,734],
+    ["Q",17.976818,248,7,0,894,398,47.645,50.986,26.423,2.328,12.898,11.553,0.124,0.153,0.074,1.434,0.011,45,0.945,null,null,null,null,null,null,null,null,null,null,null,194,50,389,324,47,53,327,322,451,734],
+    ["Q",17.998549,249,7,0,894,398,48.978,53.433,26.035,2.362,15.128,13.919,0.13,0.166,0.069,1.419,0.005,42,5.378,null,null,null,null,null,null,null,null,null,null,null,195,50,390,324,47,53,327,322,451,735],
+    ["Q",18.032699,250,7,0,894,398,49.011,53.596,25.982,2.514,15.162,13.946,0.124,0.157,0.071,1.489,0.009,37,1.027,null,null,null,null,null,null,null,null,null,null,null,196,50,390,324,47,53,326,322,451,735],
+    ["Q",18.054084,251,7,0,894,398,49.279,53.972,26.124,2.543,15.15,13.928,0.123,0.152,0.075,1.523,0.008,36,0.867,null,null,null,null,null,null,null,null,null,null,null,196,50,390,324,47,53,326,322,451,735],
+    ["Q",18.080221,252,7,0,894,398,49.278,53.972,26.117,2.543,15.149,13.927,0.123,0.152,0.075,1.523,0.008,36,0.003,null,null,null,null,null,null,null,null,null,null,null,196,50,390,324,47,53,326,322,451,735],
+    ["Q",18.099479,253,7,0,894,398,48.737,54.577,24.358,2.729,14.245,12.899,0.117,0.152,0.077,1.518,0.009,45,5.506,null,null,null,null,null,null,null,null,null,null,null,196,50,391,324,47,53,326,322,451,735],
+    ["Q",18.121256,254,7,0,894,398,48.879,54.913,24.272,2.722,14.203,12.867,0.113,0.154,0.076,1.528,0.008,41,0.892,null,null,null,null,null,null,null,null,null,null,null,197,50,392,324,48,53,326,322,451,735],
+    ["Q",18.162845,255,7,0,894,398,48.803,54.984,24.065,2.885,14.167,12.752,0.113,0.16,0.078,1.609,0.008,41,0.879,null,null,null,null,null,null,null,null,null,null,null,197,50,392,324,48,52,326,322,451,735],
+    ["Q",18.185645,256,7,0,894,398,49.353,55.774,24.02,2.95,13.537,12.193,0.114,0.157,0.098,1.641,0.009,43,3.603,null,null,null,null,null,null,null,null,null,null,null,197,50,393,324,48,52,326,322,451,735],
+    ["Q",18.218388,257,7,0,894,398,49.388,55.974,23.937,2.997,13.509,12.177,0.119,0.151,0.081,1.679,0.008,36,0.761,null,null,null,null,null,null,null,null,null,null,null,198,50,393,324,48,52,326,322,451,735],
+    ["Q",18.254968,258,7,0,894,398,49.437,56.276,23.888,3.105,13.51,12.227,0.121,0.167,0.085,1.762,0.009,37,0.628,null,null,null,null,null,null,null,null,null,null,null,198,50,393,324,48,52,326,322,451,735],
+    ["Q",18.275261,259,7,0,894,398,49.266,55.742,23.351,3.081,12.767,11.612,0.117,0.157,0.072,1.775,0.01,39,4.069,null,null,null,null,null,null,null,null,null,null,null,199,50,394,324,48,52,326,322,451,735],
+    ["Q",18.297952,259,7,0,894,398,49.266,55.742,23.351,3.081,12.767,11.612,0.117,0.157,0.072,1.775,0.01,39,0.0,null,null,null,null,null,null,null,null,null,null,null,199,50,394,324,48,52,326,322,451,735],
+    ["Q",18.32428,260,7,0,894,398,49.253,55.9,23.334,3.187,12.749,11.555,0.118,0.154,0.069,1.82,0.008,42,0.856,null,null,null,null,null,null,null,null,null,null,null,199,50,394,324,48,52,326,322,452,735],
+    ["Q",18.345347,261,7,0,894,398,49.319,55.936,23.403,3.199,12.73,11.521,0.117,0.157,0.066,1.785,0.006,44,0.868,null,null,null,null,null,null,null,null,null,null,null,199,50,395,324,48,52,326,322,452,735],
+    ["Q",18.3803,262,7,0,894,398,48.418,54.034,22.824,3.158,12.859,11.488,0.114,0.149,0.062,1.795,0.009,36,4.169,null,null,null,null,null,null,null,null,null,null,null,200,50,395,324,48,52,326,322,453,735],
+    ["Q",18.406165,263,7,0,894,398,48.398,53.79,22.934,3.038,12.838,11.465,0.108,0.148,0.063,1.72,0.009,36,0.967,null,null,null,null,null,null,null,null,null,null,null,200,50,396,324,48,52,326,322,453,735],
+    ["Q",18.434516,264,7,0,894,398,48.168,53.381,22.862,2.94,12.831,11.452,0.123,0.147,0.061,1.753,0.008,28,0.943,null,null,null,null,null,null,null,null,null,null,null,200,50,396,324,48,52,326,322,453,734],
+    ["Q",18.472385,265,7,0,894,398,47.042,50.324,22.896,2.684,10.872,9.872,0.127,0.152,0.061,1.68,0.009,32,4.822,null,null,null,null,null,null,null,null,null,null,null,200,50,396,324,48,52,326,322,453,734],
+    ["Q",18.490978,266,7,0,894,398,46.849,49.998,22.808,2.548,10.888,9.978,0.111,0.141,0.06,1.698,0.01,31,0.789,null,null,null,null,null,null,null,null,null,null,null,201,50,396,324,48,52,326,322,453,734],
+    ["Q",18.530943,266,7,0,894,398,46.849,49.998,22.808,2.548,10.888,9.978,0.111,0.141,0.06,1.698,0.01,31,0.0,null,null,null,null,null,null,null,null,null,null,null,201,50,396,324,48,52,326,322,453,734],
+    ["Q",18.560861,267,7,0,894,398,46.88,49.71,22.996,2.466,10.869,9.958,0.116,0.147,0.058,1.671,0.009,32,0.841,null,null,null,null,null,null,null,null,null,null,null,201,50,397,324,48,52,326,322,453,733],
+    ["Q",18.598572,268,7,0,894,398,45.286,46.796,23.304,2.384,11.178,10.25,0.119,0.156,0.056,1.583,0.009,36,5.963,null,null,null,null,null,null,null,null,null,null,null,202,50,397,324,48,51,326,322,452,733],
+    ["Q",18.620459,269,7,0,894,398,45.23,46.47,23.357,2.305,11.161,10.244,0.116,0.144,0.056,1.618,0.01,33,0.858,null,null,null,null,null,null,null,null,null,null,null,202,50,397,324,48,51,326,322,451,732],
+    ["Q",18.658413,270,7,0,894,398,44.987,46.024,23.26,2.261,11.16,10.264,0.116,0.147,0.058,1.586,0.01,35,0.951,null,null,null,null,null,null,null,null,null,null,null,203,50,397,324,48,51,326,322,450,732],
+    ["Q",18.695826,271,7,0,894,398,43.749,46.272,23.106,2.261,10.139,8.992,0.115,0.137,0.061,1.541,0.011,36,6.492,null,null,null,null,null,null,null,null,null,null,null,203,50,398,324,48,52,326,322,450,731],
+    ["Q",18.727946,272,7,0,894,398,43.578,45.934,23.043,2.183,10.133,8.978,0.109,0.137,0.061,1.494,0.011,33,0.909,null,null,null,null,null,null,null,null,null,null,null,203,50,398,324,48,52,325,322,449,731],
+    ["Q",18.746614,273,7,0,894,398,43.595,45.935,23.061,2.124,10.151,8.997,0.113,0.144,0.064,1.499,0.011,35,0.879,null,null,null,null,null,null,null,null,null,null,null,203,50,399,324,48,52,325,323,449,730],
+    ["Q",18.772727,274,7,0,894,398,40.792,45.718,22.358,1.858,7.686,6.833,0.114,0.14,0.052,1.488,0.016,41,8.293,null,null,null,null,null,null,null,null,null,null,null,203,50,399,324,48,52,325,323,449,730],
+    ["Q",18.809603,275,7,0,894,398,40.971,45.847,22.576,1.871,7.638,6.778,0.107,0.135,0.054,1.525,0.015,34,0.777,null,null,null,null,null,null,null,null,null,null,null,203,50,399,324,48,52,325,323,449,729],
+    ["Q",18.846559,276,7,0,894,398,40.907,45.743,22.571,1.962,7.59,6.673,0.113,0.137,0.051,1.499,0.013,37,0.825,null,null,null,null,null,null,null,null,null,null,null,204,50,399,324,48,52,325,323,448,729],
+    ["Q",18.869392,277,7,0,894,398,41.349,51.194,22.671,2.04,7.765,6.719,0.116,0.141,0.054,1.568,0.011,32,5.608,null,null,null,null,null,null,null,null,null,null,null,204,50,400,324,48,52,325,323,448,729],
+    ["Q",18.886643,277,7,0,894,398,41.349,51.194,22.671,2.04,7.765,6.719,0.116,0.141,0.054,1.568,0.011,32,0.0,null,null,null,null,null,null,null,null,null,null,null,204,50,400,324,48,52,325,323,448,729],
+    ["Q",18.916383,278,7,0,894,398,41.333,51.425,22.545,2.121,7.772,6.725,0.111,0.15,0.051,1.598,0.012,32,0.8,null,null,null,null,null,null,null,null,null,null,null,204,50,400,324,48,52,325,323,448,729],
+    ["Q",18.938648,279,7,0,894,398,41.542,51.846,22.648,2.171,7.765,6.721,0.107,0.144,0.051,1.61,0.009,32,0.606,null,null,null,null,null,null,null,null,null,null,null,205,50,400,324,48,52,325,323,448,728],
+    ["Q",18.960839,279,7,0,894,398,41.542,51.846,22.648,2.171,7.765,6.721,0.107,0.144,0.051,1.61,0.009,32,0.0,null,null,null,null,null,null,null,null,null,null,null,205,50,400,324,48,52,325,323,448,728],
+    ["Q",18.983898,280,7,0,894,398,42.754,56.5,23.649,2.113,8.476,7.359,0.119,0.148,0.065,1.658,0.009,35,6.716,null,null,null,null,null,null,null,null,null,null,null,205,50,400,324,48,51,325,323,447,728],
+    ["Q",19.021119,281,7,0,894,398,42.918,56.941,23.673,2.186,8.485,7.36,0.116,0.143,0.066,1.741,0.008,37,0.552,null,null,null,null,null,null,null,null,null,null,null,205,50,400,324,48,51,325,323,447,728],
+    ["Q",19.057632,282,7,0,894,398,43.119,57.353,23.767,2.227,8.48,7.357,0.118,0.138,0.064,1.766,0.008,35,0.451,null,null,null,null,null,null,null,null,null,null,null,205,50,400,324,48,51,325,323,446,728],
+    ["Q",19.081372,283,7,0,894,398,44.692,60.398,24.823,2.345,11.321,9.863,0.116,0.145,0.049,1.786,0.007,33,7.073,null,null,null,null,null,null,null,null,null,null,null,206,50,401,324,48,51,325,323,446,728],
+    ["Q",19.100299,283,7,0,894,398,44.692,60.398,24.823,2.345,11.321,9.863,0.116,0.145,0.049,1.786,0.007,33,0.0,null,null,null,null,null,null,null,null,null,null,null,206,50,401,324,48,51,325,323,446,728],
+    ["Q",19.126962,284,7,0,894,398,44.801,60.704,24.797,2.494,11.296,9.817,0.122,0.146,0.05,1.764,0.006,30,0.489,null,null,null,null,null,null,null,null,null,null,null,206,50,401,324,48,51,325,323,446,728],
+    ["Q",19.141999,285,7,0,894,398,44.618,60.749,24.234,2.652,11.28,9.76,0.116,0.144,0.052,1.81,0.008,32,0.574,null,null,null,null,null,null,null,null,null,null,null,206,50,401,324,48,51,325,323,446,728],
+    ["Q",19.235919,286,7,0,894,398,45.651,61.895,25.71,2.287,11.923,10.345,0.11,0.138,0.061,1.834,0.009,40,6.882,null,null,null,null,null,null,null,null,null,null,null,206,50,402,324,49,51,325,323,446,728],
+    ["Q",19.351127,287,7,0,894,398,45.17,58.776,27.162,1.952,10.786,9.356,0.114,0.142,0.055,1.619,0.014,38,11.885,null,null,null,null,null,null,null,null,null,null,null,207,50,402,324,48,51,325,323,446,728],
+    ["Q",19.469895,288,7,0,894,398,46.096,60.027,27.502,1.622,10.739,9.502,0.113,0.142,0.067,1.586,0.018,36,5.908,null,null,null,null,null,null,null,null,null,null,null,207,50,403,324,48,51,325,323,446,728],
+    ["Q",19.584205,289,7,0,894,398,46.608,61.26,27.659,1.393,12.786,11.577,0.126,0.146,0.077,1.46,0.014,40,6.148,null,null,null,null,null,null,null,null,null,null,null,208,50,403,324,49,51,325,323,445,728],
+    ["Q",19.706922,290,7,0,894,398,48.576,65.626,27.383,1.482,13.019,11.588,0.113,0.146,0.055,1.555,0.013,42,7.31,null,null,null,null,null,null,null,null,null,null,null,208,50,403,324,49,51,325,323,446,728],
+    ["Q",19.81829,291,7,0,894,398,50.304,70.478,26.762,2.059,15.01,13.463,0.113,0.145,0.08,1.659,0.011,35,7.25,null,null,null,null,null,null,null,null,null,null,null,209,50,403,324,49,51,325,324,446,729],
+    ["Q",19.93271,292,7,0,894,398,49.864,72.443,24.927,2.492,14.381,12.366,0.116,0.151,0.098,1.742,0.018,33,6.787,null,null,null,null,null,null,null,null,null,null,null,209,50,404,324,49,51,325,324,447,729],
+    ["Q",20.058226,293,7,0,894,398,50.007,73.361,23.435,2.61,13.627,11.712,0.12,0.153,0.098,1.847,0.02,38,8.284,null,null,null,null,null,null,null,null,null,null,null,209,50,404,324,49,51,325,324,447,730],
+    ["Q",20.182526,294,7,0,894,398,48.95,70.992,22.975,2.558,13.52,11.757,0.12,0.156,0.105,1.749,0.013,39,3.792,null,null,null,null,null,null,null,null,null,null,null,209,50,404,324,49,51,325,324,447,730],
+    ["Q",20.2894,295,7,0,894,398,46.987,67.078,22.941,2.561,11.545,10.135,0.116,0.157,0.112,1.613,0.014,33,4.605,null,null,null,null,null,null,null,null,null,null,null,210,50,404,324,50,51,325,324,447,731],
+    ["Q",20.418056,296,7,0,894,398,45.028,63.532,22.728,2.266,11.499,10.197,0.113,0.148,0.136,1.577,0.017,42,4.791,null,null,null,null,null,null,null,null,null,null,null,210,50,404,324,50,51,325,324,447,731],
+    ["Q",20.534335,297,7,0,894,398,43.898,61.732,22.658,2.241,9.501,8.199,0.113,0.156,0.147,1.631,0.015,39,4.593,null,null,null,null,null,null,null,null,null,null,null,210,50,404,324,50,51,325,324,447,731],
+    ["Q",20.65333,298,7,0,894,398,42.337,60.35,22.183,2.486,7.708,6.379,0.112,0.148,0.132,1.779,0.013,37,8.325,null,null,null,null,null,null,null,null,null,null,null,210,50,404,324,50,51,325,324,447,731],
+    ["Q",20.773265,299,7,0,894,398,44.173,61.858,23.401,2.687,7.964,6.508,0.116,0.157,0.13,1.861,0.017,36,4.981,null,null,null,null,null,null,null,null,null,null,null,210,50,404,324,50,50,325,324,447,731],
+    ["Q",20.891485,300,7,0,894,398,45.515,61.984,24.481,2.718,10.394,9.045,0.111,0.152,0.144,1.844,0.011,37,6.138,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,445,730],
+    ["Q",20.999707,301,7,0,894,398,45.847,60.183,25.268,2.638,11.188,9.799,0.108,0.153,0.151,1.758,0.015,42,5.248,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,445,729],
+    ["Q",21.120132,302,7,0,894,398,46.059,56.955,27.31,2.519,11.329,9.802,0.107,0.155,0.165,1.586,0.015,37,9.431,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,446,731],
+    ["Q",21.229061,303,7,0,894,398,47.301,58.833,27.639,2.566,11.848,10.365,0.107,0.148,0.175,1.601,0.018,39,7.027,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,449,732],
+    ["Q",21.352865,304,7,0,894,398,47.998,61.428,27.339,2.588,14.311,12.699,0.106,0.145,0.169,1.616,0.014,35,9.772,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,458,740],
+    ["Q",21.468846,305,7,0,894,398,49.754,66.262,27.026,2.692,14.581,12.929,0.107,0.153,0.144,1.716,0.015,32,10.089,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,466,744],
+    ["Q",21.629919,306,7,0,894,398,50.569,70.821,25.55,3.081,17.46,15.696,0.107,0.151,0.158,1.805,0.013,38,13.041,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,486,755],
+    ["Q",21.743864,307,7,0,894,398,50.668,72.646,24.02,2.852,17.275,15.78,0.112,0.153,0.155,1.775,0.013,39,11.257,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,504,761],
+    ["Q",21.85999,308,7,0,894,398,50.434,69.679,22.108,1.891,16.567,15.345,0.111,0.15,0.074,1.637,0.015,42,19.784,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,537,775],
+    ["Q",21.976675,309,7,0,894,398,46.426,64.47,21.708,1.113,15.18,14.313,0.119,0.135,0.08,1.387,0.011,44,20.726,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,557,793],
+    ["Q",22.104314,310,7,0,894,398,32.252,52.612,14.357,0.42,9.678,8.89,0.01,0.062,0.082,0.044,0.104,8,41.857,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",22.226075,311,7,0,894,398,22.002,23.059,29.471,0.341,1.523,1.151,0.009,0.004,0.082,0.254,0.417,19,32.34,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",22.337953,312,7,0,894,398,28.243,18.464,50.806,0.216,0.272,0.104,0.047,0.022,0.078,0.727,0.538,32,22.915,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",22.452307,313,7,0,894,398,36.283,19.713,52.965,0.29,0.081,0.044,0.057,0.016,0.029,0.814,0.512,35,20.75,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",22.563796,314,7,0,894,398,37.972,20.368,54.211,0.295,0.009,0.002,0.064,0.005,0.001,0.826,0.561,42,12.801,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",22.687929,315,7,0,894,398,36.76,18.869,52.202,0.112,0.029,0.009,0.091,0.071,0.005,0.66,0.383,36,12.226,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",22.797227,316,7,0,894,398,37.379,19.876,51.61,0.112,0.027,0.002,0.091,0.108,0.004,0.713,0.65,41,11.094,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",22.915585,317,7,0,894,398,35.829,18.852,48.398,0.335,0.021,0.011,0.107,0.138,0.001,1.096,0.107,66,15.342,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",23.037661,318,7,0,894,398,37.673,18.803,44.79,0.21,0.0,0.0,0.176,0.17,0.0,1.934,0.035,53,14.584,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",23.155192,319,7,0,894,398,47.872,26.473,47.028,0.322,0.0,0.0,0.696,0.617,0.0,4.633,1.677,79,26.959,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",23.251718,320,7,0,894,398,72.206,46.624,78.64,0.365,0.0,0.0,0.13,0.237,0.0,9.254,5.437,44,50.021,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",23.353688,321,7,0,894,398,30.593,17.136,33.354,0.527,0.384,0.371,0.272,0.233,0.0,0.725,0.591,53,50.361,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",23.46079,322,7,0,894,398,26.346,19.377,21.724,0.737,0.414,0.385,0.318,0.397,0.0,0.847,0.927,86,14.588,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",23.567606,323,7,0,894,398,22.427,19.732,15.182,0.654,0.569,0.537,0.12,0.269,0.0,0.621,0.724,88,14.156,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",23.676421,324,7,0,894,398,21.541,19.426,13.237,0.516,0.419,0.376,0.039,0.06,0.0,0.456,0.631,87,10.387,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",23.771904,325,7,0,894,398,21.627,19.91,12.459,0.368,0.449,0.441,0.05,0.115,0.0,0.385,0.717,86,9.279,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",23.864666,326,7,0,894,398,23.031,21.75,12.782,0.638,0.193,0.183,0.179,0.261,0.0,0.591,1.067,79,9.884,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",23.96837,327,7,0,894,398,24.03,24.278,12.057,0.956,0.092,0.083,0.071,0.146,0.0,0.773,1.395,55,12.96,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",24.087976,328,7,0,894,398,18.983,19.023,5.083,1.428,0.16,0.144,0.217,0.185,0.0,0.924,1.659,44,15.44,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",24.185429,329,7,0,894,398,18.959,18.998,5.078,1.433,0.16,0.145,0.218,0.185,0.0,0.925,1.658,44,0.065,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",24.287255,330,7,0,894,398,20.843,19.842,7.493,1.188,0.157,0.142,0.203,0.162,0.0,0.876,1.58,44,2.222,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",24.391866,331,7,0,894,398,26.706,22.223,13.217,0.016,0.15,0.131,0.116,0.055,0.0,0.392,0.808,50,7.831,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",24.495231,332,7,0,894,398,34.831,27.532,20.767,0.0,0.109,0.056,0.016,0.0,0.0,0.016,0.043,4,10.499,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",24.598367,333,7,0,894,398,40.641,25.974,29.237,0.0,0.0,0.0,0.128,0.007,0.0,0.005,0.001,1,12.54,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",24.702546,334,7,0,894,398,47.242,35.238,34.499,0.014,0.0,0.0,0.046,0.002,0.0,0.039,0.0,5,9.898,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",24.808298,335,7,0,894,398,48.326,31.667,38.13,0.018,0.0,0.0,0.0,0.0,0.0,0.052,0.0,9,8.991,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",24.908617,336,7,0,894,398,48.154,30.239,43.101,0.017,0.0,0.0,0.203,0.013,0.0,0.04,0.0,10,9.757,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",25.010955,337,7,0,894,398,51.484,30.067,49.814,0.051,0.0,0.0,0.717,0.039,0.0,0.091,0.0,8,9.421,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",25.11077,338,7,0,894,398,54.964,33.418,53.792,0.046,0.0,0.0,0.163,0.054,0.0,0.046,0.0,5,9.064,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",25.209913,339,7,0,894,398,58.332,45.454,63.896,0.11,0.0,0.0,0.012,0.001,0.0,0.228,0.0,14,15.577,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",25.308286,340,7,0,894,398,58.091,40.415,68.428,0.158,0.0,0.0,0.781,0.065,0.0,0.503,0.0,9,11.277,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",25.412081,341,7,0,894,398,58.07,32.342,67.705,0.118,0.0,0.0,0.713,0.125,0.0,0.177,0.0,8,14.062,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",25.509926,342,7,0,894,398,61.662,43.202,75.854,0.32,0.0,0.0,0.103,0.01,0.0,0.959,0.0,7,13.702,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",25.612554,343,7,0,894,398,58.158,36.09,72.742,0.379,0.0,0.0,0.857,0.072,0.0,1.224,0.0,5,13.973,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",25.716659,344,7,0,894,398,56.914,29.303,73.755,0.228,0.0,0.0,0.735,0.068,0.0,0.61,0.0,5,12.919,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",25.824527,345,7,0,894,398,60.616,36.601,77.181,0.507,0.0,0.0,0.047,0.001,0.0,1.095,0.0,10,13.23,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",25.920668,346,7,0,894,398,61.331,35.986,76.797,0.452,0.0,0.0,0.376,0.043,0.0,0.972,0.0,3,12.893,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",26.026409,347,7,0,894,398,66.477,48.73,75.567,0.119,0.0,0.0,0.398,0.035,0.0,0.383,0.0,5,18.965,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",26.134329,348,7,0,894,398,68.86,55.478,79.807,0.227,0.0,0.0,0.039,0.0,0.0,1.912,3.906,3,15.292,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",26.23381,349,7,0,894,398,63.429,48.69,57.672,0.178,0.0,0.0,0.692,0.043,0.0,2.322,0.196,9,22.223,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",26.34771,350,7,0,894,398,59.423,43.715,56.958,0.155,0.0,0.0,0.126,0.009,0.0,0.999,0.043,8,18.15,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",26.447357,351,7,0,894,398,57.479,36.632,58.579,0.519,0.0,0.0,0.076,0.026,0.0,1.246,0.192,18,13.357,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",26.552402,352,7,0,894,398,54.484,32.068,59.49,1.089,0.0,0.0,0.43,0.052,0.0,1.651,0.482,6,15.605,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",26.660755,353,7,0,894,398,53.473,29.809,63.981,2.582,0.0,0.0,0.433,0.101,0.0,1.797,0.637,14,19.539,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",26.758782,354,7,0,894,398,44.164,32.406,70.437,2.364,0.0,0.0,0.019,0.0,0.16,2.08,0.765,38,32.473,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",26.866891,355,7,0,894,398,37.348,51.036,26.597,5.258,0.0,0.0,0.965,0.197,0.477,6.555,11.622,37,50.591,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",26.969076,356,7,0,894,398,47.351,66.133,30.361,6.192,0.0,0.0,7.414,0.952,0.279,6.998,6.407,47,47.91,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",27.071126,357,7,0,894,398,51.411,61.545,32.736,6.269,0.0,0.0,8.15,2.895,1.154,7.367,3.612,70,40.504,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",27.172836,358,7,0,894,398,50.95,62.071,28.441,6.344,0.0,0.0,6.199,2.165,1.927,7.397,8.126,81,43.831,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",27.283625,359,7,0,894,398,46.905,61.491,28.199,4.787,0.0,0.0,6.161,1.506,1.038,7.43,13.167,75,54.313,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",27.38747,360,7,0,894,398,44.461,56.365,23.078,4.823,0.0,0.0,8.042,1.672,0.466,7.346,14.195,43,44.673,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",27.488477,361,7,0,894,398,50.399,55.259,39.77,5.693,0.0,0.0,6.896,1.162,0.476,8.753,14.138,64,35.157,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",27.597174,362,7,0,894,398,51.155,51.262,52.43,4.681,0.0,0.0,7.264,1.017,0.536,8.381,13.041,77,33.682,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",27.701784,363,7,0,894,398,49.566,49.403,50.05,4.717,0.0,0.0,6.711,1.047,0.583,7.927,11.436,60,28.384,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",27.801727,364,7,0,894,398,45.173,45.91,43.239,4.458,0.007,0.0,6.38,0.76,0.628,6.803,7.156,93,27.094,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",27.912037,365,7,0,894,398,42.149,42.339,38.859,3.464,0.001,0.0,6.374,0.705,0.804,5.401,2.994,132,26.829,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",28.00836,366,7,0,894,398,42.426,40.701,39.687,3.182,0.0,0.0,6.59,0.938,0.827,5.199,2.727,103,21.943,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",28.111688,367,7,0,894,398,48.375,49.304,47.246,3.418,0.001,0.0,8.615,2.688,0.806,5.589,3.614,150,27.148,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",28.210618,368,7,0,894,398,50.882,50.84,51.671,3.516,0.0,0.0,8.714,3.108,0.788,6.15,4.794,162,30.787,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",28.318472,369,7,0,894,398,51.06,53.084,48.795,3.912,0.0,0.0,9.33,3.376,0.802,5.98,4.582,118,36.896,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",28.422902,370,7,0,894,398,49.747,49.149,48.542,4.116,0.0,0.0,8.505,2.992,0.878,5.777,4.258,132,31.758,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",28.545254,371,7,0,894,398,47.367,43.83,50.893,3.306,0.0,0.0,6.447,2.689,0.848,5.894,4.533,125,34.293,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",28.658145,372,7,0,894,398,47.83,46.798,48.673,4.01,0.0,0.0,6.815,3.04,0.919,6.016,5.404,95,34.415,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",28.768763,373,7,0,894,398,44.92,41.544,45.054,3.342,0.011,0.0,6.277,2.51,0.938,5.309,4.851,94,30.386,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",28.871315,374,7,0,894,398,41.376,35.147,42.822,2.619,0.007,0.0,5.125,1.722,1.184,4.675,5.025,100,22.24,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",28.970053,375,7,0,894,398,42.501,37.991,44.448,2.56,0.046,0.004,6.92,2.667,1.275,4.026,4.566,112,22.971,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",29.075963,376,7,0,894,398,70.26,65.39,73.45,8.654,0.124,0.015,22.101,8.126,0.441,7.459,9.043,142,61.627,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",29.171522,377,7,0,894,398,59.895,58.302,75.314,8.297,0.0,0.0,16.338,3.933,0.102,7.1,4.56,100,65.059,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",29.287085,378,7,0,894,398,52.271,35.972,83.438,4.188,0.0,0.0,10.045,3.343,0.028,7.288,6.634,67,51.647,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",29.395219,379,7,0,894,398,61.17,43.005,81.063,6.23,0.0,0.0,11.004,4.359,0.031,9.129,10.891,87,55.736,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",29.502498,380,7,0,894,398,63.319,69.398,50.763,2.818,0.0,0.0,12.82,3.508,0.028,10.986,16.302,44,57.11,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",29.603783,381,7,0,894,398,44.152,55.561,39.517,4.566,0.0,0.0,4.685,1.361,0.134,6.337,9.067,66,58.613,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",29.701902,382,7,0,894,398,42.314,50.767,54.006,3.721,0.0,0.0,4.039,1.253,1.155,3.029,2.649,51,47.172,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Q",29.825392,383,7,0,894,398,44.823,50.607,63.563,3.774,0.0,0.0,2.825,0.884,0.65,3.474,2.939,68,28.331,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.11053,384,7,0,894,398,4.657,1.675,0.0,0.004,0.0,0.0,0.202,0.0,0.0,1.861,0.0,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.1612,384,7,0,894,398,4.657,1.675,0.0,0.004,0.0,0.0,0.202,0.0,0.0,1.861,0.0,12,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.184514,384,7,0,894,398,4.657,1.675,0.0,0.004,0.0,0.0,0.202,0.0,0.0,1.861,0.0,12,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.207223,385,7,0,894,398,4.657,1.675,0.0,0.004,0.0,0.0,0.202,0.0,0.0,1.861,0.0,11,0.003,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.233019,385,7,0,894,398,4.657,1.675,0.0,0.004,0.0,0.0,0.202,0.0,0.0,1.861,0.0,11,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.254341,386,7,0,894,398,4.551,1.173,0.0,0.0,0.0,0.0,0.075,0.0,0.0,1.88,0.0,0,0.261,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.277103,387,7,0,894,398,4.551,1.173,0.0,0.0,0.0,0.0,0.074,0.0,0.0,1.88,0.0,0,0.002,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.297753,387,7,0,894,398,4.551,1.173,0.0,0.0,0.0,0.0,0.074,0.0,0.0,1.88,0.0,0,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.322754,17,7,0,894,398,4.204,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.902,0.0,0,0.697,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.348533,388,7,0,894,398,4.221,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.913,0.0,0,0.081,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.381216,388,7,0,894,398,4.221,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.913,0.0,0,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.404398,389,7,0,894,398,3.633,0.0,0.007,0.0,0.0,0.0,0.0,0.0,0.0,1.795,0.0,0,0.792,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.439443,390,7,0,894,398,30.281,29.594,22.036,0.004,2.95,2.295,0.0,0.0,0.0,0.544,1.081,96,29.339,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.48992,391,7,0,894,398,38.231,38.253,25.522,1.17,3.979,2.883,0.0,0.002,0.001,3.184,5.337,284,13.583,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.509829,391,7,0,894,398,38.231,38.253,25.522,1.17,3.979,2.883,0.0,0.002,0.001,3.184,5.337,284,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.542407,392,7,0,894,398,42.271,43.051,28.266,2.141,5.008,3.767,0.0,0.001,0.004,6.66,10.626,266,11.511,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.568533,393,7,0,894,398,45.319,47.555,30.587,3.565,5.284,4.106,0.0,0.002,0.022,7.663,11.755,222,13.906,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.600079,394,7,0,894,398,45.686,49.733,30.959,4.345,5.304,4.038,0.0,0.001,0.018,7.549,11.716,208,10.853,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.624433,395,7,0,894,398,46.203,53.105,31.225,4.991,6.046,4.758,0.0,0.004,0.024,7.359,11.403,209,13.014,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.657439,396,7,0,894,398,44.702,52.708,31.699,5.215,5.9,4.827,0.001,0.0,0.027,6.995,10.788,173,13.302,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.694938,397,7,0,894,398,43.91,52.434,31.673,5.229,5.784,4.803,0.002,0.002,0.034,6.792,10.324,137,10.794,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.729076,398,7,0,894,398,44.083,53.55,31.901,4.623,6.553,5.472,0.002,0.0,0.033,6.14,9.582,169,12.139,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.761907,399,7,0,894,398,43.057,52.186,31.736,3.96,6.654,5.633,0.0,0.0,0.041,5.914,9.969,140,13.017,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.7889,400,7,0,894,398,43.148,52.041,31.512,3.779,6.688,5.6,0.0,0.0,0.031,5.75,10.115,125,9.363,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.819826,401,7,0,894,398,43.65,53.34,30.956,3.854,7.153,6.061,0.0,0.0,0.05,5.816,9.995,130,10.685,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.858847,402,7,0,894,398,43.935,52.909,30.568,3.643,6.962,5.863,0.0,0.0,0.045,5.85,10.07,127,10.369,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.882934,402,7,0,894,398,43.935,52.909,30.568,3.643,6.962,5.863,0.0,0.0,0.045,5.85,10.07,127,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.904669,403,7,0,894,398,43.859,52.708,30.295,3.672,6.756,5.687,0.0,0.0,0.046,6.01,9.88,151,9.101,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.923884,404,7,0,894,398,43.922,53.219,30.277,3.455,6.766,5.563,0.0,0.0,0.056,5.638,8.944,108,10.679,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.961429,405,7,0,894,398,41.351,50.817,29.972,3.291,6.628,5.423,0.0,0.0,0.062,5.112,7.448,99,10.208,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",5.982382,406,7,0,894,398,41.464,50.715,30.287,3.177,6.758,5.439,0.0,0.0,0.076,4.964,7.257,88,8.36,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.019024,407,7,0,894,398,41.908,50.687,30.492,2.915,7.741,6.299,0.0,0.0,0.063,4.876,7.169,82,9.738,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.050616,408,7,0,894,398,44.492,53.042,30.697,3.259,7.857,6.173,0.0,0.0,0.026,5.448,8.527,107,10.36,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.085363,409,7,0,894,398,44.833,52.868,30.449,3.342,7.91,6.332,0.0,0.001,0.029,5.727,9.212,99,9.8,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.122714,410,7,0,894,398,44.505,52.192,30.479,3.17,7.736,6.135,0.0,0.001,0.025,5.468,8.941,106,11.546,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.155127,411,7,0,894,398,42.622,50.342,30.418,2.613,8.223,6.666,0.002,0.0,0.041,4.898,7.898,79,11.936,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.184796,412,7,0,894,398,42.663,51.86,30.649,2.712,8.226,6.785,0.002,0.0,0.019,4.801,7.728,78,9.566,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.207191,412,7,0,894,398,42.663,51.86,30.649,2.712,8.226,6.785,0.002,0.0,0.019,4.801,7.728,78,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.238119,413,7,0,894,398,42.184,52.137,30.506,3.01,7.933,6.576,0.0,0.0,0.053,4.983,7.844,85,9.72,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.278533,414,7,0,894,398,43.232,54.576,30.646,2.867,8.024,6.57,0.0,0.011,0.024,4.654,7.307,100,13.083,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.30575,414,7,0,894,398,43.232,54.576,30.646,2.867,8.024,6.57,0.0,0.011,0.024,4.654,7.307,100,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.342267,415,7,0,894,398,42.293,54.44,30.346,3.082,7.656,6.08,0.0,0.001,0.019,4.43,7.019,88,10.855,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.36889,416,7,0,894,398,44.613,57.059,30.05,3.675,7.302,5.648,0.0,0.007,0.016,5.098,8.057,196,12.481,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.403303,417,7,0,894,398,44.81,57.371,30.096,3.604,7.215,5.482,0.0,0.002,0.02,5.073,8.315,199,8.932,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.440025,418,7,0,894,398,44.068,56.613,29.58,3.787,6.331,4.691,0.0,0.002,0.021,5.209,8.468,191,9.599,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.468879,418,7,0,894,398,44.068,56.613,29.58,3.787,6.331,4.691,0.0,0.002,0.021,5.209,8.468,191,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.498555,419,7,0,894,398,42.233,55.598,28.927,4.049,6.319,4.839,0.0,0.007,0.02,4.755,8.007,193,12.77,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.517553,419,7,0,894,398,42.233,55.598,28.927,4.049,6.319,4.839,0.0,0.007,0.02,4.755,8.007,193,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["I",6.543848,420,7,0,894,398,45.504,62.407,27.693,7.475,5.125,3.693,0.0,0.004,0.019,6.887,9.042,178,23.458,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["K",14.775661,421,7,0,894,398,52.575,76.906,33.087,3.872,19.038,12.344,0.004,0.029,0.252,0.589,0.18,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["K",14.840017,422,7,0,894,398,52.23,77.52,36.972,3.282,20.53,14.875,0.004,0.019,0.226,0.53,0.077,15,28.849,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["K",14.902684,188,7,0,894,398,53.663,75.182,41.807,3.209,23.251,18.06,0.002,0.017,0.223,0.578,0.08,11,31.828,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["K",14.978615,423,7,0,894,398,59.177,84.709,40.494,2.05,27.797,19.248,0.014,0.038,0.243,0.576,0.057,9,34.72,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["K",15.0448,191,7,0,894,398,66.743,91.477,42.393,0.206,33.387,18.506,0.02,0.041,0.247,0.618,0.175,7,45.371,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["K",15.106979,424,7,0,894,398,67.535,89.555,41.687,0.159,34.003,18.212,0.011,0.027,0.235,0.593,0.219,9,26.297,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["K",15.16609,425,7,0,894,398,76.472,104.248,42.647,0.044,39.37,17.003,0.031,0.019,0.164,0.603,0.475,10,45.511,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["K",15.224708,426,7,0,894,398,82.963,92.13,50.394,0.272,42.754,17.041,0.112,0.054,0.139,0.724,0.68,12,46.956,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["K",15.286263,427,7,0,894,398,82.139,66.41,54.272,1.717,39.684,14.123,0.176,0.096,0.129,1.393,0.981,10,48.13,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["K",15.360353,428,7,0,894,398,86.241,62.875,70.165,4.992,39.693,11.272,0.136,0.2,0.146,2.572,1.934,9,54.28,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["K",15.415651,429,7,0,894,398,85.904,65.11,74.19,5.964,38.763,10.474,0.136,0.248,0.122,2.956,2.418,10,24.126,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["K",15.475296,430,0,0,901,398,83.925,66.673,76.408,6.837,36.481,8.385,0.094,0.242,0.14,3.291,3.022,8,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",16.884255,431,7,0,894,398,39.087,31.33,51.252,0.313,1.828,0.248,0.246,0.032,0.015,1.529,1.882,16,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",16.933746,432,7,0,894,398,38.159,30.167,51.115,0.288,1.545,0.231,0.239,0.022,0.014,1.552,2.203,13,7.638,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",16.96983,433,7,0,894,398,37.177,29.038,51.561,0.369,1.274,0.148,0.24,0.028,0.016,1.643,2.736,13,7.919,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.004131,434,7,0,894,398,37.33,29.882,53.466,0.428,1.274,0.082,0.23,0.017,0.01,1.76,3.096,13,8.123,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.039735,434,7,0,894,398,37.33,29.882,53.466,0.428,1.274,0.082,0.23,0.017,0.01,1.76,3.096,13,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.065091,435,7,0,894,398,36.535,29.081,54.025,0.411,1.26,0.096,0.231,0.024,0.009,1.705,3.015,14,9.203,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.087996,220,7,0,894,398,35.788,28.906,54.543,0.678,1.158,0.091,0.228,0.028,0.008,1.754,3.164,18,10.981,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.124832,221,7,0,894,398,34.715,25.315,54.043,0.562,1.121,0.102,0.236,0.036,0.009,1.803,3.345,17,12.638,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.144635,222,7,0,894,398,33.439,22.394,54.162,0.388,1.032,0.077,0.225,0.028,0.009,1.62,2.892,21,13.296,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.180279,223,7,0,894,398,32.705,23.525,53.097,0.359,1.115,0.05,0.196,0.028,0.004,1.749,3.345,13,13.705,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.202241,223,7,0,894,398,32.705,23.525,53.097,0.359,1.115,0.05,0.196,0.028,0.004,1.749,3.345,13,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.225169,224,7,0,894,398,32.053,23.271,50.899,0.378,1.226,0.048,0.078,0.021,0.004,1.88,3.99,19,13.708,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.257578,225,7,0,894,398,30.611,22.706,47.688,0.261,1.176,0.086,0.028,0.024,0.006,1.842,4.03,16,13.344,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.292099,226,7,0,894,398,29.993,24.655,41.63,0.15,1.588,0.648,0.01,0.01,0.006,1.856,4.611,14,13.305,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.330591,436,7,0,894,398,31.012,36.258,25.585,0.558,3.037,2.326,0.0,0.007,0.014,2.471,6.611,11,25.508,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.357424,436,7,0,894,398,31.012,36.258,25.585,0.558,3.037,2.326,0.0,0.007,0.014,2.471,6.611,11,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.400786,436,7,0,894,398,31.012,36.258,25.585,0.558,3.037,2.326,0.0,0.007,0.014,2.471,6.611,11,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.429741,436,7,0,894,398,31.012,36.258,25.585,0.558,3.037,2.326,0.0,0.007,0.014,2.471,6.611,11,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.469694,437,7,0,894,398,35.96,53.84,21.542,1.575,8.168,7.556,0.005,0.012,0.02,2.105,5.627,17,29.607,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.506238,437,7,0,894,398,35.96,53.84,21.542,1.575,8.168,7.556,0.005,0.012,0.02,2.105,5.627,17,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.529843,437,7,0,894,398,35.96,53.84,21.542,1.575,8.168,7.556,0.005,0.012,0.02,2.105,5.627,17,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.548222,438,7,0,894,398,37.57,57.676,20.473,1.602,9.803,9.121,0.004,0.016,0.026,1.773,4.73,14,17.751,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.573158,439,7,0,894,398,41.225,47.698,21.342,0.454,14.895,14.105,0.003,0.022,0.026,0.639,1.688,9,36.456,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.605429,439,7,0,894,398,41.225,47.698,21.342,0.454,14.895,14.105,0.003,0.022,0.026,0.639,1.688,9,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.644007,440,7,0,894,398,41.436,46.663,21.544,0.596,15.314,14.543,0.006,0.022,0.027,0.507,1.342,9,9.845,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.690593,441,7,0,894,398,41.436,46.664,21.54,0.596,15.314,14.543,0.006,0.022,0.027,0.507,1.342,9,0.003,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.725777,441,7,0,894,398,41.436,46.664,21.54,0.596,15.314,14.543,0.006,0.022,0.027,0.507,1.342,9,0.0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["R",17.758838,243,7,0,894,398,44.517,48.057,25.714,2.027,12.277,11.145,0.123,0.148,0.055,1.409,0.545,40,36.123,null,null,null,null,null,null,null,null,null,null,null,158,50,354,324,46,53,327,322,450,734],
+    ["R",17.792993,442,7,0,894,398,44.832,47.599,25.835,2.187,12.317,11.144,0.133,0.159,0.067,1.365,0.023,51,10.979,null,null,null,null,null,null,null,null,null,null,null,179,50,374,324,46,53,327,322,451,734],
+    ["R",17.816466,442,7,0,894,398,44.832,47.599,25.835,2.187,12.317,11.144,0.133,0.159,0.067,1.365,0.023,51,0.0,null,null,null,null,null,null,null,null,null,null,null,179,50,374,324,46,53,327,322,451,734],
+    ["R",17.838344,443,7,0,894,398,45.972,48.428,27.147,2.465,12.813,11.513,0.125,0.165,0.076,1.409,0.009,36,13.816,null,null,null,null,null,null,null,null,null,null,null,193,50,387,324,47,53,327,322,451,734],
+    ["R",17.874983,443,7,0,894,398,45.972,48.428,27.147,2.465,12.813,11.513,0.125,0.165,0.076,1.409,0.009,36,0.0,null,null,null,null,null,null,null,null,null,null,null,193,50,387,324,47,53,327,322,451,734],
+    ["R",17.915428,444,7,0,894,398,47.448,50.989,26.435,2.444,12.854,11.592,0.123,0.158,0.083,1.466,0.009,38,5.874,null,null,null,null,null,null,null,null,null,null,null,193,50,388,324,47,53,327,322,451,734],
+    ["R",17.971352,248,7,0,894,398,47.645,50.986,26.423,2.328,12.898,11.553,0.124,0.153,0.074,1.434,0.011,45,2.966,null,null,null,null,null,null,null,null,null,null,null,194,50,389,324,47,53,327,322,451,734],
+    ["R",18.015731,250,7,0,894,398,49.011,53.596,25.982,2.514,15.162,13.946,0.124,0.157,0.071,1.489,0.009,37,6.225,null,null,null,null,null,null,null,null,null,null,null,196,50,390,324,47,53,326,322,451,735],
+    ["R",18.048035,445,7,0,894,398,49.283,53.972,26.142,2.543,15.151,13.93,0.123,0.152,0.075,1.523,0.008,36,0.87,null,null,null,null,null,null,null,null,null,null,null,196,50,390,324,47,53,326,322,451,735],
+    ["R",18.085965,253,7,0,894,398,48.737,54.577,24.358,2.729,14.245,12.899,0.117,0.152,0.077,1.518,0.009,45,5.508,null,null,null,null,null,null,null,null,null,null,null,196,50,391,324,47,53,326,322,451,735],
+    ["R",18.109184,253,7,0,894,398,48.737,54.577,24.358,2.729,14.245,12.899,0.117,0.152,0.077,1.518,0.009,45,0.0,null,null,null,null,null,null,null,null,null,null,null,196,50,391,324,47,53,326,322,451,735],
+    ["R",18.128217,253,7,0,894,398,48.737,54.577,24.358,2.729,14.245,12.899,0.117,0.152,0.077,1.518,0.009,45,0.0,null,null,null,null,null,null,null,null,null,null,null,196,50,391,324,47,53,326,322,451,735],
+    ["R",18.164814,253,7,0,894,398,48.737,54.577,24.358,2.729,14.245,12.899,0.117,0.152,0.077,1.518,0.009,45,0.0,null,null,null,null,null,null,null,null,null,null,null,196,50,391,324,47,53,326,322,451,735],
+    ["R",18.202775,253,7,0,894,398,48.737,54.577,24.358,2.729,14.245,12.899,0.117,0.152,0.077,1.518,0.009,45,0.0,null,null,null,null,null,null,null,null,null,null,null,196,50,391,324,47,53,326,322,451,735],
+    ["R",18.216418,253,7,0,894,398,48.737,54.577,24.358,2.729,14.245,12.899,0.117,0.152,0.077,1.518,0.009,45,0.0,null,null,null,null,null,null,null,null,null,null,null,196,50,391,324,47,53,326,322,451,735],
+    ["R",18.256545,446,7,0,894,398,49.385,55.974,23.924,2.997,13.509,12.177,0.119,0.151,0.081,1.679,0.008,36,5.44,null,null,null,null,null,null,null,null,null,null,null,198,50,393,324,48,52,326,322,451,735],
+    ["R",18.292245,259,7,0,894,398,49.266,55.742,23.351,3.081,12.767,11.612,0.117,0.157,0.072,1.775,0.01,39,4.508,null,null,null,null,null,null,null,null,null,null,null,199,50,394,324,48,52,326,322,451,735],
+    ["R",18.316575,447,7,0,894,398,49.279,55.742,23.403,3.081,12.767,11.612,0.117,0.157,0.072,1.776,0.01,40,0.015,null,null,null,null,null,null,null,null,null,null,null,199,50,394,324,48,52,326,322,451,735],
+    ["R",18.353218,259,7,0,894,398,49.266,55.742,23.351,3.081,12.767,11.612,0.117,0.157,0.072,1.775,0.01,39,0.015,null,null,null,null,null,null,null,null,null,null,null,199,50,394,324,48,52,326,322,451,735],
+    ["X",21.740138,448,7,0,894,398,50.778,72.646,24.483,2.852,17.276,15.781,0.113,0.153,0.155,1.775,0.013,39,null,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,504,761],
+    ["X",21.791912,448,7,0,894,398,50.778,72.646,24.483,2.852,17.276,15.781,0.113,0.153,0.155,1.775,0.013,39,0.0,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,504,761],
+    ["X",21.81206,449,7,0,894,398,51.382,71.881,24.118,2.413,16.742,15.302,0.11,0.149,0.108,1.726,0.01,41,8.34,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,512,764],
+    ["X",21.839985,450,7,0,894,398,51.384,71.886,24.118,2.414,16.742,15.302,0.11,0.149,0.108,1.726,0.012,42,0.005,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,512,764],
+    ["X",21.877277,451,7,0,894,398,50.545,69.69,22.559,1.894,16.568,15.345,0.111,0.15,0.074,1.64,0.019,45,13.171,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,537,775],
+    ["X",21.926197,452,7,0,894,398,49.978,69.584,22.665,1.621,16.414,15.29,0.113,0.141,0.08,1.563,0.023,39,7.983,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,543,781],
+    ["X",21.961652,453,7,0,894,398,46.548,64.468,22.225,1.109,15.189,14.315,0.119,0.135,0.096,1.389,0.017,47,17.183,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,557,793],
+    ["X",21.994902,454,7,0,894,398,46.548,64.468,22.225,1.105,15.188,14.317,0.119,0.135,0.094,1.388,0.014,46,0.007,null,null,null,null,null,null,null,null,null,null,null,210,50,403,324,50,50,324,324,557,793],
+    ["X",22.027292,455,7,0,894,398,44.281,63.702,21.213,1.03,13.931,13.166,0.12,0.141,0.125,1.313,0.014,40,20.952,null,null,null,null,null,null,null,null,null,null,null,184,50,377,324,50,50,324,324,564,803],
+    ["X",22.057611,456,7,0,894,398,44.282,63.704,21.213,1.032,13.93,13.164,0.12,0.141,0.125,1.314,0.017,42,0.01,null,null,null,null,null,null,null,null,null,null,null,184,50,377,324,50,50,324,324,564,803],
+    ["X",22.098949,457,7,0,894,398,44.279,63.696,21.213,1.031,13.927,13.163,0.12,0.141,0.126,1.314,0.017,42,0.01,null,null,null,null,null,null,null,null,null,null,null,184,50,377,324,50,50,324,324,564,803],
+    ["X",22.134826,458,7,0,894,398,32.34,52.622,14.712,0.423,9.677,8.889,0.01,0.062,0.082,0.046,0.108,10,38.426,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["X",22.184925,459,7,0,894,398,26.225,43.426,17.032,1.075,6.028,5.303,0.0,0.002,0.069,0.092,0.231,14,28.736,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["X",22.217796,460,7,0,894,398,26.223,43.422,17.032,1.077,6.028,5.303,0.0,0.002,0.069,0.092,0.231,14,0.007,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["X",22.251192,461,7,0,894,398,23.751,33.352,21.688,0.861,3.769,3.194,0.002,0.004,0.074,0.141,0.352,15,20.043,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["X",22.28682,462,7,0,894,398,22.188,23.072,30.233,0.345,1.523,1.151,0.011,0.009,0.082,0.301,0.422,20,17.885,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["X",22.314427,463,7,0,894,398,22.802,16.632,41.368,0.048,0.257,0.103,0.014,0.035,0.082,0.505,0.411,37,14.299,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["X",22.354184,464,7,0,894,398,28.443,18.474,51.63,0.218,0.272,0.104,0.047,0.023,0.078,0.728,0.54,33,18.524,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["X",22.390074,465,7,0,894,398,30.827,18.335,51.367,0.218,0.247,0.059,0.028,0.011,0.082,0.692,0.405,25,14.121,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["X",25.160051,466,7,0,894,398,55.265,34.528,58.684,0.061,0.0,0.0,0.591,0.02,0.0,0.116,0.0,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Z",3.486232,467,0,0,886,395,5.029,2.295,0.0,0.062,0.0,0.0,0.395,0.0,0.0,2.005,0.0,2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Z",7.912307,468,7,3,894,398,12.155,11.71,4.018,0.077,0.0,0.0,0.041,0.002,0.0,0.501,0.286,6,null,436.8,173.1,315.0,97.1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Z",10.34385,469,7,3,894,398,20.459,22.063,19.353,2.64,0.0,0.0,0.0,0.0,0.0,1.686,0.009,15,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Z",12.817063,470,7,3,894,398,56.421,69.632,37.011,2.738,11.285,5.385,0.559,0.462,0.004,8.036,8.654,198,null,null,null,null,null,274.055,292.327,612.64,295.194,0.485,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Z",14.656321,471,7,3,894,398,49.13,69.137,32.451,4.08,16.561,10.826,0.012,0.085,0.224,0.914,0.209,32,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Z",14.668914,472,0,20,886,375,48.226,66.722,32.318,3.837,16.606,11.131,0.005,0.06,0.246,0.453,0.108,18,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Z",14.708491,184,7,0,894,398,41.123,53.967,25.716,3.072,10.955,7.32,0.049,0.054,0.092,1.718,0.169,48,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Z",14.726823,473,7,19,894,382,48.793,69.015,32.328,4.181,16.943,11.222,0.015,0.049,0.219,0.45,0.124,18,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+    ["Z",19.363262,474,7,0,894,398,45.292,58.776,27.673,1.952,10.787,9.358,0.114,0.142,0.055,1.619,0.014,39,null,null,null,null,null,null,null,null,null,null,null,null,207,50,402,324,48,51,325,323,446,728],
+    ["Z",22.030879,475,7,0,894,398,44.278,63.692,21.213,1.03,13.931,13.166,0.12,0.141,0.125,1.312,0.013,40,null,null,null,null,null,null,null,null,null,null,null,null,184,50,377,324,50,50,324,324,564,803]
+  ]
+}
