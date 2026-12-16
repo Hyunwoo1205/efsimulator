@@ -43,7 +43,7 @@ function studio(g,C) {
 
 // Software rasterizer. Interpolate reciprocal depth and lit vertex colours
 // on the projected mesh. Reuse buffers while scrubbing the same viewport.
-function raster(g,C,parts,cache) {
+export function raster(g,C,parts,cache) {
   const {w,h,eye,project}=C;
   if(cache.w!==w||cache.h!==h){
     cache.w=w;cache.h=h;cache.z=new Float32Array(w*h);cache.image=g.createImageData(w,h);
@@ -52,6 +52,7 @@ function raster(g,C,parts,cache) {
   const depth=cache.z, pixels=cache.image.data;
   depth.fill(0);pixels.fill(0);
   const stage=C.shot!==undefined;
+  const rimLight=C.rimLight??[77,205,238];
   const level=C.keyLight??(stage?.22+.78*ease(2.12,3.96,C.t):1);
   const a=Math.atan2(eye[0],eye[2]),sn=Math.sin(a),cs=Math.cos(a);
   for(const {positions:pos,normals,rgb,indices} of parts){
@@ -70,9 +71,9 @@ function raster(g,C,parts,cache) {
       const edge=Math.max(0,.74*X+.44*Y-.51*Z)**3;
       const light=level*(.39+.65*key+.20*fill);
       const blue=rim*(stage?.53:.31)+edge*.55;
-      v[k+3]=rgb[i]*(light+.04*key)+blue*77;
-      v[k+4]=rgb[i+1]*light+blue*205+3;
-      v[k+5]=rgb[i+2]*(light+.06)+blue*238+5;
+      v[k+3]=rgb[i]*(light+.04*key)+blue*rimLight[0];
+      v[k+4]=rgb[i+1]*light+blue*rimLight[1]+3;
+      v[k+5]=rgb[i+2]*(light+.06)+blue*rimLight[2]+5;
     }
     if(left>=w||right<0||bottom<0||top>=h)continue;
     for(let j=0;j<indices.length;j+=3){

@@ -164,7 +164,7 @@ function prepare(gltf){
         transparent:src.transparent,depthWrite:!src.transparent
       });
       if(led){m.emissive.setRGB(.014,.33,.58);m.color.setRGB(.01,.18,.31);}
-      if(lamp||led||src.name.includes('illumination'))lights.push([m,lamp?2.6:led?.85:.6]);
+      if(lamp||led||src.name.includes('illumination'))lights.push([m,lamp?2.6:led?.85:.6,led]);
       if(src.name==='Concrete pale warm')m.color.multiplyScalar(.43);
       materials.set(o.material,m);
     }
@@ -194,13 +194,20 @@ function display(gltf,renderer){
   return (g,C)=>{
     const {w,h,eye,shot,f,cx,cy,view,t,soles,root}=C;
     const top=view==='top';
-    const energy=view==='arena'?.30+.70*ease(.08,3.3,t):1;
+    const energy=C.cue?.energy??(view==='arena'?.30+.70*ease(.08,3.3,t):1);
     for(const o of trim)o.visible=!top;
-    glints.visible=view==='arena';
+    glints.visible=view==='arena'&&(!C.cue||C.cue.points>0);
+    glints.material.opacity=C.cue?C.cue.points*.96:.58;
     world.fog.density=top?0:.0044;
     sky.intensity=.86+.52*energy;
     sun.intensity=.25+.88*energy;
-    for(const [m,k] of lights)m.emissiveIntensity=k*(.33+.67*energy);
+    for(const [m,k,led] of lights){
+      if(led&&C.cue){
+        m.emissive.set(C.cue.palette.accent);
+        m.color.set(0x071120);
+        m.emissiveIntensity=C.cue.band*(.86+.32*C.cue.pulse);
+      }else m.emissiveIntensity=k*(.33+.67*energy);
+    }
     uniforms.energy.value=energy;
     uniforms.root.value.set(root[0],root[2]);
     soles.forEach((p,i)=>uniforms.feet.value[i].fromArray(p));
@@ -234,14 +241,14 @@ function display(gltf,renderer){
 }
 
 function warn(){
-  const note=document.getElementById('venueWarning');
+  const note=document.getElementById('venueWarning')??document.getElementById('fallback');
   note.textContent='3D 경기장을 불러오지 못해 같은 크기의 간소화 경기장을 표시합니다.';
   note.hidden=false;
   document.getElementById('venueName').textContent='간소화 경기장';
   document.getElementById('venueDetail').textContent='2D 배경';
 }
 
-export async function start(mount,data){
+export async function start(mount,data,createScene=createOpening){
   try{
     const models=data.models.map(m=>decode(unpack(m)));
     const venue={...data.venue,camera:venueCamera,draw:drawArena};
@@ -255,10 +262,10 @@ export async function start(mount,data){
         canvas.addEventListener('webglcontextlost',()=>{venue.draw=drawArena;warn();});
       }catch(error){console.error(error);}
     }
-    mount(models,createOpening(sheet,venue),venue);
+    mount(models,createScene(sheet,venue),venue);
     if(venue.draw===drawArena)warn();
   }catch(error){
-    document.getElementById('venueLoading').hidden=true;
+    (document.getElementById('venueLoading')??document.getElementById('loading')).hidden=true;
     const failure=document.getElementById('failure');
     failure.hidden=false;
     failure.textContent='개봉 파일을 읽지 못했습니다. HTML 파일을 다시 열어 주세요.';

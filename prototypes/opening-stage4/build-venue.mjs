@@ -18,7 +18,7 @@ export function identify(bytes){
   return {label:'토트넘 홋스퍼 스타디움',detail,sha256};
 }
 
-export async function buildVenue(source,tools,license){
+export async function bundleVenue(source,tools,license,entry){
   const raw=await readFile(source);
   const venue=identify(raw);
   const local=createRequire(resolve(tools,'package.json'));
@@ -30,7 +30,7 @@ export async function buildVenue(source,tools,license){
   if(!apache.includes('Apache License')||!apache.includes('END OF TERMS AND CONDITIONS'))throw Error('Missing Apache 2.0 notice');
   const notices=await readFile(resolve(three,'LICENSE'),'utf8')+'\nGoogle Draco decoder\n'+apache;
   const js=await compiler.build({
-    entryPoints:[fileURLToPath(new URL('venue.mjs',import.meta.url))],
+    entryPoints:[fileURLToPath(entry)],
     nodePaths:[resolve(tools,'node_modules')],platform:'browser',bundle:true,format:'iife',
     globalName:'venueApp',write:false,minify:true,target:'es2022',legalComments:'inline'
   });
@@ -39,14 +39,19 @@ export async function buildVenue(source,tools,license){
   for(const name of ['draco_wasm_wrapper.js','draco_decoder.wasm']){
     decoder[name]=(await readFile(resolve(draco,name))).toString('base64');
   }
+  const config={venue,decoder,stadium:raw.toString('base64'),
+    models:[false,true].map(low=>buildEntrance(low).toString('base64'))};
+  return {config,notices,code:js.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')};
+}
+
+export async function buildVenue(source,tools,license){
+  const {config,notices,code}=await bundleVenue(source,tools,license,new URL('venue.mjs',import.meta.url));
   const template=await readFile(new URL('viewer.html',import.meta.url),'utf8');
   const main=template.indexOf('/* STAGE4_START */'),end=template.lastIndexOf('</script>');
   if(main<0||end<=main||!template.includes('/* MODULES */'))throw Error('Stage 4 viewer template changed');
-  const config={venue,decoder,stadium:raw.toString('base64'),
-    models:[false,true].map(low=>buildEntrance(low).toString('base64'))};
   const start='venueApp.start(mount,'+JSON.stringify(config)+');\n';
   return (template.slice(0,main)+start+template.slice(end))
-    .replace('/* MODULES */',()=>js.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'))
+    .replace('/* MODULES */',()=>code)
     .replace('<!-- VENUE_LOADING -->','<div id="venueLoading" role="status">경기장을 불러오는 중입니다…</div>')
     .replace(/<title>.*?<\/title>/,'<title>Studio XI · 토트넘 홋스퍼 스타디움</title>')
     .replace('</body>',()=>'<script type="text/plain" id="licenses">'+notices.replaceAll('<','&lt;')+'</script>\n</body>');

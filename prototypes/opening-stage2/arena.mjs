@@ -47,7 +47,7 @@ function stands(g,C) {
     return p(x,y,z);
   }
   const panel=(i,y,r)=>at(i*step,y,r);
-  const on=overview(C) ? .65 : ease(.03,1.65,t), energy=ease(1.87,3.5,t);
+  const on=C.cue?.band??(overview(C) ? .65 : ease(.03,1.65,t)), energy=ease(1.87,3.5,t);
   const band=(bottom,top,r0,r1,color)=>{
     const pts=[];
     for(let i=a1;i<=a2;i++)pts.push(panel(i,bottom,r0));
@@ -92,7 +92,7 @@ function stands(g,C) {
           if(value<.18) continue;
           const d=k/15, x=mix(a[0],b[0],d), yy=mix(a[1],b[1],d)-h*.003*random(seed+13);
           const size=Math.max(.6,h*(.001+.0022*value));
-          g.fillStyle=value>.978?(random(seed+154)>.53?'#e5ffff':'#81f2ec'):value>.82?'#41637b':value>.39?'#22485d':'#0d2437';
+          g.fillStyle=value>.978&&(!C.cue||C.cue.points>0)?(random(seed+154)>.53?'#e5ffff':'#81f2ec'):value>.82?'#41637b':value>.39?'#22485d':'#0d2437';
           g.fillRect(x,yy,size*1.2,size);
         }
       }
@@ -104,7 +104,7 @@ function stands(g,C) {
       for(let i=a1;i<a2;i++){
         const light=.5+.5*Math.sin(1.3*i+t*2.7);
         const l=panel(i+.03,base+10.72,rad+14.97),r=panel(i+.97,base+10.72,rad+14.97);
-        line(g,l,r,light>.74?'#8affd6':light>.37?'#1dcaba':'#207583',h*(row?.003:.005));
+        line(g,l,r,C.cue?.palette.accent??(light>.74?'#8affd6':light>.37?'#1dcaba':'#207583'),h*(row?.003:.005));
       }g.restore();
     }
   }
@@ -125,7 +125,7 @@ function stands(g,C) {
     poly(g,[a,b,panel(i+.98,.83,0),panel(i+.02,.83,0)],i%4?'#104354':'#32bba9');
     for(let k=0;k<3;k++) line(g,panel(i+.15+k*.17,.22,-.05),panel(i+.29+k*.17,.74,-.05),i%4?'#56c5c5':'#103f50',h*.0036);
   }
-  if(overview(C))return;
+  if(overview(C)||C.cue)return;
   // Each truss carries an array of white LEDs and a moving cone of light.
   for(let i=a1;i<a2;i++){
     const a=panel(i+.5,41.23,8.7);
@@ -278,7 +278,7 @@ function field(g,C) {
   const foot=p(0,0,0),scale=C.f/foot[2];
   if(foot[1]<h+scale*.8) {
     const flat=clamp(shot.height/shot.distance,.045,.7);
-    if(!overview(C))halo(g,foot[0],foot[1],scale*2.82,'#40dfae',.59,flat*.8);
+    if(!overview(C)&&!C.cue)halo(g,foot[0],foot[1],scale*2.82,'#40dfae',.59,flat*.8);
     const shadow=(x,z,r,opacity)=>{
       const v=p(x,.004,z);
       g.save();g.translate(v[0],v[1]);g.scale(1,flat*.79);
@@ -299,7 +299,7 @@ export function drawArena(g,C) {
   const {w,h,t,project:p}=C;
   g.fillStyle=ramp(g.createLinearGradient(0,0,0,h),[[0,'#030c1c'],[.54,'#174055'],[1,'#052231']]);g.fillRect(0,0,w,h);
   stands(g,C);field(g,C);
-  if(overview(C))return;
+  if(overview(C)||C.cue)return;
   // Keep player-local effects in proportion to the figure on the wide shot.
   const unit=Math.min(C.unit,4.4*C.f/p(0,0,0)[2]);
   const power=ease(2.05,3.85,t), pulse=Math.exp(-((t-3.94)**2)/.084);
