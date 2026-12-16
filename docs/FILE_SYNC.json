@@ -7253,7 +7253,7 @@
     },
     {
       "path": "prototypes/opening-stage5/card.mjs",
-      "role": "5단계 기존 시안 유지, 개봉 장면에서 선택한 이름·클럽·포지션·등번호·OVR과 초상 합성",
+      "role": "기존 5단계 합성을 유지하며 개봉 시안의 카드에 현재 구단 문장 및 선수 정보 인쇄",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7266,13 +7266,15 @@
         "prototypes/opening-sequence/scene.mjs",
         "prototypes/opening-sequence/profile.mjs",
         "prototypes/opening-sequence/card-input.mjs",
-        "tests/opening-sequence-letters.test.mjs"
+        "tests/opening-sequence-letters.test.mjs",
+        "prototypes/opening-sequence/marks.mjs"
       ],
       "update_when": [
         "가상 정보·카드 인쇄·조명·세로 비율 변경 시",
         "외부 초상 캔버스와 캐시 동작 변경 시",
         "외형과 연동한 카드 초상·번호·포지션·팔레트 변경 시",
-        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시"
+        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7333,7 +7335,7 @@
     },
     {
       "path": "prototypes/opening-sequence/actor.mjs",
-      "role": "고정된 공용 선수에 바인드 자세 기준으로 한 장의 유니폼 인쇄면과 소매·양말 색 적용",
+      "role": "공용 선수의 유니폼 인쇄면과 소매 표식, 반바지·양말을 선택 시 한 번 갱신",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7348,20 +7350,22 @@
         "tests/opening-sequence-wardrobe.test.mjs",
         "prototypes/opening-stage3/physique.mjs",
         "prototypes/opening-sequence/printing.mjs",
-        "prototypes/opening-sequence/uniforms.mjs"
+        "prototypes/opening-sequence/uniforms.mjs",
+        "prototypes/opening-sequence/marks.mjs"
       ],
       "update_when": [
         "정점 속성·옷 색·장면별 밝기·윤곽 처리 변경 시",
         "표정과 근접 재질·반사광 변경 시",
         "선수의 월드 크기·시선 좌표와 등판·원경 조명 변경 시",
         "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
-        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시"
+        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-sequence/arch.mjs",
-      "role": "포지션 글자 세 자리의 형상 재사용, 양편 전광판과 클럽 배색 갱신",
+      "role": "세 자리 포지션 윤곽과 양쪽 전광판의 단일 구단 문장 텍스처 재사용",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7371,12 +7375,14 @@
         "prototypes/opening-sequence/lights.mjs",
         "prototypes/opening-sequence/profile.mjs",
         "prototypes/opening-sequence/position-glyphs.mjs",
-        "tests/opening-sequence-letters.test.mjs"
+        "tests/opening-sequence-letters.test.mjs",
+        "prototypes/opening-sequence/marks.mjs"
       ],
       "update_when": [
         "아치 치수·문장 기준점·페이드·막 배치 변경 시",
         "포지션 글꼴·게이트 방향과 등장·소등 구간 변경 시",
-        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시"
+        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7397,7 +7403,7 @@
     },
     {
       "path": "prototypes/opening-sequence/build.mjs",
-      "role": "독립 시안에 공용 GLB 하나와 조사 표본의 카드 ID별 팀 이름만 포함",
+      "role": "공용 GLB 하나·표본 팀 정보와 선택한 비공개 표식 한 장을 독립 뷰어에 포함",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7411,13 +7417,15 @@
         "tests/opening-sequence-wardrobe.test.mjs",
         "prototypes/opening-sequence/card-input.mjs",
         "tests/opening-sequence-uniforms.test.mjs",
-        "data/research/current-catalog-observations.json"
+        "data/research/current-catalog-observations.json",
+        "prototypes/opening-sequence/marks.mjs"
       ],
       "update_when": [
         "독립 빌드 입력·텍스트 대체·라이선스·출력 변경 시",
         "내장 모델·선수 프로필 배열과 출력 방식 변경 시",
         "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
-        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시"
+        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7525,7 +7533,7 @@
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "선택 결과로 몸·동작을 유지하며 유니폼·전광판과 카드 초상 갱신",
+      "role": "선택된 팀의 표식을 한 번 로드하고 공용 선수·전광판·카드와 편집기에 전달",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7550,13 +7558,15 @@
         "tests/opening-sequence-wardrobe.test.mjs",
         "prototypes/opening-stage3/physique.mjs",
         "prototypes/opening-sequence/card-uniform.mjs",
-        "prototypes/opening-sequence/fitting.mjs"
+        "prototypes/opening-sequence/fitting.mjs",
+        "prototypes/opening-sequence/marks.mjs"
       ],
       "update_when": [
         "장면 순서·시계·선수 표시·효과 합성·전환 변경 시",
         "선수 교체·카드 캐시·피치 단위·카메라 중복 렌더 여부 변경 시",
         "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
-        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시"
+        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7578,7 +7588,7 @@
     },
     {
       "path": "prototypes/opening-sequence/viewer.html",
-      "role": "같은 재생 시점의 유니폼·문구 편집과 관찰 시점, 탐색·동작 줄이기·종료",
+      "role": "19초 개봉과 시점·문구·색상 편집 및 선택한 클럽의 제조사와 주 스폰서 표시",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7594,7 +7604,8 @@
         "시점 유지와 최종 연출 복귀 변경 시",
         "선수 교체·시점 유지·종료 상태 문구 변경 시",
         "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
-        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시"
+        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8049,16 +8060,19 @@
     },
     {
       "path": "prototypes/opening-sequence/printing.mjs",
-      "role": "상의 앞뒤와 반바지의 무늬·표식·선수명·0~99 숫자를 생성하는 공용 인쇄면",
+      "role": "공용 인쇄면에 유니폼 무늬·구단 표식·광고·등판과 반바지 인쇄를 합성",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
         "prototypes/opening-sequence/actor.mjs",
         "prototypes/opening-sequence/uniforms.mjs",
-        "tests/opening-sequence-uniforms.test.mjs"
+        "tests/opening-sequence-uniforms.test.mjs",
+        "prototypes/opening-sequence/marks.mjs",
+        "tests/opening-sequence-marks.test.mjs"
       ],
       "update_when": [
-        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시"
+        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8079,7 +8093,7 @@
     },
     {
       "path": "prototypes/opening-sequence/uniforms.mjs",
-      "role": "클럽 36종과 단색 24종 정의, 정확한 팀 이름·카드 색·직접 선택에 따른 유니폼 결정",
+      "role": "클럽 36종·단색 24종의 배색과 클럽 ID, 팀 이름 또는 카드 색에 따른 선택",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8088,10 +8102,13 @@
         "prototypes/opening-sequence/shirt-colour.mjs",
         "prototypes/opening-sequence/fitting.mjs",
         "prototypes/opening-sequence/printing.mjs",
-        "tests/opening-sequence-uniforms.test.mjs"
+        "tests/opening-sequence-uniforms.test.mjs",
+        "prototypes/opening-sequence/marks.mjs",
+        "tests/opening-sequence-marks.test.mjs"
       ],
       "update_when": [
-        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시"
+        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8154,6 +8171,45 @@
       ],
       "update_when": [
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/marks.mjs",
+      "role": "로컬 구단 표식 한 장 검증·공유와 팀별 가슴 문장·제조사·스폰서 배치",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/uniforms.mjs",
+        "prototypes/opening-sequence/printing.mjs",
+        "prototypes/opening-sequence/actor.mjs",
+        "prototypes/opening-sequence/arch.mjs",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/build.mjs",
+        "tests/opening-sequence-marks.test.mjs"
+      ],
+      "update_when": [
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-marks.test.mjs",
+      "role": "합성 표본으로 로컬 표식 검증·단일 해독·인쇄 범위와 클럽·단색 전환 확인",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/marks.mjs",
+        "prototypes/opening-sequence/actor.mjs",
+        "prototypes/opening-sequence/printing.mjs",
+        "prototypes/opening-sequence/uniforms.mjs",
+        "prototypes/opening-sequence/arch.mjs",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-stage5/card.mjs",
+        "prototypes/opening-sequence/build.mjs"
+      ],
+      "update_when": [
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
       ],
       "reviewed_in": "T059"
     }

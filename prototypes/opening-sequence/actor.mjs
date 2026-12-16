@@ -79,7 +79,7 @@ export function createActor(model){
     leftHand:{value:new THREE.Vector3()},rightHand:{value:new THREE.Vector3()},gain:{value:new THREE.Vector3()},ball:{value:new THREE.Vector3()},
     key:{value:new THREE.Vector3()},spill:{value:0},wardrobe:{value:wardrobe},
     shirt:{value:new THREE.Vector3()},trim:{value:new THREE.Vector3()},sleeve:{value:new THREE.Vector3()},
-    stockings:{value:new THREE.Vector3()},trunks:{value:new THREE.Vector3()},style:{value:0}};
+    stockings:{value:new THREE.Vector3()},trunks:{value:new THREE.Vector3()},style:{value:0},sleeveInk:{value:0}};
   const material=new THREE.ShaderMaterial({
     side:THREE.DoubleSide,vertexColors:true,uniforms:u,
     vertexShader:`
@@ -97,7 +97,7 @@ export function createActor(model){
       varying vec3 P,N,albedo,tex,surface,rest,eye;
       varying float region;
       uniform vec3 gain,ball,key,chin,leftHand,rightHand;
-      uniform float spill,clock,style;
+      uniform float spill,clock,style,sleeveInk;
       uniform sampler2D wardrobe;
       uniform vec3 shirt,trim,sleeve,stockings,trunks;
       // Project in the rest pose, so the same ink moves with every fold.
@@ -121,6 +121,10 @@ export function createActor(model){
         if(id==5.){
           vec3 c=sleeve;
           if(style==2.)c=p.x>0.?shirt:sleeve;
+          if(sleeveInk>.5&&p.x>265.&&abs(p.z+6.)<67.&&abs(p.y-1385.)<31.){
+            vec2 uv=vec2(768.-p.z-6.,828.+1385.-p.y);
+            c=texture2D(wardrobe,uv/1024.).rgb;
+          }
           if(style==3.)c=mix(shirt,sleeve,smoothstep(62.,69.,abs(p.z)));
           if(style>0.){
             if(p.y<1329.)c=shirt*.72;
@@ -278,9 +282,10 @@ export function createActor(model){
   const player=new THREE.Mesh(skin.geometry,material);
   player.frustumCulled=false;
   const dye=(uniform,hex)=>uniform.value.fromArray([1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255));
-  function select(profile){
+  function select(profile,art){
     const {kit:k}=profile;
-    printUniform(sheet,profile);
+    printUniform(sheet,profile,art);
+    u.sleeveInk.value=art?.sleeve?1:0;
     wardrobe.needsUpdate=true;
     const split=k.pattern==='blau'||k.pattern==='split';
     const striped=['stripes','thin','hoops'].includes(k.pattern);

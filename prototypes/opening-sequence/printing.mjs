@@ -1,3 +1,4 @@
+import { chestPrint, drawMark } from './marks.mjs';
 // One reusable 1024² canvas, in bind millimetres. The upper two panels
 // are the front and rear. The lower left carries the shorts insignia.
 export const sheetSize=1024;
@@ -11,7 +12,7 @@ function patch(g,color,points){
   for(const p of points.slice(1))g.lineTo(...p);
   g.closePath();g.fillStyle=color;g.fill();
 }
-function fabric(g,{pattern,main,second,accent,ink},rear){
+function fabric(g,{id,pattern,main,second,accent,ink},rear){
   function rect(color,x,y,w,h){
     g.fillStyle=color;g.fillRect(x,y,w,h);
   }
@@ -32,12 +33,12 @@ function fabric(g,{pattern,main,second,accent,ink},rear){
       rect(second,-256,y,512,65);rect('#00000024',-256,y,512,3);
     }
   }else if(pattern==='sash'){
-    patch(g,second,[[-245,76],[-208,29],[240,487],[212,550]]);
+    patch(g,second,[[-239,117],[-182,49],[234,453],[182,534]]);
     patch(g,accent,[[-226,107],[-213,115],[217,558],[212,562]]);
   }else if(pattern==='centre'){
     line(-62,124,accent);line(-56,112,main);line(-50,100);
   }else if(pattern==='offset'){
-    line(50,47);line(97,47,accent);
+    line(-45,45);line(0,45,accent);
   }else if(pattern==='panel'){
     line(-138,276);
   }else if(pattern==='split'){
@@ -61,6 +62,7 @@ function fabric(g,{pattern,main,second,accent,ink},rear){
       g.stroke();
     }
   }
+  if(id==='VIL'){line(-5,10);line(-10,2);line(8,2);}
   if(pattern!=='plain'){
     for(const k of [-1,1]){
       g.save();g.scale(k,1);
@@ -78,27 +80,6 @@ function fabric(g,{pattern,main,second,accent,ink},rear){
     for(const [p,a] of [[0,'00'],[.14,'d4'],[.84,'e8'],[1,'00']])grad.addColorStop(p,base+a);
     rect(grad,-256,76,512,407);
   }
-}
-
-function badge(g,kit,x,y,s=1){
-  const {id,main,second,ink,accent}=kit;
-  g.save();g.translate(x,y);g.scale(s,s);
-  const initial=kit.club?id:'XI';
-  g.strokeStyle=contrast(ink);g.lineWidth=1.4;
-  if(['MCI','INT','PSG','BAY','CHE','BVB','NAP'].includes(id)){
-    for(const [r,c] of [[31,ink],[28,main],[23,ink],[21,second],[17,main]]){
-      g.fillStyle=c;g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.fill();
-      if(r===31)g.stroke();
-    }
-  }else{
-    patch(g,ink,[[-27,-27],[0,-32],[27,-27],[24,9],[17,21],[0,33],[-17,21],[-24,9]]);g.stroke();
-    patch(g,main,[[-24,-24],[0,-28],[24,-24],[21,8],[14,19],[0,29],[-14,19],[-21,8]]);
-    patch(g,second,[[0,-27],[23,-23],[20,8],[13,18],[0,28]]);
-    patch(g,accent,[[-12,12],[12,12],[0,24]]);
-  }
-  g.fillStyle=contrast(ink);g.fillRect(-23,-10,46,18);
-  g.fillStyle=ink;g.font='900 16px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';
-  g.fillText(initial,0,0,42);g.restore();
 }
 
 // Chamfered block numerals. Contours are specified once for every kit.
@@ -150,7 +131,7 @@ function nameplate(g,text,ink){
   }
 }
 
-export function printUniform(canvas,{kit,shirtName,number}){
+export function printUniform(canvas,{kit,shirtName,number},art){
   const g=canvas.getContext('2d');
   g.clearRect(0,0,sheetSize,sheetSize);
   for(const rear of [false,true]){
@@ -159,19 +140,20 @@ export function printUniform(canvas,{kit,shirtName,number}){
     if(rear){
       nameplate(g,shirtName,kit.ink);
       digits(g,number,0,shirtName.length>18?188:174,242,kit.ink);
-      g.fillStyle=kit.accent;g.fillRect(-19,59,38,4);
-    }else{
-      badge(g,kit,106,166);
-      const mark=kit.id==='AJA'?navy:kit.ink;
-      patch(g,mark,[[-130,171],[-115,152],[-104,152],[-119,171]]);
-      patch(g,mark,[[-114,171],[-99,152],[-88,152],[-103,171]]);
-      // Original wordmark, with no external artwork or sponsor assets.
-      g.fillStyle=kit.ink;g.strokeStyle=contrast(kit.ink);g.lineWidth=3;
-      g.font='italic 900 51px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';
-      g.strokeText('STUDIO XI',0,276,255);g.fillText('STUDIO XI',0,276,255);
+      if(kit.club){g.fillStyle=kit.accent;g.fillRect(-19,59,38,4);}
+      drawMark(g,art,'back',0,487,167,62);
+    }else if(art){
+      chestPrint(g,kit.id,art);
     }
     g.restore();
   }
   g.save();g.translate(256,640);g.fillStyle=kit.shorts;g.fillRect(-256,0,512,384);
-  digits(g,number,119,236,81,contrast(kit.shorts));badge(g,kit,-121,276,.87);g.restore();
+  digits(g,number,119,236,81,contrast(kit.shorts));
+  drawMark(g,art,'crest',-121,276,65,71);
+  g.restore();
+  // Dedicated space in the same sheet for the wearer's left sleeve.
+  if(art?.sleeve){
+    g.fillStyle=kit.main;g.fillRect(640,700,256,256);
+    drawMark(g,art,'sleeve',768,828,105,47);
+  }
 }

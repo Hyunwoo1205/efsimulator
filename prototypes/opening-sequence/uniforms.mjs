@@ -1,4 +1,4 @@
-// Original home-colour studies, independent of seasons, sponsors and badges.
+// Home colour studies. The optional club artwork is indexed by kit ID.
 // A preset describes dyes and cutting patterns only. No player data or meshes.
 import { playerInput, fromSnapshot } from './card-input.mjs';
 import { sampleShirt, nearestShirt } from './shirt-colour.mjs';
@@ -22,21 +22,21 @@ export const clubKits=Object.freeze([
   home('ARS','아스널','Arsenal FC','Arsenal|Arsenal R|아스날','sleeves','#ed1933',white,'#182646',white,'#ed1933'),
   home('CHE','첼시','Chelsea FC','Chelsea B|Chelsea','ripple','#1649bc','#233c92','#fb8b42','#143fa9',white),
   home('LIV','리버풀','Liverpool FC','Liverpool R|Liverpool','threads','#c11430','#9d0d23',gold,'#c11430','#c11430'),
-  home('MCI','맨체스터 시티','Manchester City','Manchester B|Manchester City FC|Man City|맨시티','sash','#7dc9f4','#b6e8ff','#183966',white,'#7dc9f4',dark),
+  home('MCI','맨체스터 시티','Manchester City','Manchester B|Manchester City FC|Man City|맨시티','sash','#7dc9f4','#f7fbff','#183966',white,'#7dc9f4',dark),
   home('MUN','맨체스터 유나이티드','Manchester United','Manchester R|Man Utd|Manchester United FC|맨유','chevron','#d91d2a',dark,white,white,dark),
   home('TOT','토트넘 홋스퍼','Tottenham Hotspur','Tottenham WB|Tottenham Hotspur FC|Tottenham|토트넘','sleeves',white,'#111d42','#263974','#111d42',white),
   home('NEW','뉴캐슬 유나이티드','Newcastle United','Newcastle WB|Newcastle United FC|뉴캐슬','stripes','#151925',white,'#19bdd0','#171923','#171923'),
   home('AVL','아스톤 빌라','Aston Villa','Aston RB|Aston Villa FC|애스턴 빌라','sleeves','#811c42','#98d6f4',gold,white,'#98d6f4'),
   home('BHA','브라이턴','Brighton & Hove Albion','Brighton WB|Brighton|브라이튼','stripes','#1661cd',white,'#e4bc4d','#1651b3',white,dark),
   home('MIL','AC 밀란','AC Milan','Milan|AC밀란','stripes','#cf1e36','#141722',white,white,'#131520'),
-  home('INT','인테르','Inter Milan','Internazionale Milano|FC Internazionale Milano|Inter|인터 밀란|인테르 밀란','stripes','#1544bb','#111623',gold,'#101520','#101520'),
-  home('JUV','유벤투스','Juventus','Piemonte BN|Juventus FC','thin',white,'#10131c',gold,white,white,dark),
+  home('INT','인테르','Inter Milan','Internazionale Milano|FC Internazionale Milano|Inter|인터 밀란|인테르 밀란','stripes','#1544bb','#111623','#6ae3f5','#101520','#101520','#6ae3f5'),
+  home('JUV','유벤투스','Juventus','Piemonte BN|Juventus FC','thin',white,'#10131c','#ffb1d1',white,white,dark),
   home('ROM','AS 로마','AS Roma','Roma|Roma GR|로마','bands','#8f1c2f','#ad2734','#ffa72d',white,'#87112c',gold),
   home('NAP','나폴리','SSC Napoli','Napoli|Napoli A','piping','#148eea','#0555b0',white,white,'#148eea',white),
   home('LAZ','라치오','S.S. Lazio','Lazio|SS Lazio','chevron','#85cffa',white,'#244074',white,'#80c6e9'),
   home('BAY','바이에른 뮌헨','FC Bayern München','Bayern Munich|FC Bayern Munich|Bayern München|뮌헨','ripple','#e22238','#9c1129',white,'#d91e30','#de2039'),
   home('BVB','도르트문트','Borussia Dortmund','BVB|보루시아 도르트문트|Dortmund','slant','#ffda17','#171b22','#171b22','#171b22','#ffda17'),
-  home('B04','레버쿠젠','Bayer Leverkusen','Bayer 04 Leverkusen|바이어 레버쿠젠','bands','#ce2433','#14171e',white,'#151820','#ce2433'),
+  home('B04','레버쿠젠','Bayer Leverkusen','Bayer 04 Leverkusen|바이어 레버쿠젠','bands','#191a1e','#292b31','#e12e34','#151820','#191a1e'),
   home('PSG','파리 생제르맹','Paris Saint-Germain','PSG|Paris Saint Germain FC|Paris SG|파리 생제르망','centre','#132553','#d8223e',white,'#132553','#132553'),
   home('OM','마르세유','Olympique de Marseille','Marseille|올랭피크 드 마르세유','piping',white,'#1fbae2','#1c94ce',white,white,'#113a65'),
   home('OL','리옹','Olympique Lyonnais','Lyon|올랭피크 리옹','offset',white,'#d11f36','#16419a',white,white),

@@ -123,6 +123,7 @@ body:has(.expanded){overflow:hidden}
 .fitHead,.fitSummary,.fitModes,.fitActions,.fitHint,.fitFields{display:flex;align-items:center;gap:10px}
 .fitHead{justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px}
 .fitSummary{flex-wrap:wrap;gap:8px;min-width:0}
+#brands{margin:8px 0 10px;color:var(--tint);font-size:13px}
 .fitSummary h2{font-weight:650;font-size:16px;letter-spacing:-.03em;margin:0 8px 0 0}
 #fitSwatch{width:19px;height:19px;border-radius:50%;border:1px solid #ffffff44;flex:none}
 #fitStatus{color:#ccdcd7;font-size:13px;overflow-wrap:anywhere}
@@ -249,7 +250,8 @@ body:has(.expanded){overflow:hidden}
    <button id="fitModeSolid" aria-pressed="false">단색 선택</button>
   </div>
  </div>
- <div class="fitFields">
+ <div id="brands" hidden></div>
+  <div class="fitFields">
   <label>선수명<input id="fitName" type="text" maxlength="36" aria-describedby="fitMessage" autocomplete="off" spellcheck="false" required></label>
   <label>등번호<input id="fitNumber" inputmode="numeric" type="text" maxlength="2" placeholder="없음" aria-describedby="fitMessage" pattern="[0-9]{1,2}" autocomplete="off"></label>
   <label>포지션<select id="fitPosition"></select></label>
@@ -408,6 +410,9 @@ function mount(render) {
   view.onchange=()=>{last=null;refresh();};
   function applyProfile(value){
     profile=value;
+    const brand=render.describe?.(value.kit);
+    $('brands').hidden=!brand;
+    $('brands').textContent=brand||'';
     $('result').textContent=[value.name,value.position,value.rating==null?'':'OVR '+value.rating]
       .filter(Boolean).join('　·　');
     last=null;

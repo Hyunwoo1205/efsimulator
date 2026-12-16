@@ -1,3 +1,4 @@
+import { loadMarks, drawMark } from './marks.mjs';
 import { resolveOpening } from './card-uniform.mjs';
 import { samples,resolveUniform } from './uniforms.mjs';
 import { createFitting } from './fitting.mjs';
@@ -67,13 +68,14 @@ export async function start(canvas,data){
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,W/H,.02,315);
   const g=canvas.getContext('2d',{alpha:false}),mini=sheet(224,100),m=mini.getContext('2d');
   const glow=sheet(224,100),b=glow.getContext('2d');b.filter='contrast(215%) brightness(138%) blur(2.3px)';
-  const stadium=createStadium(scene,await readVenue(data));
+  const [venue,marks]=await Promise.all([readVenue(data),loadMarks(data.marks)]);
+  const stadium=createStadium(scene,venue);
   // One skeleton, one animation clock and one physical body. Changing
   // appearances leaves the camera, contact solver and pitch coordinates alone.
   const model=decode(Uint8Array.from(atob(data.model),c=>c.charCodeAt(0)));
   const {player,update,select}=createActor(model);
   const examples=samples.map(p=>resolveUniform(p)),ball=createBall();
-  const field=createPitch(scene),arch=createArch(scene),fountains=createFountains(scene);
+  const field=createPitch(scene),arch=createArch(scene,marks),fountains=createFountains(scene);
   const beams=createBeams(scene),light=studioLight(scene);
   scene.add(ball,player);
   // Retain only the current print and card, even after many edits.
@@ -82,13 +84,15 @@ export async function start(canvas,data){
     const profile=typeof selection==='number'?examples[selection]:selection;
     if(!profile)return null; // Anonymous, missing or cancelled result.
     if(profile!==active){
-      select(profile);
+      select(profile,marks.get(profile.kit.id));
       active=profile;
       card=null;
     }
     if(!card&&view==='film'&&s>=17.711){
       player.visible=true;
-      card=createCard(sheet,portrait(renderer,model,player,update),profile);
+      const art=marks.get(profile.kit.id);
+      const crest=art?g=>drawMark(g,art,'crest',119,390,145,156):null;
+      card=createCard(sheet,portrait(renderer,model,player,update),profile,crest);
       scene.add(player);
       width=height=0;
     }
@@ -139,6 +143,10 @@ export async function start(canvas,data){
     }
     g.restore();return canvas;
   }
+  render.describe=kit=>{
+    const art=marks.get(kit.id);
+    return art?[art.maker,art.partner].join('  ·  '):'';
+  };
   render.configure=createFitting;
   // Prototype adapter only. Resolve once per confirmed card, then pass the
   // resulting profile to render for each frame. Never touch simulator state.

@@ -45,7 +45,7 @@ function caption(g,name){
   g.fillText(chars.slice(cut).join('').trimStart(),48,917,616);
 }
 
-function print(makeCanvas,model,palette,portrait,profile){
+function print(makeCanvas,model,palette,portrait,profile,crest){
   const {accent,warm,ink}=colours(palette,profile?.kit);
   const canvas=makeCanvas(720,1020),g=canvas.getContext('2d');
   const foil=gradient(g,[0,0,580,1020],[[0,'#fffde6'],[.19,accent],[.38,ink],[.54,'#fffdeb'],[.76,warm],[1,accent]]);
@@ -90,6 +90,9 @@ function print(makeCanvas,model,palette,portrait,profile){
     g.fillText(String(rating),39,239,260);
     g.fillStyle=accent;g.fillRect(57,265,72,7);
   }
+  if(crest){
+    g.save();g.shadowColor='#00071a';g.shadowBlur=11;crest(g);g.restore();
+  }
   g.textAlign='right';g.font='italic 900 49px Arial,sans-serif';
   if(!profile)g.fillText('XI',663,97);
   else if(Number.isInteger(number)&&number>=0&&number<=99){
@@ -115,12 +118,12 @@ function print(makeCanvas,model,palette,portrait,profile){
   return canvas;
 }
 
-export function createCard(makeCanvas,portrait=null,profile=null){
+export function createCard(makeCanvas,portrait=null,profile=null,crest=null){
   const cache=new WeakMap();
   return (g,model,palette,{x,y,w,h,alpha})=>{
     if(alpha<=0)return;
     if(cache.get(model)?.palette!==palette){
-      cache.set(model,{palette,art:print(makeCanvas,model,palette,portrait,profile)});
+      cache.set(model,{palette,art:print(makeCanvas,model,palette,portrait,profile,crest)});
     }
     g.save();g.globalAlpha=alpha;
     g.shadowColor='#000614e0';g.shadowBlur=.055*h;g.shadowOffsetY=.016*h;

@@ -1,8 +1,9 @@
+import { drawMark } from './marks.mjs';
 import * as THREE from 'three';
 import { positionLabel, positionWord } from './position-glyphs.mjs';
 
 // Studio XI stage in metres. The two shield centres anchor the wide view.
-export function createArch(scene){
+export function createArch(scene,marks=new Map()){
   const group=new THREE.Group();
   group.name='Studio XI / gate';
   group.position.z=8;
@@ -195,48 +196,55 @@ export function createArch(scene){
     active=label;
   }
 
+  // Both screens share one small crest texture. Update its pixels only
+  // on a change of club. An unbranded kit leaves the LED arrows visible.
   const shields=new THREE.Group();
   group.add(shields);
-  const blue=basic(0x145bee),indigo=basic(0x10299e),cyan=basic(0x69dbff);
+  const badge=document.createElement('canvas');
+  badge.width=badge.height=320;
+  const ctx=badge.getContext('2d'),map=new THREE.CanvasTexture(badge);
+  map.colorSpace=THREE.SRGBColorSpace;
+  const screen=new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false,toneMapped:false});
+  const panel=new THREE.PlaneGeometry(3.34,3.34);
   for(const x of [-7.8,7.8]){
-    const crest=[[-1.15,1.03],[0,1.39],[1.15,1.03],[1.05,-.47],[.79,-.89],[0,-1.44],[-.79,-.89],[-1.05,-.47]];
-    function layer(pts,scale,z,material){
-      const shape=path(pts.map(([a,b])=>[a*scale,b*scale]));
-      const mesh=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.033,bevelEnabled:false}),[material,bevel]);
-      mesh.position.set(x,3.25,z-.033);shields.add(mesh);
-    }
-    layer(crest,1.10,-.16,edge);
-    layer(crest,1.04,-.12,porcelain);
-    layer(crest,.96,-.08,blue);
-    layer([[0,1.39],[1.15,1.03],[1.05,-.47],[.79,-.89],[0,-1.44]],.96,-.04,indigo);
-    for(const sign of [-1,1]){
-      const winglet=[[.07,.25],[.87,.70],[.82,.35],[.22,.02],[.53,-.48],[.10,-.29]];
-      layer(winglet.map(([a,b])=>[sign*a,b]),1,0,porcelain);
-    }
-    layer([[0,-.40],[.20,-.66],[0,-.94],[-.20,-.66]],1,.037,cyan);
+    const image=new THREE.Mesh(panel,screen);
+    image.position.set(x,3.25,.04);
+    image.renderOrder=2;
+    shields.add(image);
+  }
+  let logo;
+  function selectCrest(art){
+    if(logo===art)return;
+    logo=art;
+    if(!art)return;
+    ctx.clearRect(0,0,320,320);
+    ctx.save();
+    ctx.shadowColor='#001427';ctx.shadowBlur=16;ctx.shadowOffsetY=4;
+    ctx.fillStyle='#04121de0';ctx.beginPath();ctx.arc(160,160,151,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#abffe3';ctx.lineWidth=3;ctx.stroke();
+    ctx.shadowColor='#dfffee88';ctx.shadowBlur=9;ctx.shadowOffsetY=0;
+    drawMark(ctx,art,'crest',160,160,245,245);
+    ctx.restore();
+    map.needsUpdate=true;
   }
   const ramp=t=>{const a=Math.min(1,Math.max(0,t));return a*a*(3-2*a);};
   function update(s,profile=null){
     setPosition(profile?.position);
-    const kit=profile?.kit;
-    // The white inlay stays legible even for an all-white shirt.
-    blue.color.set(kit?.main??0x145bee).multiplyScalar(.60);
-    indigo.color.set(kit?.second??0x10299e).multiplyScalar(.39);
-    cyan.color.set(kit?.accent??0x69dbff);
+    selectCrest(marks.get(profile?.kit?.id));
     // Use the opposite end during the action. Relocate only while the
     // isolated ball occupies the frame, never during the continuous dolly.
     const front=s>=8.66;
     group.position.z=front?-8:8;
     group.rotation.y=front?0:Math.PI;
     opacity.value=1-ramp((s-13.93)/.35);
-    for(const m of [blue,indigo,cyan,bevel,edge])m.opacity=opacity.value;
+    for(const m of [screen,bevel,edge])m.opacity=opacity.value;
     clock.value=s-3;
     power.value=front?.05+.95*ramp((s-10.55)/1.47):ramp((s-3.04)/1.18);
     wide.value=ramp((s-11.42)/.82);
     bevel.color.setHex(0x337870).multiplyScalar(.06+.94*power.value);
     edge.color.setHex(metal).multiplyScalar(.14+.86*power.value);
     const show=ramp((s-11.76)/.36);
-    shields.visible=show>0;
+    shields.visible=!!logo&&show>0;
     shields.scale.set(1,show,1);
     shields.position.y=3.25*(1-shields.scale.y);
   }
