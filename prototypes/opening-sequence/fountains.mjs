@@ -37,8 +37,8 @@ export function createFountains(scene){
         float start=aisle?windowTime.x:4.94;
         if(clock>10.)start=reverse?(clock<16.?14.26:17.25):10.65;
         float elapsed=clock-start;
-        float gain=reverse?front:wide+entrance;
-        if(aisle)gain=clock>10.?wide*.62:
+        float gain=reverse?front:.72*wide+entrance;
+        if(aisle)gain=clock>10.?wide*.35:
           (1.-smoothstep(windowTime.y-.38,windowTime.y,clock))*entrance;
         if(elapsed<=0.||gain<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
         float age=fract(path.w+elapsed*path.z);
@@ -175,7 +175,8 @@ export function createFountains(scene){
   function update(s){
     clock.value=s;
     entrance.value=1-ease(6.80,6.89,s);
-    wide.value=Number(s>=WIDE_AT)*(1-ease(14.05,14.18,s));
+    gate.rotation.y=s>=8.66?Math.PI:0;
+    wide.value=ease(WIDE_AT-.41,WIDE_AT+.24,s)*(1-ease(13.78,14.22,s));
     front.value=.38*(ease(14.26,14.56,s)*(1-ease(15.37,15.8,s)))
       +.32*ease(17.25,17.53,s)*(1-ease(21.75,22,s));
     aisle.visible=entrance.value>0||wide.value>0;

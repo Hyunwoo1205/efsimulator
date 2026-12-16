@@ -52,30 +52,31 @@ export function createBeams(scene){
   });
   const mesh=new THREE.Mesh(geometry,mat);mesh.frustumCulled=false;scene.add(mesh);
   return s=>{
-    const juggling=s>=8.66&&s<WIDE_AT;
+    const live=s>=8.66;
     mesh.visible=s<6.89||s>=8.66;
     if(!mesh.visible)return;
-    const facing=s>14.18;
-    const cue=juggling?.16+.38*ease(8.9,10.6,s):facing?.23+.64*ease(16.94,17.72,s):s<6.89?.16+.52*ease(3.16,5.84,s):.94;
+    const spread=ease(WIDE_AT-.96,WIDE_AT+.41,s),kick=ease(13.7,14.52,s);
+    const cue=live?.16+.38*ease(8.9,10.6,s)+.4*spread-.71*kick+.64*ease(16.94,17.72,s)
+      :.16+.52*ease(3.16,5.84,s);
     mat.uniforms.energy.value=cue;
     let o=0;
     for(const {sign,bank,i,kind} of layout){
-      // A semicircle of fixed floor lamps stays behind the player as the
-      // camera moves from boot level to the wide shot.
-      const arc=sign*(.29+bank*.59),tx=juggling?Math.cos(arc):1,tz=juggling?Math.sin(arc):0;
-      const x=juggling?11*tz:sign*(facing?2.9+bank*4.4:3.8+bank*4.1);
-      const y=facing?.16+bank*.04:.18;
-      const z=juggling?-11*tx:facing?-7.2-bank*3.3:6.89;
+      // Stay on the same side of the field through the pullback and volley.
+      const arc=live?sign*(.29+bank*.59)*(1.-spread):0;
+      const tx=Math.cos(arc),tz=Math.sin(arc);
+      const x=11*tz+sign*(live?spread:1)*(3.8+bank*4.1+kick*(-.9+bank*.3));
+      const y=.18+kick*(-.02+bank*.04);
+      const z=live?-11*tx+spread*4.11-kick*(.31+bank*3.3):6.89;
       const sweep=Math.sin((s-3)*1.25+bank*1.2)*.57;
       const angle=sign*(kind===0?sweep-.25:sweep*.62+i*(.11+.029*Math.sin(s*1.86))+.13);
       const dx=Math.sin(angle),dy=Math.cos(angle);
       const bottom=kind===0?.096:.032,top=kind===0?5.9:.70;
       for(const [side,end] of [[-1,0],[1,0],[-1,1],[1,1]]){
-        const d=end*(facing?17:19),r=side*(end?top:bottom);
+        const d=end*(19-2*kick),r=side*(end?top:bottom);
         const offset=kind===2?side*1.6:dx*d+dy*r;
         position.array[o++]=x+tx*offset;
         position.array[o++]=y+(kind===2?(end-.5)*2.35:dy*d-dx*r);
-        position.array[o++]=z+tz*offset+(kind===2?0:(facing?-.08:.057)*d);
+        position.array[o++]=z+tz*offset+(kind===2?0:(live?-.08:.057)*d);
       }
     }
     position.needsUpdate=true;

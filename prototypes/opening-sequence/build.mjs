@@ -1,3 +1,4 @@
+import { featured } from './profile.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,8 @@ export async function buildSequence(source,tools,license='/usr/share/common-lice
   const {config,code,notices}=await bundleVenue(source,tools,license,new URL('scene.mjs',import.meta.url));
   // The viewer computes its pose at the requested time. Keep offline
   // animation tracks in the portable export only.
-  config.models=[encodeGLB({...assemble(false,true),clips:[]}).toString('base64')];
+  config.profiles=[featured,null];
+  config.models=config.profiles.map(p=>encodeGLB({...assemble(false,true,p),clips:[]}).toString('base64'));
   const page=await readFile(new URL('viewer.html',import.meta.url),'utf8');
   if(!['/* DATA */','/* MODULES */','<!-- NOTICES -->'].every(key=>page.split(key).length===2)){
     throw Error('Unexpected sequence template');

@@ -119,7 +119,7 @@ export function createPitch(scene){
         vec2 v=pt-hip;
         float pool=exp(-.21*dot(v,v));
         vec3 lit=pigment*(.26+.13*cue.x+pool*(.94+cue.y*.54));
-        vec2 stage=(pt-vec2(0.,7.86))*vec2(.104,.31);
+        vec2 stage=(pt-vec2(0.,ball.y>9.?7.86:-7.86))*vec2(.104,.31);
         float spill=exp(-dot(stage,stage))*cue.x;
         lit+=vec3(.026,.39,.17)*spill*(.55+.4*abs(sin(.86*pt.x)));
         float beam=pt.y+.36*pt.x-cue.z;
@@ -176,10 +176,10 @@ export function createPitch(scene){
     }
     if(live)u.ball.value.fromArray(ball);
     else u.ball.value.set(0,10,0);
-    const gate=s<6.89?ease(3,4.5,s):ease(WIDE_AT,WIDE_AT+.14,s)*(1-ease(13.97,14.19,s));
-    const sweep=s<6.89?8-18*ease(3.08,6.7,s):s<WIDE_AT?6-12*ease(8.86,10.4,s):9-16*ease(16.9,17.93,s);
+    const gate=s<6.89?ease(3,4.5,s):ease(WIDE_AT-.6,WIDE_AT+.18,s)*(1-ease(13.85,14.26,s));
+    const sweep=s<6.89?8-18*ease(3.08,6.7,s):6-12*ease(8.86,10.4,s)+15*ease(12.1,13.72,s)-16*ease(16.9,17.93,s);
     u.cue.value.set(gate,hero,sweep);
-    const close=ease(8.55,8.66,s)*(1-ease(WIDE_AT,WIDE_AT+.19,s));
+    const close=ease(8.55,8.66,s)*(1-ease(WIDE_AT-.4,WIDE_AT+.19,s));
     u.exposure.value=s<6.89?.59:1-.30*close-.16*ease(15.7,16.15,s);
     for(let i=0;i<aisleJets.length;i++)u.jets.value[i].y=aisleSpill(s,aisleJets[i]);
   };

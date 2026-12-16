@@ -5,6 +5,7 @@ import {encodeGLB} from '../prototypes/opening-stage3/export.mjs';
 import {buildGLB,assemble} from '../prototypes/opening-stage3/build.mjs';
 import {decode,deform} from '../prototypes/opening-stage3/player.mjs';
 import {lens,R,W,H,START,END,cardAt} from '../prototypes/opening-sequence/camera.mjs';
+import {featured} from '../prototypes/opening-sequence/profile.mjs';
 import {perform} from '../prototypes/opening-sequence/motion.mjs';
 
 const evidence=JSON.parse(readFileSync(new URL('../data/research/opening-screen-T059.json',import.meta.url),'utf8'));
@@ -16,7 +17,7 @@ const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v);
 // perpendicular to the viewing ray. Positive roll is clockwise on screen.
 function shot(t,model=full){
   const {frame,ball}=perform(model,t);
-  const cam=lens(t,ball,frame.points[5],t>=14.08,frame.points[0][2]);
+  const cam=lens(t,ball,frame.points[5],frame.points[0][2]);
   const {target,eye,f,roll}=cam;
   const ray=target.map((x,i)=>x-eye[i]),d=Math.hypot(...ray);
   const [a,b,c]=ray.map(x=>x/d),h=Math.hypot(a,c);
@@ -75,25 +76,35 @@ test('T059 · ball centre and tangent diameter follow the 21 E/P circle fits',()
   }
 });
 
+// The projected cube encloses the perspective silhouette even off axis.
+function ballMargin(project,ball){
+  let margin=Infinity;
+  for(const x of [-R,R])for(const y of [-R,R])for(const z of [-R,R]){
+    const [u,v]=project(ball[0]+x,ball[1]+y,ball[2]+z);
+    margin=Math.min(margin,u,v,W-u,H-v);
+  }
+  return margin;
+}
+
 test('T059 · moving camera frames the sphere and both feet throughout the five lifts',ctx=>{
   const hits=[9.44,10.12,10.88,11.52,12.36],rises=[];
-  let minMargin=Infinity;
-  // The projected cube encloses the perspective silhouette even off axis.
+  const boots={...full,parts:full.parts.filter(p=>p.name.startsWith('boot.'))},cache=[];
+  assert.equal(boots.parts.length,2);
+  let minMargin=Infinity,bootMargin=Infinity;
   for(let i=0;i/120<12.72-8.66;i++){
     const {ball,project,frame}=shot(8.66+i/120);
-    for(const x of [-R,R])for(const y of [-R,R])for(const z of [-R,R]){
-      const [u,v]=project(ball[0]+x,ball[1]+y,ball[2]+z);
-      minMargin=Math.min(minMargin,u,v,W-u,H-v);
-    }
-    for(const side of ['L','R']){
-      const [u,v]=project(...frame.points[full.bones.findIndex(b=>b.name==='foot.'+side)]);
-      assert.ok(u>0&&u<W&&v>0&&v<H);
+    minMargin=Math.min(minMargin,ballMargin(project,ball));
+    for(const {positions:p} of deform(boots,frame,cache)){
+      for(let j=0;j<p.length;j+=3){
+        const [u,v]=project(p[j],p[j+1],p[j+2]);
+        bootMargin=Math.min(bootMargin,u,v,W-u,H-v);
+      }
     }
   }
   const y=t=>{const {project,ball}=shot(t);return project(...ball)[1];};
   for(const [i,t] of hits.entries())rises.push(y(t)-y((t+(hits[i+1]??12.94))/2));
-  ctx.diagnostic(JSON.stringify({minMargin,rises}));
-  assert.ok(minMargin>6);
+  ctx.diagnostic(JSON.stringify({minMargin,bootMargin,rises}));
+  assert.ok(minMargin>6&&bootMargin>6);
   assert.ok(rises.slice(0,4).every(n=>n>73)&&rises[4]>41);
 });
 
@@ -127,14 +138,54 @@ test('T059 · volley and trap keep the ball on the 10 late E landmarks',ctx=>{
   assert.ok(maximum.head<30&&maximum.boot<45&&maximum.knee<60&&maximum.hand<50);
 });
 
-test('T059 · retimed rear camera settles on the two crest anchors with clockwise roll',()=>{
-  const arch=rows.filter(r=>r.pass==='P'&&r.gateLX!==null);
-  assert.equal(arch.length,54);
+test('T059 · the single dolly pulls back to the opposite gate and closes in without a cut',ctx=>{
+  const apex=13.336,step=1/120;
+  const delta=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
+  let peakSpeed=0,peakStep=0,margin=Infinity,previous;
+  for(let i=0;8.66+i*step<=15.09;i++){
+    const t=8.66+i*step;
+    const {project,cam,d,ball}=shot(t);
+    // The lens stays on the pitch, inside the 36 m LED ring and on the
+    // player's front side. Follow a fixed mark independently of ball impact.
+    assert.ok(!cam.studio&&cam.eye[1]>.1&&cam.eye[2]>cam.target[2]);
+    assert.ok(Math.hypot(cam.eye[0],cam.eye[2])<10);
+    const mark=project(0,1,.2);
+    if(previous){
+      if(t<=apex)assert.ok(d>=previous.d,'pullback at '+t);
+      if(t-step>=apex&&t<=14.64)assert.ok(d<=previous.d,'approach at '+t);
+      peakSpeed=Math.max(peakSpeed,delta(cam.eye,previous.cam.eye)/step);
+      peakStep=Math.max(peakStep,distance(mark,previous.mark));
+      assert.ok(Math.abs(cam.f-previous.cam.f)<8&&Math.abs(cam.roll-previous.cam.roll)<.6);
+    }
+    previous={cam,d,mark};
+    if(t>=12.72)margin=Math.min(margin,ballMargin(project,ball));
+  }
+  ctx.diagnostic(JSON.stringify({peakSpeed,peakStep,margin}));
+  assert.ok(peakSpeed<15&&peakStep<7&&margin>6);
+  // Finite differences on both sides of the former edit points and
+  // direction changes catch a stop or a kink even between display frames.
+  const dt=1e-5;
+  const state=t=>{
+    const {eye,target,f,x,y,roll}=shot(t).cam;
+    return [...eye,...target,f,x,y,roll];
+  };
+  for(const t of [9.44,12.36,12.72,apex,13.996,14.08,14.181,14.47,14.64]){
+    const a=state(t-dt),b=state(t),c=state(t+dt);
+    b.forEach((v,i)=>{
+      const velocityChange=Math.abs((c[i]-v)/dt-(v-a[i])/dt);
+      assert.ok(velocityChange<(i<6?.005:.25),'velocity at '+t+' channel '+i);
+    });
+  }
+});
+
+test('T059 · three E crest pairs bracket the widest front view',()=>{
+  // The rear hold was replaced by travel. Only the apex of that travel
+  // shares the recorded framing. Left and right now face the opposite gate.
+  const arch=rows.filter(r=>r.pass==='P'&&r.gateLX!==null&&r.t>=13.30&&r.t<13.40);
+  assert.equal(arch.length,3);
   for(const r of arch){
-    const t=r.t<13.336?12.72+Math.max(0,r.t-12.063)*(13.336-12.72)/(13.336-12.063):r.t;
-    const {project}=shot(t);
-    // Rear view reverses world X. These are the shield mounts in arch.mjs.
-    const l=project(7.8,3.25,8),q=project(-7.8,3.25,8);
+    const {project}=shot(r.t);
+    const l=project(-7.8,3.25,-8),q=project(7.8,3.25,-8);
     const tilt=Math.atan2(q[1]-l[1],q[0]-l[0])/rad;
     assert.ok(distance(l,[r.gateLX,r.gateLY])<3,'left crest at '+r.t);
     assert.ok(distance(q,[r.gateRX,r.gateRY])<3,'right crest at '+r.t);
@@ -161,8 +212,12 @@ test('T059 · E/Q card enters from the left and stays put through the final refr
   }
 });
 
-for(const level of ['full','lite','detailed'])test('T059 · '+level+' skinned elbows, hands and fingers clear the tilted card at 60 Hz',ctx=>{
-  const model=level==='detailed'?decode(encodeGLB(assemble(false,true))):level==='lite'?decode(buildGLB(true)):full,cache=[];
+for(const level of ['full','lite','detailed','yamal'])test('T059 · '+level+' skinned elbows, hands and fingers clear the tilted card at 60 Hz',ctx=>{
+  // The same scale is applied to the fitted player and lens, so it
+  // cancels in the projection of the athlete (not the stadium).
+  const model=level==='full'?full:level==='lite'?decode(buildGLB(true)):
+    decode(encodeGLB(assemble(false,true,level==='yamal'?featured:null)));
+  const cache=[];
   let arm=Infinity,hand=Infinity;
   // Use the entire projected mesh of each arm. A horizontal separating
   // axis against the outermost rotated corner also excludes edge crossings.

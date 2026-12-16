@@ -34,6 +34,7 @@ function viewer({ reduced = false, deferred = false } = {}) {
   const window = { ...node(), devicePixelRatio: 2, matchMedia: () => motion };
   Object.assign(elements.viewport, { clientWidth: 1440, clientHeight: 900 });
   elements.speed.value = '1';
+  elements.result.textContent = html.match(/id="result" hidden>([^<]+)/)[1];
   elements.result.hidden = elements.failure.hidden = true;
   const queue = new Map(), draws = [], errors = [];
   let nextId = 1, mount, fail;
@@ -48,7 +49,7 @@ function viewer({ reduced = false, deferred = false } = {}) {
       },
     },
   });
-  const ready = () => mount((s, w, h, view) => { draws.push({ s, w, h, view }); return elements.scene; });
+  const ready = () => mount((s, w, h, view, player) => { draws.push({ s, w, h, view, player }); return elements.scene; });
   if (!deferred) ready();
   return {
     ...elements, document, window, chapters: marks, motion, errors, ready, mount, fail, queue, draws,
@@ -61,7 +62,7 @@ function viewer({ reduced = false, deferred = false } = {}) {
 
 test('opening sequence: 19 s playback opens paused on the first step and restarts there', () => {
   const v = viewer();
-  assert.deepEqual(v.frame(), { s: 3, w: 1788, h: 796, view: 'film' });
+  assert.deepEqual(v.frame(), { s: 3, w: 1788, h: 796, view: 'film', player: 0 });
   assert.equal(v.queue.size, 0);
   assert.equal(v.chapter.textContent, '선수 입장');
   assert.equal(v.chapters[0]['aria-current'], 'true');
@@ -250,4 +251,28 @@ test('opening sequence: player inspection retains the action clock and skip rest
   v.at(22);
   assert.equal(v.frame().view,'film');
   assert.equal(viewer({reduced:true}).view.hidden,true);
+});
+
+test('opening sequence: change the athlete without seeking or relaunching the scene',()=>{
+  const v=viewer();
+  v.chapters[4].onclick();
+  v.view.value='back';
+  v.view.onchange();
+  const opening=v.frame();
+  v.playerSelect.value='1';
+  v.playerSelect.onchange();
+  assert.deepEqual(v.frame(),{...opening,player:1});
+  v.skip.onclick();
+  assert.match(v.result.textContent,/STUDIO XI.*96/);
+  v.playerSelect.value='0';
+  v.playerSelect.onchange();
+  assert.equal(v.frame().player,0);
+  v.at(22);
+  assert.match(v.result.textContent,/Lamine Yamal.*RWF.*88/);
+  assert.equal(v.queue.size,0);
+  const reduced=viewer({reduced:true});
+  reduced.playerSelect.value='1';
+  reduced.playerSelect.onchange();
+  reduced.at(22);
+  assert.equal(reduced.queue.size,0);
 });

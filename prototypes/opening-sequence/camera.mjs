@@ -29,38 +29,48 @@ const ballKeys=[
  [7.772,435.1,176.2,315.5],[8.083,438.7,174.9,314.1],[8.377,441.8,169.8,312.1],
  [8.572,447.8,166.8,308.9],[8.66,448,167,309]
 ];
-const crestKeys=[
- [12.063,462,139,355,16.17,15.4,5.35],[12.09686,452.60,166.29,352.78,13.633,15.75,4.55],
- [12.141,446,192,351,11.2,16.2,3.6],
- [12.214,440,236,348,7.12,17,2.8],[12.317,440,280,346,2.87,18,1.7],
- [12.421,441,292,345,1.88,18.8,1.34],[12.722,443,296,340,.49,21,.95],
- [13.336,443,297,334,.5,25,.75],[13.965,443,297,333,.56,27,.7]
+// Let each lift cross the image freely while tracking the player.
+const track=[
+ // time, aim XYZ, distance, px/m, azimuth, lens height, film X/Y, bank
+ [8.66,[0,.26,-.46],1.61,505,-56,.135,432,201,-4],
+ [9.15,[0,.34,-.43],1.91,410,-48,.19,434,192,-3],
+ [9.44,[0,.43,-.38],2.13,350,-42,.25,440,190,-2],
+ [9.82,[0,.57,-.24],2.52,282,-34,.36,445,188,-1],
+ [10.12,[0,.64,-.13],2.86,248,-24,.48,449,185,0],
+ [10.50,[0,.88,-.02],3.56,197,-12,.59,456,196,1],
+ [10.88,[0,.91,.08],3.82,188,1,.65,460,193,2],
+ [11.52,[0,.93,.21],4.11,176,16,.72,461,199,2.5],
+ [12.00,[0,.93,.30],4.26,172,19,.72,456,199,2],
+ [12.36,[0,.91,.36],4.61,159,16,.70,450,195,1.7],
+ [12.65,[0,.90,.39],5.68,110,10,.68,447,198,1.3],
+ [12.94,[0,1.29,.36],7.80,60,4,.71,445,246,.9],
+ [13.18,[0,1.91,.30],9.19,42.6,.8,.74,443,289,.6],
+ // Frame the opposite gate at z=-8 from [0, .75, 9.6]. The crest pair
+ // spans 334 pixels here, at the peak of a continuous frontal move.
+ [13.336,[0,2.074,.28],9.414,40.43,0,.75,443,297,.5],
+ [13.53,[0,1.94,.27],9.10,43,-1.2,.78,443,290,.2],
+ [13.76,[0,1.52,.26],7.36,62,-6,.81,445,265,-.8],
+ [13.94,[0,1.14,.28],5.57,99,-10,.87,446,239,-2.6],
+ [14.10,[-.095,1.05,.36],3.89,173,-15,1.14,441,224,-4.8],
+ [14.31,[-.416,1.55,.487],2.88,268,-22,2.56,425,156,-6.3]
 ];
-// Let the ball cross the image freely. The dolly follows the body, not the ball.
-const juggleKeys=[
- // time, aim Y/Z, distance, px/m, azimuth, lens height, film X/Y, bank
- [8.66,.26,-.46,1.61,505,-56,.135,432,201,-4],
- [9.15,.34,-.43,1.91,410,-48,.19,434,192,-3],
- [9.44,.43,-.38,2.13,350,-42,.25,440,190,-2],
- [9.82,.57,-.24,2.52,282,-34,.36,445,188,-1],
- [10.12,.64,-.13,2.86,248,-24,.48,449,185,0],
- [10.50,.88,-.02,3.56,197,-12,.59,456,196,1],
- [10.88,.91,.08,3.82,188,1,.65,460,193,2],
- [11.52,.93,.21,4.11,176,21,.72,461,199,2.5],
- [12.00,.93,.30,4.09,178,39,.69,456,199,1],
- [12.36,.91,.36,3.87,182,52,.63,450,195,-1],
- [12.72,.88,.40,3.74,189,62,.52,447,189,-3]
-];
-const closeKeys=[
- [13.99,457,315,612,-27,5,-12,1.36],[14.22,415,260,548,-32,4,-9,1.53],
- [14.47,407,100,382,-31,18,-7,2.25],[14.641,345,98,322,1,-27,-3,2.62],
- [14.86,392,38,355,-4,-23,-2,2.19],[15.09,452,72,334,-6,-27,8,2.02],
+// Aim at the volley with a smooth reversal. Coupling directly to the ball
+// here would instantly reverse the camera's velocity on impact.
+const aimKeys=track.map(([t,target])=>[t,...target]).concat([
+ [14.47,-.549,1.665,.555],[14.64,-.65,1.382,.625],[14.86,-.48,1.79,.43]
+]);
+// One interpolated set of projection parameters across the entire move.
+// time, film X/Y, px/m, azimuth, elevation, bank, distance
+const actionKeys=track.map(([t,target,d,scale,az,h,x,y,bank])=>
+  [t,x,y,scale,az,Math.asin((h-target[1])/d)/rad,bank,d]).concat([
+ [14.47,407,100,303,-16,12,-6,2.65],[14.641,345,98,326,-3,-20,-3,2.57],
+ [14.86,392,62,355,-4,-23,-2,2.19],[15.09,452,72,334,-6,-27,8,2.02],
  [15.267,469,190,333,-11,-28,6,1.95],[15.489,455,109,397,-26,-16,3,1.76],
  [15.71,467,82,452,-28,-16,-1,1.74],[15.877,470,83,477,-24,-9,-6,1.69],
  [16.068,496,159,422,-18,32,-9,1.49],[16.31,456,249,512,-10,19,-6,1.45],
  [16.596,419,287,526,2,20,2,1.5],[16.629,400,297,527,4,16,1,1.53],
  [17.09,358,361,489,11,20,2,1.93],[17.28,375,423,470,11,11,0,1.93]
-];
+]);
 
 function orbit(target,az,el,dist,scale,x,y,roll=0){
   const a=az*rad,b=el*rad,h=dist*Math.cos(b);
@@ -73,12 +83,6 @@ function blend(a,b,u){
   for(const key of ['f','x','y','roll'])result[key]=mix(a[key],b[key],u);
   return result;
 }
-function wide(s){
-  const [x,y,span,tilt,d,height]=sample(crestKeys,s);
-  const target=[0,3.25,8],eye=[0,height,8-d];
-  return {eye,target,x,y,f:span*Math.hypot(d,height-3.25)/15.6,roll:tilt};
-}
-
 // Entrance uses its own pre-roll ahead of E. The optical axis follows only
 // the forward movement, leaving the visible weight transfer in the image.
 const entryKeys=[
@@ -106,21 +110,18 @@ export function inspectionLens(view,frame){
   return orbit([0,.955,frame.points[0][2]+.12],az,1.4,5.8,168,W/2,H/2);
 }
 
-export function lens(s,ball,head,front=s>=14.08,rootZ){
+export function lens(s,ball,head,rootZ){
   if(s<6.89)return entrance(s,rootZ??(-5.087+(s-3)*.6/.62));
   if(s<8.66){
     const [x,y,diam]=sample(ballKeys,s),f=733;
     const d=R*Math.hypot(1,2*f/diam);
     return {target:[0,0,0],eye:[0,0,d],f,x,y,roll:0,studio:true};
   }
-  if(s<WIDE_AT){
-    const [aim,z,d,scale,az,h,x,y,bank]=sample(juggleKeys,s);
-    return orbit([0,aim,z],az,Math.asin((h-aim)/d)/rad,d,scale,x,y,bank);
-  }
-  // Delay the reverse angle until the fifth touch, then rejoin the original hold.
-  if(!front)return wide(s<13.336?mix(12.063,13.336,(s-WIDE_AT)/(13.336-WIDE_AT)):s);
-  const [x,y,scale,az,el,tilt,d]=sample(closeKeys,s);
-  const chase=orbit(ball,az,el,d,scale,x,y,tilt);
+  const [x,y,scale,az,el,bank,d]=sample(actionKeys,s);
+  const follow=ease(14.64,14.86,s);
+  let target=follow===1?ball:sample(aimKeys,s);
+  if(follow>0&&follow<1)target=target.map((v,i)=>mix(v,ball[i],follow));
+  const chase=orbit(target,az,el,d,scale,x,y,bank);
   if(s<=17.09)return chase;
   const late=ease(21.46,22,s),shift=ease(17.71,21.46,s);
   const aim=[head[0],head[1]+.085,head[2]+.025];

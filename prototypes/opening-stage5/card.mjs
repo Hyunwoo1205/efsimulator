@@ -18,7 +18,12 @@ function gradient(g,end,stops){
 
 // Print the portrait once from the actual bind pose. Cache the last palette
 // per model, so switching studies doesn't accumulate a texture per choice.
-function print(makeCanvas,model,{accent,warm,ink,name},portrait){
+function print(makeCanvas,model,palette,portrait,profile){
+  // The club colourway is a portrait study, independent of draw grades.
+  const club=profile?.id==='yamal';
+  const {accent,warm,ink,name}=club
+    ?{accent:'#ffda7a',warm:'#b32a54',ink:'#192b65',name:'FC Barcelona'}
+    :palette;
   const canvas=makeCanvas(720,1020),g=canvas.getContext('2d');
   const foil=gradient(g,[0,0,580,1020],[[0,'#fffde6'],[.19,accent],[.38,ink],[.54,'#fffdeb'],[.76,warm],[1,accent]]);
   path(g,0);g.fillStyle=foil;g.fill();
@@ -51,14 +56,14 @@ function print(makeCanvas,model,{accent,warm,ink,name},portrait){
   }
   g.fillStyle=gradient(g,[0,530,0,807],[[0,'#04091a00'],[.62,'#060d20e8'],[1,'#040a18']]);
   g.fillRect(0,530,720,500);
-  g.fillStyle=accent;g.font='bold 42px Arial,sans-serif';g.fillText('OVR',57,96);
-  g.fillStyle='#ffffff';g.font='italic 900 169px Arial,sans-serif';g.fillText(String(sample.ovr),39,239);
+  g.fillStyle=accent;g.font='bold 42px Arial,sans-serif';g.fillText(club?profile.position:'OVR',57,96);
+  g.fillStyle='#ffffff';g.font='italic 900 169px Arial,sans-serif';g.fillText(String(club?profile.rating:sample.ovr),39,239);
   g.fillStyle=accent;g.fillRect(57,265,72,7);
-  g.textAlign='right';g.font='italic 900 49px Arial,sans-serif';g.fillText('XI',663,97);
+  g.textAlign='right';g.font='italic 900 49px Arial,sans-serif';g.fillText(club?'#'+profile.number:'XI',663,97);
   g.textAlign='left';g.font='bold 53px Arial,sans-serif';
   g.fillText(name.toUpperCase(),55,784,601);
   g.fillStyle='#ffffff';g.font='italic 900 108px Arial,sans-serif';
-  g.fillText(sample.name,42,905,622);
+  g.fillText(club?profile.name:sample.name,42,905,622);
   g.fillStyle=foil;g.fillRect(53,941,606,4);
   for(let i=0;i<5;i++){
     const x=312+i*24;
@@ -68,12 +73,12 @@ function print(makeCanvas,model,{accent,warm,ink,name},portrait){
   return canvas;
 }
 
-export function createCard(makeCanvas,portrait=null){
+export function createCard(makeCanvas,portrait=null,profile=null){
   const cache=new WeakMap();
   return (g,model,palette,{x,y,w,h,alpha})=>{
     if(alpha<=0)return;
     if(cache.get(model)?.palette!==palette){
-      cache.set(model,{palette,art:print(makeCanvas,model,palette,portrait)});
+      cache.set(model,{palette,art:print(makeCanvas,model,palette,portrait,profile)});
     }
     g.save();g.globalAlpha=alpha;
     g.shadowColor='#000614e0';g.shadowBlur=.055*h;g.shadowOffsetY=.016*h;

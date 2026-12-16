@@ -63,15 +63,17 @@ export function createActor(model){
     vertexShader:`
       attribute vec3 pattern,finish,reference;
       attribute float surfaceID;
-      varying float region;varying vec3 rest;
+      varying float region;varying vec3 rest,eye;
       varying vec3 P,N,albedo,tex,surface;
       void main(){
         rest=reference;region=surfaceID;
         N=normal;P=position;albedo=color;tex=pattern;surface=finish;
-        gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);
+        // The athlete has one uniform world scale. Shade in rig space.
+        eye=cameraPosition/length(modelMatrix[0].xyz);
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
       }`,
     fragmentShader:`
-      varying vec3 P,N,albedo,tex,surface,rest;
+      varying vec3 P,N,albedo,tex,surface,rest,eye;
       varying float region;
       uniform vec3 gain,ball,key,chin,leftHand,rightHand;
       uniform float spill,clock;
@@ -94,7 +96,7 @@ export function createActor(model){
         return exp(-dot(d,d));
       }
       void main(){
-        vec3 n=normalize(N),v=normalize(cameraPosition-P);
+        vec3 n=normalize(N),v=normalize(eye-P);
         vec3 ink=albedo;
         float skin=surface.x,boot=surface.y,cloth=tex.z;
         vec2 xy=vec2(abs(rest.x),rest.y);
@@ -177,6 +179,9 @@ export function createActor(model){
         // perceptible against an unlit stadium without tinting it green.
         illumination+=vec3(.16,.054,.019)*skin*exp(-6.*k*k)*keyPower;
         illumination+=vec3(.103,.078,.061)*faceLight;
+        // A soft rear lamp catches the shirt lettering before the ground insert.
+        float entry=1.-smoothstep(5.14,6.59,clock);
+        illumination+=vec3(.38,.34,.30)*entry*max(0.,-n.z);
         vec3 col=ink*illumination*ao;
         float halfDot=max(0.,dot(n,normalize(key+v)));
         float sheen=pow(halfDot,32.+boot*31.+skin*28.)*(.026+satin+.018*skin);
@@ -220,10 +225,11 @@ export function createActor(model){
       at+=part.positions.length;
     }
     points.needsUpdate=normals.needsUpdate=true;
-    const walk=ease(3.08,5.8,s),foot=ease(8.55,8.96,s)*(1-ease(WIDE_AT,WIDE_AT+.17,s));
+    const walk=ease(3.08,5.8,s),foot=ease(8.55,8.96,s)*(1-ease(WIDE_AT-.44,WIDE_AT+.25,s));
     const kick=ease(13.96,14.46,s),hero=ease(16.79,17.73,s);
-    u.gain.value.set(.075+.17*walk+.55*foot+.54*kick+.035*hero,1.1-.22*foot-.38*kick+.09*hero,
-      s<6.89?2.48-3.08*ease(3.33,6.65,s):s<WIDE_AT?.94-1.69*ease(8.68,10.27,s):2.4-3.1*ease(16.99,18,s));
+    const centre=ease(12.16,12.72,s)*(1-kick);
+    u.gain.value.set(.075+.17*walk+.55*foot+.44*centre+.54*kick+.035*hero,1.1-.22*foot-.38*kick+.09*hero,
+      s<6.89?2.48-3.08*ease(3.33,6.65,s):.94-1.69*ease(8.68,10.27,s)+3.15*ease(12.16,13.56,s)-3.1*ease(16.99,18,s));
     let spill=0;
     if(s<6.89)for(const row of aisleJets){
       const d=frame.points[1][2]-row[0];

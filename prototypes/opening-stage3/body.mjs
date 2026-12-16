@@ -1,3 +1,5 @@
+import { makeHomeKit } from './kit.mjs';
+
 // Original uniform and athletic body for the T059 reference rig.
 // Coordinates are millimetres, with +Y up and the player's left at +X.
 // The two detail levels retain the same joint centres and sole contacts.
@@ -36,7 +38,7 @@ function quad(draw, a, b, c, d, color) {
 
 // Rows ascend from the soles to the shoulders. Columns are height, x/z
 // centre, x/z radii, fabric on the following band and optional detail flag.
-function loft(draw, low, sides, rows, deform = identity, spacing = 0) {
+function loft(draw, low, sides, rows, deform = identity, spacing = 0, dye = null) {
   if (spacing) rows=refine(rows,spacing);
   const n = sides[low ? 1 : 0];
   const out = [];
@@ -48,13 +50,14 @@ function loft(draw, low, sides, rows, deform = identity, spacing = 0) {
       return deform([cx + rx * Math.sin(a), y, cz + rz * Math.cos(a)], a, y);
     });
     if (last) {
+      const tint = last.tint;
       for (let i = 0; i < n; i++) {
         const k = (i + 1) % n;
-        const color = typeof last.tint === 'function' ? last.tint(tau * (i + .5) / n) : last.tint;
+        const color = typeof tint === 'function' ? tint(tau * (i + .5) / n) : tint;
         quad(draw, last.ring[i], last.ring[k], ring[k], ring[i], color);
       }
     }
-    last = {ring, tint};
+    last = {ring, tint:dye?.(y) ?? tint};
     out.push(last);
   }
   for (const end of [out[0], out.at(-1)]) {
@@ -300,7 +303,7 @@ function hand(part, low, detail) {
   ]);
 }
 
-function arm(part, low, sign, detail) {
+function arm(part, low, sign, detail, custom) {
   function shape([x,y,z]) {
     return [x,y,z - sign*12*clamp((y-933)/187)];
   }
@@ -359,7 +362,7 @@ function arm(part, low, sign, detail) {
       +3.4*bell(v-1387,12)+2.5*Math.sin(5*a+.045*y)*bell(y-1391,48)):0;
     const fold = Math.sin(a*6 + y*.019) * (1-top) * 2+bunch;
     return shape([x+fold*Math.sin(a),y+(16*bottom-8*top)*Math.sin(a),z+fold*Math.cos(a)]);
-  },detail?22:0);
+  },detail?22:0,custom?.sleeve(sign));
   hand(part,low,detail);
 }
 
@@ -439,17 +442,17 @@ function printKit(draw, surface, low, detail) {
   }
 }
 
-function jersey(part,low,detail) {
+function jersey(part,low,detail,custom) {
   makeShorts(part('shorts'),low,detail);
   const side = a => Math.abs(Math.sin(a)) > .93 ? blue : navy;
   const dark = a => Math.abs(Math.sin(a)) > .93 ? teal : midnight;
   const light = a => Math.abs(Math.sin(a)) > .93 ? mint : navy;
   const body = part('kit'), surface = [];
   function record(a,b,c,color) {
-    surface.push([a,b,c]);
+    if(!custom) surface.push([a,b,c]);
     body(a,b,c,color);
   }
-  loft(record,low,[detail?48:28,16],[
+  loft(record,low,[custom?72:detail?48:28,16],[
     [981,0,0,190,130,ink], [993,0,0,191,130,teal],
     [997,0,0,191,130,navy], [1014,0,0,188,128,side,1],
     [1028,0,-1,180,121,side], [1047,0,2,179,124,side,1],
@@ -487,19 +490,23 @@ function jersey(part,low,detail) {
       fold-=3*bell(y-1256+31*s,16)*bell(wing-.42,.28);
     }
     const seam = Math.exp(-(((y-1455)/34)**2))*Math.cos(a)**4;
-    return [x+fold*Math.sin(a), y-10*seam+4*hem*Math.sin(3*a), z+fold*Math.cos(a)];
-  },detail?11:0);
+    // Tuck the top band beneath the V at the front of the collar.
+    const dip=custom?37*clamp((y-1452)/76)*Math.max(0,Math.cos(a))**11:0;
+    return [x+fold*Math.sin(a), y-10*seam+4*hem*Math.sin(3*a)-dip, z+fold*Math.cos(a)];
+  },detail?11:0,custom?.shirt);
   loft(part('collar'),low,[detail?44:28,16],[
     [1506,0,-7,104,95,teal], [1516,0,-7,98,92,mint],
     [1521,0,-7,94,88,midnight], [1528,0,-7,90,84,ink,1],
     [1535,0,-7,80,77,ink],
   ], ([x,y,z],a) => [x,y-34*Math.max(0,Math.cos(a))**7,z+12*Math.cos(a)]);
-  printKit(part('print'),surface,low,detail);
+  if(!custom) printKit(part('print'),surface,low,detail);
 }
 
-export function makeBody(emit, low = false, detailed = false) {
+export function makeBody(emit, low = false, detailed = false, profile = null) {
+  const custom=profile?.id==='yamal'?makeHomeKit(emit,profile):null;
+  if(custom) emit=custom.dress;
   const detail=detailed&&!low;
-  jersey(tag => (a,b,c,color) => emit(tag,a,b,c,color),low,detail);
+  jersey(tag => (a,b,c,color) => emit(tag,a,b,c,color),low,detail,custom);
   for (const sign of [1,-1]) {
     // Restore winding when mirroring the right side.
     const mirror = ([x,y,z]) => [-x,y,z];
@@ -509,6 +516,7 @@ export function makeBody(emit, low = false, detailed = false) {
     const ankle = sign > 0 ? -56 : 52, knee = sign > 0 ? 3 : 84;
     boot(part('boot'),low,ankle);
     leg(part,low,ankle,knee,detail);
-    arm(part,low,sign,detail);
+    arm(part,low,sign,detail,custom);
   }
+  custom?.print();
 }

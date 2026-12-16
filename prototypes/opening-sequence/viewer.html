@@ -24,8 +24,16 @@ header{height:clamp(66px,9vh,96px);gap:22px}
 h1{font-size:14px;font-weight:500;margin:0;padding-left:22px;letter-spacing:-.02em;border-left:1px solid #3d4d49}
 .sound{margin-left:auto;gap:7px;color:var(--dim);font-size:13px}
 .sound svg{width:17px}
-#view{font-weight:600;font-size:13px;color:var(--tint);border:1px solid #35554c;background-color:#11231e;padding:0 10px;height:36px}
-@media(max-width:525px){.sound{display:none}#view{margin-left:auto;font-size:12px;padding:0 4px}}
+#playerSelect,#view{font-weight:600;font-size:13px;color:var(--tint);border:1px solid #35554c;background-color:#11231e;padding:0 10px;height:36px}
+@media(max-width:720px){
+ .sound,h1{display:none}
+ #playerSelect{margin-left:auto}
+ #view,#playerSelect{font-size:12px;padding:0 4px}
+}
+@media(max-width:423px){
+ header .wordmark{font-size:0;gap:0}
+ header .wordmark svg{width:32px}
+}
 @media(max-width:379px){h1{display:none}}
 #cinema{position:relative;display:flex;flex-direction:column;min-width:0}
 #viewport{width:100%;aspect-ratio:894/398;max-height:74vh;max-height:74dvh;position:relative;background:#000;overflow:hidden;border-radius:8px}
@@ -117,6 +125,9 @@ body:has(.expanded){overflow:hidden}
  <div class="wordmark"><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M2 1h9l12 24h-9zM0 25 21 1h9L9 25zM31 1h8l-7 24h-8z"/></svg>STUDIO XI</div>
  <h1>선수팩 개봉</h1>
  <div class="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3zM17 10l5 5m0-5-5 5"/></svg>무음</div>
+ <select id="playerSelect" aria-label="선수 선택" hidden>
+  <option value="0">라민 야말 · 10</option><option value="1">공용 선수 · 11</option>
+ </select>
  <select id="view" aria-label="카메라 시점" hidden>
   <option value="film">개봉 연출</option><option value="front">전신 정면</option>
   <option value="side">전신 측면</option><option value="back">전신 후면</option><option value="face">얼굴 확대</option>
@@ -161,7 +172,7 @@ body:has(.expanded){overflow:hidden}
  <button data-at="13.63"><span>13.63</span>공 멈추기</button>
  <button data-at="14.8"><span>14.80</span>카드 공개</button>
 </nav>
-<div role="status" id="result" hidden>STUDIO XI　·　Epic　·　OVR 96</div>
+<div role="status" id="result" hidden>Lamine Yamal　·　RWF　·　OVR 88</div>
 </main>
 <!-- NOTICES -->
 <script>
@@ -181,7 +192,7 @@ document.addEventListener('keydown',earlyKey);
 function failed(error){
   ended=true;
   $('loading').hidden=$('controller').hidden=$('marks').hidden=true;
-  $('view').hidden=$('scene').hidden=true;
+  $('playerSelect').hidden=$('view').hidden=$('scene').hidden=true;
   $('failure').hidden=$('result').hidden=false;
   $('failure').textContent='3D 장면을 표시할 수 없습니다. WebGL 2를 지원하는 브라우저에서 다시 열거나 MP4 영상을 재생해 주세요.';
   console.error(error);
@@ -193,7 +204,10 @@ function mount(render) {
   let limited=motion.matches,t=limited||pending?duration:0;
   let running=false,last=null,request=0,sizeRequest=0,scrubRequest=0;
   document.removeEventListener('keydown',earlyKey);
-  const view=$('view');
+  const view=$('view'),playerSelect=$('playerSelect');
+  const featuredLabel=$('result').textContent;
+  playerSelect.hidden=false;
+  playerSelect.value='0';
   view.value='film';
   $('controller').hidden=false;
   $('marks').hidden=limited;
@@ -222,7 +236,7 @@ function mount(render) {
     const w=Math.max(2,Math.round(Math.min(bound,width*Math.max(1,window.devicePixelRatio||1))));
     const h=Math.max(1,Math.round(w*398/894));
     try{
-      render(start+t,w,h,view.value);
+      render(start+t,w,h,view.value,Number(playerSelect.value));
     }catch(error){stop();failed(error);return;}
     const progress=t/duration;
     $('now').textContent=t.toFixed(2);
@@ -296,6 +310,10 @@ function mount(render) {
   $('restart').onclick=()=>play(true);
   $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
   view.onchange=()=>{last=null;refresh();};
+  playerSelect.onchange=()=>{
+    $('result').textContent=playerSelect.value==='0'?featuredLabel:'STUDIO XI　·　Epic　·　OVR 96';
+    last=null;refresh();
+  };
   function finish(){view.value='film';jump(duration);}
   $('skip').onclick=finish;
   // Coalesce pointer events into one preview per repaint. Commit at full

@@ -1,23 +1,22 @@
 import * as THREE from 'three';
 
-// Studio XI stage, in metres. Local +X reads left to right from behind the
-// athlete. The two blue shield centres anchor the rear camera composition.
+// Studio XI stage in metres. The two shield centres anchor the wide view.
 export function createArch(scene){
   const group=new THREE.Group();
   group.name='Studio XI / gate';
   group.position.z=8;
   group.rotation.y=Math.PI;
   scene.add(group);
-  const clock={value:0},power={value:0},wide={value:0};
+  const clock={value:0},power={value:0},wide={value:0},opacity={value:1};
   function add(geometry,material,x=0,y=0,z=0){
     const mesh=new THREE.Mesh(geometry,material);
     mesh.position.set(x,y,z);group.add(mesh);return mesh;
   }
-  const basic=color=>new THREE.MeshBasicMaterial({color,toneMapped:false});
+  const basic=color=>new THREE.MeshBasicMaterial({color,toneMapped:false,transparent:true});
   const metal=0x152231;
   const paint=(fragment,glow=false)=>new THREE.ShaderMaterial({
-    uniforms:{clock,power,wide},side:THREE.DoubleSide,toneMapped:false,
-    transparent:glow,depthWrite:!glow,blending:glow?THREE.AdditiveBlending:THREE.NormalBlending,
+    uniforms:{clock,power,wide,opacity},side:THREE.DoubleSide,toneMapped:false,
+    transparent:true,forceSinglePass:true,depthWrite:!glow,blending:glow?THREE.AdditiveBlending:THREE.NormalBlending,
     vertexShader:`
       varying vec3 local;
       void main(){
@@ -26,7 +25,7 @@ export function createArch(scene){
       }`,
     fragmentShader:`
       varying vec3 local;
-      uniform float clock,power,wide;
+      uniform float clock,power,wide,opacity;
       // Filter thin details at the far end of a camera move.
       float strip(float distance,float width){
         float aa=.52*fwidth(distance)+.001;
@@ -40,21 +39,21 @@ export function createArch(scene){
       void main(){
         vec3 col;
         ${fragment}
-        gl_FragColor=vec4(max(col,vec3(0.)),1.);
+        gl_FragColor=vec4(max(col,vec3(0.)),opacity);
         ${glow?'':'#include <colorspace_fragment>'}
       }`
   });
 
   // Each row of the cross section is swept around the same centre. A deep
   // recessed screen, beveled lips and a flared mouth produce real parallax.
-  const profile=[
+  const section=[
     [0,-6.8],[2.48,-6.8],[2.63,-4.9],[2.78,-3.35],[3.2,-1.84],
     [3.44,-1.79],[3.92,-.64],[4.13,-.63],
     [4.33,-.31],[4.53,-.29],[4.60,-.12],[4.92,-.12],
     [5.03,-.26],[5.57,-.26],[5.79,-.55],[5.93,-.55],
     [6.00,-.63],[6.00,-1.90]
   ];
-  const portal=new THREE.LatheGeometry(profile.map(([x,y])=>new THREE.Vector2(x,y)),180);
+  const portal=new THREE.LatheGeometry(section.map(([x,y])=>new THREE.Vector2(x,y)),180);
   portal.rotateX(Math.PI/2);
   add(portal,paint(`
     if(local.y< -2.49)discard;
@@ -102,7 +101,7 @@ export function createArch(scene){
       col+=green*.68*strip(r-5.95,.025);
     }
     // Preserve a luminous rim inside a darker shell as the camera approaches.
-    // After the cut the gate occupies much less of the sensor.
+    // On the pullback the gate occupies much less of the sensor.
     float trim=strip(r-4.33,.024)+strip(r-3.28,.028)+strip(r-5.95,.021);
     col*=mix(.125+.16*trim,1.03,wide);
     col*=1.-.18*rails(local.y*9.,.11);
@@ -118,7 +117,7 @@ export function createArch(scene){
     band+=.09*exp(-2.*abs(r-3.45));
     band*=1.-smoothstep(6.12,7.35,r);
     col=vec3(.023,.88,.29)*band*power*smoothstep(-5.2,-4.9,local.y)*mix(.26,.88,wide);
-  `,true),0,5.2,-.085);
+  `,true),0,5.2,-.085).renderOrder=1;
 
   // Bent LED wings recede towards the tips. The front silhouette is cut
   // into layered arrowheads on the outside, with chevrons flowing inward.
@@ -160,16 +159,34 @@ export function createArch(scene){
     col*=mix(.49,1.,wide);
   `),bevel=basic(0x337870),edge=basic(metal);
   const path=points=>new THREE.Shape(points.map(([x,y])=>new THREE.Vector2(x,y)));
-  const glyphs=[
+  const keeper=[
     [[-.02,.65],[-.42,1.09],[-1.58,1.09],[-2.04,.63],[-2.04,-.61],[-1.58,-1.07],[-.38,-1.07],[-.02,-.69],[-.02,.15],[-1.12,.15],[-1.12,-.27],[-.58,-.27],[-.58,-.45],[-.74,-.59],[-1.31,-.59],[-1.48,-.40],[-1.48,.42],[-1.30,.61],[-.72,.61],[-.55,.44]],
     [[.21,1.09],[.79,1.09],[.79,.22],[1.52,1.09],[2.20,1.09],[1.26,.04],[2.17,-1.07],[1.46,-1.07],[.79,-.25],[.79,-1.07],[.21,-1.07]]
   ];
-  for(const points of glyphs){
-    const shape=path(points.map(([x,y])=>[x+.15*y,y]));
-    // Dark lip separates the top of the K from the passing white highlights.
-    add(new THREE.ExtrudeGeometry(shape,{depth:.055,bevelThickness:.015,bevelSize:.074,bevelSegments:1}),edge,0,4.65,-.35);
-    add(new THREE.ExtrudeGeometry(shape,{depth:.13,bevelEnabled:false}),[porcelain,bevel],0,4.65,-.277);
+  const winger=[
+    [[-2.38,-.86],[-2.38,.86],[-1.31,.86],[-1.00,.55],[-1.00,.02],[-1.29,-.25],[-.92,-.86],[-1.45,-.86],[-1.78,-.30],[-1.93,-.30],[-1.93,-.86]],
+    [[-.88,.86],[-.45,.86],[-.33,-.17],[-.12,.60],[.21,.60],[.42,-.17],[.54,.86],[.97,.86],[.69,-.86],[.26,-.86],[.05,-.12],[-.17,-.86],[-.60,-.86]],
+    [[1.11,-.86],[1.11,.86],[2.38,.86],[2.38,.45],[1.56,.45],[1.56,.13],[2.25,.13],[2.25,-.27],[1.56,-.27],[1.56,-.86]]
+  ];
+  function letters(label,glyphs,y){
+    const text=new THREE.Group();
+    text.name=label;text.position.y=y;
+    group.add(text);
+    const slant=points=>path(points.map(([x,y])=>[x+.15*y,y]));
+    for(const points of glyphs){
+      const shape=slant(points);
+      if(points===winger[0]){
+        shape.holes.push(slant([[-1.93,.46],[-1.93,.08],[-1.55,.08],[-1.45,.18],[-1.45,.36],[-1.55,.46]]));
+      }
+      for(const [material,z,settings] of [[edge,-.35,{depth:.055,bevelThickness:.015,bevelSize:.05,bevelSegments:1}],
+        [[porcelain,bevel],-.277,{depth:.13,bevelEnabled:false}]]){
+        const mesh=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,settings),material);
+        mesh.position.z=z;text.add(mesh);
+      }
+    }
+    return text;
   }
+  const gk=letters('GK',keeper,4.65),rwf=letters('RWF',winger,4.43);
 
   const shields=new THREE.Group();
   group.add(shields);
@@ -192,15 +209,27 @@ export function createArch(scene){
     layer([[0,-.40],[.20,-.66],[0,-.94],[-.20,-.66]],1,.037,cyan);
   }
   const ramp=t=>{const a=Math.min(1,Math.max(0,t));return a*a*(3-2*a);};
-  function update(s){
+  function update(s,profile=null){
+    const club=profile?.id==='yamal';
+    gk.visible=!club;rwf.visible=club;
+    blue.color.setHex(club?0x254ab2:0x145bee);
+    indigo.color.setHex(club?0xa01f47:0x10299e);
+    cyan.color.setHex(club?0xffcf55:0x69dbff);
+    // Use the opposite end during the action. Relocate only while the
+    // isolated ball occupies the frame, never during the continuous dolly.
+    const front=s>=8.66;
+    group.position.z=front?-8:8;
+    group.rotation.y=front?0:Math.PI;
+    opacity.value=1-ramp((s-13.93)/.35);
+    for(const m of [blue,indigo,cyan,bevel,edge])m.opacity=opacity.value;
     clock.value=s-3;
-    power.value=ramp((s-3.04)/1.18);
+    power.value=front?.05+.95*ramp((s-10.55)/1.47):ramp((s-3.04)/1.18);
     wide.value=ramp((s-11.42)/.82);
     bevel.color.setHex(0x337870).multiplyScalar(.06+.94*power.value);
     edge.color.setHex(metal).multiplyScalar(.14+.86*power.value);
-    const show=ramp((s-11.84)/.22);
+    const show=ramp((s-11.76)/.36);
     shields.visible=show>0;
-    shields.scale.set(1,.3+.7*show,1);
+    shields.scale.set(1,show,1);
     shields.position.y=3.25*(1-shields.scale.y);
   }
   update.group=group;

@@ -9,6 +9,7 @@ import { decode } from '../opening-stage3/player.mjs';
 import { START, END, R } from './camera.mjs';
 import { animateFace, expression } from './expression.mjs';
 import { perform } from './motion.mjs';
+import { actorScale, featured } from './profile.mjs';
 
 const unit=v=>{const d=Math.hypot(...v);return v.map(x=>x/d);};
 const dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0);
@@ -35,10 +36,14 @@ function append(track,q){
   a.push(...q);
 }
 
-function bake(model){
+function bake(model,profile){
   const times=Array.from({length:(END-START)*100+1},(_,i)=>i/100);
   // Shoulder deflection, rebound apex and the end of the heel roll.
   times.push(12.267,12.877,13.525,13.591,13.674);
+  // The first sole trap has less than 0.05 mm clearance. Between full keys,
+  // linear travel and spherical joint interpolation can close that gap.
+  // Sample this 70 ms hold at 200 Hz on the fitted rig.
+  if(profile)for(let ms=10165;ms<10230;ms+=10)times.push(ms/1000);
   times.sort((a,b)=>a-b);
   const tracks=model.bones.map((_,bone)=>bone?{bone,rotation:[]}:{bone,translation:[]});
   const ball={translation:[],rotation:[]};
@@ -144,9 +149,14 @@ function blendShapes(parts,times){
 
 // Extend the finished character GLB with an independent, unskinned prop.
 // The original studio decoder intentionally supports only the character.
-function addDetails(glb,ball,model,times){
+function addDetails(glb,ball,model,times,profile,scale){
   const boundary=20+glb.readUInt32LE(12);
   const doc=JSON.parse(glb.toString('utf8',20,boundary));
+  if(profile){
+    const {name,number,height,position}=profile;
+    doc.scenes[0].name=name+' / Studio XI';
+    doc.scenes[0].extras={athlete:{name,number,height,position}};
+  }
   const chunks=[glb.subarray(boundary+8)],buffer=doc.buffers[0];
   function put(data,type,target){
     const index=target===34963,n=type==='SCALAR'?1:type==='VEC3'?3:4;
@@ -166,6 +176,7 @@ function addDetails(glb,ball,model,times){
     return doc.accessors.push(accessor)-1;
   }
   const {position,normal,color,indices}=football();
+  resize(position,scale);
   const material=doc.materials.push({name:'Panel leather',pbrMetallicRoughness:{metallicFactor:0,roughnessFactor:.45}})-1;
   const attributes={POSITION:put(position,'VEC3',34962),NORMAL:put(normal,'VEC3',34962),COLOR_0:put(color,'VEC3',34962)};
   const mesh=doc.meshes.push({primitives:[{attributes,indices:put(indices,'SCALAR',34963),material}]})-1;
@@ -183,6 +194,7 @@ function addDetails(glb,ball,model,times){
   body.primitives=body.primitives.filter(p=>!face.has(p.extras.part));
   const parts=model.parts.filter(p=>face.has(p.name));
   const {shapes,weights}=blendShapes(parts,times);
+  for(const shape of shapes)resize(shape,scale);
   let start=0;
   primitives.forEach((primitive,i)=>{
     const end=start+parts[i].positions.length;
@@ -203,16 +215,27 @@ function addDetails(glb,ball,model,times){
   return Buffer.concat([header,json,padding,bin,...chunks]);
 }
 
-export function buildPerformance(){
-  const model=assemble(false,true);
-  const bind=decode(encodeGLB(model)),{clip,ball}=bake(bind);
-  return addDetails(encodeGLB({...model,clips:[clip]}),ball,bind,clip.times);
+function resize(coordinates,scale){
+  if(scale!==1)for(let i=0;i<coordinates.length;i++)coordinates[i]*=scale;
+}
+
+export function buildPerformance(profile=null){
+  const model=assemble(false,true,profile),scale=actorScale(profile);
+  const bind=decode(encodeGLB(model)),{clip,ball}=bake(bind,profile);
+  // Solve the choreography and expressions in the shared bind space. Write
+  // all lengths in metres at the selected height, including prop and deltas.
+  // The encoder derives local translations and inverse binds from these bones.
+  for(const bone of model.bones)resize(bone.position,scale);
+  for(const part of model.parts)resize(part.positions,scale);
+  resize(clip.tracks[0].translation,scale);
+  resize(ball.translation,scale);
+  return addDetails(encodeGLB({...model,clips:[clip]}),ball,bind,clip.times,profile,scale);
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const dir=new URL('../../artifacts/sequence/',import.meta.url);
   await mkdir(dir,{recursive:true});
-  const out=new URL('StudioXI_C128.glb',dir),glb=buildPerformance();
+  const out=new URL('StudioXI_C129.glb',dir),glb=buildPerformance(featured);
   await writeFile(out,glb);
   console.log(fileURLToPath(out),glb.length);
 }
