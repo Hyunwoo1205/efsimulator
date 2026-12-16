@@ -7,7 +7,7 @@ import { samples,resolveUniform } from './uniforms.mjs';
 import { createFitting } from './fitting.mjs';
 import * as THREE from 'three';
 import { readVenue } from '../opening-stage4/venue.mjs';
-import { decode } from '../opening-stage3/player.mjs';
+import { decode, unpackBase64 } from '../opening-stage3/player.mjs';
 import { createCard } from '../opening-stage5/card.mjs';
 import { grades } from '../opening-stage5/timeline.mjs';
 import { stageFor } from './stage.mjs';
@@ -20,7 +20,8 @@ import { createEmptyStage } from './empty-stage.mjs';
 import { createStadium } from './stadium.mjs';
 import { createBeams, finishLight } from './lights.mjs';
 import { createPitch } from './pitch.mjs';
-import { W,H,WIDE_AT,VOLLEY_AT,lens,inspectionLens,ease } from './camera.mjs';
+import { createFrameCost, sameImage } from './render-cost.mjs';
+import { W,H,WIDE_AT,VOLLEY_AT,lens,inspectionLens,ease,ballInsert } from './camera.mjs';
 import { compose, composedCard, original } from './composition.mjs';
 
 const sheet=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
@@ -51,7 +52,7 @@ function studioLight(scene){
 
 // Photograph the same shaded mesh once for the card. The card keeps that
 // still on seeks and during blinks. Share the main context with the field.
-function portrait(renderer,model,player,update){
+function portrait(renderer,model,player,update,cost){
   const still=sheet(720,1020),studio=new THREE.Scene(),time=18.89;
   const {frame}=perform(model,time);
   update(frame,time);
@@ -64,13 +65,17 @@ function portrait(renderer,model,player,update){
   studio.add(player);
   renderer.setClearColor(0,0);
   renderer.setSize(720,1020,false);
+  cost.mark('model');
   renderer.render(studio,cam);
+  cost.submitted(renderer.info.render);
   still.getContext('2d').drawImage(renderer.domElement,0,0);
+  cost.copied();
   studio.remove(player);
   return still;
 }
 
 export async function start(canvas,data){
+  const now=()=>performance.now(),started=now();
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
   let lost=false;
   renderer.domElement.addEventListener('webglcontextlost',()=>{
@@ -80,11 +85,13 @@ export async function start(canvas,data){
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,W/H,.02,315);
   const g=canvas.getContext('2d',{alpha:false}),mini=sheet(224,100),m=mini.getContext('2d');
   const glow=sheet(224,100),b=glow.getContext('2d');b.filter='contrast(215%) brightness(138%) blur(2.3px)';
+  const loading=now();
   const [venue,marks]=await Promise.all([readVenue(data),loadMarks(data.marks)]);
+  const building=now();
   const stadium=createStadium(scene,venue);
   // One skeleton, one animation clock and one physical body. Changing
   // appearances leaves the camera, contact solver and pitch coordinates alone.
-  const model=decode(Uint8Array.from(atob(data.model),c=>c.charCodeAt(0)));
+  const model=decode(unpackBase64(data.model));
   const {player,update,select}=createActor(model);
   const examples=samples.map(p=>resolveUniform(p)),ball=createBall();
   // A single visibility switch also excludes the pitch shadow, jets and
@@ -101,11 +108,30 @@ export async function start(canvas,data){
     renderer.setSize(w,h,false);
   }
   // Retain only the current print and card, even after many edits.
-  let width=0,height=0,active=null,card=null;
+  let width=0,height=0,active=null,card=null,previous=null;
+  function draw(cost){
+    cost.mark('model');
+    renderer.render(scene,cam);
+    cost.submitted(renderer.info.render);
+    g.drawImage(renderer.domElement,0,0);
+    cost.copied();
+  }
   function render(s,w,h,view='film',selection=0,linkedFace=false,preview='auto',aspect=original){
     if(lost||renderer.getContext().isContextLost())throw Error('WebGL context lost');
     const profile=typeof selection==='number'?examples[selection]:selection;
     if(!profile)return null; // Missing or cancelled result.
+    if(sameImage(previous,s,w,h,view,profile,linkedFace,preview,aspect)){
+      render.lastCost={reused:true};
+      return canvas;
+    }
+    previous=null;
+    const cost=createFrameCost(now);
+    function done(){
+      previous={s,w,h,view,profile,linkedFace,preview,aspect};
+      render.firstCost??=cost.frame;
+      render.lastCost=cost.frame;
+      return canvas;
+    }
     if(profile.standard===true){
       empty??=createEmptyStage(scene,stadium);
       cast.visible=false;
@@ -113,9 +139,8 @@ export async function start(canvas,data){
       resize(w,h);
       setLens(cam,compose(empty.update(s),s,aspect,'standard'),aspect);
       renderer.setClearColor(0x020712);
-      renderer.render(scene,cam);
-      g.drawImage(renderer.domElement,0,0);
-      return canvas;
+      draw(cost);
+      return done();
     }
     if(empty)empty.group.visible=false;
     cast.visible=true;
@@ -129,21 +154,27 @@ export async function start(canvas,data){
       player.visible=true;
       const art=marks.get(profile.kit.id);
       const crest=art?g=>drawMark(g,art,'crest',119,390,145,156):null;
-      card=createCard(sheet,portrait(renderer,model,player,update),profile,crest);
+      card=createCard(sheet,portrait(renderer,model,player,update,cost),profile,crest);
       cast.add(player);
       width=height=0;
     }
     resize(w,h);
-    const {frame,ball:xyz,spin,sideSpin}=perform(model,s);
-    const check=inspectionLens(view,frame);
-    const camera=check??lens(s,xyz,frame.points[5],frame.points[0][2]),macro=!!camera.studio;
+    // The studio cut has its own lens and ball rotation, with no visible
+    // actor or projected shadow. Inspection cameras always need the pose.
+    const insert=view==='film'&&ballInsert(s);
+    const {frame,ball:xyz,spin,sideSpin}=insert?{}:perform(model,s);
+    const check=view==='film'?null:inspectionLens(view,frame);
+    const camera=check??(insert?lens(s):lens(s,xyz,frame.points[5],frame.points[0][2]));
+    const macro=!!camera.studio;
     renderer.setClearColor(macro?0x010205:0x020712);
     // In the inspection views keep the floodlights steady, even during
     // the insert. Do not modify the action clock, pose or ball transform.
     const board=view==='board';
-    stadium(check?16.4:s);arch(board?13.1:s,profile,stage);fountains(check?8:s,stage);light(check?16.4:s,macro);
-    beams(check?8:s,stage);field(check?16.4:s,frame.points,xyz,macro,stage);
+    stadium(check?16.4:s);
     arch.group.visible=board||!check&&(s<6.89||s>=8.66&&s<VOLLEY_AT);
+    if(arch.group.visible)arch(board?13.1:s,profile,stage);
+    fountains(check?8:s,stage);light(check?16.4:s,macro);
+    beams(check?8:s,stage);field(check?16.4:s,frame?.points,xyz,macro,stage);
     player.visible=!macro;ball.visible=!!check||s>=6.89;
     if(!macro)update(frame,s,xyz,!!check);
     if(macro){
@@ -154,9 +185,8 @@ export async function start(canvas,data){
       ball.position.fromArray(xyz);ball.rotation.set(spin,.28,.13+sideSpin,'ZXY');
     }
     setLens(cam,compose(camera,s,aspect,view),aspect);
-    renderer.render(scene,cam);
-    g.drawImage(renderer.domElement,0,0);
-    if(check)return canvas;
+    draw(cost);
+    if(check)return done();
     // Small, softened copy for bloom, leaving the foreground type razor sharp.
     m.drawImage(canvas,0,0,mini.width,mini.height);
     b.clearRect(0,0,glow.width,glow.height);b.drawImage(mini,0,0);
@@ -177,8 +207,12 @@ export async function start(canvas,data){
       const palette=stageFor(profile);
       card(g,model,palette,{x:-c.w/2,y:-c.h/2,w:c.w,h:c.h,alpha:c.opacity});
     }
-    g.restore();return canvas;
+    g.restore();
+    cost.frame.postImages=5; // downsample, filter, three glow overlays
+    cost.mark('post');
+    return done();
   }
+  render.setup={contextMs:loading-started,assetsMs:building-loading,sceneMs:now()-building};
   render.describe=kit=>{
     const art=marks.get(kit.id);
     return art?[art.maker,art.partner].join('  ·  '):'';

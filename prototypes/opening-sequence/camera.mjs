@@ -142,9 +142,11 @@ export function inspectionLens(view,frame){
   return orbit([0,.955,frame.points[0][2]+.12],az,1.4,5.8,168,W/2,H/2);
 }
 
+export const ballInsert=s=>s>=6.89&&s<8.66;
+
 export function lens(s,ball,head,rootZ){
   if(s<6.89)return entrance(s,rootZ??(-5.087+(s-3)*.6/.62));
-  if(s<8.66){
+  if(ballInsert(s)){
     const [x,y,diam]=sample(ballKeys,s),f=733;
     const d=R*Math.hypot(1,2*f/diam);
     return {target:[0,0,0],eye:[0,0,d],f,x,y,roll:0,studio:true};

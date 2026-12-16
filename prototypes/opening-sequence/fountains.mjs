@@ -2,14 +2,9 @@ import * as THREE from 'three';
 import {ease,WIDE_AT,VOLLEY_AT} from './camera.mjs';
 import {grades} from '../opening-stage5/timeline.mjs';
 
-// Pitch reflections and rim lighting use the same metre positions and clock.
-// The two emitters at each depth light up together ahead of the next stride.
-export const aisleX=1.40;
-export const aisleJets=[
-  // z, ignition, extinction
-  [-4.55,3.04,4.60],[-3.35,3.51,5.16],[-2.15,4.00,5.80],
-  [-.95,4.54,6.60],[.25,5.09,6.89],[1.45,5.63,6.89]
-];
+import { aisleCount, aisleJets, aisleX } from './aisle.mjs';
+export { aisleJets, aisleX };
+
 const spectrum=[
   [.55,.015,1],[.055,.16,1],[.01,.87,1],[.02,1,.22],
   [1,.9,.025],[1,.32,.01],[1,.018,.055],[1,.011,.54]
@@ -197,6 +192,7 @@ export function createFountains(scene){
     return mesh;
   }
   const aisle=layer(aisleJets.map(([z,on,off],i)=>[aisleX,z,2.2+.14*i,438,1.42,on,off]));
+  const perPair=aisle.geometry.getAttribute('origin').count/aisleJets.length;
   const gate=layer([[5.63,6.5,8.6,860,3.75],[10.8,6.5,11.1,980,5.3],[13,4,7.4,620,4.6]]);
   const reverse=layer([[3.6,-5.5,4.8,218,3.8,-1]]);
   function update(s,stage=grades[5]){
@@ -210,6 +206,8 @@ export function createFountains(scene){
     front.value=energy*(.38*ease(14.26,14.56,s)*(1-ease(15.37,15.8,s))
       +.32*ease(17.25,17.53,s)*(1-ease(21.75,22,s)));
     aisle.visible=entrance.value>0||(s>13.10&&wide.value>0);
+    // Keep all nozzle bases in place even when no sparks are lit.
+    if(aisle.visible)aisle.geometry.instanceCount=aisleCount(s,perPair);
     gate.visible=s>=4.94&&entrance.value>0||wide.value>0;
     reverse.visible=front.value>0;
   }

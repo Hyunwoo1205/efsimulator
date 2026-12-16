@@ -1,5 +1,13 @@
 // Reader for our own GLBs (one mesh, one skin, ordered joints and rotation
 // tracks with optional root travel). No model-generation inputs are used to reconstruct the pose.
+// Decode without the boxed character array allocated by Uint8Array.from(string).
+export function unpackBase64(source){
+  if(typeof Uint8Array.fromBase64==='function')return Uint8Array.fromBase64(source);
+  const raw=atob(source),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  return bytes;
+}
+
 export function decode(bytes) {
   const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   const u=i=>view.getUint32(i,true);
@@ -93,6 +101,17 @@ export function pose(model,index=-1,seconds=0) {
     skin.push(a);
   });
   return {points,skin};
+}
+
+// Pre-bind the existing pose cache directly to the renderer's attributes.
+// Keep the bind pose immutable, including between blinks and reverse seeks.
+export function deformationViews(parts,positions,normals){
+  let offset=0;
+  return parts.map(part=>{
+    const start=offset;
+    offset+=part.positions.length;
+    return {...part,positions:positions.subarray(start,offset),normals:normals.subarray(start,offset)};
+  });
 }
 
 // Linear blend skinning of positions and normals, with a scratch output

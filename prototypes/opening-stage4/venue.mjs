@@ -3,13 +3,12 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-import { decode } from '../opening-stage3/player.mjs';
+import { decode, unpackBase64 as unpack } from '../opening-stage3/player.mjs';
 import { createOpening } from './scene.mjs';
 import { venueCamera } from './venue-camera.mjs';
 import { drawArena, halo } from '../opening-stage2/arena.mjs';
 import { ease } from '../opening-stage2/camera.mjs';
 
-const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const sheet=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 
 export async function readVenue({decoder,stadium}){

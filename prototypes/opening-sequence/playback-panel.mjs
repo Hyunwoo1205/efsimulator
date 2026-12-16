@@ -1,3 +1,4 @@
+import { createCostSummary } from './render-cost.mjs';
 import { createMeter } from './playback-metrics.mjs';
 import { drawingSize, nextLevel } from './playback-quality.mjs';
 
@@ -12,6 +13,7 @@ export function createPlaybackPanel(doc,{coarse,now,resources,repaint}){
   const initial=coarse?'balanced':'high';
   let level=initial,next=initial,active=null,first=null,serial=0,readyMs=null;
   const history=[];
+  let startup=null;
   select.value='auto';
 
   function message(text){$('meterState').textContent=text;}
@@ -23,7 +25,22 @@ export function createPlaybackPanel(doc,{coarse,now,resources,repaint}){
     clear.disabled=!!active||!serial;
     save.disabled=!history.length;
   }
+  function breakdown(id,values){
+    for(const name of ['model','webgl','copy','post']){
+      const cell=$(id+name);
+      cell.textContent=ms(values?.[name]);
+    }
+  }
   function present(row){
+    const cost=row?.renderCost;
+    for(const stat of ['mean','p95']){
+      const times={};
+      if(cost)for(const [key,value] of Object.entries(cost.timing))times[key]=value[stat];
+      breakdown(stat,times);
+    }
+    $('workCounts').textContent=cost?
+      '재생 중 요청 '+cost.requests+'회 · 다시 그린 화면 '+cost.drawn+'회 · 재사용 '+cost.reused+'회'+
+      ' · WebGL 그리기 명령 '+cost.totals.calls.toLocaleString('ko-KR')+'회 · 캔버스 복사 '+cost.totals.copies+'회':'';
     const firstRun=first?.overall.p95;
     $('firstP95').textContent=ms(firstRun);
     $('lastP95').textContent=ms(row?.overall.p95);
@@ -49,7 +66,7 @@ export function createPlaybackPanel(doc,{coarse,now,resources,repaint}){
     if(start===0&&speed===1&&view==='film'&&mode){
       const modeLabel=modes[mode]??'10장';
       const data={mode,modeLabel,aspect,stage,setting:select.value,level};
-      active={data,meter:createMeter({wide:aspect==='wide'}),at:now()};
+      active={data,cost:createCostSummary(),meter:createMeter({wide:aspect==='wide'}),at:now()};
       message('측정 중 · 재생이 끝나면 기록합니다.');
     }else message('측정 제외 · 개봉 연출을 처음부터 1배속으로 재생하세요.');
     status();
@@ -72,11 +89,11 @@ export function createPlaybackPanel(doc,{coarse,now,resources,repaint}){
   }
   function complete(){
     if(!active)return;
-    const {meter,data}=active;
+    const {meter,data,cost}=active;
     const summary=meter.report();
     if(!data.size||!summary.overall.count){cancel();return;}
     active=null;
-    const record={number:++serial,...data,...summary,resources:resources()};
+    const record={number:++serial,...data,...summary,renderCost:cost.report(),resources:resources()};
     if(!first)first=record;
     history.push(record);
     if(history.length>20)history.shift();
@@ -90,7 +107,7 @@ export function createPlaybackPanel(doc,{coarse,now,resources,repaint}){
     status();
   }
   function report(){
-    return {version:1,readyMs,total:serial,first,recent:history.slice()};
+    return {version:1,readyMs,startup,total:serial,first,recent:history.slice()};
   }
   clear.onclick=()=>{
     if(active)return;
@@ -113,7 +130,13 @@ export function createPlaybackPanel(doc,{coarse,now,resources,repaint}){
   };
   const panel={
     begin,cancel,complete,size,sample,report,
-    ready(elapsed){
+    record(frame){active?.cost.sample(frame);},
+    ready(elapsed,setup,firstDraw){
+      startup=setup&&firstDraw?{...setup,firstDraw}:null;
+      breakdown('init',firstDraw);
+      $('setupTime').textContent=startup?
+        '초기 준비 · 그래픽 환경 '+ms(setup.contextMs)+' · 경기장과 표식 불러오기 '+ms(setup.assetsMs)+
+        ' · 장면 구성 '+ms(setup.sceneMs):'';
       readyMs=elapsed;
       $('prepareTime').textContent=ms(readyMs);
       $('performancePanel').hidden=false;

@@ -7,14 +7,18 @@
 ## 현재 작업과 매 작업 갱신
 
 - 이전 작업: T048 — 단일 ‘선수팩 선택’ 버튼으로 통합하고 판매중/종료 전환은 창 안에 유지했다.539회귀·관리/타입/공식빌드·v17 실제 단일버튼/탭/선택복귀/초점·원격 동일tree와 구현CI2건 성공을 확인했다.
-- 현재 작업: T059 — C139에서 8-1 모바일 품질 설정과 재생 성능 기록을 구현했다. 실기기 성능은 미확인이다. 다음은 8-2 지연 원인 분석과 저사양 렌더링 최적화다.
+- 현재 작업: T059 — C140에서 8-2 단계별 성능 측정과 중복 계산 절약을 구현했다. C139와의 브라우저 성능·화면 비교가 남아 있다.
 - 별도 연구 이력: T018 — 진행 중. Stage17에서 binding helper의 등록·인자·필드·원초기화 source18함수/2,278word와 원근거134개를 검증했다. 기존16package의 Blueprint script129개/91,144B·opcode53종·호출1,004개와 framing 오류 입력49건 거부 검사, 개봉 selector4호출·인덱스를 쓰는 원대안3개를 연결했다. 실제 분기·binding 입력은 미선택이며 새 원자산 raw0, 원본 실행·새 pose/GLB/영상0/BLOCKED다. 동결268canonical+4manifest=272논리파일/16,226,553B 중 nonempty264개를 각각 비공개 저장하고 원길이0 script8개는 고정 manifest의 정확한 빈파일 선언으로 보존했다. 별도 인계 파일을 저장했으며 새 통합ZIP의 최종 build·archive·복원은 미확정·새ZIP 저장0이다. 개별보존·문서 검토 뒤 Windows 연결이 해제돼 현재 로컬 확인/Git 정렬은 미완료다. 다음 한 작업: 현재 개봉 Blueprint의 원호출 인덱스 생산자와 native 획득 대상 목록의 writer를 정적으로 연결해 scene/actor 선택 입력 경로를 검증한다. 자동승인 거부된 수집의 재실행과 분리하고, 탐색 probe는 정식 수집·독립 검토 전 확정 근거로 승격하지 않는다.
 - 다음 작업: 없음 — 이후 단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
-### T059 재시작 · C139
+### T059 재시작 · C140
+
+[28절](OPENING_3D.md)과 아래 C140에서 이어 간다. 개인용 C139 HTML·확인 페이지까지 저장됐다. C140은 소스와 회귀 검사를 갱신했다. 작업 컴퓨터 연결이 끊겨 개인용 C140 HTML 빌드, 실제 WebGL 출력 비교와 프레임 간격 측정은 미완료다. 8-2에서 이 세 가지를 먼저 확인한다. 현재 작업 브랜치의 원격 상태와 실제 검사 실행 결과를 별도로 확인한다.
+
+### C139 당시 재시작 기록
 
 [27절](OPENING_3D.md)과 아래 C139에서 재개한다. 8-2는 3D 준비·모델·그리기·복사와 후처리 비용을 구분해 검사하고 저사양 설정의 재생 부하를 줄인다. 소프트웨어 WebGL 수치를 실기기 성능과 구분한다. 입장과 2.40초 이후의 확정 연출을 유지한다.
 
@@ -4306,6 +4310,13 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 - **검증** Node 24.19.0과 npm 11.9.0, 개봉 장면 141건과 전체 742건 통과. 이전 고화질 315개 화면과 세 품질의 카드 상태 135건, 시계 32,652표본과 조작 90건이 일치했다. 별도 시각을 지정한 21회에 결과는 매회 한 번 열리고 종료 후 대기 콜백은 없었다. 내장 HTML 재빌드와 비교 페이지의 파일 읽기·교체·오류 복귀를 검증했다.
 - **한계와 다음** Chromium 소프트웨어 WebGL에서 실제 시계로 19초를 5회 재생한 전체 p95는 133.3~183.3ms다. 33.3ms 목표를 넘겼다. 8-2는 지연 원인 분석과 저사양 렌더링 최적화다. 휴대기기 속도·반복 메모리·발열은 미확인이다. 운영 2D·추첨·저장·가격·API·정기 갱신·T018과 공개 배포는 그대로다.
 
+### C140 · 2026-12-17 KST · T059 8-2 렌더링 측정 및 중복 처리 절약
+
+- **재개 기준** 중단 지점 확인 요청에 따라 GitHub 작업 브랜치의 C139 `594a3d4`와 개인 파일의 8-1 결과를 대조했다. C138의 입장과 2.40초 이후 연출, 운영 2D·추첨·저장·가격·API·정기 갱신·T018을 유지한다.
+- **구현** 초기 준비, 장면 계산, WebGL 제출, 화면 복사와 후처리를 분리했다. 첫 화면과 완주별 평균·p95, 명령·복사 횟수와 같은 그림 재사용 횟수를 보관한다. 공 확대 구간의 선수 계산과 점화 전의 입장 분사 처리를 줄이고 선수 변형 버퍼를 공유한다.
+- **검증** 독립 V8에서 필요한 Node 기능과 브라우저 인터페이스를 대체해 개봉 관련 21개 파일의 검사 110건을 통과했다. 이 중 신규 6건은 중복 요청, 비용 집계와 회차 취소, 공 확대, 분사 경계 및 공용 GLB 버퍼 검사다. C139와 4개 화면비의 카메라·카드 좌표 각 4,596건이 일치했다. 화면 출력을 대체한 2,512개 렌더 요청 중 32회가 재사용됐다. 상세 범위와 남은 검사는 [28절](OPENING_3D.md)에 기록했다.
+- **미완료** 컴퓨터 연결 중단으로 실제 Node의 관리 검사와 전체 테스트, 개인용 내장 HTML 재빌드, 브라우저 픽셀 비교와 재생 실측이 남았다. 다음 한 작업은 C139 및 C140을 같은 조건에서 비교해 8-2의 속도와 연출 보존을 확인하는 일이다. 실기기에서의 발열·장기 메모리와 성능도 미확인이다.
+
 ### 파일 최신화 검토
 
 | 파일 | 결과 | 근거 |
@@ -4323,7 +4334,7 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `tests/opening-stage4-framing.test.mjs` | 수정 | A/B 카메라·공개 시계, 두 모델·세 비율별 카드와 화면 가장자리 검사 |
 | `tests/opening-stage4-viewer.test.mjs` | 수정 | 기본 뷰어와 경기장 선택 시 재생·초기화·시점 연동 및 오입력 거부 검사 |
 | `prototypes/opening-stage4/venue-camera.mjs` | 수정 | 경기장 전경·피치 전체·센터서클과 입장 카메라 A/B의 공통 투영 |
-| `prototypes/opening-stage4/venue.mjs` | 수정 | 실척 경기장의 GLB 표시와 간소화 복귀, 등급별 발광·좌석 점광원 및 장면 선택, 잔디와 판독 함수 공유 |
+| `prototypes/opening-stage4/venue.mjs` | 수정 | 실척 경기장·디코더의 공용 바이트 복원, GLB 표시와 간소화 무대 복귀 |
 | `prototypes/opening-stage4/build-venue.mjs` | 검토 결과 변경 불필요 | scene 진입점에서 새 모듈이 함께 묶이며 기존 명령으로 재빌드 일치 |
 | `tests/opening-pitch.test.mjs` | 수정 | 간소화 경기장의 실척·골대·근접 투영·세 가지 기준 시점 검사 |
 | `tests/opening-venue-camera.test.mjs` | 수정 | 경기장 카메라의 전신 여백·센터서클·컷·기존 카드 투영 유지 검사 |
@@ -4336,17 +4347,17 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `prototypes/opening-stage5/timeline.mjs` | 수정 | 등급별 시안과 효과별 광량 곡선, 두 진입 방식·타이틀 위치·크기 |
 | `tests/opening-stage5-visibility.test.mjs` | 수정 | 두 모델과 세 화면비의 카드·타이틀·얼굴·손 여백, 잘림과 표시 시각 검사 |
 | `tests/opening-stage5.test.mjs` | 수정 | 단일 강조, 조명 분리, 기본 HTML 자급성, 조작과 동작 줄이기 검사 |
-| `prototypes/opening-sequence/actor.mjs` | 검토 결과 변경 불필요 | 모델과 광원, 분사 및 전원 일반의 물리 장면은 그대로 유지 |
+| `prototypes/opening-sequence/actor.mjs` | 수정 | 공용 선수의 의상 인쇄와 표정, 정점 및 법선을 렌더링 버퍼에 직접 기록 |
 | `prototypes/opening-sequence/arch.mjs` | 검토 결과 변경 불필요 | 구도 변경 전후에 경기장과 불꽃의 위치·시각 유지 |
 | `prototypes/opening-sequence/ball.mjs` | 수정 | 반지름 11cm인 자체 32패널 공의 굴곡, 봉합선과 표면 무늬 |
 | `prototypes/opening-sequence/build.mjs` | 검토 결과 변경 불필요 | scene 진입점에서 새 모듈이 함께 묶이며 기존 명령으로 재빌드 일치 |
-| `prototypes/opening-sequence/camera.mjs` | 검토 결과 변경 불필요 | C138 고화질·시간·카드 비교에서 기존 구도와 포즈가 일치 |
-| `prototypes/opening-sequence/fountains.mjs` | 검토 결과 변경 불필요 | 모델과 광원, 분사 및 전원 일반의 물리 장면은 그대로 유지 |
+| `prototypes/opening-sequence/camera.mjs` | 수정 | 입장·발리·일반 무대의 렌즈와 자세 정보가 필요 없는 공 확대 구간 판정 |
+| `prototypes/opening-sequence/fountains.mjs` | 수정 | 등급별 분사 궤적·빛과 실제 점화된 행까지의 인스턴스 제출 |
 | `prototypes/opening-sequence/lights.mjs` | 검토 결과 변경 불필요 | 모델과 광원, 분사 및 전원 일반의 물리 장면은 그대로 유지 |
 | `prototypes/opening-sequence/motion.mjs` | 검토 결과 변경 불필요 | C138 고화질·시간·카드 비교에서 기존 구도와 포즈가 일치 |
-| `prototypes/opening-sequence/scene.mjs` | 수정 | 공용 선수와 일반 무대의 카메라·카드 투영 및 재생 종료 시 3D 자원 개수 제공 |
+| `prototypes/opening-sequence/scene.mjs` | 수정 | 첫 준비와 모델·WebGL·복사·후처리 측정, 동일 화면 재사용과 공 확대 구간 계산 절약 |
 | `prototypes/opening-sequence/stadium.mjs` | 수정 | 객석 점광원과 경기장 지붕 조명, 녹색 전광판 폭과 밝기 조절 |
-| `prototypes/opening-sequence/viewer.html` | 수정 | 화면비·재생·개봉 결과와 복귀, 3D 그래픽 설정과 완주별 측정의 시작·취소·종료를 연결 |
+| `prototypes/opening-sequence/viewer.html` | 수정 | 시간표·결과를 유지하고 첫 화면 및 최근 평균·p95와 그리기 횟수 표시 |
 | `tests/opening-sequence.test.mjs` | 수정 | 낮은 입장 시선과 보행, 리프팅 추적·전광판·발리 컷 및 공·카드 여백 검증 |
 | `tests/opening-sequence-motion.test.mjs` | 수정 | 세 모델의 지지발·신발·공 궤적·소매 접촉과 탐색 독립성 검사 |
 | `tests/opening-sequence-viewer.test.mjs` | 수정 | 재생·회차 결과와 예외 복귀 및 품질 전환·중단 표본 배제·재실행 하향의 통합 검증 |
@@ -4384,18 +4395,18 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `prototypes/opening-sequence/review-packs.mjs` | 수정 | 79장의 팀과 표시 정보를 분리하고 카드 ID와 구단이 일치하는 38장만 25/26 등번호를 적용 |
 | `prototypes/opening-sequence/review.mjs` | 검토 결과 변경 불필요 | 확정 명단과 이미지·등급은 유지하고 결과와 반복 횟수 검증 |
 | `tests/opening-sequence-single.test.mjs` | 수정 | 단일 획득 원본 참조·오류·중단·재진입·늦은 응답·익명 및 불명확한 결과의 분리 검증 |
-| `AGENTS.md` | 수정 | C139 재시작 지점, 품질 설정과 실측 범위 |
-| `docs/ROADMAP.md` | 수정 | 8-1 상태와 8-2 지연 원인 분석 |
-| `docs/WORKPLAN.md` | 수정 | C139 전제·처리 순서·테스트·남은 성능 과제 |
-| `docs/FILE_SYNC.json` | 수정 | 그래픽·성능 모듈 3개와 테스트 2개 등록 및 연결 |
-| `docs/SIMULATOR_PLAN.md` | 수정 | 독립 뷰어의 그래픽 조절·기록 범위 |
-| `docs/OPENING_3D.md` | 수정 | 품질별 수치·측정 조건·재생 비교와 한계 |
+| `AGENTS.md` | 수정 | C140에서 확인한 범위와 다음 8-2 재개 조건 기록 |
+| `docs/ROADMAP.md` | 수정 | 현재 작업에 렌더링 최적화와 남은 브라우저 비교 반영 |
+| `docs/WORKPLAN.md` | 수정 | 측정 범위, 검증 근거, 재빌드와 실측 재개 지점 기록 |
+| `docs/FILE_SYNC.json` | 수정 | 렌더링 비용 집계, 분사 행 계산과 회귀 검사 등록 및 의존 관계 갱신 |
+| `docs/SIMULATOR_PLAN.md` | 수정 | 개봉 시안의 단계별 측정과 미검증 범위 구분 |
+| `docs/OPENING_3D.md` | 수정 | 28절에 모델·분사량·카메라 비교와 실측 절차 기록 |
 | `prototypes/opening-stage3/body.mjs` | 수정 | 기본 어깨·소매·팔꿈치 곡면과 팔·다리 중복 생성 없는 유니폼 추가 |
 | `prototypes/opening-stage3/build.mjs` | 검토 결과 변경 불필요 | 검사에 공용 GLB의 직렬화와 정점 변형을 그대로 사용 |
 | `prototypes/opening-stage3/rig.mjs` | 수정 | 공용 관절 42개와 팔꿈치 굽힘 가중치, 시험 동작 및 보행 회전 |
 | `prototypes/opening-stage3/head.mjs` | 수정 | 공용 머리와 사진 두 방향에서 조정한 얼굴 각 부위·곱슬머리·피부색 |
 | `prototypes/opening-stage3/export.mjs` | 검토 결과 변경 불필요 | 검사에 공용 GLB의 직렬화와 정점 변형을 그대로 사용 |
-| `prototypes/opening-stage3/player.mjs` | 검토 결과 변경 불필요 | 검사에 공용 GLB의 직렬화와 정점 변형을 그대로 사용 |
+| `prototypes/opening-stage3/player.mjs` | 수정 | GLB·동작 판독 및 관절 보간, Base64 바이트 복원과 정점 변형 대상 버퍼 연결 |
 | `prototypes/opening-stage3/render.mjs` | 수정 | 공용 선수와 카드 초상 렌더링, 무대별 배경과 가장자리 조명 |
 | `prototypes/opening-stage3/viewer.html` | 수정 | 두 GLB 내장·동시 재생, 관절 검사와 A/B 시계 분리 |
 | `tests/opening-stage3-viewer.test.mjs` | 수정 | 내장 바이트·시간·재생 제어·화면 크기별 확대 대상 검사 |
@@ -4447,6 +4458,9 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `tests/opening-sequence-volley-sampling.test.mjs` | 검토 결과 변경 불필요 | 발리·카메라와 기존 카드 투영·글꼴 검증 통과 |
 | `prototypes/opening-sequence/playback-metrics.mjs` | 수정 | 연속 프레임 시각의 간격과 발리·카드 공개 구간의 p95·최대·전환 중간 횟수 계산 |
 | `prototypes/opening-sequence/playback-quality.mjs` | 수정 | 화면비·기기 픽셀 비율과 재생 상태별 해상도, 다음 회차 자동 하향 판단 |
-| `prototypes/opening-sequence/playback-panel.mjs` | 수정 | 전체 재생의 성능 기록과 설정, 요약 표시 및 첫 회와 최근 20회 JSON 내보내기 |
+| `prototypes/opening-sequence/playback-panel.mjs` | 수정 | 취소 회차 제외, 첫 화면과 최근 완주별 단계 누적 및 JSON 저장 |
 | `tests/opening-sequence-playback-metrics.test.mjs` | 수정 | 30·60Hz 간격, 긴 지연과 구간 교차, 전환 표본, 중복과 범위 검증 |
 | `tests/opening-sequence-playback-quality.test.mjs` | 수정 | 기존 해상도 보존, 픽셀 수 변화와 자동 조절, 첫 기록과 최근 20회 보관 검증 |
+| `prototypes/opening-sequence/aisle.mjs` | 수정 | 통로 분사 위치·점화 시각과 입장 중 그리기에 포함할 행 수 계산 |
+| `prototypes/opening-sequence/render-cost.mjs` | 수정 | 첫 화면 및 완주별 단계 시간과 그리기 요청 집계 및 동일 화면 판정 |
+| `tests/opening-sequence-render-cost.test.mjs` | 수정 | 프레임 비용·재사용·버퍼·점화·공 확대와 취소 시 기록 분리 검증 |

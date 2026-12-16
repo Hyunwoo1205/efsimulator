@@ -1,7 +1,7 @@
 import { printUniform,sheetSize } from './printing.mjs';
 import * as THREE from 'three';
 import { expression, animateFace } from './expression.mjs';
-import { deform } from '../opening-stage3/player.mjs';
+import { deform, deformationViews } from '../opening-stage3/player.mjs';
 import { ease, WIDE_AT } from './camera.mjs';
 import { aisleJets } from './fountains.mjs';
 import { aisleSpill } from './pitch.mjs';
@@ -30,7 +30,7 @@ function finish(name,positions,fabric,offset){
 }
 
 function surfaceBuffers(parts){
-  const geometry=new THREE.BufferGeometry(),cache=[];
+  const geometry=new THREE.BufferGeometry();
   const size=parts.reduce((n,p)=>n+p.positions.length,0);
   const rest=new Float32Array(size),regions=new Float32Array(size/3);
   const color=new Float32Array(size),fabric=new Float32Array(2*size),index=[];
@@ -54,12 +54,11 @@ function surfaceBuffers(parts){
   geometry.setAttribute('finish',new THREE.InterleavedBufferAttribute(surface,3,3));
   geometry.setAttribute('position',points);geometry.setAttribute('normal',normals);
   geometry.setAttribute('color',new THREE.BufferAttribute(color,3));geometry.setIndex(index);
+  const cache=deformationViews(parts,points.array,normals.array);
   function poseSurface(frame,m,state){
-    let at=0,i=0;
+    let i=0;
     for(const part of deform({parts},frame,cache)){
       animateFace(part,parts[i++],m,state);
-      points.array.set(part.positions,at);normals.array.set(part.normals,at);
-      at+=part.positions.length;
     }
     points.needsUpdate=normals.needsUpdate=true;
   }
