@@ -1,6 +1,6 @@
 // All times below use the display clock of the first green passage in E.
 // The lens and 3-D path are original solutions to sparse 2-D observations.
-export const START=5.4, END=22, W=894, H=398, R=.11;
+export const START=3.0, END=22, W=894, H=398, R=.11;
 export const mix=(a,b,u)=>a+(b-a)*u;
 export const clamp=x=>Math.max(0,Math.min(1,x));
 export function ease(a,b,s){const x=clamp((s-a)/(b-a));return x*x*(3-2*x);}
@@ -45,13 +45,13 @@ const followKeys=[
 ];
 const closeKeys=[
  [13.99,457,315,612,-27,5,-12,1.36],[14.22,415,260,548,-32,4,-9,1.53],
- [14.47,407,100,386,-29,20,-7,2.25],[14.641,345,98,322,1,-27,-3,2.62],
+ [14.47,407,100,382,-31,18,-7,2.25],[14.641,345,98,322,1,-27,-3,2.62],
  [14.86,392,38,355,-4,-23,-2,2.19],[15.09,452,72,334,-6,-27,8,2.02],
- [15.267,469,190,333,-11,-28,6,1.95],[15.489,455,109,405,-13,-17,4,1.73],
- [15.71,467,82,452,-20,-16,-1,1.74],[15.877,470,83,484,-23,-8,-6,1.69],
- [16.068,496,159,422,-17,31,-9,1.49],[16.31,456,249,512,-10,19,-6,1.45],
+ [15.267,469,190,333,-11,-28,6,1.95],[15.489,455,109,397,-26,-16,3,1.76],
+ [15.71,467,82,452,-28,-16,-1,1.74],[15.877,470,83,477,-24,-9,-6,1.69],
+ [16.068,496,159,422,-18,32,-9,1.49],[16.31,456,249,512,-10,19,-6,1.45],
  [16.596,419,287,526,2,20,2,1.5],[16.629,400,297,527,4,16,1,1.53],
- [17.09,358,361,489,11,20,2,1.93],[17.28,356,438,460,8,11,0,1.93]
+ [17.09,358,361,489,11,20,2,1.93],[17.28,375,423,470,11,11,0,1.93]
 ];
 
 function orbit(target,az,el,dist,scale,x,y,roll=0){
@@ -71,12 +71,25 @@ function wide(s){
   return {eye,target,x,y,f:span*Math.hypot(d,height-3.25)/15.6,roll:tilt};
 }
 
-export function lens(s,ball,head,front=s>=14.08){
-  if(s<6.89){
-    const u=ease(5.4,6.89,s);
-    const target=[0,.39,-.71];
-    return orbit(target,214-6*u,-16+2*u,1.03+.22*u,666-152*u,185+56*u,262-25*u,-4+3*u);
-  }
+// Entrance uses its own pre-roll ahead of E. The optical axis follows only
+// the forward movement, leaving the visible weight transfer in the image.
+const entryKeys=[
+ // time, height of aim, track angle, height of lens, distance, px/m, composition and bank
+ [3,.84,199,.40,3.66,169,304,207,-2.2],
+ [3.7,.87,206,.51,3.39,178,319,204,-1],
+ [4.43,.78,218,.41,3.22,198,330,183,.6],
+ [5.08,.52,219,.19,2.21,270,284,192,-2.7],
+ [5.65,.34,213,.105,1.45,412,226,218,-4.1],
+ [6.36,.31,208,.087,1.28,491,244,226,-2],
+ [6.89,.35,204,.073,1.32,524,269,247,-.8]
+];
+export function entrance(s,z){
+  const [aim,az,h,d,scale,x,y,bank]=sample(entryKeys,s);
+  return orbit([0,aim,z],az,Math.asin((h-aim)/d)/rad,d,scale,x,y,bank);
+}
+
+export function lens(s,ball,head,front=s>=14.08,rootZ){
+  if(s<6.89)return entrance(s,rootZ??(-5.087+(s-3)*.6/.62));
   if(s<8.66){
     const [x,y,diam]=sample(ballKeys,s),f=733;
     const d=R*Math.hypot(1,2*f/diam);

@@ -39,7 +39,7 @@ h1{font-size:14px;font-weight:500;margin:0;padding-left:22px;letter-spacing:-.02
 #fill::after{content:"";width:12px;height:12px;background:#e1fff2;border-radius:50%;position:absolute;right:-6px;top:-4px;box-shadow:0 0 10px #76efb344}
 #ticks{position:absolute;inset:0;pointer-events:none}
 #ticks i{position:absolute;top:calc(50% - 5px);height:10px;width:2px;background:#050908}
-#seek{appearance:none;opacity:0;position:absolute;inset:0;margin:0;width:100%;height:100%}
+#seek{appearance:none;opacity:0;position:absolute;inset:0;margin:0;width:100%;height:100%;touch-action:none}
 #seek::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
 #seek::-moz-range-thumb{width:1px;height:100%;border:none}
 .rail:focus-within{outline:1px solid var(--tint);outline-offset:-2px;border-radius:6px}
@@ -55,7 +55,7 @@ h1{font-size:14px;font-weight:500;margin:0;padding-left:22px;letter-spacing:-.02
 option{background:#10201d;color:white}
 #skip{font-size:13px;margin:0 8px;padding:0 13px;border:1px solid #3b4e49}
 #skip svg{width:16px}
-nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;border-top:1px solid var(--hair);padding-top:12px}
+nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;border-top:1px solid var(--hair);padding-top:12px}
 nav button{height:auto;align-items:flex-start;flex-direction:column;text-align:left;gap:4px;color:#d3e0db;padding:9px 12px;font-size:14px;min-width:0}
 nav button span{font:12px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:#8fa29c}
 nav [aria-current=true],nav [aria-current=true] span{color:var(--tint)}
@@ -73,7 +73,7 @@ body:has(.expanded){overflow:hidden}
 }
 @media(max-width:850px){
   main{padding-inline:14px}header{height:60px;gap:15px}h1{padding-left:15px}
-  nav{gap:2px}nav button{padding:8px 6px;font-size:13px}#chapter{display:none}
+  nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}nav button{padding:8px 6px;font-size:13px}#chapter{display:none}
   .actions,.right{gap:0}#play{margin-right:5px}#skip{margin:0 4px}
 }
 @media(max-width:615px){
@@ -87,14 +87,15 @@ body:has(.expanded){overflow:hidden}
   button{min-width:34px;height:40px}#play{width:41px;height:41px}
   #speed{font-size:12px;min-width:48px;padding:0 1px}
   #skip{padding:0 7px;height:34px;font-size:12px;gap:4px}
-  nav{display:flex;flex-wrap:wrap;gap:3px;padding-top:10px}
-  nav button{flex:1 0 23%;padding:8px 5px;align-items:center;font-size:13px;gap:3px}
+  nav{gap:3px;padding-top:10px}
+  nav button{padding:8px 2px;align-items:center;font-size:13px;gap:3px}
   nav button span{font-size:11px}
   #result{font-size:12px}
 }
 @media(max-width:359px){
   header{gap:10px}h1{padding-left:10px}#skip svg{display:none}
   button{min-width:29px}#play{width:36px;height:36px;margin-right:1px}
+  nav button{font-size:12px}
 }
 @media(orientation:landscape) and (max-height:520px){
   main{padding:0 10px}header,nav{display:none}
@@ -123,7 +124,7 @@ body:has(.expanded){overflow:hidden}
  </div>
  <div id="controller" hidden>
   <div class="rail"><span id="fill"></span><div id="ticks" aria-hidden="true"></div>
-    <input type="range" id="seek" value="0" min="0" max="16.6" step="0.001" aria-label="재생 시점">
+    <input type="range" id="seek" value="0" min="0" max="19" step="0.001" aria-label="재생 시점">
   </div>
   <div class="bar">
    <div class="actions">
@@ -131,7 +132,7 @@ body:has(.expanded){overflow:hidden}
     <button id="restart" aria-label="처음부터 재생" title="처음부터 재생"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1 1 8M4 3v6h6"/></svg></button>
     <button id="prev" aria-label="이전 프레임" title="이전 프레임 (←)"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5 9 12l9 7z"/></svg></button>
     <button id="next" aria-label="다음 프레임" title="다음 프레임 (→)"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
-    <div class="timer"><span id="now">0.00</span><span>/</span>16.60 s</div><span id="chapter">미리보기</span>
+    <div class="timer"><span id="now">0.00</span><span>/</span>19.00 s</div><span id="chapter">선수 입장</span>
    </div>
    <div class="right">
     <select id="speed" aria-label="재생 속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1.0×</option></select>
@@ -142,13 +143,14 @@ body:has(.expanded){overflow:hidden}
  </div>
 </section>
 <nav id="marks" aria-label="장면 선택" hidden>
- <button data-at="0"><span>0.00</span>첫 등장</button>
- <button data-at="1.49"><span>1.49</span>회전하는 공</button>
- <button data-at="3.26"><span>3.26</span>발밑 드리블</button>
- <button data-at="6.04"><span>6.04</span>경기장 전경</button>
- <button data-at="8.68"><span>8.68</span>공 띄우기</button>
- <button data-at="11.23"><span>11.23</span>공 멈추기</button>
- <button data-at="12.4"><span>12.40</span>카드 공개</button>
+ <button data-at="0"><span>0.00</span>선수 입장</button>
+ <button data-at="2.4"><span>2.40</span>발걸음</button>
+ <button data-at="3.89"><span>3.89</span>공 회전</button>
+ <button data-at="5.66"><span>5.66</span>드리블</button>
+ <button data-at="8.44"><span>8.44</span>경기장 전경</button>
+ <button data-at="11.08"><span>11.08</span>발리킥</button>
+ <button data-at="13.63"><span>13.63</span>공 멈추기</button>
+ <button data-at="14.8"><span>14.80</span>카드 공개</button>
 </nav>
 <div role="status" id="result" hidden>STUDIO XI　·　Epic　·　OVR 96</div>
 </main>
@@ -177,10 +179,10 @@ function failed(error){
 }
 
 function mount(render) {
-  const duration=16.6,seek=$('seek'),speed=$('speed'),screen=$('viewport'),cinema=$('cinema');
+  const start=3,duration=19,seek=$('seek'),speed=$('speed'),screen=$('viewport'),cinema=$('cinema');
   const marks=[...document.querySelectorAll('[data-at]')];
-  let limited=motion.matches,cover=!limited&&!pending,t=cover?0:duration;
-  let running=false,last=null,request=0,sizeRequest=0;
+  let limited=motion.matches,t=limited||pending?duration:0;
+  let running=false,last=null,request=0,sizeRequest=0,scrubRequest=0;
   document.removeEventListener('keydown',earlyKey);
   $('controller').hidden=false;
   $('marks').hidden=limited;
@@ -200,15 +202,16 @@ function mount(render) {
   function stop(){
     running=false;last=null;
     cancelAnimationFrame(request);request=0;
+    cancelAnimationFrame(scrubRequest);scrubRequest=0;
   }
-  function paint(){
+  function paint(scrubbing=false){
     if(ended)return;
     const width=Math.min(screen.clientWidth,screen.clientHeight*894/398);
-    const bound=running?(width<680?900:1100):1788;
+    const bound=scrubbing?894:running?(width<680?900:1100):1788;
     const w=Math.max(2,Math.round(Math.min(bound,width*Math.max(1,window.devicePixelRatio||1))));
     const h=Math.max(1,Math.round(w*398/894));
     try{
-      render(cover?13.36:5.4+t,w,h);
+      render(start+t,w,h);
     }catch(error){stop();failed(error);return;}
     const progress=t/duration;
     $('now').textContent=t.toFixed(2);
@@ -217,25 +220,25 @@ function mount(render) {
     $('fill').style.width=progress*100+'%';
     let chapter='';
     for(let i=0;i<marks.length;i++){
-      const current=!cover&&t>=Number(marks[i].dataset.at)&&(!marks[i+1]||t<Number(marks[i+1].dataset.at));
+      const current=t>=Number(marks[i].dataset.at)&&(!marks[i+1]||t<Number(marks[i+1].dataset.at));
       marks[i].setAttribute('aria-current',String(current));
       if(current)chapter=marks[i].lastChild.textContent;
     }
-    $('chapter').textContent=limited?'동작 줄이기':cover?'미리보기':chapter;
+    $('chapter').textContent=limited?'동작 줄이기':chapter;
     $('result').hidden=t<duration;
     $('prev').disabled=limited||t===0;
     $('next').disabled=$('skip').disabled=limited||t===duration;
   }
-  function refresh(){
+  function refresh(scrubbing=false){
     for(const e of [$('play'),$('restart'),seek,speed])e.disabled=limited;
     $('marks').hidden=limited;
     describe('play',running?'일시정지':t===duration?'다시 재생':'재생');
     $('icon').setAttribute('d',running?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4 20 12 7 20Z');
-    paint();
+    paint(scrubbing);
   }
   function jump(value){
     if(ended)return;
-    stop();cover=false;
+    stop();
     t=limited?duration:Math.max(0,Math.min(duration,value));
     refresh();
   }
@@ -250,15 +253,15 @@ function mount(render) {
   function play(restart){
     if(limited||document.hidden||ended)return;
     stop();
-    if(restart||t===duration||cover)t=0;
-    running=true;cover=false;
+    if(restart||t===duration)t=0;
+    running=true;
     refresh();
     if(running)request=requestAnimationFrame(tick);
   }
   function pause(){if(running){stop();refresh();}}
   function toggle(){if(running)pause();else play(false);}
-  // 3,000 ticks per second exactly represent both milliseconds and 30 Hz steps.
-  function step(dir){jump((Math.round(3000*t)+dir*100)/3000);}
+  // Match a 25 fps export while retaining millisecond offsets from a seek.
+  function step(dir){jump((Math.round(t*1000)+dir*40)/1000);}
   function repaint(){
     cancelAnimationFrame(sizeRequest);
     sizeRequest=requestAnimationFrame(()=>{sizeRequest=0;if(!running)paint();});
@@ -281,7 +284,17 @@ function mount(render) {
   $('restart').onclick=()=>play(true);
   $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
   $('skip').onclick=()=>jump(duration);
-  seek.oninput=()=>jump(Number(seek.value));
+  // Coalesce pointer events into one preview per repaint. Commit at full
+  // resolution on release, even if the last preview has yet to be painted.
+  seek.oninput=()=>{
+    if(limited||ended)return;
+    if(running)stop();
+    t=Number(seek.value);
+    if(!scrubRequest)scrubRequest=requestAnimationFrame(()=>{
+      scrubRequest=0;refresh(true);
+    });
+  };
+  seek.onchange=()=>jump(Number(seek.value));
   speed.onchange=()=>{last=null;};
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'){

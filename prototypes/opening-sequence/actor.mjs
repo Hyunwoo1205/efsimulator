@@ -2,62 +2,127 @@ import * as THREE from 'three';
 import { deform } from '../opening-stage3/player.mjs';
 import { ease } from './camera.mjs';
 
-// Adapt only this decoded instance. The printed portrait sees the same kit.
+// Bind-space detail stays attached to the material as the shirt flexes.
+// Dark side panels, bright piping and the white print are independent.
+function finish(name,rgb,positions,fabric,offset){
+  const kit=/^(kit|sleeve|collar|sock)/.test(name);
+  const cloth=kit||name==='shorts',shoe=name.startsWith('boot.');
+  const skin=/^(leg|arm|hand|thumb|pinky|ring|index|middle|head|ear|neck|lip)/.test(name);
+  for(let i=0;i<positions.length;i+=3){
+    const x=Math.abs(positions[i]),y=positions[i+1],z=positions[i+2];
+    const green=rgb[i+1];
+    if(kit&&green<100){
+      const v=ease(23,78,green),sock=name.startsWith('sock.');
+      rgb.set([3+12*v,(sock?40:62)+123*v,(sock?57:72)+89*v],i);
+    }
+    // Bake contact darkening under the jaw, at cuffs and along seams.
+    let ao=1;
+    if(name==='neck')ao=.54+.34*ease(1.57,1.50,y);
+    if(name==='kit')ao-=.25*ease(1.39,1.49,y)*ease(.13,.045,x);
+    if(name==='shorts')ao-=.26*ease(.93,1.015,y)+.18*ease(.10,.01,x);
+    if(name.startsWith('leg.'))ao-=.24*ease(.61,.689,y);
+    if(name.startsWith('arm.'))ao-=.19*ease(1.22,1.29,y);
+    if(name.startsWith('sock.'))ao-=.21*ease(.19,.098,y);
+    // Attribute flags are constant over a triangle. Woven stripes use
+    // model coordinates rather than the ever-changing screen footprint.
+    const j=2*(offset+i);
+    fabric.set([x+.22*z,y,cloth?1:0,skin?1:0,shoe?1:0,ao],j);
+  }
+}
+
 export function createActor(model){
   const geometry=new THREE.BufferGeometry(),cache=[];
   const size=model.parts.reduce((n,p)=>n+p.positions.length,0);
-  const color=new Float32Array(size),index=[];
+  const color=new Float32Array(size),fabric=new Float32Array(2*size),index=[];
   const points=new THREE.BufferAttribute(new Float32Array(size),3).setUsage(THREE.DynamicDrawUsage);
   const normals=new THREE.BufferAttribute(new Float32Array(size),3).setUsage(THREE.DynamicDrawUsage);
   let offset=0;
-  for(const {rgb,name,indices} of model.parts){
-    if(/^(kit|sleeve|collar|sock)/.test(name)){
-      for(let i=0;i<rgb.length;i+=3){
-        const t=rgb[i+1]/45;
-        if(t<2.2)rgb.set([5+6*t,44+96*t,54+72*t],i);
-      }
-    }
+  for(const {rgb,name,positions,indices} of model.parts){
+    finish(name,rgb,positions,fabric,offset);
     for(let i=0;i<rgb.length;i++)color[offset+i]=rgb[i]/255;
     for(const j of indices)index.push(j+offset/3);
     offset+=rgb.length;
   }
+  const surface=new THREE.InterleavedBuffer(fabric,6);
+  geometry.setAttribute('pattern',new THREE.InterleavedBufferAttribute(surface,3,0));
+  geometry.setAttribute('finish',new THREE.InterleavedBufferAttribute(surface,3,3));
   geometry.setAttribute('position',points);geometry.setAttribute('normal',normals);
   geometry.setAttribute('color',new THREE.BufferAttribute(color,3));geometry.setIndex(index);
+  const u={gain:{value:new THREE.Vector3()},ball:{value:new THREE.Vector3()},key:{value:new THREE.Vector3()}};
   const material=new THREE.ShaderMaterial({
-    side:THREE.DoubleSide,vertexColors:true,uniforms:{fill:{value:1},rim:{value:1}},
+    side:THREE.DoubleSide,vertexColors:true,uniforms:u,
     vertexShader:`
-      varying vec3 N,V,albedo;
+      attribute vec3 pattern,finish;
+      varying vec3 P,N,albedo,tex,surface;
       void main(){
-        N=normal;V=cameraPosition-position;albedo=color;
+        N=normal;P=position;albedo=color;tex=pattern;surface=finish;
         gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);
       }`,
     fragmentShader:`
-      varying vec3 N,V,albedo;
-      uniform float fill,rim;
+      varying vec3 P,N,albedo,tex,surface;
+      uniform vec3 gain,ball,key;
+      float ripple(float phase){
+        return cos(phase)*(1.-smoothstep(1.1,3.25,fwidth(phase)));
+      }
       void main(){
-        vec3 n=normalize(N),v=normalize(V);
-        vec3 l=normalize(vec3(-.54,.85,.58));
-        float diffuse=max(dot(n,l),0.);
-        float bounce=clamp(dot(n,vec3(.65,.44,-.29)),0.,1.);
-        float fresnel=pow(1.-clamp(dot(n,v),0.,1.),3.25);
-        float gloss=pow(max(0.,dot(n,normalize(l+v))),32.);
-        vec3 light=vec3(.29,.34,.38)+vec3(.78,.73,.68)*diffuse+vec3(.19,.36,.39)*bounce;
-        vec3 col=albedo*light*fill+vec3(.12,.87,.68)*fresnel*rim*(.64+n.y*.35);
-        col+=gloss*.14*fill+pow(max(0.,dot(n,normalize(vec3(-.15,.5,-1.)+v))),18.)*vec3(.13,.28,.31)*rim;
-        gl_FragColor=vec4(col,1.);
+        vec3 n=normalize(N),v=normalize(cameraPosition-P);
+        float skin=surface.x,boot=surface.y;
+        // Broad diagonal chevrons, ribbing and a fine knit. Filter each
+        // frequency separately to avoid shimmer during the overhead pullback.
+        float chevron=tex.y+.34*tex.x;
+        float weave=.040*ripple(74.*chevron)+.020*ripple(517.*tex.x)
+                    +.035*ripple(1320.*tex.x)*ripple(1080.*tex.y);
+        vec3 dye=albedo*surface.z*(1.+tex.z*weave);
+        vec3 delta=ball-P;
+        float depth=dot(key,delta);
+        vec3 axis=delta-key*depth;
+        float occult=smoothstep(.0,.085,depth)*(1.-smoothstep(.05,.154+.12*max(depth,0.),length(axis)));
+        float nl=dot(n,key);
+        float wrap=.18+.14*skin;
+        float diffuse=max(0.,(nl+wrap)/(1.+wrap));
+        float sky=.5+.5*n.y;
+        float edge=pow(1.-clamp(dot(n,v),0.,1.),3.);
+        float back=max(0.,dot(n,normalize(vec3(.64,.44,-.78))));
+        float side=max(0.,dot(n,normalize(vec3(-.84,.29,-.48))));
+        float gate=max(0.,dot(n,normalize(vec3(.28,.30,.93))));
+        float highlight=max(0.,dot(n,normalize(key+v)));
+        float beam=exp(-4.8*abs(P.y-gain.z));
+        float contact=smoothstep(.0,.106,P.y);
+        float keyGain=gain.x*(1.-.69*occult);
+        vec3 fill=mix(vec3(.105,.192,.159),vec3(.25,.31,.43),sky);
+        vec3 warm=vec3(1.,.935,.87)*(.82+.065*skin);
+        vec3 light=fill*(.46+.55*gain.x)+warm*diffuse*keyGain;
+        light+=vec3(.17,.56,.43)*gate*(.9-.65*gain.x);
+        light+=vec3(.135,.34,.41)*back+vec3(.11,.21,.27)*side;
+        light+=vec3(.19,.40,.36)*beam;
+        vec3 col=dye*light;
+        float sheen=pow(highlight,36.+boot*32.)*(.066+.14*boot+.036*skin);
+        col+=sheen*vec3(1.,.96,.86)*keyGain;
+        vec3 rim=vec3(.29,.96,.66)*(.27+back+gate*.54)+vec3(.48,.74,1.)*side;
+        col+=rim*gain.y*(edge*.56+tex.z*.028);
+        col+=vec3(.13,.032,.009)*skin*max(0.,-nl)*edge*gain.x;
+        col*=.44+.56*contact;
+        // View-dependent specular is rolled off before the scene bloom pass.
+        vec3 hot=max(col-.78,vec3(0.));
+        gl_FragColor=vec4(min(col,vec3(.78))+hot/(1.+hot*4.1),1.);
       }`
   });
   const player=new THREE.Mesh(geometry,material);
   player.frustumCulled=false;
-  function update(frame,s){
+  function update(frame,s,ball){
     let at=0;
     for(const part of deform(model,frame,cache)){
       points.array.set(part.positions,at);normals.array.set(part.normals,at);
       at+=part.positions.length;
     }
     points.needsUpdate=normals.needsUpdate=true;
-    material.uniforms.fill.value=.45+.29*ease(8.65,9.25,s)+.44*ease(13.95,14.33,s);
-    material.uniforms.rim.value=s<6.9?1.5:.84;
+    const walk=ease(3.08,5.8,s),foot=ease(8.55,8.96,s)*(1-ease(11.39,11.66,s));
+    const kick=ease(13.96,14.46,s),hero=ease(16.79,17.73,s);
+    u.gain.value.set(.06+.165*walk+.37*foot+.68*kick+.13*hero,1.24-.49*kick+.12*hero,
+      s<6.89?2.48-3.08*ease(3.33,6.65,s):s<11.44?.94-1.69*ease(8.68,10.27,s):2.4-3.1*ease(16.99,18,s));
+    u.key.value.set(-.54+.24*hero,.86,.55+.24*hero).normalize();
+    if(ball&&s>=8.66)u.ball.value.fromArray(ball);
+    else u.ball.value.set(0,-8,0);
   }
   return {player,update};
 }

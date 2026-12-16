@@ -59,44 +59,51 @@ function viewer({ reduced = false, deferred = false } = {}) {
   };
 }
 
-test('opening sequence: preview does not autoplay or advance the 16.6 s playback clock', () => {
+test('opening sequence: 19 s playback opens paused on the first step and restarts there', () => {
   const v = viewer();
-  assert.deepEqual(v.frame(), { s: 13.36, w: 1788, h: 796 });
+  assert.deepEqual(v.frame(), { s: 3, w: 1788, h: 796 });
   assert.equal(v.queue.size, 0);
+  assert.equal(v.chapter.textContent, '선수 입장');
+  assert.equal(v.chapters[0]['aria-current'], 'true');
   assert.equal(v.now.textContent, '0.00');
   assert.equal(v.result.hidden, true);
   v.scene.onclick();
-  v.at(5.4);
+  v.at(3);
   assert.equal(v.frame().w, 1100);
   v.tick(100);
   v.tick(600);
-  v.at(5.9);
+  v.at(3.5);
   v.speed.value = '.5';
   v.speed.onchange();
   v.tick(610);
   v.tick(1010);
-  v.at(6.1);
+  v.at(3.7);
+  v.speed.value = '.25';
+  v.speed.onchange();
+  v.tick(1020);
+  v.tick(1420);
+  v.at(3.8);
   v.key(' ');
   assert.equal(v.queue.size, 0);
   assert.equal(v.frame().w, 1788);
   v.viewport.clientWidth = 480;
   v.restart.onclick();
-  v.at(5.4);
+  v.at(3);
   assert.equal(v.frame().w, 900);
   v.tick(5000);
-  v.tick(39000);
+  v.tick(81000);
   v.at(22);
   assert.equal(v.queue.size, 0);
-  assert.equal(v.now.textContent, '16.60');
+  assert.equal(v.now.textContent, '19.00');
   assert.equal(v.result.hidden, false);
   v.play.onclick();
-  v.at(5.4);
+  v.at(3);
   assert.equal(v.result.hidden, true);
 });
 
-test('opening sequence: seven marks, scrub and 30 Hz steps use elapsed time from the first shot', () => {
+test('opening sequence: eight marks and 25 Hz steps use elapsed time from the first shot', () => {
   const v = viewer();
-  const shots = [5.4, 6.89, 8.66, 11.44, 14.08, 16.63, 17.8];
+  const shots = [3, 5.4, 6.89, 8.66, 11.44, 14.08, 16.63, 17.8];
   assert.equal(v.chapters.length, shots.length);
   v.play.onclick();
   for (const [i, mark] of v.chapters.entries()) {
@@ -108,20 +115,55 @@ test('opening sequence: seven marks, scrub and 30 Hz steps use elapsed time from
   }
   v.seek.value = '2.013';
   v.seek.oninput();
-  v.at(7.413);
+  v.seek.onchange();
+  v.at(5.013);
   v.next.onclick();
-  v.at(7.413 + 1 / 30);
+  v.at(5.013 + 1 / 25);
   v.key('ArrowLeft');
-  v.at(7.413);
+  v.at(5.013);
   v.chapters[0].onclick();
   v.prev.onclick();
-  v.at(5.4);
+  v.at(3);
   v.key('ArrowRight');
-  v.at(5.4 + 1 / 30);
+  v.at(3 + 1 / 25);
+  for (let i = 1; i < 475; i++) v.next.onclick();
+  v.at(22);
+  assert.equal(v.next.disabled, true);
+  v.prev.onclick();
+  v.at(21.96);
   v.key('Escape');
   v.next.onclick();
   v.at(22);
   assert.equal(v.skip.disabled, true);
+});
+
+test('opening sequence: scrub coalesces pointer moves, commits at full quality and cancels stale paints', () => {
+  const v = viewer();
+  v.play.onclick();
+  const before = v.draws.length;
+  for (const time of ['3.91', '5.669', '11.08']) {
+    v.seek.value = time;
+    v.seek.oninput();
+  }
+  assert.equal(v.queue.size, 1);
+  assert.equal(v.draws.length, before);
+  v.tick(400);
+  v.at(14.08);
+  assert.equal(v.chapter.textContent, '발리킥');
+  assert.equal(v.frame().w, 894);
+  assert.equal(v.queue.size, 0);
+  v.seek.value = '13.63';
+  v.seek.oninput();
+  v.seek.onchange();
+  assert.equal(v.queue.size, 0);
+  v.at(16.63);
+  assert.equal(v.frame().w, 1788);
+  v.seek.value = '1.975';
+  v.seek.oninput();
+  v.skip.onclick();
+  v.tick(900);
+  v.at(22);
+  assert.equal(v.queue.size, 0);
 });
 
 test('opening sequence: hidden tabs stay paused, skip and Escape produce the same final still', async () => {
@@ -134,7 +176,7 @@ test('opening sequence: hidden tabs stay paused, skip and Escape produce the sam
   v.document.hidden = false;
   v.document.emit('visibilitychange');
   v.tick(30000);
-  v.at(5.7);
+  v.at(3.3);
   assert.equal(v.queue.size, 0);
   v.play.onclick();
   v.skip.onclick();
@@ -169,7 +211,7 @@ test('opening sequence: preparation skip and reduced motion bypass the entire cl
   assert.equal(v.marks.hidden, true);
   v.motion.emit('change', { matches: false });
   v.play.onclick();
-  v.at(5.4);
+  v.at(3);
   v.motion.emit('change', { matches: true });
   v.at(22);
   assert.equal(v.queue.size, 0);
@@ -181,7 +223,7 @@ test('opening sequence: setup and render failures keep the accessible result and
     const v = viewer({ deferred: true });
     if (failsAtStart) v.fail(error);
     else {
-      v.mount(s => { if (s === 5.4) throw error; });
+      v.mount(s => { if (s === 3) throw error; });
       v.play.onclick();
     }
     assert.deepEqual(v.errors, [error]);

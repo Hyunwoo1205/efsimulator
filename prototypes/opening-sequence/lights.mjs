@@ -1,34 +1,53 @@
 import * as THREE from 'three';
 import { ease, sample, W, H } from './camera.mjs';
 
-// Three layers of sweeping fans. Geometry stays behind the performer and
-// writes no depth, so the entire fan can pass behind the boots in close-up.
+// Stage luminaires. A soft cone fades to haze, with separate narrow fans
+// and a lens at the base. The actor depth-tests in front of all three.
 export function createBeams(scene){
-  const n=2*3*13,geometry=new THREE.BufferGeometry(),index=[],uv=[],colors=[];
-  const position=new THREE.BufferAttribute(new Float32Array(n*12),3).setUsage(THREE.DynamicDrawUsage);
-  for(let i=0;i<n;i++){
-    const k=i*4,j=i%13;
+  const layout=[];
+  for(const sign of [-1,1]){
+    for(let bank=0;bank<3;bank++){
+      layout.push({sign,bank,i:0,kind:0});
+      for(let i=-3;i<=3;i++)layout.push({sign,bank,i,kind:1});
+      layout.push({sign,bank,i:0,kind:2});
+    }
+  }
+  const geometry=new THREE.BufferGeometry(),index=[],uv=[],color=[],kind=[];
+  const position=new THREE.BufferAttribute(new Float32Array(layout.length*12),3).setUsage(THREE.DynamicDrawUsage);
+  layout.forEach(({bank,i,kind:type},j)=>{
+    const k=j*4;
     index.push(k,k+1,k+2,k+2,k+1,k+3);
     uv.push(-1,0,1,0,-1,1,1,1);
-    const rgb=j%3===1?[.45,1,.87]:[.035,.93,.43];
-    for(let v=0;v<4;v++)colors.push(...rgb);
-  }
+    const rgb=type===2?[.63,1,.85]:type===0&&bank===0?[.48,.82,1]:
+      type===1&&i===0?[.66,1,.75]:[.035,1,.36];
+    for(let v=0;v<4;v++){color.push(...rgb);kind.push(type);}
+  });
   geometry.setAttribute('position',position);
   geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(color,3));
+  geometry.setAttribute('kind',new THREE.Float32BufferAttribute(kind,1));
   geometry.setIndex(index);
   const mat=new THREE.ShaderMaterial({
     uniforms:{energy:{value:1}},vertexColors:true,side:THREE.DoubleSide,
     blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,
     vertexShader:`
-      varying vec2 xy;varying vec3 tint;
-      void main(){tint=color;xy=uv;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
+      attribute float kind; varying float profile;varying vec2 xy;varying vec3 tint;
+      void main(){profile=kind;tint=color;xy=uv;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
     fragmentShader:`
-      varying vec2 xy;varying vec3 tint;uniform float energy;
+      varying float profile;varying vec2 xy;varying vec3 tint;uniform float energy;
       void main(){
         float x=abs(xy.x),fade=1.-xy.y;
-        float I=pow(1.-min(x,1.),2.)*.36+.7*exp(-x*x*300.);
-        gl_FragColor=vec4(tint,energy*I*fade*fade);
+        float I;
+        if(profile<.5){
+          I=exp(-4.5*x*x)*(.42+.04*cos(26.*x)) * fade*fade;
+        }else if(profile<1.5){
+          I=(exp(-x*x*8.)*.14+.6*exp(-x*x*112.))*fade;
+        }else{
+          vec2 p=vec2(x,xy.y*2.-1.);
+          float d=dot(p,p);
+          I=exp(-d*6.)*.35+exp(-d*105.)+exp(-d*1100.)+.52*exp(-p.y*p.y*4900.-x*4.);
+        }
+        gl_FragColor=vec4(tint*I*energy,1.);
       }`
   });
   const mesh=new THREE.Mesh(geometry,mat);mesh.frustumCulled=false;scene.add(mesh);
@@ -36,22 +55,22 @@ export function createBeams(scene){
     mesh.visible=s<6.89||s>=11.44;
     if(!mesh.visible)return;
     const facing=s>14.18;
-    mat.uniforms.energy.value=facing?.49+.42*ease(16.98,17.59,s):.86;
+    const cue=facing?.23+.64*ease(16.94,17.72,s):s<6.89?.16+.77*ease(3.16,5.84,s):.94;
+    mat.uniforms.energy.value=cue;
     let o=0;
-    for(const sign of [-1,1])for(let bundle=0;bundle<3;bundle++){
-      const spread=1.33+.47*Math.sin(1.84*s+bundle*.58);
-      for(let i=0;i<13;i++){
-        const base=facing?1.8+bundle*5:2.8+bundle*4.3;
-        const x=sign*base,y=facing?.28+bundle*.45:2.9+bundle*1.3;
-        const z=facing?-6-bundle*4:11+bundle*1.4;
-        const angle=sign*((i/12-.5)*spread+.71*Math.sin(s*1.71+bundle)+.24);
-        const dx=Math.sin(angle),dy=Math.cos(angle);
-        const end=i%3===1?.82:3.3;
-        for(const [d,r] of [[0,-.026],[0,.026],[23,-end],[23,end]]){
-          position.array[o++]=x+dx*d+dy*r;
-          position.array[o++]=y+dy*d-dx*r;
-          position.array[o++]=z+(facing?-1:1)*.12*d;
-        }
+    for(const {sign,bank,i,kind} of layout){
+      const x=sign*(facing?2.9+bank*4.4:3.8+bank*4.1);
+      const y=facing?.16+bank*.04:.18;
+      const z=facing?-7.2-bank*3.3:6.89;
+      const sweep=Math.sin((s-3)*1.25+bank*1.2)*.57;
+      const angle=sign*(kind===0?sweep-.25:sweep*.62+i*(.11+.029*Math.sin(s*1.86))+.13);
+      const dx=Math.sin(angle),dy=Math.cos(angle);
+      const bottom=kind===0?.096:.032,top=kind===0?5.9:.70;
+      for(const [side,end] of [[-1,0],[1,0],[-1,1],[1,1]]){
+        const d=end*(facing?17:19),r=side*(end?top:bottom);
+        position.array[o++]=x+(kind===2?side*1.6:dx*d+dy*r);
+        position.array[o++]=y+(kind===2?(end-.5)*2.35:dy*d-dx*r);
+        position.array[o++]=z+(kind===2?0:(facing?-.08:.057)*d);
       }
     }
     position.needsUpdate=true;

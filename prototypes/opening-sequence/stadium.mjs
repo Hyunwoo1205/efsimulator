@@ -7,8 +7,33 @@ export function createStadium(scene,gltf){
   const world=gltf.scene,pts=[],cols=[],lamps=[],bins=new Set();
   world.updateMatrixWorld(true);
   const solid=color=>new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,toneMapped:false});
-  const trim=solid(0x213440),panel=solid(0x0b1625),shadow=solid(0x070c17);
-  const led=solid(0x297081),rim=solid(0x5c9da6),lamp=solid(0xc2ebff);
+  const trim=solid(0x152934),panel=solid(0x07141f),shadow=solid(0x050a11);
+  const rim=solid(0x5c9da6),lamp=solid(0xc2ebff);
+  const clock={value:0},gain={value:0},high={value:0};
+  // Moving patches of light pass around the stands in world space. The
+  // lights remain attached to the actual LED fascia as the camera tracks.
+  const led=new THREE.ShaderMaterial({
+    side:THREE.DoubleSide,
+    uniforms:{clock,gain,high},
+    vertexShader:`
+      varying vec3 point;
+      void main(){
+        vec4 p=modelMatrix*vec4(position,1.);
+        point=p.xyz;
+        gl_Position=projectionMatrix*viewMatrix*p;
+      }`,
+    fragmentShader:`
+      varying vec3 point;
+      uniform float clock,gain,high;
+      void main(){
+        float az=atan(point.x,point.z);
+        float w=.5+.5*cos(az*8.+clock*2.8-point.y*.16);
+        float strip=.7+.3*smoothstep(.08,.25,abs(sin(az*146.)));
+        vec3 tint=mix(vec3(.012,.092,.115),vec3(.13,.77,.49),w*w*w);
+        tint+=vec3(.022,.31,.13)*high;
+        gl_FragColor=vec4(tint*strip*gain,1.);
+      }`
+  });
   const v=new THREE.Vector3();
   world.traverse(o=>{
     if(!o.isMesh)return;
@@ -19,8 +44,9 @@ export function createStadium(scene,gltf){
       for(let i=0;i<pos.count;i+=29){
         v.fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld);
         pts.push(v.x,v.y+.65,v.z);
-        const k=.045+.95*((i%53)/52)**4;
-        cols.push(k*.62,k*.86,k);
+        const k=.061+.94*((i%53)/52)**5;
+        const warm=i%11===0;
+        cols.push(k*(warm?1.:.59),k*.88,k*(warm?.58:1.));
       }
     }
     if(name==='Floodlight lenses'){
@@ -45,14 +71,18 @@ export function createStadium(scene,gltf){
     if(colors)g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
     const m=new THREE.ShaderMaterial({
       vertexColors:!!colors,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-      uniforms:{strength:{value:1}},
+      uniforms:{clock,strength:{value:1}},
       vertexShader:`
         varying vec3 tint;
+        uniform float clock;
         void main(){
           vec4 p=modelViewMatrix*vec4(position,1.);
           gl_Position=projectionMatrix*p;
           tint=${colors?'color':'vec3(.66,.88,1.)'};
-          gl_PointSize=clamp(${size.toFixed(1)}*projectionMatrix[1][1]/max(1.,-p.z),1.,90.);
+          float wave=.5+.5*cos(clock*1.75+position.x*.25-position.z*.16);
+          tint*=.71+.29*wave;
+          // Emphasise banks of light without rapidly blinking individual dots.
+          gl_PointSize=clamp(${size.toFixed(1)}*projectionMatrix[1][1]/max(1.,-p.z),1.2,92.);
         }`,
       fragmentShader:`
         varying vec3 tint;
@@ -60,13 +90,16 @@ export function createStadium(scene,gltf){
         void main(){
           vec2 p=gl_PointCoord-.5;
           float d=dot(p,p);
-          gl_FragColor=vec4(tint*strength*(exp(-d*28.)+2.*exp(-d*560.)),1.);
+          float gloss=${colors?'1.17*exp(-d*18.)':`
+            .42*exp(-d*18.)+1.12*exp(-d*168.)+2.3*exp(-d*1620.)
+            +.52*exp(-p.y*p.y*1330.-p.x*p.x*21.)`};
+          gl_FragColor=vec4(tint*strength*gloss,1.);
         }`
     });
     world.add(new THREE.Points(g,m));
     return m;
   }
-  const stars=glints(pts,cols,60),halos=glints(lamps,null,1480);
+  const stars=glints(pts,cols,92),halos=glints(lamps,null,1960);
   // A travelling ring rises from the stands through the roof opening.
   // The slopes specify apparent elevation at midfield, in world metres/metre.
   const sweep=new THREE.ShaderMaterial({
@@ -107,9 +140,14 @@ export function createStadium(scene,gltf){
     u.clock.value=s;u.gain.value=flare;
     u.height.value=36*slope+1.15;
     u.width.value=3.0*(1+slope*slope)*(1+1.5*ease(14.81,15.17,s)*(1-.59*ease(15.39,15.70,s)));
-    led.color.setRGB(.003,.045+.18*flare,.063+.10*flare);
-    rim.color.setRGB(.026,.132+.24*flare,.18+.11*flare);
-    halos.uniforms.strength.value=.32+.23*flare;
-    stars.uniforms.strength.value=.96-.36*flare;
+    const rise=.25+.75*ease(3.,4.22,s);
+    const accent=ease(16.8,17.7,s);
+    clock.value=s;
+    gain.value=rise*(.44+.18*flare+.42*accent);
+    high.value=flare;
+    lamp.color.setRGB(.52,.81,1.).multiplyScalar(rise);
+    rim.color.setRGB(.026,.132+.24*flare,.18+.11*flare).multiplyScalar(rise);
+    halos.uniforms.strength.value=rise*(.63-.16*flare);
+    stars.uniforms.strength.value=rise*(.87-.32*flare+.12*accent);
   };
 }

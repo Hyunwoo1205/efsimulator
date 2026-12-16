@@ -12,7 +12,7 @@ const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
 
 test('T059 ball control, high volley, eye line and hands-on-hips hold follow the display clock',()=>{
   const at=t=>perform(model,t).frame;
-  const stand=at(5.4),touch=at(11.275),windup=at(14.47),strike=at(14.64);
+  const stand=at(8.1),touch=at(11.275),windup=at(14.47),strike=at(14.64);
   assert.ok(joint(touch,'hips')[2]-joint(stand,'hips')[2]>.65);
   assert.ok(joint(touch,'foot.L')[1]-joint(touch,'foot.R')[1]>.06);
   assert.ok(joint(windup,'shin.R')[1]-joint(windup,'foot.R')[1]>.34);
@@ -47,18 +47,18 @@ test('T059 two resolutions can seek out of order without overwriting GLB tracks'
 
 test('T059 planted feet stay locked, the ball rolls and the right boot meets both flights',ctx=>{
   const planted=[
-    ['foot.L',5.4,9.55],['foot.R',9.55,10.1],['foot.L',10.1,10.914],
+    ['foot.L',8.1,9.55],['foot.R',9.55,10.1],['foot.L',10.1,10.914],
     ['foot.R',10.914,11.42],['foot.L',11.42,22]
   ].map(([name,from,to])=>({name,from,to,anchor:joint(perform(model,from).frame,name)}));
   const contacts=[8.89,9.05,10.79,11.62,12.36,13.23,13.94,14.64,16.63,17.2,22];
   const times=new Set(contacts);
-  for(let i=324;i<=1320;i++)times.add(i/60);
+  for(let i=486;i<=1320;i++)times.add(i/60);
   const boots=models.map(m=>({parts:m.parts.filter(p=>p.name.startsWith('boot.'))}));
   const caches=[[],[]];
   let last,peak=0,drift=0,maxGap=0;
   for(const t of [...times].sort((a,b)=>a-b)){
-    const {frame,ball,spin}=perform(model,t);
-    assert.ok(ball[1]>=.11-1e-8 && Number.isFinite(spin));
+    const {frame,ball,spin,sideSpin}=perform(model,t);
+    assert.ok(ball[1]>=.11-1e-8 && Number.isFinite(spin)&&Number.isFinite(sideSpin));
     for(const {name,from,to,anchor} of planted){
       if(t>=from&&t<=to)drift=Math.max(drift,distance(joint(frame,name),anchor));
     }
@@ -66,11 +66,13 @@ test('T059 planted feet stay locked, the ball rolls and the right boot meets bot
       for(let i=0;i<frame.points.length;i++){
         peak=Math.max(peak,distance(frame.points[i],last.frame.points[i]));
       }
-      if(last.t>=8.89 && t<=13.94){
+      if(last.t>=8.66 && t<=13.94){
+        assert.equal(ball[1],.11);
         assert.ok(Math.abs((spin-last.spin)*.11-(ball[2]-last.ball[2]))<1e-7);
+        assert.ok(Math.abs((sideSpin-last.sideSpin)*.11+(ball[0]-last.ball[0]))<1e-7);
       }
     }
-    last={frame,ball,spin,t};
+    last={frame,ball,spin,sideSpin,t};
     for(const [i,mesh] of boots.entries()){
       let ground=Infinity;
       for(const {name,positions:p} of deform(mesh,frame,caches[i])){
@@ -89,4 +91,47 @@ test('T059 planted feet stay locked, the ball rolls and the right boot meets bot
   }
   assert.ok(drift<1e-6 && peak<.095 && maxGap<.0015);
   ctx.diagnostic(JSON.stringify({frames:times.size,drift,peak,maxGap}));
+});
+
+test('T059 ball changes height direction at the sleeve and rebounds briefly before the sole stops it',ctx=>{
+  const at=t=>perform(model,t),height=t=>at(t).ball[1];
+  assert.ok(at(8.66).ball[2]>at(8.89).ball[2] && at(9.05).ball[2]>at(8.89).ball[2]);
+  // Each strike starts a new flight. Samples on either side of the crest
+  // must follow the same parabola on a uniformly retimed segment.
+  for(const [a,b] of [[13.94,14.64],[14.64,15.267]]){
+    const h=(b-a)/4;
+    const y=[0,1,2,3,4].map(i=>height(a+i*h));
+    const change=y.slice(2).map((v,i)=>v-2*y[i+1]+y[i]);
+    assert.ok(change[0]<0 && change.every(v=>Math.abs(v-change[0])<1e-7));
+  }
+  const touch=15.267;
+  assert.ok(height(touch-.01)>height(touch)&&height(touch+.01)>height(touch));
+  const gaps=[];
+  for(const m of models){
+    const shoulder={parts:m.parts.filter(p=>p.name==='sleeve.R')};
+    const cache=[];
+    for(let i=-12;i<=12;i++){
+      const {frame,ball}=perform(m,touch+i/300);
+      const [{positions}]=deform(shoulder,frame,cache);
+      let gap=Infinity;
+      for(let k=0;k<positions.length;k+=3){
+        gap=Math.min(gap,Math.hypot(positions[k]-ball[0],positions[k+1]-ball[1],positions[k+2]-ball[2])-.11);
+      }
+      assert.ok(gap>=0);
+      if(i===0){
+        assert.ok(gap<.002,'unsupported shoulder rebound');
+        gaps.push(gap);
+      }else assert.ok(gap>gaps.at(-1)||i<0);
+    }
+  }
+  const rise=height(16.529)-.11;
+  assert.ok(Math.abs(height(16.46)-.11)<1e-8 && rise>.01 && rise<.03);
+  const trap=at(16.63);
+  for(const t of [16.75,17,20,22]){
+    const hold=at(t);
+    assert.deepEqual(hold.ball,trap.ball);
+    assert.equal(hold.spin,trap.spin);
+    assert.equal(hold.sideSpin,trap.sideSpin);
+  }
+  ctx.diagnostic(JSON.stringify({gaps,rise}));
 });

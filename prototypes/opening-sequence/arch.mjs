@@ -14,6 +14,7 @@ export function createArch(scene){
     mesh.position.set(x,y,z);group.add(mesh);return mesh;
   }
   const basic=color=>new THREE.MeshBasicMaterial({color,toneMapped:false});
+  const metal=0x152231;
   const paint=(fragment,glow=false)=>new THREE.ShaderMaterial({
     uniforms:{clock,power},side:THREE.DoubleSide,toneMapped:false,
     transparent:glow,depthWrite:!glow,blending:glow?THREE.AdditiveBlending:THREE.NormalBlending,
@@ -40,14 +41,15 @@ export function createArch(scene){
         vec3 col;
         ${fragment}
         gl_FragColor=vec4(max(col,vec3(0.)),1.);
-        #include <colorspace_fragment>
+        ${glow?'':'#include <colorspace_fragment>'}
       }`
   });
 
   // Each row of the cross section is swept around the same centre. A deep
   // recessed screen, beveled lips and a flared mouth produce real parallax.
   const profile=[
-    [0,-1.84],[3.20,-1.84],[3.92,-.64],[4.13,-.63],
+    [0,-6.8],[2.48,-6.8],[2.63,-4.9],[2.78,-3.35],[3.2,-1.84],
+    [3.44,-1.79],[3.92,-.64],[4.13,-.63],
     [4.33,-.31],[4.53,-.29],[4.60,-.12],[4.92,-.12],
     [5.03,-.26],[5.57,-.26],[5.79,-.55],[5.93,-.55],
     [6.00,-.63],[6.00,-1.90]
@@ -59,47 +61,57 @@ export function createArch(scene){
     float r=length(local.xy),angle=atan(local.y,local.x),u=angle/6.2831853;
     float wave=.5+.5*cos(angle*4.-clock*1.61);
     float arc=smoothstep(.18,.96,wave);
-    float step=rails(36.*u,.046);
-    float lines=rails(96.*u,.092);
-    float pixel=rails(local.y*9.,.11);
+    float rib=rails(36.*u,.044);
+    float lines=rails(96.*u,.088);
     float spec=pow(.5+.5*sin(angle*7.-.65*clock),5.);
-    col=vec3(.001,.006,.011)+vec3(.006,.024,.026)*wave;
-    if(r<3.2){
-      col*=.18;
-      col+=vec3(.004,.092,.061)*pow(r/3.2,3.);
-      col+=vec3(.011,.21,.077)*strip(r-3.04,.018);
-      col+=vec3(.0,.105,.084)*strip(r-2.82,.054)*(1.-step);
-      col+=vec3(.0,.034,.026)*lines*smoothstep(1.90,2.82,r);
+    // Two moving banks of reflected light slide across the machined lips.
+    float sheen=pow(.5+.5*cos(2.*angle+clock*2.24),9.);
+    float radial=pow(.5+.5*cos(angle*3.-clock*1.63),16.);
+    float ignition=smoothstep(.03,.36,power-.48*max(0.,local.y/max(.001,r)));
+    col=vec3(.001,.004,.008)+vec3(.003,.008,.011)*wave;
+    if(r<3.20){
+      // Ribbed tunnel recedes more than six metres behind the letter faces.
+      float dist=max(0.,-local.z-1.84);
+      float rail=rails(dist*.96,.037)*smoothstep(2.46,2.52,r);
+      float wash=exp(-.53*dist);
+      col*=.2;
+      col+=vec3(.001,.036,.034)*pow(r/3.2,4.);
+      col+=wash*(vec3(.001,.025,.021)*lines+mint*.15*rail);
+      col+=green*.47*strip(r-3.15,.018);
+      col+=vec3(.009,.072,.05)*exp(-abs(local.y+2.18)*1.8);
     }else if(r<3.92){
-      col+=vec3(.0,.11,.064)*arc;
-      col+=green*(.23+.6*arc)*strip(r-3.28,.039);
-      col+=green*.28*lines;
-      col+=mint*strip(r-3.74,.037);
+      col+=vec3(.003,.017,.017)+vec3(.02,.12,.085)*arc;
+      col+=green*(.27+.59*arc)*strip(r-3.28,.051);
+      col+=green*(.06+.27*sheen)*lines;
+      col+=mint*strip(r-3.74,.04);
     }else if(r<4.33){
-      col+=vec3(.0,.052,.025)+ice*.36*spec;
-      col+=mint*strip(r-4.01,.041)+green*.6*strip(r-4.29,.023);
+      col+=vec3(.012,.038,.04)+ice*(.26*spec+.5*sheen)*(.4+.6*cos(r*31.));
+      col+=mint*.8*strip(r-4.01,.041)+green*.6*strip(r-4.29,.023);
     }else if(r<4.6){
-      col=mix(green,ice,.36+.62*arc)*(1.-.94*step);
+      col=mix(green,ice,.20+.65*arc)*(1.-.96*rib)*(.64+.48*radial);
     }else if(r<4.92){
-      col+=vec3(.0,.028,.017)+mint*.17*rails(72.*u,.22)*(.44+spec);
-      col+=ice*.88*strip(r-4.84,.023);
+      col+=vec3(.002,.017,.019)+mint*.14*rails(72.*u,.18)*(.24+spec);
+      col+=ice*.74*strip(r-4.84,.024);
     }else if(r<5.57){
-      col=mix(vec3(.001,.32,.065),vec3(.61,1.,.09),.17+.75*arc);
-      col*=.88+.12*cos(22.*r);
-      col*=1.-.95*step;
+      col=mix(vec3(.001,.08,.025),vec3(.13,.78,.08),.13+.72*arc);
+      col+=mint*.35*radial;
+      col*=(.75+.25*cos(22.*r))*(1.-.98*rib)*(1.-.19*rails(146.*u,.119));
     }else{
-      col+=vec3(.0,.14,.06)*wave+mint*.17*spec;
-      col+=ice*.93*strip(r-5.82,.026);
-      col+=green*.76*strip(r-5.95,.025);
+      col+=vec3(.001,.038,.026)*wave+mint*.13*spec;
+      col+=ice*.84*strip(r-5.82,.029);
+      col+=green*.68*strip(r-5.95,.025);
     }
-    col*=1.-.22*pixel;
-    col*=.07+.93*power;
+    col*=1.-.18*rails(local.y*9.,.11);
+    col*=.018+.982*ignition;
   `),0,2.5);
   // Directional green light wash with a white core along the trim.
   add(new THREE.PlaneGeometry(14.8,10.4),paint(`
     vec2 p=local.xy+vec2(0.,2.70);
     float r=length(p);
-    float band=.13*exp(-2.8*abs(r-4.43))+.112*exp(-1.77*abs(r-5.38));
+    float band=.29*exp(-3.9*abs(r-4.43))+.18*exp(-1.75*abs(r-5.38));
+    float hot=pow(.5+.5*cos(2.*atan(p.y,p.x)+clock*2.24),21.);
+    band+=hot*.47*exp(-2.4*abs(r-4.01));
+    band+=.09*exp(-2.*abs(r-3.45));
     band*=1.-smoothstep(6.12,7.35,r);
     col=vec3(.023,.88,.29)*band*power*smoothstep(-5.2,-4.9,local.y);
   `,true),0,5.2,-.085);
@@ -136,7 +148,12 @@ export function createArch(scene){
   }
 
   // Chamfered custom letterforms. No font, external logo or image needed.
-  const porcelain=basic(0xf2fff9),bevel=basic(0x3caa9c),edge=basic(0x091624);
+  const porcelain=paint(`
+    float roll=.5+.5*cos(local.x*1.54+local.y*.82-clock*2.2);
+    float sweep=pow(roll,8.);
+    vec3 base=mix(vec3(.29,.42,.47),vec3(.95,1.,1.),smoothstep(-1.1,.32,local.y));
+    col=(base+vec3(.36,.44,.45)*sweep)*(.003+.997*smoothstep(.35,.92,power));
+  `),bevel=basic(0x337870),edge=basic(metal);
   const path=points=>new THREE.Shape(points.map(([x,y])=>new THREE.Vector2(x,y)));
   const glyphs=[
     [[-.02,.65],[-.42,1.09],[-1.58,1.09],[-2.04,.63],[-2.04,-.61],[-1.58,-1.07],[-.38,-1.07],[-.02,-.69],[-.02,.15],[-1.12,.15],[-1.12,-.27],[-.58,-.27],[-.58,-.45],[-.74,-.59],[-1.31,-.59],[-1.48,-.40],[-1.48,.42],[-1.30,.61],[-.72,.61],[-.55,.44]],
@@ -171,14 +188,16 @@ export function createArch(scene){
   }
   const ramp=t=>{const a=Math.min(1,Math.max(0,t));return a*a*(3-2*a);};
   function update(s){
-    clock.value=s-5.4;
-    power.value=ramp((s-5.40)/.17);
+    clock.value=s-3;
+    power.value=ramp((s-3.04)/1.18);
+    bevel.color.setHex(0x337870).multiplyScalar(.06+.94*power.value);
+    edge.color.setHex(metal).multiplyScalar(.14+.86*power.value);
     const show=ramp((s-11.84)/.22);
     shields.visible=show>0;
     shields.scale.set(1,.3+.7*show,1);
     shields.position.y=3.25*(1-shields.scale.y);
   }
   update.group=group;
-  update(5.4);
+  update(3);
   return update;
 }

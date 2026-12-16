@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildGLB} from '../prototypes/opening-stage3/build.mjs';
 import {decode,deform} from '../prototypes/opening-stage3/player.mjs';
-import {lens,R,W,H,END,cardAt} from '../prototypes/opening-sequence/camera.mjs';
+import {lens,R,W,H,START,END,cardAt} from '../prototypes/opening-sequence/camera.mjs';
 import {perform} from '../prototypes/opening-sequence/motion.mjs';
 
 const evidence=JSON.parse(readFileSync(new URL('../data/research/opening-screen-T059.json',import.meta.url),'utf8'));
@@ -15,7 +15,7 @@ const distance=([x,y],[u,v])=>Math.hypot(x-u,y-v);
 // perpendicular to the viewing ray. Positive roll is clockwise on screen.
 function shot(t,model=full){
   const {frame,ball}=perform(model,t);
-  const cam=lens(t,ball,frame.points[5]);
+  const cam=lens(t,ball,frame.points[5],t>=14.08,frame.points[0][2]);
   const {target,eye,f,roll}=cam;
   const ray=target.map((x,i)=>x-eye[i]),d=Math.hypot(...ray);
   const [a,b,c]=ray.map(x=>x/d),h=Math.hypot(a,c);
@@ -40,6 +40,25 @@ function partCentre(parts,name,project){
   }
   return [(l+r)/2,(t+b)/2];
 }
+
+test('T059 · opening move keeps both boots visible and descends to turf level before the insert',()=>{
+  assert.deepEqual([START,END],[3,22]);
+  const first=shot(START),last=shot(6.88);
+  assert.ok(first.cam.eye[1]>.35&&last.cam.eye[1]<.1);
+  const head=first.project(...first.frame.points[5]);
+  assert.ok(head[1]>0&&head[1]<H*.25);
+  for(let i=0;i<3.89*60;i++){
+    const t=START+i/60;
+    const {cam,frame,project}=shot(t);
+    assert.ok(!cam.studio&&cam.eye[1]>.05);
+    for(const side of ['L','R']){
+      const boot=frame.points[full.bones.findIndex(b=>b.name==='foot.'+side)];
+      const [x,y]=project(...boot);
+      assert.ok(x>0&&x<W&&y>0&&y<H,side+' at '+t+' projected to '+[x,y]);
+    }
+  }
+  assert.ok(shot(6.89).cam.studio);
+});
 
 test('T059 · ball centre and tangent diameter follow the 21 E/P circle fits',()=>{
   assert.deepEqual([W,H,R],[894,398,.11]);
@@ -81,7 +100,7 @@ test('T059 · tracking, overhead and volley keep the ball on the 14 E landmarks'
   }
   ctx.diagnostic(JSON.stringify(maximum));
   // Loose regression bounds for the action. Final hold has tighter tolerances.
-  assert.ok(maximum.head<30&&maximum.boot<45&&maximum.knee<85&&maximum.hand<95);
+  assert.ok(maximum.head<30&&maximum.boot<45&&maximum.knee<60&&maximum.hand<50);
 });
 
 test('T059 · rear camera settles on the two crest anchors with clockwise roll',()=>{
