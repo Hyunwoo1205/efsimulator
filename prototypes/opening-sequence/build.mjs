@@ -2,17 +2,25 @@ import { featured } from './profile.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assemble } from '../opening-stage3/build.mjs';
-import { encodeGLB } from '../opening-stage3/export.mjs';
+import { packLooks } from '../opening-stage3/build.mjs';
 import { bundleVenue } from '../opening-stage4/build-venue.mjs';
 
 // Local, self-contained study. Stadium and decoder are supplied only at build time.
-export async function buildSequence(source,tools,license='/usr/share/common-licenses/Apache-2.0'){
+export async function buildSequence(source,tools,license='/usr/share/common-licenses/Apache-2.0',faceWebP,sideWebP){
   const {config,code,notices}=await bundleVenue(source,tools,license,new URL('scene.mjs',import.meta.url));
   // The viewer computes its pose at the requested time. Keep offline
   // animation tracks in the portable export only.
-  config.profiles=[featured,null];
-  config.models=config.profiles.map(p=>encodeGLB({...assemble(false,true,p),clips:[]}).toString('base64'));
+  delete config.models;
+  Object.assign(config,packLooks([featured,null]));
+  // Optional private reference for the fitted UVs. Never fetched at runtime.
+  for(const [key,file] of [['detail',faceWebP],['side',sideWebP]]){
+    if(!file)continue;
+    const image=await readFile(file);
+    if(image.toString('ascii',0,4)!=='RIFF'||image.toString('ascii',8,12)!=='WEBP'){
+      throw Error('Expected a calibrated portrait in WebP format');
+    }
+    config.looks[0][key]='data:image/webp;base64,'+image.toString('base64');
+  }
   const page=await readFile(new URL('viewer.html',import.meta.url),'utf8');
   if(!['/* DATA */','/* MODULES */','<!-- NOTICES -->'].every(key=>page.split(key).length===2)){
     throw Error('Unexpected sequence template');
@@ -21,9 +29,9 @@ export async function buildSequence(source,tools,license='/usr/share/common-lice
     .replace('<!-- NOTICES -->',()=>'<script type="text/plain" id="licenses">'+notices.replaceAll('<','&lt;')+'</script>');
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1])){
-  const [, , stadium,tools,license]=process.argv;
-  if(!stadium||!tools)throw Error('Usage: node build.mjs <r0006 GLB> <tool directory> [Apache-2.0 text]');
-  const html=await buildSequence(stadium,tools,license);
+  const [, , stadium,tools,license,faceWebP,sideWebP]=process.argv;
+  if(!stadium||!tools)throw Error('Usage: node build.mjs <r0006 GLB> <tool directory> [Apache-2.0 text] [private front portrait.webp] [private side portrait.webp]');
+  const html=await buildSequence(stadium,tools,license,faceWebP,sideWebP);
   const dir=new URL('../../artifacts/sequence/',import.meta.url);
   await mkdir(dir,{recursive:true});
   const file=new URL('eFsimulator_Sequence.html',dir);

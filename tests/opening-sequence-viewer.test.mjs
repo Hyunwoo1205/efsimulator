@@ -239,7 +239,7 @@ test('opening sequence: setup and render failures keep the accessible result and
 test('opening sequence: player inspection retains the action clock and skip restores the film',()=>{
   const v=viewer();
   v.chapters[4].onclick();
-  for(const view of ['front','side','back','face','film']){
+  for(const view of ['front','side','back','shirt','face','portrait','profile','film']){
     v.view.value=view;
     v.view.onchange();
     v.at(9.44);

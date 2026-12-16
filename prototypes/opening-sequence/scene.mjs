@@ -1,4 +1,4 @@
-import { actorScale } from './profile.mjs';
+import { unpackLooks } from '../opening-stage3/physique.mjs';
 import * as THREE from 'three';
 import { readVenue } from '../opening-stage4/venue.mjs';
 import { decode } from '../opening-stage3/player.mjs';
@@ -66,31 +66,32 @@ export async function start(canvas,data){
   const g=canvas.getContext('2d',{alpha:false}),mini=sheet(224,100),m=mini.getContext('2d');
   const glow=sheet(224,100),b=glow.getContext('2d');b.filter='contrast(215%) brightness(138%) blur(2.3px)';
   const stadium=createStadium(scene,await readVenue(data));
-  const ball=createBall(),actors=new Map();
+  // One skeleton, one animation clock and one physical body. Changing
+  // appearances leaves the camera, contact solver and pitch coordinates alone.
+  const rig=decode(Uint8Array.from(atob(data.model),c=>c.charCodeAt(0)));
+  const wardrobe=unpackLooks(rig,data.looks),model=wardrobe.body;
+  async function texture(detail){
+    if(!detail)return null;
+    const map=await new THREE.TextureLoader().loadAsync(detail);
+    map.flipY=false; // Bind-space UVs start at the top of the reference.
+    return map;
+  }
+  const details=await Promise.all(data.looks.map(({detail,side})=>Promise.all([texture(detail),texture(side)])));
+  const {player,update,select}=createActor(wardrobe,details);
+  const ball=createBall(),cards=[];
   const field=createPitch(scene),arch=createArch(scene),fountains=createFountains(scene);
   const beams=createBeams(scene),light=studioLight(scene);
-  scene.add(ball);
-  let width=0,height=0,current;
-  function select(index){
-    if(!actors.has(index)){
-      const profile=data.profiles[index],scale=actorScale(profile);
-      const model=decode(Uint8Array.from(atob(data.models[index]),c=>c.charCodeAt(0)));
-      const {player,update}=createActor(model);
-      const card=createCard(sheet,portrait(renderer,model,player,update),profile);
-      width=height=0; // the portrait temporarily resized the shared context
-      player.scale.setScalar(scale);
-      actors.set(index,{model,player,update,card,profile,scale});
-    }
-    const next=actors.get(index);
-    if(next!==current){
-      if(current)scene.remove(current.player);
-      current=next;
-      scene.add(next.player);
-    }
-    return next;
-  }
+  scene.add(ball,player);
+  let width=0,height=0;
   return function render(s,w,h,view='film',index=0){
-    const {model,player,update,card,profile,scale}=select(index);
+    const {profile}=data.looks[index];
+    select(index,profile);
+    if(!cards[index]){
+      player.visible=true;
+      cards[index]=createCard(sheet,portrait(renderer,model,player,update),profile);
+      scene.add(player);
+      width=height=0;
+    }
     if(w!==width||h!==height){
       canvas.width=width=w;canvas.height=height=h;
       renderer.setSize(w,h,false);
@@ -98,19 +99,11 @@ export async function start(canvas,data){
     const {frame,ball:xyz,spin,sideSpin}=perform(model,s);
     const check=inspectionLens(view,frame);
     const camera=check??lens(s,xyz,frame.points[5],frame.points[0][2]),macro=!!camera.studio;
-    // Convert the moving objects and the matching lens into pitch metres.
-    // The 105 m field, lights and stadium remain at their surveyed sizes.
-    const metres=point=>point.map(v=>v*scale);
-    const world=frame.points.map(metres),centre=metres(xyz);
-    if(!macro){
-      camera.eye=metres(camera.eye);camera.target=metres(camera.target);
-    }
-    ball.scale.setScalar(macro?1:scale);
     renderer.setClearColor(macro?0x010205:0x020712);
     // In the inspection views keep the floodlights steady, even during
     // the insert. Do not modify the action clock, pose or ball transform.
     stadium(check?16.4:s);arch(s,profile);fountains(check?8:s);light(check?16.4:s,macro);
-    beams(check?8:s);field(check?16.4:s,world,centre,macro);
+    beams(check?8:s);field(check?16.4:s,frame.points,xyz,macro);
     arch.group.visible=!check&&(s<6.89||s>=8.66&&s<14.28);
     player.visible=!macro;ball.visible=!!check||s>=6.89;
     if(!macro)update(frame,s,xyz,!!check);
@@ -119,7 +112,7 @@ export async function start(canvas,data){
       ball.position.set(0,0,0);
       ball.rotation.set(-k*3.88+.125*(s-7.68),k*2.74-.18*(s-7.66),k*.74);
     }else{
-      ball.position.fromArray(centre);ball.rotation.set(spin,.28,.13+sideSpin,'ZXY');
+      ball.position.fromArray(xyz);ball.rotation.set(spin,.28,.13+sideSpin,'ZXY');
     }
     setLens(cam,camera);
     renderer.render(scene,cam);
@@ -141,7 +134,7 @@ export async function start(canvas,data){
     if(s>=17.711){
       const c=cardAt(s);
       g.translate(c.x,c.y);g.rotate(c.roll*Math.PI/180);
-      card(g,model,grades[5],{x:-c.w/2,y:-c.h/2,w:c.w,h:c.h,alpha:c.opacity});
+      cards[index](g,model,grades[5],{x:-c.w/2,y:-c.h/2,w:c.w,h:c.h,alpha:c.opacity});
     }
     g.restore();return canvas;
   };

@@ -41,7 +41,7 @@ function fade(a,b,x) {
 
 // Blend adjacent joints over an anatomical band. Clothing and its print
 // intentionally share the same field. Shoes are rigid below the ankle.
-export function weightField(bones) {
+export function weightField(bones,detail=false) {
   const ids = Object.fromEntries(bones.map((b,i)=>[b.name,i]));
   return function weights(part,[x,y,z]) {
     const [region,side]=part.split('.'), d=side?'.'+side:'';
@@ -66,7 +66,9 @@ export function weightField(bones) {
         return pair('spine','chest',fade(1140,1290,y));
       case 'hand': case 'tape': case 'arm':
         if(y<1080)return limb('hand','forearm',fade(908,990,y));
-        return limb('forearm','upperArm',fade(1106,1286,y));
+        // Keep the muscle bellies on their own side of the hinge. Only
+        // the denser arm has enough rings for this shorter transition.
+        return limb('forearm','upperArm',detail?fade(1129,1263,y):fade(1106,1286,y));
       case 'sleeve': {
         const u=fade(1490,1340,y)*.73+fade(144,258,Math.abs(x))*.27;
         if(u<.25)return pair('chest','clavicle'+d,u*4);

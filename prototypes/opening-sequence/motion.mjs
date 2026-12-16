@@ -232,7 +232,9 @@ function upperBody(t,rest,breath,joints){
     const arc=s<0?pulse(t,16.6,16.95,17.02,17.29):0;
     const target=sub([s*((s>0?.199:.202)-.003*shift+.052*arc),
       1.095+s*.006+.002*breath,(s>0?.056:.061)-.003*shift+.026*arc],rest['upperArm'+side]);
-    const [a,b]=solve(upper,lower,target,[s,0,-.43]);
+    // Draw each elbow behind the ribs while keeping the forearm clear
+    // of the waist. The wrist still reaches the same point on the hip.
+    const [a,b]=solve(upper,lower,target,[s,0,-.96]);
     const blend=(from,to)=>unit(add(scale(from,1-restWeight),scale(to,restWeight*(dot(from,to)<0?-1:1))));
     joints['upperArm'+side]=blend(arm,a);
     joints['forearm'+side]=blend(elbow,mul(inverse(a),b));

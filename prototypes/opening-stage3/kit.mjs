@@ -8,8 +8,16 @@ const cool=['#1e4ab0','#1b43a6','#193995','#1b3082','#1e2769','#201f4b'];
 const skin={'#bb8062':'#92563d','#985e47':'#71402e','#d89d81':'#ba7b61'};
 const footwear={'#163149':navy,'#0a1b30':'#281732','#269e9c':'#ff6539',
   '#81f3ca':'#ff9562','#b8ccd7':'#ef5839','#dce6ec':'#ff977c'};
-const stockings={'#163149':'#182555','#0a1b30':navy,'#102840':'#142049',
+const stockings={'#0b615c':'#182555','#042e3b':navy,'#064449':'#142049',
   '#81f3ca':red,'#269e9c':gold};
+
+// The base GLB stores linear RGB. Translate only its dyes, leaving both
+// highlights and the existing vertex/weight order on every body part intact.
+export function homeDye(name){
+  if(name.startsWith('sock.'))return stockings;
+  if(name.startsWith('boot.'))return footwear;
+  return skin;
+}
 
 function stripes(a) {
   const i=Math.floor(36*a/Math.PI)%12;
@@ -24,9 +32,6 @@ export function makeHomeKit(emit,profile){
     if(part==='collar')color=navy;
     else if(part==='shorts')color=color==='#163149'||color==='#81f3ca'?red:
       color==='#b8ccd7'?'#301836':navy;
-    else if(part.startsWith('sock.'))color=stockings[color]??color;
-    else if(part.startsWith('boot.'))color=footwear[color]??color;
-    else color=skin[color]??color;
     emit(part,a,b,c,color);
   }
   function print(){

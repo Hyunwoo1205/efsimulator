@@ -73,3 +73,26 @@ test('T059 full-body inspection cameras retain the mesh silhouette at 50 Hz',ctx
   ctx.diagnostic(JSON.stringify({margin}));
   assert.ok(margin>5);
 });
+
+test('T059 narrow shoulder caps and elbow volume are preserved through the final bend',()=>{
+  // The hold is 15.46 s into the movie. Use rest rows so the same surface
+  // is sampled even when the elbow moves behind the torso.
+  const {frame}=perform(detail,18.46),posed=deform(detail,frame);
+  const row=(name,lo,hi)=>{
+    const rest=part(detail,name).positions,xyz=posed.find(p=>p.name===name).positions;
+    const points=[];
+    for(let j=0;j<rest.length;j+=3)if(rest[j+1]>=lo&&rest[j+1]<=hi)
+      points.push(Array.from(xyz.slice(j,j+3)));
+    assert.ok(points.length>10);
+    return points;
+  };
+  const xs=['L','R'].flatMap(side=>row('sleeve.'+side,1.42,1.47).map(p=>p[0]));
+  const width=Math.max(...xs)-Math.min(...xs);
+  assert.ok(width>.54&&width<.60);
+  for(const side of ['L','R']){
+    const pts=row('arm.'+side,1.1799,1.1801);
+    const centre=[0,1,2].map(k=>pts.reduce((sum,v)=>sum+v[k],0)/pts.length);
+    const radius=Math.min(...pts.map(v=>Math.hypot(...v.map((x,i)=>x-centre[i]))));
+    assert.ok(radius>.036&&radius<.044);
+  }
+});

@@ -307,7 +307,7 @@ function arm(part, low, sign, detail, custom) {
   function shape([x,y,z]) {
     return [x,y,z - sign*12*clamp((y-933)/187)];
   }
-  loft(part('arm'),low,[detail?22:16,9],[
+  if(!custom)loft(part('arm'),low,[detail?22:16,9],[
     [928,349,62,27,33,skin], [944,349,57,29,34,skin],
     // Retain the wrist rings under the wrap even on Lite.
     [962,348,49,28,35,skin,sign>0], [984,347,42,31,38,skin,sign>0],
@@ -332,12 +332,16 @@ function arm(part, low, sign, detail, custom) {
       const tendon=2.1*press(1024,43)*Math.sin(4*a+.01*y);
       const relief=biceps+triceps+elbow+extensor+tendon-2.6*press(1085,77)
         -2.4*press(1178,24)+1.8*press(1197,11);
-      point[0]+=s*relief;
-      point[2]+=c*relief;
+      // In a deep bend the two weighted rotations compress the elbow on
+      // its short axis. Round the epicondyles into the forearm and draw
+      // the upper arm inwards to meet the narrower cuff.
+      const joint=8*press(1190,41)+1.1*press(1171,60);
+      point[0]+=s*(relief+joint)-27*clamp((y-1100)/208);
+      point[2]+=c*(relief+joint*.73);
     }
     return point;
   },detail?14:0);
-  if (sign < 0) {
+  if (!custom && sign < 0) {
     loft(part('tape'),low,[14,9],[
       [941,350,58,32,37,lace], [952,349,54,32,38,white],
       [964,348,49,33,39,lace,1], [968,348,48,33,39,white,1],
@@ -356,14 +360,17 @@ function arm(part, low, sign, detail, custom) {
     [1504,173,-10,31,36,blue],
   ], ([x,y,z],a) => {
     const top = clamp((y-1410)/90), bottom = clamp((1385-y)/48);
-    // Keep all upper cap rings intact at the shoulder-ball contact.
+    // Keep the inner cap intact at the shoulder-ball contact.
     const v=y-27*Math.sin(a)-9*Math.cos(a);
     const bunch=detail?clamp((1443-y)/47)*(3.6*bell(v-1352,11)-2.9*bell(v-1368,10)
       +3.4*bell(v-1387,12)+2.5*Math.sin(5*a+.045*y)*bell(y-1391,48)):0;
     const fold = Math.sin(a*6 + y*.019) * (1-top) * 2+bunch;
+    // Taper across the diagonal seam. The cuff and outer deltoid move
+    // together, avoiding a step between the sleeve and upper arm.
+    if(detail)x-=(26+6*bell(y-1420,80))*clamp((1496-y)/64+(x-250)/105);
     return shape([x+fold*Math.sin(a),y+(16*bottom-8*top)*Math.sin(a),z+fold*Math.cos(a)]);
   },detail?22:0,custom?.sleeve(sign));
-  hand(part,low,detail);
+  if(!custom)hand(part,low,detail);
 }
 
 // Intersect vertical logo strips with the actual front or back triangles.
@@ -473,6 +480,7 @@ function jersey(part,low,detail,custom) {
       const s=Math.sin(a), c=Math.cos(a), wing=Math.abs(s);
       // Cloth follows the pectoral and scapular volumes. The central
       // sternum is recessed, with room beneath the arch of the chest.
+      x*=1-.086*bell(y-1394,150)*clamp((y-1198)/127);
       const chest=bell(y-1367,67)*bell(wing-.40,.28);
       const back=bell(y-1382,70)*bell(wing-.56,.35);
       fold+=c>0?11*chest-3*bell(y-1376,52)*bell(s,.11):8*back;
@@ -514,8 +522,11 @@ export function makeBody(emit, low = false, detailed = false, profile = null) {
       ? (a,b,c,color) => emit(tag+'.L',a,b,c,color)
       : (a,b,c,color) => emit(tag+'.R',mirror(a),mirror(c),mirror(b),color);
     const ankle = sign > 0 ? -56 : 52, knee = sign > 0 ? 3 : 84;
-    boot(part('boot'),low,ankle);
-    leg(part,low,ankle,knee,detail);
+    // A look contributes the sleeve and shirt, never a second limb.
+    if(!custom){
+      boot(part('boot'),low,ankle);
+      leg(part,low,ankle,knee,detail);
+    }
     arm(part,low,sign,detail,custom);
   }
   custom?.print();

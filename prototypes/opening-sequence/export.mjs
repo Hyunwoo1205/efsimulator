@@ -3,13 +3,13 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assemble } from '../opening-stage3/build.mjs';
+import { assemble, applyLook } from '../opening-stage3/build.mjs';
 import { encodeGLB } from '../opening-stage3/export.mjs';
 import { decode } from '../opening-stage3/player.mjs';
 import { START, END, R } from './camera.mjs';
 import { animateFace, expression } from './expression.mjs';
 import { perform } from './motion.mjs';
-import { actorScale, featured } from './profile.mjs';
+import { featured, sharedHeight } from './profile.mjs';
 
 const unit=v=>{const d=Math.hypot(...v);return v.map(x=>x/d);};
 const dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0);
@@ -36,14 +36,14 @@ function append(track,q){
   a.push(...q);
 }
 
-function bake(model,profile){
+function bake(model){
   const times=Array.from({length:(END-START)*100+1},(_,i)=>i/100);
   // Shoulder deflection, rebound apex and the end of the heel roll.
   times.push(12.267,12.877,13.525,13.591,13.674);
   // The first sole trap has less than 0.05 mm clearance. Between full keys,
   // linear travel and spherical joint interpolation can close that gap.
-  // Sample this 70 ms hold at 200 Hz on the fitted rig.
-  if(profile)for(let ms=10165;ms<10230;ms+=10)times.push(ms/1000);
+  // Sample this 70 ms hold at 200 Hz for every appearance.
+  for(let ms=10165;ms<10230;ms+=10)times.push(ms/1000);
   times.sort((a,b)=>a-b);
   const tracks=model.bones.map((_,bone)=>bone?{bone,rotation:[]}:{bone,translation:[]});
   const ball={translation:[],rotation:[]};
@@ -111,51 +111,73 @@ function football(){
   return {position,normal,color,indices};
 }
 
-// Build a compact set of facial blend shapes from actual expressions.
-// Each pass selects the largest remaining displacement and a corresponding
-// frame. Remove that shape from every sample, stopping below 1 micrometre.
-// This also captures coupled movements such as gaze during a blink.
-function blendShapes(parts,times){
+const face=new Set(['head','eye','lip','brow']);
+function facePose(parts,time){
   const identity=[1,0,0,0,0,1,0,0,0,0,1,0];
-  const size=parts.reduce((n,p)=>n+p.positions.length,0);
-  const frames=times.map(t=>{
-    const state=expression(t+START),frame=new Float32Array(size);
-    let at=0;
-    for(const part of parts){
-      const positions=frame.subarray(at,at+part.positions.length);
-      animateFace({name:part.name,positions},part,identity,state);
-      at+=positions.length;
-    }
-    return frame;
-  });
-  const shapes=[],weights=frames.map(()=>[]);
+  const state=expression(time+START);
+  const frame=new Float32Array(parts.reduce((n,p)=>n+p.positions.length,0));
+  let at=0;
+  for(const part of parts){
+    const positions=frame.subarray(at,at+part.positions.length);
+    animateFace({name:part.name,positions},part,identity,state);
+    at+=positions.length;
+  }
+  return frame;
+}
+
+// Select the facial poses and their weight curves once from the base face.
+// Pivot on the largest remaining displacement until all residuals are
+// below one micrometre. This captures coupled movements such as blinking
+// while looking sideways without picking different timings for each head.
+function expressionTrack(model,times){
+  const parts=model.parts.filter(p=>face.has(p.name));
+  const frames=times.map(t=>facePose(parts,t));
+  const poses=[],weights=frames.map(()=>[]);
   for(;;){
-    let peak=1e-6,chosen,pivot;
-    for(const frame of frames)for(let i=0;i<size;i++){
-      const a=Math.abs(frame[i]);
-      if(a>peak){peak=a;chosen=frame;pivot=i;}
-    }
-    if(!chosen)return {shapes,weights:weights.flat()};
-    if(shapes.length>=16)throw Error('Unexpected expression rank');
-    const shape=chosen.slice();
-    shapes.push(shape);
+    let peak=1e-6,chosen=-1,pivot;
+    frames.forEach((frame,j)=>{
+      for(let i=0;i<frame.length;i++){
+        const a=Math.abs(frame[i]);
+        if(a>peak){peak=a;chosen=j;pivot=i;}
+      }
+    });
+    if(chosen<0)return {poses,weights:weights.flat()};
+    if(poses.length>=16)throw Error('Unexpected expression rank');
+    const shape=frames[chosen].slice();
+    poses.push({time:times[chosen],prior:weights[chosen].slice()});
     frames.forEach((frame,j)=>{
       const weight=frame[pivot]/shape[pivot];
       weights[j].push(weight);
-      if(weight)for(let i=0;i<size;i++)frame[i]-=weight*shape[i];
+      if(weight)for(let i=0;i<frame.length;i++)frame[i]-=weight*shape[i];
     });
   }
 }
 
+// Each selected frame had contributions from earlier poses. Subtract
+// those contributions on the new geometry to recover its morph targets.
+function blendShapes(parts,poses){
+  const shapes=[];
+  for(const {time,prior} of poses){
+    const target=facePose(parts,time);
+    prior.forEach((weight,j)=>{
+      const prev=shapes[j];
+      if(weight)for(let i=0;i<target.length;i++)target[i]-=weight*prev[i];
+    });
+    shapes.push(target);
+  }
+  return shapes;
+}
+
 // Extend the finished character GLB with an independent, unskinned prop.
 // The original studio decoder intentionally supports only the character.
-function addDetails(glb,ball,model,times,profile,scale){
+function addDetails(glb,ball,model,{poses,weights},profile){
   const boundary=20+glb.readUInt32LE(12);
   const doc=JSON.parse(glb.toString('utf8',20,boundary));
+  doc.scenes[0].extras={sharedHeight};
   if(profile){
-    const {name,number,height,position}=profile;
+    const {name,number,position}=profile;
     doc.scenes[0].name=name+' / Studio XI';
-    doc.scenes[0].extras={athlete:{name,number,height,position}};
+    doc.scenes[0].extras.athlete={name,number,position};
   }
   const chunks=[glb.subarray(boundary+8)],buffer=doc.buffers[0];
   function put(data,type,target){
@@ -176,7 +198,6 @@ function addDetails(glb,ball,model,times,profile,scale){
     return doc.accessors.push(accessor)-1;
   }
   const {position,normal,color,indices}=football();
-  resize(position,scale);
   const material=doc.materials.push({name:'Panel leather',pbrMetallicRoughness:{metallicFactor:0,roughnessFactor:.45}})-1;
   const attributes={POSITION:put(position,'VEC3',34962),NORMAL:put(normal,'VEC3',34962),COLOR_0:put(color,'VEC3',34962)};
   const mesh=doc.meshes.push({primitives:[{attributes,indices:put(indices,'SCALAR',34963),material}]})-1;
@@ -189,12 +210,10 @@ function addDetails(glb,ball,model,times,profile,scale){
     channels.push({target:{node,path},sampler});
   }
   // Only the facial primitives need morph data. They share the same skin.
-  const face=new Set(['head','eye','lip','brow']);
   const body=doc.meshes[0],primitives=body.primitives.filter(p=>face.has(p.extras.part));
   body.primitives=body.primitives.filter(p=>!face.has(p.extras.part));
   const parts=model.parts.filter(p=>face.has(p.name));
-  const {shapes,weights}=blendShapes(parts,times);
-  for(const shape of shapes)resize(shape,scale);
+  const shapes=blendShapes(parts,poses);
   let start=0;
   primitives.forEach((primitive,i)=>{
     const end=start+parts[i].positions.length;
@@ -215,27 +234,30 @@ function addDetails(glb,ball,model,times,profile,scale){
   return Buffer.concat([header,json,padding,bin,...chunks]);
 }
 
-function resize(coordinates,scale){
-  if(scale!==1)for(let i=0;i<coordinates.length;i++)coordinates[i]*=scale;
+// Portable GLBs are snapshots. Derive all 45 animation channels from
+// the same base actor, including the ball and expression weights.
+export function preparePerformance(){
+  const base=assemble(false,true);
+  const bind=decode(encodeGLB({...base,clips:[]}));
+  const {clip,ball}=bake(bind),expressions=expressionTrack(bind,clip.times);
+  return (profile=null)=>{
+    const parts=applyLook(base,profile).parts;
+    const glb=encodeGLB({...base,parts,clips:[clip]});
+    return addDetails(glb,ball,profile?decode(glb):bind,expressions,profile);
+  };
 }
 
 export function buildPerformance(profile=null){
-  const model=assemble(false,true,profile),scale=actorScale(profile);
-  const bind=decode(encodeGLB(model)),{clip,ball}=bake(bind,profile);
-  // Solve the choreography and expressions in the shared bind space. Write
-  // all lengths in metres at the selected height, including prop and deltas.
-  // The encoder derives local translations and inverse binds from these bones.
-  for(const bone of model.bones)resize(bone.position,scale);
-  for(const part of model.parts)resize(part.positions,scale);
-  resize(clip.tracks[0].translation,scale);
-  resize(ball.translation,scale);
-  return addDetails(encodeGLB({...model,clips:[clip]}),ball,bind,clip.times,profile,scale);
+  return preparePerformance()(profile);
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const dir=new URL('../../artifacts/sequence/',import.meta.url);
   await mkdir(dir,{recursive:true});
-  const out=new URL('StudioXI_C129.glb',dir),glb=buildPerformance(featured);
-  await writeFile(out,glb);
-  console.log(fileURLToPath(out),glb.length);
+  const snapshot=preparePerformance();
+  for(const [name,profile] of [['StudioXI_Base_C130.glb',null],['StudioXI_C130.glb',featured]]){
+    const out=new URL(name,dir),glb=snapshot(profile);
+    await writeFile(out,glb);
+    console.log(fileURLToPath(out),glb.length);
+  }
 }

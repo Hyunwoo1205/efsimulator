@@ -6571,7 +6571,7 @@
     },
     {
       "path": "prototypes/opening-stage3/body.mjs",
-      "role": "공용 선수 세 정밀도 유지와 선수별 몸체·유니폼 표면 생성",
+      "role": "기본 어깨·소매·팔꿈치 곡면과 팔·다리 중복 생성 없는 유니폼 추가",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -6585,17 +6585,19 @@
         "prototypes/opening-sequence/profile.mjs",
         "prototypes/opening-stage3/physique.mjs",
         "prototypes/opening-stage3/kit.mjs",
-        "tests/opening-sequence-profile.test.mjs"
+        "tests/opening-sequence-profile.test.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs"
       ],
       "update_when": [
         "축구화 접점·의상·손가락·부위 태그 변경 시",
-        "외형 선택에 따른 유니폼 표면·색상 처리 변경 시"
+        "외형 선택에 따른 유니폼 표면·색상 처리 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-stage3/build.mjs",
-      "role": "선수 프로필 선택 및 형상·인쇄·체형·법선과 가중치 조립",
+      "role": "공용 형상 한 번 조립과 외형용 형상·색의 분리, 한 뼈대로 직렬화",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -6623,20 +6625,22 @@
         "prototypes/opening-sequence/profile.mjs",
         "prototypes/opening-stage3/physique.mjs",
         "prototypes/opening-stage3/kit.mjs",
-        "tests/opening-sequence-profile.test.mjs"
+        "tests/opening-sequence-profile.test.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs"
       ],
       "update_when": [
         "모델 조립·출력·뷰어 포함 범위 변경 시",
         "입장용 템플릿·인라인 모듈 변경 시",
         "하이픈 포함 모듈명 및 독립 뷰어 구성 변경 시",
         "근접 형상 선택·배색 변경 시",
-        "선수별 형상 보정·가중치·일반형 바이트 보존 조건 변경 시"
+        "선수별 형상 보정·가중치·일반형 바이트 보존 조건 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-stage3/rig.mjs",
-      "role": "공용 뼈대 42개와 가중치, 두 시험 동작과 보행에 공유하는 회전 함수",
+      "role": "공용 관절 42개와 팔꿈치 굽힘 가중치, 시험 동작 및 보행 회전",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -6648,17 +6652,20 @@
         "tests/opening-stage3-motion.test.mjs",
         "tests/opening-stage3-fit.test.mjs",
         "prototypes/opening-stage4/motion.mjs",
-        "tests/opening-stage4-motion.test.mjs"
+        "tests/opening-stage4-motion.test.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs",
+        "prototypes/opening-sequence/motion.mjs"
       ],
       "update_when": [
         "기준 자세·관절·접지·동작 키 변경 시",
-        "공용 회전 순서 변경 시"
+        "공용 회전 순서 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-stage3/head.mjs",
-      "role": "공용 머리와 선수별 얼굴 골격·눈·코·입·턱·곱슬머리 조형 및 색",
+      "role": "공용 머리와 사진 두 방향에서 조정한 얼굴 각 부위·곱슬머리·피부색",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -6670,11 +6677,13 @@
         "tests/opening-sequence-detail.test.mjs",
         "prototypes/opening-sequence/actor.mjs",
         "prototypes/opening-sequence/profile.mjs",
-        "tests/opening-sequence-profile.test.mjs"
+        "tests/opening-sequence-profile.test.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs"
       ],
       "update_when": [
         "정밀도·부위·목 결합부 변경 시",
-        "개별 얼굴 단면·머리카락 수와 염색·얼굴 부위별 명암 변경 시"
+        "개별 얼굴 단면·머리카락 수와 염색·얼굴 부위별 명암 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7319,7 +7328,7 @@
     },
     {
       "path": "prototypes/opening-sequence/actor.mjs",
-      "role": "고정밀 선수의 표정·표면 재질과 신장별 변환, 등판·원경·관찰 조명",
+      "role": "단일 몸체의 자세와 색 갱신, 머리·유니폼 메시 교체와 얼굴 질감·조명 합성",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7330,12 +7339,15 @@
         "prototypes/opening-sequence/fountains.mjs",
         "prototypes/opening-sequence/camera.mjs",
         "prototypes/opening-sequence/expression.mjs",
-        "prototypes/opening-stage3/head.mjs"
+        "prototypes/opening-stage3/head.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs",
+        "prototypes/opening-stage3/physique.mjs"
       ],
       "update_when": [
         "정점 속성·옷 색·장면별 밝기·윤곽 처리 변경 시",
         "표정과 근접 재질·반사광 변경 시",
-        "선수의 월드 크기·시선 좌표와 등판·원경 조명 변경 시"
+        "선수의 월드 크기·시선 좌표와 등판·원경 조명 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7374,7 +7386,7 @@
     },
     {
       "path": "prototypes/opening-sequence/build.mjs",
-      "role": "개인 경기장과 선수별 프로필·공용 모델·뷰어를 독립 HTML에 내장",
+      "role": "개인 경기장과 한 몸체, 외형별 차이 및 선택적 사진 입력을 단일 뷰어에 포함",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7384,17 +7396,19 @@
         "tests/opening-sequence-viewer.test.mjs",
         "prototypes/opening-stage3/build.mjs",
         "prototypes/opening-stage3/export.mjs",
-        "prototypes/opening-sequence/profile.mjs"
+        "prototypes/opening-sequence/profile.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs"
       ],
       "update_when": [
         "독립 빌드 입력·텍스트 대체·라이선스·출력 변경 시",
-        "내장 모델·선수 프로필 배열과 출력 방식 변경 시"
+        "내장 모델·선수 프로필 배열과 출력 방식 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-sequence/camera.mjs",
-      "role": "리프팅 이후 끊김 없는 원경과 발리 추적, 입장과 다섯 관찰 시점",
+      "role": "첫 리프팅부터 연속인 카메라와 등판·얼굴 정면 및 측면을 포함한 8개 시점",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7413,12 +7427,14 @@
         "tests/opening-sequence-profile.test.mjs",
         "prototypes/opening-sequence/lights.mjs",
         "prototypes/opening-sequence/pitch.mjs",
-        "prototypes/opening-sequence/fountains.mjs"
+        "prototypes/opening-sequence/fountains.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs"
       ],
       "update_when": [
         "표본의 시각·좌표·보간·구도·카드 움직임 변경 시",
         "관찰 시점과 연출 전환 변경 시",
-        "전후 이동 보간·최대 거리·공 추적 경계 변경 시"
+        "전후 이동 보간·최대 거리·공 추적 경계 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7462,7 +7478,7 @@
     },
     {
       "path": "prototypes/opening-sequence/motion.mjs",
-      "role": "입장·리프팅·발리·공 정지와 시선·팔의 균형·공개 자세 연결",
+      "role": "입장·공 접촉·정지·시선과 공용 공개 자세에서 양팔 각도와 손 위치 조정",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7481,16 +7497,18 @@
         "prototypes/opening-sequence/export.mjs",
         "tests/opening-sequence-detail.test.mjs",
         "tests/opening-sequence-export.test.mjs",
-        "tests/opening-sequence-performance.test.mjs"
+        "tests/opening-sequence-performance.test.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs"
       ],
       "update_when": [
-        "공의 궤적·접지·포즈·보간과 시선 변경 시"
+        "공의 궤적·접지·포즈·보간과 시선 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "선수·초상·표시값의 동시 교체와 실척 변환, 단일 카메라·무대 합성",
+      "role": "공용 모션과 무대를 유지하며 한 몸의 옷·얼굴·표면색과 카드 초상만 전환",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7511,11 +7529,14 @@
         "prototypes/opening-sequence/pitch.mjs",
         "prototypes/opening-sequence/walk.mjs",
         "prototypes/opening-sequence/expression.mjs",
-        "prototypes/opening-sequence/profile.mjs"
+        "prototypes/opening-sequence/profile.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs",
+        "prototypes/opening-stage3/physique.mjs"
       ],
       "update_when": [
         "장면 순서·시계·선수 표시·효과 합성·전환 변경 시",
-        "선수 교체·카드 캐시·피치 단위·카메라 중복 렌더 여부 변경 시"
+        "선수 교체·카드 캐시·피치 단위·카메라 중복 렌더 여부 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7537,7 +7558,7 @@
     },
     {
       "path": "prototypes/opening-sequence/viewer.html",
-      "role": "19초 영상과 시점·선수 선택, 탐색·속도·건너뛰기와 동작 줄이기",
+      "role": "19초 독립 개봉, 같은 시각의 외형과 8개 시점 선택, 탐색·종료·동작 줄이기",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7550,7 +7571,8 @@
       "update_when": [
         "마커·탐색·재생·접근성·예외 처리 변경 시",
         "시점 유지와 최종 연출 복귀 변경 시",
-        "선수 교체·시점 유지·종료 상태 문구 변경 시"
+        "선수 교체·시점 유지·종료 상태 문구 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7596,17 +7618,19 @@
     },
     {
       "path": "tests/opening-sequence-viewer.test.mjs",
-      "role": "선수 전환과 시각 유지, 장면·시점·탐색·종료·동작 줄이기와 오류 처리",
+      "role": "같은 시각의 외형과 8개 시점 전환, 탐색·동작 줄이기·종료와 오류 처리",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
         "prototypes/opening-sequence/viewer.html",
         "prototypes/opening-sequence/build.mjs",
-        "prototypes/opening-sequence/camera.mjs"
+        "prototypes/opening-sequence/camera.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs"
       ],
       "update_when": [
         "뷰어 조작·초기화·재생 예외 처리 변경 시",
-        "재생 중 선택 변경·결과 접근성·탐색 시각 변경 시"
+        "재생 중 선택 변경·결과 접근성·탐색 시각 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7717,7 +7741,7 @@
     },
     {
       "path": "prototypes/opening-sequence/export.mjs",
-      "role": "선택한 선수의 키에 맞춘 뼈대·표정·공과 접촉 부근 보간을 19초 GLB에 기록",
+      "role": "공용 동작 키와 표정 가중치·공 궤적을 한 번 계산해 외형별 외부 대조본 출력",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7733,7 +7757,8 @@
       ],
       "update_when": [
         "관절·공·표정의 시각과 GLB 구성이나 표본화 변경 시",
-        "신장 환산·공 크기와 접촉 키·선수 메타데이터 변경 시"
+        "신장 환산·공 크기와 접촉 키·선수 메타데이터 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7758,7 +7783,7 @@
     },
     {
       "path": "tests/opening-sequence-detail.test.mjs",
-      "role": "기존 GLB 바이트 보존, 근접용 체형·발·눈꺼풀·세 관찰 구도 회귀",
+      "role": "원본 형상과 접지·구도 보존, 어깨 외곽 폭과 양 팔꿈치의 굽힌 단면 검사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7769,10 +7794,12 @@
         "prototypes/opening-stage3/player.mjs",
         "prototypes/opening-sequence/motion.mjs",
         "prototypes/opening-sequence/camera.mjs",
-        "prototypes/opening-sequence/expression.mjs"
+        "prototypes/opening-sequence/expression.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs"
       ],
       "update_when": [
-        "기준 해시·근접 형상·표정과 관찰 카메라 변경 시"
+        "기준 해시·근접 형상·표정과 관찰 카메라 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7812,7 +7839,7 @@
     },
     {
       "path": "prototypes/opening-sequence/profile.mjs",
-      "role": "개인 검토용 외형과 신장·등번호·포지션·화면 카드값 및 길이 환산",
+      "role": "공용 기준 신장과 독립 검토용 이름·등번호·포지션·등급 자료",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7828,16 +7855,17 @@
         "prototypes/opening-sequence/arch.mjs",
         "prototypes/opening-stage5/card.mjs",
         "tests/opening-sequence-profile.test.mjs",
-        "tests/opening-sequence.test.mjs"
+        "tests/opening-sequence.test.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs"
       ],
       "update_when": [
-        "검토 외형·키·등번호·포지션·카드값 또는 단위 변환 변경 시"
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-stage3/physique.mjs",
-      "role": "공용 뼈대의 의상·몸통·팔·다리 폭과 깊이를 선수별로 조정",
+      "role": "GLB 한 개의 공용 신체를 복원하고 교체 가능한 머리·의복·색 범위를 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7845,16 +7873,19 @@
         "prototypes/opening-stage3/build.mjs",
         "prototypes/opening-stage3/kit.mjs",
         "prototypes/opening-sequence/profile.mjs",
-        "tests/opening-sequence-profile.test.mjs"
+        "tests/opening-sequence-profile.test.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs",
+        "prototypes/opening-sequence/actor.mjs",
+        "prototypes/opening-sequence/scene.mjs"
       ],
       "update_when": [
-        "체격·관절 위치·허리와 소매 접촉부 변경 시"
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-stage3/kit.mjs",
-      "role": "선수별 유니폼 줄무늬와 소매·가슴·등판·반바지의 입체 인쇄",
+      "role": "공용 신체의 피부·양말·신발 색 대응과 유니폼 인쇄 및 소매 패턴",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7862,16 +7893,18 @@
         "prototypes/opening-stage3/build.mjs",
         "prototypes/opening-sequence/profile.mjs",
         "prototypes/opening-stage3/physique.mjs",
-        "tests/opening-sequence-profile.test.mjs"
+        "tests/opening-sequence-profile.test.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs"
       ],
       "update_when": [
-        "옷 패턴과 인쇄·체형·가중치 변경 시"
+        "옷 패턴과 인쇄·체형·가중치 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "tests/opening-sequence-profile.test.mjs",
-      "role": "선수별 체형·외형 및 GLB 크기·표정·터치·키 사이 첫 공 정지 회귀",
+      "role": "외부 검토본의 몸체·관절·표정·공·키 시각 일치와 접촉 회귀",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7885,10 +7918,41 @@
         "prototypes/opening-stage3/head.mjs",
         "prototypes/opening-stage3/body.mjs",
         "prototypes/opening-stage3/kit.mjs",
-        "prototypes/opening-stage3/physique.mjs"
+        "prototypes/opening-stage3/physique.mjs",
+        "tests/opening-sequence-wardrobe.test.mjs"
       ],
       "update_when": [
-        "선수별 외형·보간·접촉 또는 GLB 길이 환산 변경 시"
+        "선수별 외형·보간·접촉 또는 GLB 길이 환산 변경 시",
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-wardrobe.test.mjs",
+      "role": "단일 GLB의 공용 메모리 참조·외형 교체 경계·얼굴 관찰 각도·두피 가림 회귀",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/physique.mjs",
+        "prototypes/opening-stage3/head.mjs",
+        "prototypes/opening-stage3/body.mjs",
+        "prototypes/opening-stage3/kit.mjs",
+        "prototypes/opening-stage3/rig.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage3/export.mjs",
+        "prototypes/opening-sequence/profile.mjs",
+        "prototypes/opening-sequence/build.mjs",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-sequence/camera.mjs",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/actor.mjs",
+        "tests/opening-sequence-detail.test.mjs",
+        "tests/opening-sequence-profile.test.mjs",
+        "tests/opening-sequence-viewer.test.mjs"
+      ],
+      "update_when": [
+        "외형 형식·공용 참조·뼈대나 얼굴 관찰 시점 변경 시"
       ],
       "reviewed_in": "T059"
     }

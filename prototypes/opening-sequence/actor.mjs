@@ -1,3 +1,4 @@
+import { isOverlay } from '../opening-stage3/physique.mjs';
 import * as THREE from 'three';
 import { expression, animateFace } from './expression.mjs';
 import { deform } from '../opening-stage3/player.mjs';
@@ -28,17 +29,17 @@ function finish(name,positions,fabric,offset){
   }
 }
 
-export function createActor(model){
+function surfaceBuffers(parts){
   const geometry=new THREE.BufferGeometry(),cache=[];
-  const size=model.parts.reduce((n,p)=>n+p.positions.length,0);
+  const size=parts.reduce((n,p)=>n+p.positions.length,0);
   const rest=new Float32Array(size),regions=new Float32Array(size/3);
   const color=new Float32Array(size),fabric=new Float32Array(2*size),index=[];
   const points=new THREE.BufferAttribute(new Float32Array(size),3).setUsage(THREE.DynamicDrawUsage);
   const normals=new THREE.BufferAttribute(new Float32Array(size),3).setUsage(THREE.DynamicDrawUsage);
   let offset=0;
-  for(const {rgb,name,positions,indices} of model.parts){
+  for(const {rgb,name,positions,indices} of parts){
     rest.set(positions,offset);
-    const region=['','head','hair','eye','kit','sleeve','sock','neck'].indexOf(name.split('.')[0]);
+    const region=['','head','hair','eye','kit','sleeve','sock','neck','lip','brow','ear'].indexOf(name.split('.')[0]);
     regions.fill(region,offset/3,(offset+positions.length)/3);
     // Keep the GLB palette intact for card portraits and repeated construction.
     finish(name,positions,fabric,offset);
@@ -53,11 +54,36 @@ export function createActor(model){
   geometry.setAttribute('finish',new THREE.InterleavedBufferAttribute(surface,3,3));
   geometry.setAttribute('position',points);geometry.setAttribute('normal',normals);
   geometry.setAttribute('color',new THREE.BufferAttribute(color,3));geometry.setIndex(index);
+  function tint(parts){
+    let at=0;
+    for(const {rgb} of parts){
+      for(let j=0;j<rgb.length;j++)color[at++]=rgb[j]/255;
+    }
+    geometry.attributes.color.needsUpdate=true;
+  }
+  function poseSurface(frame,m,state){
+    let at=0,i=0;
+    for(const part of deform({parts},frame,cache)){
+      animateFace(part,parts[i++],m,state);
+      points.array.set(part.positions,at);normals.array.set(part.normals,at);
+      at+=part.positions.length;
+    }
+    points.needsUpdate=normals.needsUpdate=true;
+  }
+  return {geometry,tint,poseSurface};
+}
+
+export function createActor({body:model,shared,variants},details=[]){
+  const skin=surfaceBuffers(shared);
+  const looks=variants.map(parts=>({
+    ...surfaceBuffers(parts.filter(p=>isOverlay(p.name))),
+    dyes:parts.filter(p=>!isOverlay(p.name))
+  }));
   const bone=name=>model.bones.findIndex(b=>b.name===name);
   const head=bone('head'),left=bone('hand.L'),right=bone('hand.R');
   const u={clock:{value:0},chin:{value:new THREE.Vector3()},
     leftHand:{value:new THREE.Vector3()},rightHand:{value:new THREE.Vector3()},gain:{value:new THREE.Vector3()},ball:{value:new THREE.Vector3()},
-    key:{value:new THREE.Vector3()},spill:{value:0}};
+    key:{value:new THREE.Vector3()},spill:{value:0},custom:{value:0},portrait:{value:null},hasDetail:{value:0},cheek:{value:null},hasSide:{value:0}};
   const material=new THREE.ShaderMaterial({
     side:THREE.DoubleSide,vertexColors:true,uniforms:u,
     vertexShader:`
@@ -68,15 +94,49 @@ export function createActor(model){
       void main(){
         rest=reference;region=surfaceID;
         N=normal;P=position;albedo=color;tex=pattern;surface=finish;
-        // The athlete has one uniform world scale. Shade in rig space.
-        eye=cameraPosition/length(modelMatrix[0].xyz);
+        eye=cameraPosition;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
       }`,
     fragmentShader:`
       varying vec3 P,N,albedo,tex,surface,rest,eye;
       varying float region;
       uniform vec3 gain,ball,key,chin,leftHand,rightHand;
-      uniform float spill,clock;
+      uniform float spill,clock,custom,hasDetail,hasSide;
+      uniform sampler2D portrait,cheek;
+      // The fitted face is ~143 mm wide at eye height. Keep all detail in
+      // bind space so the expression and the head carry the surface with them.
+      vec3 complexion(vec3 paint,vec3 xyz,float id){
+        vec3 mm=xyz*1000.;
+        float x=mm.x,y=mm.y;
+        float central=1.-smoothstep(40.,68.,abs(x));
+        float mask=central*smoothstep(43.,83.,mm.z)*smoothstep(1581.,1597.,y)
+                  *(1.-smoothstep(1730.,1761.,y));
+        float lower=1.-smoothstep(1627.,1691.,y);
+        vec2 p=vec2(503.+x*1.151+2.7*lower,174.+1.124*(1692.5-y)-.029*x);
+        p.y+=.188*max(0.,1624.-y);
+        // Exclude photographed irises and the hairline. The animated lids,
+        // pupil, mouth seam and individual curls are actual geometry.
+        vec2 orbital=(vec2(abs(x),y)-vec2(32.5,1692.5))/vec2(17.7,6.7);
+        mask*=smoothstep(.82,1.35,length(orbital));
+        vec3 texel=texture2D(portrait,p*.001).rgb;
+        texel*=vec3(1.055,1.06,1.045);
+        if(id==8.)texel=mix(texel,paint,.15);
+        if(id==9.)texel=min(texel,paint*2.+.016);
+        if(id==1.&&hasSide>.5){
+          // Fade the side photograph into the lateral cheek only. Exclude
+          // eyes, ears, jaw silhouette, neck, background and hair.
+          float q=.242*abs(x)-.970*mm.z;
+          vec2 at=vec2(485.+1.846*q+.071*(1658.-y),
+                       365.+1.844*(1692.-y)-.071*(q+76.));
+          float side=smoothstep(36.,59.,abs(x))*smoothstep(335.,393.,at.x)
+                    *(1.-smoothstep(465.,505.,at.x))*smoothstep(295.,349.,at.y)
+                    *(1.-smoothstep(482.,546.,at.y+.50*(at.x-410.)));
+          vec3 pigment=texture2D(cheek,at/vec2(1000.,1250.)).rgb;
+          paint=mix(paint,pigment*vec3(.85,.91,.96),.54*side);
+        }
+        if(id==8.&&paint.g<.17)texel*=.69;
+        return mix(paint,texel,.88*mask);
+      }
       float ripple(float phase){
         return cos(phase)*(1.-smoothstep(1.1,3.25,fwidth(phase)));
       }
@@ -136,12 +196,16 @@ export function createActor(model){
           if(face&&rest.z>.02){
             float jaw=(1.-smoothstep(1.615,1.664,rest.y-.30*xy.x))*smoothstep(.02,.066,rest.z);
             float beard=jaw*(1.-spot(xy,vec2(.0,1.625),vec2(.031,.014)));
-            ink*=1.+beard*(.105*grain-.058);
+            ink*=1.+beard*(1.-.93*custom)*(.105*grain-.058);
             ink*=1.-.19*spot(xy,vec2(.024,1.744),vec2(.064,.014));
             ink*=1.-.14*spot(xy,vec2(.013,1.646),vec2(.011,.005));
             satin=.036+.057*spot(xy,vec2(.0,1.67),vec2(.016,.03));
           }
           if(id==7.)ao*=.76+.24*smoothstep(.031,.126,length(chin-P));
+        }
+        if(hasDetail>.5&&(face||id==8.||id==9.)){
+          ink=complexion(ink,rest,id);
+          if(id==8.)satin=.007;
         }
         if(hair){
           float grainAngle=rest.x-.34*rest.y-.31*rest.z;
@@ -179,6 +243,14 @@ export function createActor(model){
         // perceptible against an unlit stadium without tinting it green.
         illumination+=vec3(.16,.054,.019)*skin*exp(-6.*k*k)*keyPower;
         illumination+=vec3(.103,.078,.061)*faceLight;
+        // Soft fill from the opposite stand reaches the ear and cheek on
+        // the unlit side. Keep a soft roll-off across the lip contours.
+        if(face||id==8.||id==7.||id==10.){
+          illumination+=vec3(.33,.238,.188)*max(0.,n.x)*gain.x;
+          if(id==8.&&custom>.5){
+            illumination=mix(illumination,vec3(1.07,1.02,.98)*(.42+.67*gain.x),.58);
+          }
+        }
         // A soft rear lamp catches the shirt lettering before the ground insert.
         float entry=1.-smoothstep(5.14,6.59,clock);
         illumination+=vec3(.38,.34,.30)*entry*max(0.,-n.z);
@@ -192,7 +264,7 @@ export function createActor(model){
         // skin from the bowl. Leave the midtones warm and keep the eyes clear.
         float kick=pow(max(0.,dot(n,normalize(vec3(.93,.42,-.14)))),4.);
         col+=vec3(.23,.48,.67)*kick*(.22+.50*edge)*(skin+(hair?.86:0.))*gain.x;
-        if(id==7.)col+=vec3(.052,.039,.03)*max(0.,n.z);
+        if(id==7.)col+=vec3(.052,.039,.03)*max(0.,n.z)+vec3(.056,.027,.016)*custom*gain.x;
         if(hair)col+=vec3(.063,.089,.098)*pow(halfDot,10.);
         vec3 bounce=mix(vec3(.27,.10,.63),vec3(.55,.032,.33),smoothstep(-.62,.48,n.z));
         bounce+=vec3(.05,.52,.72)*max(0.,-n.y);
@@ -200,6 +272,7 @@ export function createActor(model){
         if(eyes){
           col=mix(col,albedo,albedo.g>.92?.95:.41);
           if(albedo.g<.92)col*=.84;
+          col*=1.-.105*custom;
         }
         col*=.38+.62*floorShade;
         float shoulder=.68-.068*skin;
@@ -208,10 +281,23 @@ export function createActor(model){
       }
       `
   });
-  const player=new THREE.Mesh(geometry,material);
-  player.frustumCulled=false;
+  const player=new THREE.Group();
+  const body=new THREE.Mesh(skin.geometry,material),outfit=new THREE.Mesh(looks[0].geometry,material);
+  body.frustumCulled=outfit.frustumCulled=false;
+  player.add(body,outfit);
+  let active;
+  function select(index,profile){
+    if(active===looks[index])return;
+    active=looks[index];
+    outfit.geometry=active.geometry;
+    skin.tint(active.dyes);
+    u.custom.value=profile?1:0;
+    u.portrait.value=details[index]?.[0]??null;
+    u.cheek.value=details[index]?.[1]??null;
+    u.hasSide.value=u.cheek.value?1:0;
+    u.hasDetail.value=u.portrait.value?1:0;
+  }
   function update(frame,s,ball,inspect=false){
-    let at=0,index=0;
     const state=expression(s);
     u.clock.value=s;
     u.leftHand.value.fromArray(frame.points[left]);
@@ -219,12 +305,8 @@ export function createActor(model){
     const m=frame.skin[head];
     const locate=k=>m[k+1]*1.585+m[k+2]*.063+m[k+3];
     u.chin.value.set(locate(0),locate(4),locate(8));
-    for(const part of deform(model,frame,cache)){
-      animateFace(part,model.parts[index++],m,state);
-      points.array.set(part.positions,at);normals.array.set(part.normals,at);
-      at+=part.positions.length;
-    }
-    points.needsUpdate=normals.needsUpdate=true;
+    skin.poseSurface(frame,m,state);
+    active.poseSurface(frame,m,state);
     const walk=ease(3.08,5.8,s),foot=ease(8.55,8.96,s)*(1-ease(WIDE_AT-.44,WIDE_AT+.25,s));
     const kick=ease(13.96,14.46,s),hero=ease(16.79,17.73,s);
     const centre=ease(12.16,12.72,s)*(1-kick);
@@ -240,10 +322,10 @@ export function createActor(model){
     if(inspect){
       u.gain.value.set(.87,.90,-2);
       u.spill.value=0;
-      u.key.value.set(-.63,.66,.74).normalize();
+      u.key.value.set(-.41,.54,.84).normalize();
     }
     if(ball&&s>=8.66)u.ball.value.fromArray(ball);
     else u.ball.value.set(0,-8,0);
   }
-  return {player,update};
+  return {player,update,select};
 }

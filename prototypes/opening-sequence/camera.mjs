@@ -105,6 +105,15 @@ export function entrance(s,z){
 export function inspectionLens(view,frame){
   const [x,y,z]=frame.points[5];
   if(view==='face')return orbit([x,y+.014,z+.05],-14,1.5,1.56,785,W/2,H/2);
+  if(view==='shirt')return orbit([0,1.293,frame.points[0][2]],180,1,3.6,365,W/2,H/2);
+  if(view==='portrait'||view==='profile'){
+    // Attach close-ups to the orientation of the head, even during a turn.
+    const m=frame.skin[5],side=view==='profile';
+    const aim=[0,4,8].map(i=>m[i+1]*1.704+m[i+2]*.022+m[i+3]);
+    const d=side?0:2;
+    const eye=aim.map((v,i)=>v+1.7*m[4*i+d]);
+    return {eye,target:aim,f:1.7*1092,x:W/2,y:H/2,roll:0};
+  }
   const az={front:0,side:-90,back:180}[view];
   if(az===undefined)return null;
   return orbit([0,.955,frame.points[0][2]+.12],az,1.4,5.8,168,W/2,H/2);

@@ -1,4 +1,5 @@
-import { shapeAthlete } from './physique.mjs';
+import { isOverlay } from './physique.mjs';
+import { homeDye } from './kit.mjs';
 import { makeBody } from './body.mjs';
 import { makeHead, finishPortrait } from './head.mjs';
 import { skeleton, weightField, motion } from './rig.mjs';
@@ -10,20 +11,48 @@ import { fileURLToPath } from 'node:url';
 
 const linear = v => v<=.04045 ? v/12.92 : ((v+.055)/1.055)**2.4;
 
-export function assemble(low=false, detailed=false, profile=null) {
-  if(profile&&(!detailed||low))throw Error('Player fittings require the detailed rig');
-  const bones=skeleton(), weights=weightField(bones);
+const srgb=v=>Math.round(255*(v<.0031308?12.92*v:1.055*v**(1/2.4)-.055));
+
+export function assemble(low=false,detailed=false,profile=null){
+  if(profile&&(!detailed||low))throw Error('Appearances require the detailed rig');
+  const bones=skeleton();
+  const base={bones,parts:geometry(bones,low,detailed,null),clips:motion(bones),low};
+  return applyLook(base,profile);
+}
+
+// Derive a portable snapshot without rebuilding the skeleton or limbs.
+export function applyLook(base,profile){
+  if(!profile)return base;
+  if(profile.id!=='yamal'||base.low)throw Error('Unknown appearance or incompatible rig');
+  const surfaces=new Map(geometry(base.bones,false,true,profile).map(p=>[p.name,p]));
+  const parts=base.parts.map(p=>{
+    if(isOverlay(p.name)){
+      if(!surfaces.has(p.name))throw Error('Missing appearance part: '+p.name);
+      return surfaces.get(p.name);
+    }
+    if(p.name==='tape.R')return p;
+    const colors=p.colors.slice(),dye=homeDye(p.name);
+    for(let i=0;i<colors.length;i+=3){
+      if(p.name==='neck'){
+        colors[i]*=.57843;colors[i+1]*=.43111;colors[i+2]*=.38207;
+        continue;
+      }
+      const key='#'+colors.slice(i,i+3).map(v=>srgb(v).toString(16).padStart(2,'0')).join('');
+      if(dye[key])for(let j=0;j<3;j++)colors[i+j]=linear(parseInt(dye[key].slice(1+j*2,3+j*2),16)/255);
+    }
+    return {...p,colors};
+  });
+  return {...base,parts};
+}
+
+function geometry(bones,low,detailed,profile){
+  const weights=weightField(bones,detailed&&!low);
   const groups=new Map();
   // The same base dye travels with the close-up GLB, on-field shirt and card.
   const kit={ '#163149':'#0d796c', '#0a1b30':'#043f4a', '#102840':'#075856', '#21435d':'#148d82' };
   const sock={ '#163149':'#0b615c', '#0a1b30':'#042e3b', '#102840':'#064449', '#21435d':'#10746c' };
   function emit(name,a,b,c,hex) {
-    if(profile){
-      // Loft rings are shared by adjacent faces. Fit copies in millimetres
-      // before computing normals and weights, leaving the source rings intact.
-      a=a.slice();b=b.slice();c=c.slice();
-      for(const point of [a,b,c])shapeAthlete(name,point,profile);
-    }
+    if(profile&&name==='neck')return;
     if(!profile&&detailed&&!low&&/^(kit|sleeve|collar|sock)/.test(name)){
       hex=(name.startsWith('sock.')?sock:kit)[hex]??hex;
     }
@@ -66,8 +95,23 @@ export function assemble(low=false, detailed=false, profile=null) {
     if(detailed&&!low)finishPortrait(part.name,part.positions,part.colors,profile);
     parts.push(part);
   }
-  return {bones,parts,clips:motion(bones),low};
+  return parts;
 }
+// Store the rig and physical surfaces exactly once. Each additional look
+// adds only face, uniform and small sRGB streams for unchanged surfaces.
+export function packLooks(profiles){
+  const base=assemble(false,true),parts=base.parts.slice();
+  const looks=profiles.map(profile=>{
+    const tints={};
+    if(profile)for(const [i,p] of applyLook(base,profile).parts.entries()){
+      if(isOverlay(p.name))parts.push({...p,name:profile.id+'/'+p.name});
+      else if(p.colors!==base.parts[i].colors)tints[p.name]=Buffer.from(p.colors.map(srgb)).toString('base64');
+    }
+    return {profile,tints};
+  });
+  return {looks,model:encodeGLB({...base,parts,clips:[]}).toString('base64')};
+}
+
 export function buildGLB(low=false) {
   return encodeGLB(assemble(low));
 }

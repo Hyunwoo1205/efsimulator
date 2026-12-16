@@ -54,21 +54,26 @@ const closeProfile=[
 // The second portrait uses the same eye and jaw pivots as the performance.
 // Give the face its own jaw angles, zygomatic planes, nose and chin contour.
 const youthProfile=[
-  [1581,12,83,51,0,0],[1584,24,91,27,0,0],[1589,36,96,-4,0,0],
-  [1595,47,98,-20,0,0],[1601,53,98,-33,0,0],[1609,58,95,-42,0,0],
-  [1614,61,98,-46,0,0],[1619,63,102,-51,0,0],[1623,64,104,-55,0,0],
-  [1627,65,105,-59,0,0],[1632,66,104,-66,0,0],[1637,67,102,-73,0,0],
-  [1642,68,100,-81,1,3],[1646,69,99,-87,5,4],[1649,70,99,-90,12,5],
-  [1652,72,98,-93,17,6],[1656,74,98,-96,20,7],[1660,75,97,-98,20,8],
-  [1665,77,97,-101,15,8],[1670,78,96,-102,12,7],[1676,79,94,-104,9,5],
-  [1681,79,93,-105,8,3],[1685,78,93,-106,6,1],[1689,77,93,-107,6,-1],
-  [1693,77,93,-108,5,-1],[1697,77,95,-109,4,0],[1701,77,97,-109,3,1],
-  [1705,77,99,-109,2,3],[1710,78,101,-109,2,3],[1716,79,102,-109,1,2],
+  [1573,13,84,58,0,0],[1576,23,92,40,0,0],[1582,31,97,12,0,0],
+  [1589,40,100,-5,0,0],[1596,50,102,-15,0,0],[1602,55,101,-24,0,0],
+  [1608,61,99,-37,0,0],[1613,63,98,-46,0,0],[1617,65,101,-51,0,0],
+  [1621,66,105,-55,0,0],[1625,67,106,-59,0,0],[1629,68,106,-63,0,0],
+  [1633,69,105,-67,0,0],[1637,70,103,-72,0,1],[1641,71,101,-80,0,2],
+  [1645,72,100,-86,3,3],[1648,73,99,-89,9,4],[1650,74,99,-91,15,5],
+  [1652,75,98,-93,19,6],[1655,76,98,-95,21,7],[1658,77,98,-97,21,8],
+  [1661,78,97,-99,19,8],[1665,79,96,-101,15,8],[1669,80,95,-102,12,7],
+  [1673,80,94,-103,10,6],[1676,80,93,-104,9,5],[1679,79,92,-105,8,4],
+  [1682,79,91,-105,7,3],[1685,78,90,-106,6,1],[1688,78,90,-107,6,-1],
+  [1691,77,90,-107,5,-1],[1694,77,91,-108,5,-1],[1697,77,93,-109,5,0],
+  [1700,77,96,-109,5,1],[1703,77,99,-109,4,3],[1706,78,101,-109,3,4],
+  [1710,78,102,-109,3,4],[1715,79,102,-109,2,2],[1719,79,102,-109,1,2],
   ...profile.slice(18)
 ];
 
 function skull([y,w,front,back,bridge,cheek],a,portrait=false,youth=false) {
   const c = Math.cos(a), s = Math.sin(a);
+  // Narrow temples, subtle fullness at the cheekbones and tapered jaw.
+  if(youth)w*=1-.073*bell((y-1690)/77)-.049*bell((y-1614)/39);
   const x = w*s;
   let z = (front+back+(front-back)*c)*.5;
   if(c>0) {
@@ -90,12 +95,37 @@ function skull([y,w,front,back,bridge,cheek],a,portrait=false,youth=false) {
          -.87*relief(21-(y-1641)*.4,1640,3,13)-1.3*relief(25,1623,4,7)
          +1.8*relief(0,1601,17,9)-1.3*relief(0,1614,15,4);
       if(youth){
-        z+=4.5*relief(10,1659,7,8)+3.8*relief(16,1652,6,5)
-          -1.6*relief(22,1654,4,8)+2.6*relief(45,1640,18,22)
-          +2.3*relief(19,1626,14,12)+1.4*relief(0,1602,19,10)
-          +1.8*relief(14,1706,18,7)+.9*relief(6,1669,9,10);
+        // Lay out broad oblique planes independently of the horizontal
+        // rings, then fade back to the skull at the crown, jaw and temples.
+        const smooth=t=>clamp(t)**2*(3-2*clamp(t));
+        const mask=smooth((71-ax)/26)*smooth((y-1583)/16)*smooth((1756-y)/29);
+        const cheekLine=1661+.35*(ax-30);
+        let face=98-.0067*ax*ax-.00046*(y-1672)**2;
+        face+=4.2*relief(14,1724,42,33)+5.3*relief(44,cheekLine,19,17)
+          -2.5*relief(51,1632,14,23)+2.1*relief(54,1611,13,18);
+        // Heavy, nearly straight supraorbital shelf with deep inner orbits.
+        face+=5.58*relief(20,1708,24,8)-6.8*relief(32,1692,22,12)
+          -2.9*relief(15,1691,7,10)+1.8*relief(32,1681,18,4);
+        // Bridge, soft triangular nasal tip and flared alae.
+        face+=8.7*relief(0,1678,10,24)+4.5*relief(6,1669,9,11)
+          +18.7*relief(0,1661,14.2,11.2)+7.43*relief(0,1654,7.8,6.1)
+          +15.45*relief(15.35,1657,8.8,7.4)-2.5*relief(22.8,1655,3.5,9)
+          -1.6*relief(12,1647,5,3);
+        // Mouth planes, lip corners, philtrum, chin and mandibular groove.
+        face+=13.75*relief(7,1629,27,20)+5.8*relief(4,1640,17,7)+3.9*relief(19,1626,15,12)
+          +1.42*relief(5.5,1640,3,7)-.9*relief(0,1640,3,7)
+          -2.9*relief(30,1628,3.6,10)-1.35*relief(25-.56*(y-1643),1640,3.5,13)
+          +5.4*relief(0,1596,24,14)-1.25*relief(5,1611,16,5)
+          +.67*Math.sign(x)*relief(47,1652,15,28);
+        z=lerp(z,face,mask);
       }
     }
+  }
+  if(youth&&y<1630){
+    // Jaw line rises toward the ear while preserving the lip attachment.
+    const lift=clamp((1630-y)/32);
+    y+=lift*lift*(3-2*lift)*(.63*clamp((Math.abs(x)-31)/31)**2*10
+      +7*clamp((58-z)/77));
   }
   return [x,y,z];
 }
@@ -137,8 +167,7 @@ export function makeHead(emit, low=false, detailed=false, identity=null) {
       const tendon = bell((Math.abs(a>Math.PI?a-tau:a)-.44-(y-1510)*.006)/.19);
       const r = 1 + tendon*(portrait ? .074 : .048)
         +(portrait ? .055*bell((y-1570)/18)*bell((Math.cos(a)-1)/.045):0);
-      const width=youth?1-.062*bell((y-1560)/51):1;
-      return [r*rx*Math.sin(a)*width,y,cz+r*rz*Math.cos(a)];
+      return [r*rx*Math.sin(a),y,cz+r*rz*Math.cos(a)];
     });
     if(previous)strip('neck',previous,row,y<=1570?'#b47658':'#af7156');
     else cap('neck',row,[0,y,cz],skin,true);
@@ -147,7 +176,7 @@ export function makeHead(emit, low=false, detailed=false, identity=null) {
   cap('neck',previous,[0,1654,-14],skin);
 
   // Concentrate vertices on the front quarter of the skull to resolve the nose.
-  const n = youth?112:portrait?84:low?24:48;
+  const n = youth?144:portrait?84:low?24:48;
   const sections=youth?youthProfile:portrait?closeProfile:profile;
   const theta = i=>{
     const u = (i>n/2?i-n:i)*tau/n;
@@ -155,6 +184,14 @@ export function makeHead(emit, low=false, detailed=false, identity=null) {
   };
   const rows = sections.filter((_,i)=>!low||![1,4,6,8,11,13,15,18,21,23].includes(i))
     .map(values=>loop(n,(_,i)=>skull(values,theta(i),portrait,youth)));
+  if(youth){
+    // The short rear fade hugs the occiput. Leave its root in place, but
+    // recess the covered scalp beneath the valleys between the curls.
+    for(const row of rows)for(const point of row){
+      const [,y,z]=point;
+      point[2]+=16*clamp((y-1665)/19)*clamp((-z-35)/44);
+    }
+  }
   const bottom = rows[0], top=rows.at(-1);
   cap('head',bottom,[0,bottom[0][1],63],skin,true);
   for(let i=1;i<rows.length;i++){
@@ -190,27 +227,30 @@ export function makeHead(emit, low=false, detailed=false, identity=null) {
       const row = loop(portrait?24:low?8:16,a=>{
         const u = radius*Math.cos(a)*(15+Math.sin(a)*3)-3*(1-radius)
           +(portrait?2.85*bell((Math.sin(a)+.21)/.38)*(1-radius):0);
-        const v = radius*Math.sin(a)*29;
+        const v = radius*Math.sin(a)*(youth?30.8:29);
         const fold=portrait?depth+bell((radius-.48)/.29)*(2.9*Math.cos(3*a)-2.25*Math.cos(a)):depth;
+        if(youth)return [side*(77.7+.52*u+.84*fold+.1*v),1678+v+1.25*clamp(v/30)-6*(1-radius),-13-1.39*u+.64*fold-.26*v];
         return [side*(81+.62*u+.78*fold+.10*v),1676+v-6*(1-radius),1-.78*u+.62*fold-.16*v];
       });
       if(ear)strip('ear',ear,row,color,true,side);
-      else cap('ear',row,[side*71,1676,-4],skin,side>0);
+      else cap('ear',row,[side*71,1676,youth?-16:-4],skin,side>0);
       ear=row;
     }
-    cap('ear',ear,[side*80,1670,4],'#864934',side<0);
+    cap('ear',ear,[side*80,1670,youth?-7:4],'#864934',side<0);
 
     if(portrait){
       // The corneal patch is convex. Both lids share its boundaries,
       // including the slight upward slope from inner to outer canthus.
       const line=(t,f,d=0)=>{
-        const x=16+31*t,b=Math.sin(Math.PI*t),w=.035+.965*b**.78;
-        const y=youth?1689+1.2*t+w*(f*10.1-3.8)+d:1689.3+2.4*t+w*(f*8.1-3.6)+d;
+        const x=youth?16+32.5*t:16+31*t,b=Math.sin(Math.PI*t),w=.035+.965*b**.78;
+        const y=youth?1690.35+1.08*t+w*(f*7.67-2.86+1.25*t*(1-t))+d:1689.3+2.4*t+w*(f*8.1-3.6)+d;
+        if(youth)return mark(side*x,y,.75+w*(3.52-2*f)+.14*(f-.5)*Math.sin(2*t*Math.PI));
         return mark(side*x,y,.65+w*(3.4-3.8*(f-.5)**2));
       };
       const edge=(f,d=0)=>span(20,t=>line(t,f,d));
-      strip('eye',edge(0),edge(.55),youth?'#a69084':'#d5c2b7',false,side);
-      strip('eye',edge(.55),edge(1),youth?'#806b62':'#a6978b',false,side);
+      const shadeEye=(a,b)=>i=>i<3||i>16?a:b;
+      strip('eye',edge(0),edge(.55),youth?shadeEye('#92584b','#b79687'):'#d5c2b7',false,side);
+      strip('eye',edge(.55),edge(1),youth?shadeEye('#7c4942','#946b5e'):'#a6978b',false,side);
       strip('eye',edge(0,-.85),edge(0),'#8d493c',false,side);
       strip('eye',edge(1),edge(1,1.40),'#322021',false,side);
       for(const f of [0,1]){
@@ -219,7 +259,7 @@ export function makeHead(emit, low=false, detailed=false, identity=null) {
           const [x,y]=line(t,f),b=Math.sin(t*Math.PI);
           return mark(x,y+dir*distance*(.18+.82*b),.62+rise*b);
         });
-        const layers=[[0,2.65],[2.2,3.05],[4,1.40],[4.85,.90],[7,-.42]];
+        const layers=youth?[[0,f?1.52:3.52],[1.7,f?2.52:3.86],[3.45,2.05],[4.06,1.32],[7,-.32]]:[[0,2.65],[2.2,3.05],[4,1.40],[4.85,.90],[7,-.42]];
         for(let i=0;i<layers.length-1;i++){
           const tint=(f?['#9a6048','#b0785d','#794330','#ac735a']:
             ['#c48a6c','#b27a61','#99634c','#b47d5c'])[i];
@@ -231,22 +271,24 @@ export function makeHead(emit, low=false, detailed=false, identity=null) {
           const x=cx+r*Math.cos(a);
           let y=cy+r*Math.sin(a);
           if(clip){
-            const k=(x-16)/31;
+            const k=youth?(x-16)/32.5:(x-16)/31;
             y=Math.max(line(k,0)[1]+.24,Math.min(line(k,1)[1]-.12,y));
           }
           return mark(side*x,y,depth);
         });
         cap('eye',ring,mark(side*cx,cy,depth+.15),color,side<0);
       }
-      disk(31.5,1691.25,youth?6.35:5.65,4.50,'#21191b',true);
-      disk(31.5,1691.25,youth?5.91:5.17,4.84,youth?'#39241b':'#40281b',true);
-      disk(31.5,1691.25,youth?3.65:3.25,5.20,'#161216');
-      disk(31.5-side*1.78,1693.1,.95,5.55,'#fff8e6');
+      const irisX=youth?32.5:31.5,irisY=youth?1692.5:1691.25;
+      disk(irisX,irisY,youth?6.0:5.65,4.50,'#21191b',true);
+      disk(irisX,irisY,youth?5.56:5.17,4.84,youth?'#39241b':'#40281b',true);
+      disk(irisX,irisY,youth?3.26:3.25,5.20,'#161216');
+      disk(irisX-side*1.78,youth?1694.3:1693.1,youth?1.07:.95,5.55,'#fff8e6');
+      if(youth)disk(irisX+side*1.52,1694.14,.47,5.52,'#fde6d4');
       const ridge=(t,f)=>{
         if(youth){
-          const y=1701.8+5.6*Math.sin(2.91*t)+.38*side-4.9*t*t;
-          const width=(.45+9.85*(1-t**3))*(.69+.31*clamp(6*t));
-          return mark(side*(9.5+48*t),y+width*f,1.5+.68*Math.sin(Math.PI*f));
+          const y=1705.9+2.36*Math.sin(2.56*t)+.47*side-2.3*t**4;
+          const width=(.27+8.34*(1-t**4.4))*(.53+.47*clamp(10*t));
+          return mark(side*(11.8+45*t),y+width*f,1.5+.68*Math.sin(Math.PI*f));
         }
         const x=12+45*t;
         const y=1700.5+5.3*Math.sin(2.78*t)+.42*side-2.7*t*t;
@@ -256,14 +298,21 @@ export function makeHead(emit, low=false, detailed=false, identity=null) {
       for(const [lo,hi,col] of [[0,.29,'#402d26'],[.29,.84,'#30231f'],[.84,1,'#563a2f']]){
         strip('brow',span(20,t=>ridge(t,lo)),span(20,t=>ridge(t,hi)),col,false,side);
       }
+      if(youth)for(let i=0;i<89;i++){
+        const t=i/96,base=.18+.46*Math.cos(i*14.25)**2;
+        const start=ridge(t,base-.36),end=ridge(t+.022,base-.23);
+        const tip=ridge(t+.014+.057*t,.91+.22*Math.sin(i*3.7));
+        start[2]+=.57;end[2]+=.57;tip[2]+=.74;
+        emit('brow',side>0?start:end,side>0?end:start,tip,i%3?'#1e1615':'#463128');
+      }
       for(let i=0;i<22;i++){
         const t=i/23;
         const start=ridge(t,.55),end=ridge(t+.027,.5);
         emit('brow',side>0?start:end,side>0?end:start,ridge(t+.04,1+.09*Math.sin(i*2.7)**2),'#4d362e');
       }
       if(youth){
-        const nose=loop(24,a=>mark(side*(11.85+6.3*Math.cos(a)),1648.8+2.5*Math.sin(a)-1.6*Math.cos(a),1.05));
-        cap('head',nose,mark(side*11.85,1648.8,1.65),'#371b16',side<0);
+        const nose=loop(24,a=>mark(side*(11.4+5.62*Math.cos(a)),1651.3+1.46*Math.sin(a)+.43*Math.cos(a),1.13));
+        cap('head',nose,mark(side*11.4,1651.3,1.39),'#632f22',side<0);
       }else{
         const nose=loop(16,a=>mark(side*(10.3+4.5*Math.cos(a)),1648.5+1.8*Math.sin(a)+Math.cos(a),1.2));
         cap('head',nose,mark(side*10.3,1648.5,1.6),'#673629',side<0);
@@ -304,20 +353,21 @@ export function makeHead(emit, low=false, detailed=false, identity=null) {
     cap('head',nose,mark(side*10,1649,2),'#804430',side<0);
   }
   if(portrait){
-    const lip=(f,z)=>span(26,t=>{
+    const lip=(f,z)=>span(youth?38:26,t=>{
       const u=t*2-1,w=1-u*u;
       if(youth){
-        const bow=bell((Math.abs(u)-.3)/.23);
-        const center=1623.8+.25*u-1.6*u*u+.78*bow;
-        const y=center+f*(.5+w**.82*(f<0?9.4:7.4+2.45*bow));
-        return mark(30*u,y,.75+w*z*1.43);
+        const bow=bell((Math.abs(u)-.32)/.28);
+        const center=1626.13+1.55*u+2.72*u*u+.48*bow;
+        const y=center+f*(.52+w**.73*(f<0?12.3:7.69+1.36*bow-1.55*u));
+        return mark(31.4*u,y,.36+w*z*1.32);
       }
       const center=1623.6+.35*u+1.4*u*u+.55*bell((Math.abs(u)-.27)/.19);
       const y=center+f*(.4+w*(f<0?6.2:4.6+1.7*bell((Math.abs(u)-.28)/.21)));
       return mark(26*u,y,.72+w*z);
     });
-    const cross=[[-1,.2],[-.59,2.95],[-.15,3.05],[.13,3.15],[.51,3.36],[1,.18]];
-    const tint=youth?['#87443c','#a75c50','#32191a','#632f28','#713a32']:
+    const cross=youth?[[-1,.1],[-.86,2.23],[-.71,4.61],[-.56,5.93],[-.32,4.92],[-.076,1.71],[.075,1.87],[.32,3.23],[.53,3.52],[.74,2.74],[.91,1.62],[1,.08]]:[[-1,.2],[-.59,2.95],[-.15,3.05],[.13,3.15],[.51,3.36],[1,.18]];
+    const tint=youth?['#8c493d','#995447','#a46051','#ac6456','#99534a','#492522',
+      '#723a30','#7d4437','#804437','#854b3b','#8a4b3a']:
       ['#ad715e','#b4745f','#502925','#914b3c','#9d5442'];
     for(let i=0;i<cross.length-1;i++)strip('lip',lip(...cross[i]),lip(...cross[i+1]),tint[i],false);
   }else{
@@ -425,7 +475,7 @@ function curls(base,strip,cap){
   const smooth=t=>clamp(t)**2*(3-2*clamp(t));
   const line=a=>{
     const c=Math.cos(a);
-    return 1695+54*smooth((c-.21)/.68)+11*bell((1-c)/.17)+17*bell(c/.20)-9*smooth(-c/.66);
+    return 1718+32*smooth((c-.08)/.56)+16*bell((1-c)/.22)+4*bell(c/.19)-50*smooth(-c/.47);
   };
   const root=(a,d,r)=>{
     const [x,y,z]=base(a,line(a)+d);
@@ -437,18 +487,21 @@ function curls(base,strip,cap){
     const rough=2.6*Math.cos(27*a+4*Math.sin(t*13))+2.5*Math.sin(38*t+4*Math.cos(16*a))
       +1.65*Math.cos(47*a-20*t);
     const size=rough*smooth((1-t)*7);
-    const xyz=[(101+size)*s*q,1728+(99+size)*m,-6+(122+size)*c*q];
-    if(t>.26)return xyz;
+    const taper=smooth(-c/.51)*smooth((.53-t)/.27);
+    const forward=smooth((c-.45)/.43)*smooth((.85-t)/.53);
+    const xyz=[(97+size-5*taper)*s*q,1728+(99+size)*m-8*taper,
+      3-8*smooth((m-.68)/.29)+(117+size-10*taper)*c*q+12*forward+5*smooth(-c/.75)*smooth((m+.05)/.55)];
+    if(t>.28)return xyz;
     const pt=root(a,3.6,2.6);
-    return xyz.map((v,i)=>lerp(pt[i],v,smooth(t/.26)));
+    return xyz.map((v,i)=>lerp(pt[i],v,smooth(t/.28)));
   };
   let prev;
   function band(row,color){
     if(prev)strip('hair',prev,row,color);
     prev=row;
   }
-  for(const [t,r] of [[1,-2],[.91,1.6],[.68,2.1],[.23,2.3],[0,2.6]]){
-    band(loop(108,a=>root(a,3.6-t*(9+37*smooth(-Math.cos(a)/.59))+1.25*Math.sin(39*a)*t,r)),'#37231c');
+  for(const [t,r] of [[1,-1.8],[.95,1.1],[.8,1.45],[.68,1.76],[.49,1.93],[.23,2.15],[0,2.6]]){
+    band(loop(108,a=>root(a,3.6-t*(3+18*smooth((.88-Math.cos(a))/.42)+18*smooth(-Math.cos(a)/.64))+1.25*Math.sin(39*a)*t,r)),'#2f211b');
   }
   for(let j=1;j<21;j++)band(loop(108,a=>surface(a,j/21)),'#211919');
   cap('hair',prev,[0,1839,-6],'#211919');
@@ -462,19 +515,24 @@ function curls(base,strip,cap){
     const origin=surface(a,t),s=Math.sin(a),c=Math.cos(a);
     const lift=Math.asin(clamp((origin[1]-1728)/99)),h=Math.cos(lift),v=Math.sin(lift);
     const across=[c,0,-s],up=[-s*v,h,-c*v],normal=[s*h,v,c*h];
-    const radius=2.7+rand()*2.8,phase=rand()*tau,turn=rand()>.5?1:-1;
-    const tilt=rand()*2-1,length=fringe?20+16*rand():13+rand()*11;
+    const radius=3.2+rand()*3.86,phase=rand()*tau,turn=rand()>.5?1:-1;
+    const tilt=rand()*2-1;
+    const length=fringe?(c>.64?23+29*rand():14+13*rand()):13+rand()*11;
+    const fall=fringe&&c>.64?Math.max(0,origin[1]-1731+6*Math.sin(a*13)):length;
+    const drag=Math.min(length,fall);
     const angle=tau*(1.42+rand()*.69)*turn;
     const col=palette[Math.floor(rand()*(fringe?7:6))];
     let row;
     for(let j=0;j<=13;j++){
       const u=j/13,theta=phase+u*angle,bend=Math.sin(u*Math.PI);
       const w=radius*(1-.43*u),d=w*Math.cos(theta)+tilt*length*u*.61;
-      const dy=fringe?-length*u:length*(u-.54);
-      const out=w*Math.sin(theta)+(fringe?9*u:11*bend)-4;
-      const width=fringe?1.32*(1-.83*u):.26+1.88*bend;
+      const dy=fringe?-drag*u:length*(u-.54);
+      const out=w*Math.sin(theta)+(fringe?7*u+7*bend:11*bend)-4;
+      const width=fringe?3.48*(1-.82*u):.76+2.32*bend;
       const next=[-1,0,1].map(k=>origin.map((p,i)=>{
         const f=p+(d+k*width)*across[i]+dy*up[i]+(out-Math.abs(k)*width)*normal[i];
+        if(i===0&&fringe&&c>.64)return (s>0?1:-1)*Math.hypot(f,10.8);
+        if(i===2&&fringe&&c>.63)return f+11*smooth((1762-origin[1]-dy*h)/28);
         return i===1?Math.min(f,1838.99):f;
       }));
       if(row)strip('hair',row,next,col,false,fringe?-1:1);
@@ -482,12 +540,30 @@ function curls(base,strip,cap){
     }
   }
   for(let j=0;j<8;j++){
-    const count=43-j*4;
+    const count=56-j*5;
     for(let i=0;i<count;i++)lock((i+rand())*tau/count,.19+.10*j+.048*rand(),false);
   }
+  // A few larger spring-shaped locks fall across the temples. The
+  // helix bends toward the brow, then turns up slightly toward its tip.
+  for(let i=0;i<16;i++){
+    const side=i%2?1:-1,a=side*(.254+.286*rand()),origin=surface(a,.32);
+    const phase=rand()*tau,reach=137+5*rand(),end=1719+10*rand(),hue=palette[i%5];
+    let prev;
+    for(let j=0;j<=22;j++){
+      const u=j/22,bend=Math.sin(Math.PI*u),wave=phase+u*(10.6+3*side);
+      const width=(.61+rand()*.52)*(1.65-.97*u);
+      const next=[-1,0,1].map(k=>[
+        origin[0]+side*8*Math.cos(wave)*bend+k*width,
+        lerp(origin[1],end,u)+6*Math.sin(wave)*bend+8*u**10,
+        lerp(origin[2],reach,Math.sin(u*1.72))+6*Math.cos(wave)*bend-Math.abs(k)*width
+      ]);
+      if(prev)strip('hair',prev,next,hue,false,-1);
+      prev=next;
+    }
+  }
   for(const side of [-1,1]){
-    for(let i=0;i<36;i++)lock(side*(.41+rand()*.48),.12+.17*rand(),true);
-    for(let i=0;i<14;i++)lock(side*(1.09+rand()*1.47),.18+.067*rand(),true);
+    for(let i=0;i<76;i++)lock(side*(.131+rand()*.82),.139+.18*rand(),true);
+    for(let i=0;i<50;i++)lock(side*(.95+rand()*2.20),.172+.13*rand(),true);
   }
 }
 
@@ -509,12 +585,16 @@ export function finishPortrait(name,positions,colors,identity=null) {
       if(name==='head'||name==='neck'||name==='ear')shade(.57843,.43111,.38207);
       if(name==='brow')shade(.43,.43,.40);
       if(name==='hair'){
-        const nape=fade(1689,1642,y)*fade(5,-55,z);
-        const temple=fade(1720,1690,y)*fade(35,76,ax);
-        const fadeCut=nape*1.56+.61*temple+.16*Math.cos(9*x+14*y);
-        shade(1+fadeCut,1+.94*fadeCut,1+.84*fadeCut);
+        const nape=fade(1682,1627,y)*fade(5,-43,z);
+        const temple=fade(1732,1705,y)*fade(16,68,ax)*fade(-48,5,z);
+        const fadeCut=nape*3.7+6.31*temple+.16*Math.cos(9*x+14*y);
+        shade(1+fadeCut,1+.75*fadeCut,1+.56*fadeCut);
         continue;
       }
+    }
+    if(youth&&name==='head'&&z<10&&y<1683){
+      const nape=fade(-20,-83,z)*fade(1615,1649,y);
+      shade(1-.69*nape,1-.63*nape,1-.53*nape);
     }
     if(name==='head'&&z>0){
       const face=fade(0,50,z);
@@ -528,7 +608,8 @@ export function finishPortrait(name,positions,colors,identity=null) {
       shade(light*(1-.37*jaw+.02*flush),light*(1-.24*jaw-.065*flush),light*(1-.13*jaw-.052*flush));
       if(youth){
         const glow=.095*spot(40,1669,19,8)+.11*spot(6,1659,11,6)+.06*spot(15,1722,30,12);
-        shade(1+glow-.31*spot(31,1698,22,10)-.28*spot(0,1611,20,4)-.15*spot(18,1646,13,6));
+        shade(1+glow-.43*spot(31,1699,25,10)-.29*spot(0,1612,21,5)
+          -.22*spot(18,1646,13,6)-.21*spot(14,1688,12,12)-.08*spot(40,1680,13,5));
       }
     }else if(name==='neck'){
       const ao=bell((y-1581)/35)*fade(-20,65,z);
