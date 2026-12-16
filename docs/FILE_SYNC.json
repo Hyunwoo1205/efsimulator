@@ -7409,7 +7409,7 @@
     },
     {
       "path": "prototypes/opening-sequence/build.mjs",
-      "role": "운영 카드의 글꼴·CSS와 보관 카드, 공용 모델, 지역 표식 자료를 독립 뷰어에 결합",
+      "role": "보관 명단, 운영 카드 스타일과 글꼴, 공용 모델 및 표식, 고정 10장과 빈 무대를 독립 뷰어로 결합",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7433,7 +7433,10 @@
         "services/efsimulator-app/app/components/catalog-ui.tsx",
         "services/efsimulator-app/public/fonts/README.md",
         "services/efsimulator-app/public/fonts/eFootballSans-Bold.woff",
-        "services/efsimulator-app/public/fonts/eFootballStencil-Regular.woff"
+        "services/efsimulator-app/public/fonts/eFootballStencil-Regular.woff",
+        "prototypes/opening-sequence/review-batches.mjs",
+        "prototypes/opening-sequence/batch-results.mjs",
+        "prototypes/opening-sequence/empty-stage.mjs"
       ],
       "update_when": [
         "독립 빌드 입력·텍스트 대체·라이선스·출력 변경 시",
@@ -7442,7 +7445,8 @@
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
         "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
-        "운영 카드의 글꼴·벡터 표기·이미지 아래 대기 문구 또는 폭 조정 방식 변경 시"
+        "운영 카드의 글꼴·벡터 표기·이미지 아래 대기 문구 또는 폭 조정 방식 변경 시",
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7563,7 +7567,7 @@
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "공용 선수와 원본 카드의 시계를 맞추고 선택 무대를 조명·전광판·불꽃과 잔디에 적용",
+      "role": "대표 카드의 등급별 연출과 선수 없이 일반 카드만 공개하는 무대를 분리",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7593,7 +7597,10 @@
         "prototypes/opening-sequence/review.mjs",
         "prototypes/opening-sequence/single-result.mjs",
         "prototypes/opening-sequence/card-face.mjs",
-        "prototypes/opening-sequence/stage.mjs"
+        "prototypes/opening-sequence/stage.mjs",
+        "prototypes/opening-sequence/batch-results.mjs",
+        "prototypes/opening-sequence/empty-stage.mjs",
+        "tests/opening-sequence-viewer.test.mjs"
       ],
       "update_when": [
         "장면 순서·시계·선수 표시·효과 합성·전환 변경 시",
@@ -7603,7 +7610,8 @@
         "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
-        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7625,7 +7633,7 @@
     },
     {
       "path": "prototypes/opening-sequence/viewer.html",
-      "role": "동일 시점의 여섯 무대 비교, 운영 카드 글자와 대기 문구, 재생·정지·복원과 실패 처리",
+      "role": "1장·10장 모드, 카드와 무대 선택, 결과 창과 반응형 그리드, 그림 교체와 오류 처리",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7641,7 +7649,10 @@
         "prototypes/opening-sequence/stage.mjs",
         "tests/opening-sequence-card-face.test.mjs",
         "services/efsimulator-app/app/globals.css",
-        "services/efsimulator-app/app/components/catalog-ui.tsx"
+        "services/efsimulator-app/app/components/catalog-ui.tsx",
+        "prototypes/opening-sequence/batch-results.mjs",
+        "prototypes/opening-sequence/review-batches.mjs",
+        "prototypes/opening-sequence/empty-stage.mjs"
       ],
       "update_when": [
         "마커·탐색·재생·접근성·예외 처리 변경 시",
@@ -7653,7 +7664,8 @@
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
         "운영 카드의 글꼴·벡터 표기·이미지 아래 대기 문구 또는 폭 조정 방식 변경 시",
-        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7701,7 +7713,7 @@
     },
     {
       "path": "tests/opening-sequence-viewer.test.mjs",
-      "role": "79장 선택·표시와 종료·오류, 같은 프레임에서 무대만 전환하고 자동으로 복귀하는지 검증",
+      "role": "단일 79장과 여섯 무대, 고정 10장 결과·다시 보기·전원 일반과 오류 복귀를 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7715,7 +7727,10 @@
         "prototypes/opening-sequence/review.mjs",
         "prototypes/opening-sequence/single-result.mjs",
         "prototypes/opening-sequence/card-face.mjs",
-        "prototypes/opening-sequence/stage.mjs"
+        "prototypes/opening-sequence/stage.mjs",
+        "prototypes/opening-sequence/review-batches.mjs",
+        "prototypes/opening-sequence/batch-results.mjs",
+        "prototypes/opening-sequence/empty-stage.mjs"
       ],
       "update_when": [
         "뷰어 조작·초기화·재생 예외 처리 변경 시",
@@ -7724,7 +7739,8 @@
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
-        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8287,7 +8303,7 @@
     },
     {
       "path": "prototypes/opening-sequence/single-result.mjs",
-      "role": "확정된 단일 배치와 당회 명단에서 표시 카드를 찾아 준비·중단·오류·종료를 한 번 처리",
+      "role": "단일 또는 10장 획득 결과를 검증하고 표시 사본의 대표 선정과 재생당 한 번의 종료를 관리",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8296,10 +8312,13 @@
         "prototypes/opening-sequence/card-uniform.mjs",
         "prototypes/opening-sequence/scene.mjs",
         "prototypes/opening-sequence/review.mjs",
-        "tests/opening-sequence-single.test.mjs"
+        "tests/opening-sequence-single.test.mjs",
+        "prototypes/opening-sequence/card-input.mjs",
+        "tests/opening-sequence-batch.test.mjs"
       ],
       "update_when": [
-        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시"
+        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8323,7 +8342,7 @@
     },
     {
       "path": "prototypes/opening-sequence/review.mjs",
-      "role": "고정 단일 결과를 유지하고 카드 선택·모드 전환에서 무대 비교와 결과를 분리",
+      "role": "고정 단일·10장 선택, 무대 비교, 같은 결과로 건너뛰기와 다시 보기를 연결",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8333,12 +8352,16 @@
         "prototypes/opening-sequence/viewer.html",
         "tests/opening-sequence-viewer.test.mjs",
         "prototypes/opening-sequence/card-face.mjs",
-        "prototypes/opening-sequence/stage.mjs"
+        "prototypes/opening-sequence/stage.mjs",
+        "prototypes/opening-sequence/batch-results.mjs",
+        "prototypes/opening-sequence/review-batches.mjs",
+        "prototypes/opening-sequence/empty-stage.mjs"
       ],
       "update_when": [
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
-        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8360,7 +8383,7 @@
     },
     {
       "path": "prototypes/opening-sequence/card-face.mjs",
-      "role": "현재 ID의 그림을 읽고 운영 글꼴 준비·이름 폭 조정·응답 순서·완성 이미지 교체와 복원을 관리",
+      "role": "운영 카드 이미지와 글꼴·이름 폭을 관리하고 대표 카드와 결과 창에 로컬 그림 교체·복원을 반영",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8371,11 +8394,14 @@
         "tests/opening-sequence-card-face.test.mjs",
         "services/efsimulator-app/app/components/catalog-ui.tsx",
         "prototypes/opening-sequence/build.mjs",
-        "services/efsimulator-app/app/globals.css"
+        "services/efsimulator-app/app/globals.css",
+        "prototypes/opening-sequence/batch-results.mjs",
+        "tests/opening-sequence-viewer.test.mjs"
       ],
       "update_when": [
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
-        "운영 카드의 글꼴·벡터 표기·이미지 아래 대기 문구 또는 폭 조정 방식 변경 시"
+        "운영 카드의 글꼴·벡터 표기·이미지 아래 대기 문구 또는 폭 조정 방식 변경 시",
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8433,6 +8459,85 @@
       ],
       "update_when": [
         "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/review-batches.mjs",
+      "role": "보관 명단과 ID를 대조해 획득 순서가 고정된 네 가지 10장 예시를 구성",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/review-packs.mjs",
+        "prototypes/opening-sequence/single-result.mjs",
+        "prototypes/opening-sequence/review.mjs",
+        "tests/opening-sequence-review-batches.test.mjs"
+      ],
+      "update_when": [
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/batch-results.mjs",
+      "role": "확정된 10장의 표시, 이미지 재시도, 일반 카드 교체와 복원, 다시 보기·계속하기를 담당",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/card-face.mjs",
+        "prototypes/opening-sequence/camera.mjs",
+        "prototypes/opening-sequence/viewer.html",
+        "prototypes/opening-sequence/review.mjs",
+        "tests/opening-sequence-viewer.test.mjs"
+      ],
+      "update_when": [
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/empty-stage.mjs",
+      "role": "전원 일반에서 선수 없이 4.2초 동안 밝아지는 경기장과 중앙 카드 공개 시점을 정의",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/viewer.html",
+        "prototypes/opening-sequence/review.mjs",
+        "tests/opening-sequence-viewer.test.mjs"
+      ],
+      "update_when": [
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-batch.test.mjs",
+      "role": "고정 10장의 표시 사본과 Big Time 우선순위, 미확인·중복·전원 일반 및 종료 중복 방지를 검증",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/single-result.mjs",
+        "prototypes/opening-sequence/review-batches.mjs",
+        "services/efsimulator-app/lib/simulator/result-order.mjs"
+      ],
+      "update_when": [
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-review-batches.test.mjs",
+      "role": "예시별 원래 팩과 10개 항목, 대표와 획득 순서 및 잘못된 예시 배제를 확인",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/review-batches.mjs",
+        "prototypes/opening-sequence/review-packs.mjs",
+        "prototypes/opening-sequence/single-result.mjs"
+      ],
+      "update_when": [
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     }

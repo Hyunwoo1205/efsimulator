@@ -14,10 +14,23 @@ const script = html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('/* DATA */
 
 function node() {
   const listeners = new Map();
-  const classes = new Set();
+  const classes = new Set(),slots=new Map();
   return {
     hidden: false, style: { setProperty(k,v){this[k]=v;} }, matches: () => false,
     children: [], dataset: {}, append(child){this.children.push(child);},
+    set textContent(value){this.children.length=0;this.text=value;},
+    get textContent(){return this.text??'';},
+    replaceChildren(...items){this.children=items;},
+    removeAttribute(key){delete this[key];},
+    cloneNode:()=>node(), querySelectorAll:()=>[],
+    querySelector(selector){
+      if(!slots.has(selector))slots.set(selector,node());
+      return slots.get(selector);
+    },
+    focus(){this.focused=true;},
+    click(){this.onclick?.();},
+    showModal(){assert.ok(!this.open);this.open=true;this.opens=(this.opens??0)+1;},
+    close(){this.open=false;},
     setAttribute(key, value) { this[key] = value; },
     addEventListener(key, fn) { listeners.set(key, fn); },
     removeEventListener(key, fn) { if (listeners.get(key) === fn) listeners.delete(key); },
@@ -30,13 +43,15 @@ function node() {
 }
 
 // Run the shipped controls; substitute only the rendering context, DOM and clock.
-function viewer({ reduced = false, deferred = false, single = false } = {}) {
+function viewer({ reduced = false, deferred = false, batch, single = !!batch } = {}) {
   const elements = Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(([, id]) => [id, node()]));
   const marks = [...html.matchAll(/<button data-at="([\d.]+)"><span>.*?<\/span>([^<]+)<\/button>/g)]
     .map(([, at, textContent]) => ({ ...node(), dataset: { at }, lastChild: { textContent } }));
+  const neutral=[...html.matchAll(/<button data-cue="([\d.]+)"><span>.*?<\/span>([^<]+)<\/button>/g)]
+    .map(([,cue,textContent])=>({...node(),dataset:{cue},lastChild:{textContent}}));
   const motion = { ...node(), matches: reduced };
   const document = { ...node(), getElementById: id => elements[id], createElement: node,
-    querySelectorAll: selector => selector === '[data-at]' ? marks : [] };
+    querySelectorAll: selector => selector === '[data-at]' ? marks : selector === '[data-cue]' ? neutral : [] };
   const window = { ...node(), devicePixelRatio: 2, matchMedia: () => motion };
   Object.assign(elements.viewport, { clientWidth: 1440, clientHeight: 900 });
   elements.speed.value = '1';
@@ -45,7 +60,7 @@ function viewer({ reduced = false, deferred = false, single = false } = {}) {
   const queue = new Map(), draws = [], errors = [];
   let nextId = 1, mount, fail;
   runInNewContext(script, {
-    document, window, fixtures:single?archive:{}, console: { error: error => errors.push(error) },
+    document, window, fixtures:single?{...archive,initialBatch:batch}:{}, console: { error: error => errors.push(error) },
     requestAnimationFrame(fn) { const id = nextId++; queue.set(id, fn); return id; },
     cancelAnimationFrame(id) { queue.delete(id); },
     venueApp: {
@@ -67,7 +82,7 @@ function viewer({ reduced = false, deferred = false, single = false } = {}) {
   };
   if (!deferred) ready();
   return {
-    ...elements, document, window, chapters: marks, motion, errors, ready, mount, fail, queue, draws,
+    ...elements, document, window, chapters: marks, neutral, motion, errors, ready, mount, fail, queue, draws,
     frame() { return draws.at(-1); },
     at(s) { assert.ok(Math.abs(draws.at(-1).s - s) < 1e-8, 'expected ' + s + ', got ' + draws.at(-1).s); },
     key(key) { document.emit('keydown', { key, code: key === ' ' ? 'Space' : key, target: node(), preventDefault() {} }); },
@@ -502,4 +517,108 @@ test('T059 stage comparison resets for a different card or the editor and hides 
   v.scene.emit('contextlost');
   assert.equal(v.stageCompare.hidden,true);
   assert.equal(viewer({single:true,reduced:true}).stageCompare.hidden,true);
+});
+
+test('T059 four fixed tens use the same first card and immutable slot order for playback, skip and replay',()=>{
+  for(const [batch,leader,expected] of [
+    ['mixed','106800804376628',[7,4,1,0,2,3,5,6,8,9]],
+    ['special','106802146570881',[8,4,6,2,5,0,1,7,9,3]],
+    ['trend','52904333543847',[9,4,7,2,6,1,3,0,5,8]],
+    ['standard','',[0,1,2,3,4,5,6,7,8,9]]
+  ]){
+    const v=viewer({batch});
+    assert.equal(v.reviewSize.value,'10');
+    assert.equal(v.reviewBatch.value,batch);
+    const initial=v.batchGrid.children.map(t=>t.dataset.card??'');
+    assert.equal(initial[0],leader);
+    assert.equal(v.frame().player.cardId??'',leader);
+    assert.equal(v.batchOpen.hidden,true);
+    const verify=(reason,n)=>{
+      assert.equal(v.batchDialog.open,true);
+      assert.equal(v.batchDialog.opens,n);
+      assert.equal(v.batchTop.focused,true);
+      assert.equal(v.batchDialog.scrollTop,0);
+      assert.equal(v.result.dataset.reason,reason);
+      assert.equal(v.result.dataset.card,leader);
+      assert.deepEqual(v.batchGrid.children.map(t=>t.dataset.card??''),initial);
+      assert.deepEqual(v.batchGrid.children.map(t=>Number(t.dataset.index)),expected);
+      assert.equal(v.queue.size,0);
+    };
+    v.play.onclick();v.tick(100);v.tick(25000);
+    verify('complete',1);
+    v.skip.onclick();v.key('Escape');v.tick(30000);verify('complete',1);
+    v.batchBottom.onclick();
+    assert.equal(v.batchDialog.open,false);
+    v.batchDialog.scrollTop=310;
+    v.batchOpen.onclick();verify('complete',2);
+    v.batchReplay.onclick();v.at(3);
+    assert.equal(v.batchOpen.hidden,true);
+    v.tick(31000);v.tick(31350);v.skip.onclick();
+    verify('skip',3);
+    v.batchTop.onclick();
+    v.prev.onclick();
+    v.key('Escape');verify('escape',4);
+  }
+});
+
+test('T059 all-standard timeline drops the previous face and controls, and restores the special timeline',()=>{
+  const v=viewer({batch:'mixed'});
+  v.play.onclick();v.tick(0);v.tick(18000);
+  v.reviewBatch.value='standard';v.reviewBatch.onchange();
+  v.at(3);
+  assert.equal(v.queue.size,0);
+  assert.equal(v.neutral.length,3);
+  assert.equal(v.seek.max,'4.2');
+  assert.equal(v.reviewTeam.textContent,'');
+  assert.equal(v.reviewId.textContent,'');
+  assert.equal(v.reviewIdentity.hidden,true);
+  assert.equal(v.view.hidden,true);
+  assert.equal(v.marks.hidden,true);
+  assert.equal(v.stageCompare.hidden,true);
+  assert.equal(v.standardHero.hidden,true);
+  assert.deepEqual(v.frame().player,{standard:true});
+  assert.equal(v.batchGrid.children.every(t=>t.dataset.kind==='standard'&&!t.dataset.card),true);
+  v.neutral[2].onclick();v.at(5.88);
+  assert.equal(v.standardHero.hidden,false);
+  v.skip.onclick();v.at(7.2);
+  assert.equal(v.result.textContent,'일반 선수 10장');
+  v.batchTop.onclick();
+  v.reviewBatch.value='trend';v.reviewBatch.onchange();
+  v.at(3);
+  assert.equal(v.standardHero.hidden,true);
+  assert.equal(v.seek.max,'19');
+  assert.equal(v.stageCompare.hidden,false);
+  assert.equal(v.reviewTeam.textContent,'Manchester B → Manchester City');
+  v.reviewSize.value='1';v.reviewSize.onchange();
+  v.skip.onclick();
+  assert.equal(v.batchDialog.open,false);
+  assert.equal(v.batchGrid.children.length,0);
+  assert.equal(v.batchOpen.hidden,true);
+  assert.equal(v.result.dataset.card,'106800804376628');
+  v.reviewSize.value='10';v.reviewSize.onchange();
+  assert.equal(v.frame().player.cardId,'52904333543847');
+  v.reviewMode.onclick();
+  assert.equal(v.batchGrid.children.length,0);
+  v.reviewMode.onclick();
+  assert.equal(v.batchGrid.children.length,10);
+});
+
+test('T059 early skip, reduced motion and WebGL loss keep one gallery even under late failures',()=>{
+  for(const batch of ['mixed','standard']){
+    for(const reason of ['error','skip','escape','reduced']){
+      const v=viewer({batch,deferred:true,reduced:reason==='reduced'});
+      if(reason==='error')v.fail(Error('no WebGL'));
+      if(reason==='skip')v.early.onclick();
+      if(reason==='escape')v.key('Escape');
+      const rows=v.batchGrid.children.map(t=>t.dataset.index);
+      assert.equal(rows.length,10);
+      v.ready();
+      if(reason==='reduced')assert.equal(v.batchReplay.hidden,true);
+      v.scene.emit('contextlost');v.fail(Error('late'));
+      assert.equal(v.batchDialog.opens,1);
+      assert.equal(v.result.dataset.reason,reason);
+      assert.deepEqual(v.batchGrid.children.map(t=>t.dataset.index),rows);
+      assert.equal(v.batchReplay.hidden,true);
+    }
+  }
 });

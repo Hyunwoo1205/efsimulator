@@ -1,5 +1,7 @@
 import { playerGrade } from '../../services/efsimulator-app/lib/catalog-order.mjs';
-import { createSingleOpening } from './single-result.mjs';
+import { batchCases } from './review-batches.mjs';
+import { createBatchResults } from './batch-results.mjs';
+import { createBatchOpening, createSingleOpening } from './single-result.mjs';
 import { createCardFace } from './card-face.mjs';
 import { createStagePicker } from './stage.mjs';
 import { snapshotUniform } from './uniforms.mjs';
@@ -43,48 +45,73 @@ export function createReview(data,dom=document){
     select.append(group);
   }
   select.value=cases.has('106800804376628')?'106800804376628':cases.keys().next().value;
+  const size=$('reviewSize'),group=$('reviewBatch');
+  const batches=new Map(batchCases(data).map(example=>[example.id,example]));
+  for(const example of batches.values()){
+    const option=dom.createElement('option');
+    option.value=example.id;option.textContent=example.label;
+    group.append(option);
+  }
+  size.value=batches.has(data.initialBatch)?'10':'1';
+  group.value=batches.has(data.initialBatch)?data.initialBatch:batches.keys().next().value;
   const colours=new Map();
   let active=null,profile=null,changed,repaint,stage;
   const face=createCardFace(dom,()=>repaint?.());
-  function show(value){
+  const gallery=createBatchResults(dom,face);
+  const multi=()=>size.value==='10'&&batches.has(group.value);
+
+  function show(value,reset=false){
     profile=value;
     const {kit,source,number,grade,cardId}=profile;
-    $('reviewPack').textContent=cases.get(cardId).snapshot.packTitle;
-    $('reviewId').textContent=cardId;
-    const team=cases.get(cardId).metadata[cardId].team;
-    $('reviewTeam').textContent=team===kit.club||!kit.club?team:team+' → '+kit.club;
-    $('reviewGrade').textContent=grade;
-    $('reviewKit').textContent=[kit.label,source==='card'?'카드 색상':source==='default'?'기본 색상':'',
-      number==null?'등번호 미확인':'25/26 등번호 '+number].filter(Boolean).join(' · ');
-    $('reviewColour').style.background='linear-gradient(115deg,'+kit.main+' 50%,'+kit.second+' 50%)';
-    changed?.(value);
+    const entry=active.entry;
+    const n=entry.ordered?.filter(item=>item.result.kind==='standard').length??0;
+    $('reviewTitle').textContent=multi()?'10장 개봉 · 고정 예시':'단일 개봉';
+    $('reviewPack').textContent=entry.snapshot.packTitle;
+    $('reviewGrade').textContent=value.standard?'일반 10장':grade;
+    $('reviewIdentity').hidden=$('reviewDetails').hidden=$('reviewTools').hidden=!!value.standard;
+    $('standardTools').hidden=!n;
+    $('reviewId').textContent=cardId??'';
+    if(kit){
+      const team=cases.get(cardId).metadata[cardId].team;
+      $('reviewTeam').textContent=team===kit.club||!kit.club?team:team+' → '+kit.club;
+      $('reviewKit').textContent=[kit.label,source==='card'?'카드 색상':source==='default'?'기본 색상':'',
+        number==null?'등번호 미확인':'25/26 등번호 '+number].filter(Boolean).join(' · ');
+      $('reviewColour').style.background='linear-gradient(115deg,'+kit.main+' 50%,'+kit.second+' 50%)';
+    }else{
+      $('reviewKit').textContent=$('reviewTeam').textContent='';
+    }
+    changed?.(value,reset);
   }
-  function begin(){
+  function begin(reset=false){
     active?.finish('cancel');
-    const {snapshot,batch,fallback,metadata}=cases.get(select.value);
-    const prepared=colours.get(select.value)??fallback;
-    const run=createSingleOpening(snapshot,batch,{metadata,color:prepared.sampled,onFinish:e=>{
-      if(e.reason==='cancel'||active!==run)return;
-      const result=$('result');
-      result.dataset.card=e.cardId;
-      result.dataset.reason=e.reason;
-      result.textContent=[profile.name,profile.position,'OVR '+profile.rating,profile.grade].join(' · ');
+    const ten=multi();
+    const {snapshot,batch}=ten?batches.get(group.value):cases.get(select.value);
+    const metadata=Object.fromEntries(snapshot.players.map(p=>[p.id,cases.get(p.id).metadata[p.id]]));
+    const start=ten?createBatchOpening:createSingleOpening;
+    const result=$('result');
+    const run=start(snapshot,batch,{metadata,onFinish:event=>{
+      if(event.reason==='cancel'||active!==run)return;
+      result.dataset.card=event.cardId??'';
+      result.dataset.reason=event.reason;
+      result.textContent=event.player?[profile.name,profile.position,'OVR '+profile.rating,profile.grade].join(' · '):
+        event.mode==='standard'?'일반 선수 10장':'특수 선수 정보 미확인';
       result.hidden=false;
+      if(ten)gallery.reveal(event);
     }});
     active=run;
-    $('result').hidden=true;
-    $('result').dataset.card=$('result').dataset.reason='';
-    face.select(run.entry.player);
-    show(prepared);
-    // The colour reader is independent of the displayed card artwork.
+    const {cardId,player}=run.entry;
+    const prepared=colours.get(cardId)??cases.get(cardId)?.fallback??{standard:true};
+    result.hidden=true;
+    result.dataset.card=result.dataset.reason='';
+    face.select(player??null);
+    gallery.select(ten?run.entry:null);
+    show(prepared,reset);
     run.prepare().then(value=>{
       if(!value||run!==active||run.phase!=='playing')return;
       if(value.source==='card'){
         colours.set(value.cardId,value);
         show(value);
-      }else if(prepared===fallback){
-        // The synchronous and prepared club profiles are visually identical.
-        // Retain the confirmed profile without triggering another render.
+      }else if(!colours.has(cardId)){
         profile=value;
       }
     });
@@ -93,13 +120,17 @@ export function createReview(data,dom=document){
     active?.finish('cancel');
     active=profile=null;
     face.select(null);
+    gallery.select(null);
     $('result').dataset.card=$('result').dataset.reason='';
   }
   function controls(enabled){
-    select.hidden=$('reviewInfo').hidden=!enabled;
+    size.hidden=!enabled||!batches.size;
+    select.hidden=!enabled||multi();
+    group.hidden=!enabled||!multi();
+    $('reviewInfo').hidden=!enabled;
     $('fitting').hidden=$('playerSelect').hidden=enabled;
     $('reviewMode').hidden=false;
-    $('reviewMode').textContent=enabled?'유니폼 편집':'단일 개봉';
+    $('reviewMode').textContent=enabled?'유니폼 편집':multi()?'10장 개봉':'단일 개봉';
   }
   begin();
   return {
@@ -108,18 +139,27 @@ export function createReview(data,dom=document){
     get finished(){return active?.phase==='finished';},
     finish:reason=>active?.finish(reason),
     replay(){if(active)begin();},
-    place:face.place,
-    showStill:face.showStill,
+    place(s,view,width){
+      gallery.place(s,width);
+      return face.place(s,view,width);
+    },
+    setReplay:gallery.setReplay,
+    showStill(){
+      gallery.setReplay(false);
+      $('standardHero').hidden=true;
+      face.showStill();
+    },
     connect(update,edit,invalidate,compare){
       repaint=invalidate;
       changed=update;
       stage=createStagePicker(dom,compare);
       controls(true);
       select.onchange=()=>{stage.reset();begin();};
+      size.onchange=group.onchange=()=>{stage.reset();controls(true);begin(true);};
       $('reviewMode').onclick=()=>{
         stage.reset();
-        if(active){cancel();controls(false);edit();}
-        else{controls(true);begin();}
+        if(active){cancel();controls(false);edit(multi());}
+        else{controls(true);begin(multi());}
       };
       return profile;
     }

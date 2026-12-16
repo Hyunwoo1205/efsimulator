@@ -1,5 +1,5 @@
 export { createReview } from './review.mjs';
-export { createSingleOpening } from './single-result.mjs';
+export { createBatchOpening, createSingleOpening } from './single-result.mjs';
 import { loadMarks, drawMark } from './marks.mjs';
 import { resolveOpening } from './card-uniform.mjs';
 import { samples,resolveUniform } from './uniforms.mjs';
@@ -15,6 +15,7 @@ import { createActor } from './actor.mjs';
 import { createArch } from './arch.mjs';
 import { createBall } from './ball.mjs';
 import { createFountains } from './fountains.mjs';
+import { createEmptyStage } from './empty-stage.mjs';
 import { createStadium } from './stadium.mjs';
 import { createBeams, finishLight } from './lights.mjs';
 import { createPitch } from './pitch.mjs';
@@ -83,15 +84,38 @@ export async function start(canvas,data){
   const model=decode(Uint8Array.from(atob(data.model),c=>c.charCodeAt(0)));
   const {player,update,select}=createActor(model);
   const examples=samples.map(p=>resolveUniform(p)),ball=createBall();
-  const field=createPitch(scene),arch=createArch(scene,marks),fountains=createFountains(scene);
-  const beams=createBeams(scene),light=studioLight(scene);
-  scene.add(ball,player);
+  // A single visibility switch also excludes the pitch shadow, jets and
+  // all other special-card effects from an anonymous batch.
+  const cast=new THREE.Group();
+  scene.add(cast);
+  const field=createPitch(cast),arch=createArch(cast,marks),fountains=createFountains(cast);
+  const beams=createBeams(cast),light=studioLight(cast);
+  cast.add(ball,player);
+  let empty;
+  function resize(w,h){
+    if(w===width&&h===height)return;
+    canvas.width=width=w;canvas.height=height=h;
+    renderer.setSize(w,h,false);
+  }
   // Retain only the current print and card, even after many edits.
   let width=0,height=0,active=null,card=null;
   function render(s,w,h,view='film',selection=0,linkedFace=false,preview='auto'){
     if(lost||renderer.getContext().isContextLost())throw Error('WebGL context lost');
     const profile=typeof selection==='number'?examples[selection]:selection;
-    if(!profile)return null; // Anonymous, missing or cancelled result.
+    if(!profile)return null; // Missing or cancelled result.
+    if(profile.standard===true){
+      empty??=createEmptyStage(scene,stadium);
+      cast.visible=false;
+      empty.group.visible=true;
+      resize(w,h);
+      setLens(cam,empty.update(s));
+      renderer.setClearColor(0x020712);
+      renderer.render(scene,cam);
+      g.drawImage(renderer.domElement,0,0);
+      return canvas;
+    }
+    if(empty)empty.group.visible=false;
+    cast.visible=true;
     const stage=profile.cardId?stageFor(profile,preview):grades[5];
     if(profile!==active){
       select(profile,marks.get(profile.kit.id));
@@ -103,13 +127,10 @@ export async function start(canvas,data){
       const art=marks.get(profile.kit.id);
       const crest=art?g=>drawMark(g,art,'crest',119,390,145,156):null;
       card=createCard(sheet,portrait(renderer,model,player,update),profile,crest);
-      scene.add(player);
+      cast.add(player);
       width=height=0;
     }
-    if(w!==width||h!==height){
-      canvas.width=width=w;canvas.height=height=h;
-      renderer.setSize(w,h,false);
-    }
+    resize(w,h);
     const {frame,ball:xyz,spin,sideSpin}=perform(model,s);
     const check=inspectionLens(view,frame);
     const camera=check??lens(s,xyz,frame.points[5],frame.points[0][2]),macro=!!camera.studio;

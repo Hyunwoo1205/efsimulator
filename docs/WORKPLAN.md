@@ -7,14 +7,18 @@
 ## 현재 작업과 매 작업 갱신
 
 - 이전 작업: T048 — 단일 ‘선수팩 선택’ 버튼으로 통합하고 판매중/종료 전환은 창 안에 유지했다.539회귀·관리/타입/공식빌드·v17 실제 단일버튼/탭/선택복귀/초점·원격 동일tree와 구현CI2건 성공을 확인했다.
-- 현재 작업: T059 — C135 운영 카드와의 일치 및 6-2의 여섯 무대 비교를 확인했다. 다음은 6-3의 고정 10장 대표·전원 일반 검증이다.
+- 현재 작업: T059 — C136 6-3의 고정 10장 대표·전원 일반과 결과 복귀를 확인했다. 다음은 7-1 화면비와 프레임 속도 대조다.
 - 별도 연구 이력: T018 — 진행 중. Stage17에서 binding helper의 등록·인자·필드·원초기화 source18함수/2,278word와 원근거134개를 검증했다. 기존16package의 Blueprint script129개/91,144B·opcode53종·호출1,004개와 framing 오류 입력49건 거부 검사, 개봉 selector4호출·인덱스를 쓰는 원대안3개를 연결했다. 실제 분기·binding 입력은 미선택이며 새 원자산 raw0, 원본 실행·새 pose/GLB/영상0/BLOCKED다. 동결268canonical+4manifest=272논리파일/16,226,553B 중 nonempty264개를 각각 비공개 저장하고 원길이0 script8개는 고정 manifest의 정확한 빈파일 선언으로 보존했다. 별도 인계 파일을 저장했으며 새 통합ZIP의 최종 build·archive·복원은 미확정·새ZIP 저장0이다. 개별보존·문서 검토 뒤 Windows 연결이 해제돼 현재 로컬 확인/Git 정렬은 미완료다. 다음 한 작업: 현재 개봉 Blueprint의 원호출 인덱스 생산자와 native 획득 대상 목록의 writer를 정적으로 연결해 scene/actor 선택 입력 경로를 검증한다. 자동승인 거부된 수집의 재실행과 분리하고, 탐색 probe는 정식 수집·독립 검토 전 확정 근거로 승격하지 않는다.
-- 다음 작업: 없음 — 6단계도 T059 안에서 진행한다.
+- 다음 작업: 없음 — 이후 단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
-### T059 재시작 · C135
+### T059 재시작 · C136
+
+[24절](OPENING_3D.md)과 아래 C136에서 재개한다. 7-1에서 16:9·4:3·9:16과 30·60fps로 단일·10장 대표·전원 일반을 대조한다. 위치, 가림, 발 접지, 카메라 이동과 프레임 간격을 확인한다. 운영 2D와 T018은 유지한다. 검토용 결과물과 외부 자료를 Git 및 운영 배포에서 제외한다.
+
+### C135 당시 재시작 기록
 
 [23절](OPENING_3D.md)과 아래 C135에서 재개한다. 운영 카드의 두 글꼴과 스타일을 읽고 실제 카드 등급을 보존한다. 6-3에서는 고정 10장과 전원 일반 결과를 확인한다. 기존 표시 순서와 1회 종료를 유지한다. 개인 검토본과 외부 자료를 Git 및 운영 배포에서 제외한다.
 
@@ -4262,6 +4266,13 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 - **무대** 표본의 Show Time 16장·Trend 40장·Highlight 23장은 자동으로 표시한다. Big Time·Epic·미분류도 같은 카드에서 비교할 수 있다. 무대만 바꿔도 카드 ID와 결과 등급은 유지한다. 비교 전후 자동 화면이 일치했고 6개 장면에서 무대별 차이, 별도 공 확대에서 공통 화면을 확인했다.
 - **검증과 범위** Node 24.19.0, npm 11.9.0에서 개봉 장면 105건과 전체 706건을 통과했다. 재빌드, 브라우저 4개 크기, 원본 이미지 실패·복구와 로컬 교체·복원, WebGL 실패, 19초 영상 950프레임을 확인했다. 실제 휴대기기와 운영 통합은 별도다. 운영 2D·추첨·저장·가격·API·정기 갱신·T018을 유지했다. 다음은 T059 6-3의 고정 10장 대표·전원 일반 검증이다.
 
+### C136 · 2026-12-17 KST · T059 6-3 고정 10장과 전원 일반
+
+- **전제와 순서** C135 `c4a7e32`의 단일 결과와 6-2 등급별 무대를 기준으로 다음 단계 진행 요청을 반영했다. 기존 표시 순서 연결, 네 묶음 선정, 대표·전원 일반 연출, 결과 복귀, 오류와 반복 재생 검증 순으로 진행했다.
+- **결과** 특수 3장·일반 7장, 도르트문트 10장, POTW 10장에서는 각각 8·9·10번째 획득 선수가 첫 카드로 표시된다. 전원 일반 10장은 빈 무대와 공용 그림을 사용한다. C135에 일반 그림이 없어 독립 도안과 탭 안에서의 교체 기능을 추가했다. 운영 2D·추첨·저장·가격·API·정기 갱신·T018을 유지했다.
+- **검증** Node 24.19.0, npm 11.9.0에서 장면 118건과 전체 719건을 통과했다. 재빌드 동일, 단일 79장 픽셀 차이 0, 브라우저 4개 크기, 대표·결과 첫 카드, 건너뛰기·재생 실패·반복·그림 복구와 29.2초 영상 1,460프레임을 확인했다. 자세한 조건은 [24절](OPENING_3D.md)에 기록했다. 실기기와 운영 통합은 별도다.
+- **다음** T059 7-1에서 세 화면비와 30·60fps를 대조한다.
+
 ### 파일 최신화 검토
 
 | 파일 | 결과 | 근거 |
@@ -4295,17 +4306,17 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `prototypes/opening-sequence/actor.mjs` | 수정 | 공용 선수의 유니폼 인쇄면과 소매 표식, 반바지·양말을 선택 시 한 번 갱신 |
 | `prototypes/opening-sequence/arch.mjs` | 수정 | 입장·전경의 등급별 방사 패턴과 글자, 포지션과 구단 문장을 같은 전광판에 표시 |
 | `prototypes/opening-sequence/ball.mjs` | 수정 | 반지름 11cm인 자체 32패널 공의 굴곡, 봉합선과 표면 무늬 |
-| `prototypes/opening-sequence/build.mjs` | 수정 | 운영 카드의 글꼴·CSS와 보관 카드, 공용 모델, 지역 표식 자료를 독립 뷰어에 결합 |
+| `prototypes/opening-sequence/build.mjs` | 수정 | 보관 명단, 운영 카드 스타일과 글꼴, 공용 모델 및 표식, 고정 10장과 빈 무대를 독립 뷰어로 결합 |
 | `prototypes/opening-sequence/camera.mjs` | 수정 | 리프팅부터 후면 원경까지 연속 회전·후퇴, 발리 근접 컷과 9개 관찰 시점 |
 | `prototypes/opening-sequence/fountains.mjs` | 수정 | 같은 시각의 입자 궤적을 재현하고 무대에 맞춰 분사 높이·너비·밀도·색상을 조정 |
 | `prototypes/opening-sequence/lights.mjs` | 수정 | 무대에 따라 빛줄기 수·각도와 광량·색상, 가장자리 조명을 조절 |
 | `prototypes/opening-sequence/motion.mjs` | 수정 | 입장·공 접촉·정지·시선과 공용 공개 자세에서 양팔 각도와 손 위치 조정 |
-| `prototypes/opening-sequence/scene.mjs` | 수정 | 공용 선수와 원본 카드의 시계를 맞추고 선택 무대를 조명·전광판·불꽃과 잔디에 적용 |
+| `prototypes/opening-sequence/scene.mjs` | 수정 | 대표 카드의 등급별 연출과 선수 없이 일반 카드만 공개하는 무대를 분리 |
 | `prototypes/opening-sequence/stadium.mjs` | 수정 | 객석 점광원과 경기장 지붕 조명, 녹색 전광판 폭과 밝기 조절 |
-| `prototypes/opening-sequence/viewer.html` | 수정 | 동일 시점의 여섯 무대 비교, 운영 카드 글자와 대기 문구, 재생·정지·복원과 실패 처리 |
+| `prototypes/opening-sequence/viewer.html` | 수정 | 1장·10장 모드, 카드와 무대 선택, 결과 창과 반응형 그리드, 그림 교체와 오류 처리 |
 | `tests/opening-sequence.test.mjs` | 수정 | 리프팅 추적, 측면에서 후면으로 도는 연속 궤도·후면 전광판과 발리 컷·공·카드 여백 검증 |
 | `tests/opening-sequence-motion.test.mjs` | 수정 | 세 모델의 지지발·신발·공 궤적·소매 접촉과 탐색 독립성 검사 |
-| `tests/opening-sequence-viewer.test.mjs` | 수정 | 79장 선택·표시와 종료·오류, 같은 프레임에서 무대만 전환하고 자동으로 복귀하는지 검증 |
+| `tests/opening-sequence-viewer.test.mjs` | 수정 | 단일 79장과 여섯 무대, 고정 10장 결과·다시 보기·전원 일반과 오류 복귀를 검증 |
 | `prototypes/opening-sequence/walk.mjs` | 수정 | 여섯 걸음과 감속 시 발끝·뒤꿈치 고정, 골반·어깨·손목·손끝의 위상 차이 |
 | `prototypes/opening-sequence/pitch.mjs` | 수정 | 잔디와 공·발 그림자를 유지하고 입장로 불꽃 및 전광판의 색과 밝기를 반사 |
 | `tests/opening-sequence-walk.test.mjs` | 수정 | 발 디딤 간격, 세 모델의 스터드 접지와 골반 가속도·무릎 변화율 검사 |
@@ -4336,16 +4347,16 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `data/research/current-catalog-observations.json` | 검토 결과 변경 불필요 | 9개 상품 79장의 표본을 읽어 팩별로 9필드와 팀을 분리 |
 | `prototypes/opening-sequence/marks.mjs` | 수정 | 구단 59개와 구버전 36개 표식 묶음을 검증하고 가슴 배치·별·광고를 구분 |
 | `tests/opening-sequence-marks.test.mjs` | 수정 | 기존 36개와 확장 59개 표식 묶음의 무결성, 중앙 배치와 크기 검사 |
-| `prototypes/opening-sequence/single-result.mjs` | 수정 | 확정된 단일 배치와 당회 명단에서 표시 카드를 찾아 준비·중단·오류·종료를 한 번 처리 |
+| `prototypes/opening-sequence/single-result.mjs` | 수정 | 단일 또는 10장 획득 결과를 검증하고 표시 사본의 대표 선정과 재생당 한 번의 종료를 관리 |
 | `prototypes/opening-sequence/review-packs.mjs` | 수정 | 79장의 팀과 표시 정보를 분리하고 카드 ID와 구단이 일치하는 38장만 25/26 등번호를 적용 |
-| `prototypes/opening-sequence/review.mjs` | 수정 | 고정 단일 결과를 유지하고 카드 선택·모드 전환에서 무대 비교와 결과를 분리 |
+| `prototypes/opening-sequence/review.mjs` | 수정 | 고정 단일·10장 선택, 무대 비교, 같은 결과로 건너뛰기와 다시 보기를 연결 |
 | `tests/opening-sequence-single.test.mjs` | 수정 | 단일 획득 원본 참조·오류·중단·재진입·늦은 응답·익명 및 불명확한 결과의 분리 검증 |
-| `AGENTS.md` | 수정 | C135 재시작 지점과 6-3의 범위 |
-| `docs/ROADMAP.md` | 수정 | 운영 카드와 무대 대조 결과 및 다음 단계 |
-| `docs/WORKPLAN.md` | 수정 | C135 추가 지시와 전수 대조·연출 검사 기록 |
-| `docs/FILE_SYNC.json` | 수정 | C135 무대 선택 및 테스트 등록과 관련 경로 검토 |
-| `docs/SIMULATOR_PLAN.md` | 수정 | 카드 등급과 연출 비교 분리, 10장 검증 순서 |
-| `docs/OPENING_3D.md` | 수정 | 운영 카드 기준과 등급별 무대 설정·검증·한계 |
+| `AGENTS.md` | 수정 | C136 재시작 지점과 7-1 범위 |
+| `docs/ROADMAP.md` | 수정 | 10장 검증 결과와 다음 대조 단계 |
+| `docs/WORKPLAN.md` | 수정 | C136 작업 순서·검증·후속 범위 |
+| `docs/FILE_SYNC.json` | 수정 | 10장·전원 일반 모듈과 테스트 등록 및 연관 경로 갱신 |
+| `docs/SIMULATOR_PLAN.md` | 수정 | 대표와 전원 일반 표시 규칙 및 결과 유지 |
+| `docs/OPENING_3D.md` | 수정 | 10장 예시와 전원 일반 연출, 종료·오류 및 재생 검증 |
 | `prototypes/opening-stage3/body.mjs` | 수정 | 기본 어깨·소매·팔꿈치 곡면과 팔·다리 중복 생성 없는 유니폼 추가 |
 | `prototypes/opening-stage3/build.mjs` | 수정 | 공용 기본 선수의 고정 인쇄와 동작 클립 제거, C130 비교 경로 보존 |
 | `prototypes/opening-stage3/rig.mjs` | 수정 | 공용 관절 42개와 팔꿈치 굽힘 가중치, 시험 동작 및 보행 회전 |
@@ -4376,12 +4387,12 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `services/efsimulator-app/app/components/simulator-results.tsx` | 검토 결과 변경 불필요 | 기존 2D 타이머·스킵·결과 처리 유지 |
 | `services/efsimulator-app/lib/catalog-order.mjs` | 검토 결과 변경 불필요 | 기존 등급 함수를 단일 표시에 읽기 전용으로 재사용 |
 | `services/efsimulator-app/lib/simulator/prepare.mjs` | 검토 결과 변경 불필요 | 외형·모션 필드 없는 기존 선수 9필드 유지 |
-| `services/efsimulator-app/lib/simulator/result-order.mjs` | 검토 결과 변경 불필요 | 기존 표시 사본의 원래 획득 객체와 순서 보존 확인 |
+| `services/efsimulator-app/lib/simulator/result-order.mjs` | 검토 결과 변경 불필요 | 운영의 등급·오버롤 정렬과 획득 위치 보존 방식을 그대로 호출 |
 | `services/efsimulator-app/lib/simulator/session.mjs` | 검토 결과 변경 불필요 | 확정 결과·비용·잔여풀 저장 계약 유지 |
 | `services/efsimulator-app/tests/simulator-result-order.test.mjs` | 검토 결과 변경 불필요 | 정렬과 원래 획득 순서 보존 검사 유지 |
 | `scripts/project-check.mjs` | 검토 결과 변경 불필요 | 기존 경로 검토 및 상태 포인터 검사 사용 |
 | `package.json` | 검토 결과 변경 불필요 | Node 기본 테스트로 검증 가능, 의존성 변경 없음 |
-| `prototypes/opening-sequence/card-face.mjs` | 수정 | 현재 ID의 그림을 읽고 운영 글꼴 준비·이름 폭 조정·응답 순서·완성 이미지 교체와 복원을 관리 |
+| `prototypes/opening-sequence/card-face.mjs` | 수정 | 운영 카드 이미지와 글꼴·이름 폭을 관리하고 대표 카드와 결과 창에 로컬 그림 교체·복원을 반영 |
 | `tests/opening-sequence-card-face.test.mjs` | 수정 | 79개 이미지 연결과 교체, 운영 WOFF 바이트·CSS·SVG·글꼴 지연과 이름 맞춤을 검증 |
 | `services/efsimulator-app/app/components/catalog-ui.tsx` | 검토 결과 변경 불필요 | 운영 카드의 글꼴과 규칙을 원본 그대로 읽어 독립 시안에서 대조 |
 | `services/efsimulator-app/app/globals.css` | 검토 결과 변경 불필요 | 운영 카드의 글꼴과 규칙을 원본 그대로 읽어 독립 시안에서 대조 |
@@ -4390,3 +4401,9 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `services/efsimulator-app/public/fonts/README.md` | 검토 결과 변경 불필요 | 운영 카드의 글꼴과 규칙을 원본 그대로 읽어 독립 시안에서 대조 |
 | `services/efsimulator-app/public/fonts/eFootballSans-Bold.woff` | 검토 결과 변경 불필요 | 운영 카드의 글꼴과 규칙을 원본 그대로 읽어 독립 시안에서 대조 |
 | `services/efsimulator-app/public/fonts/eFootballStencil-Regular.woff` | 검토 결과 변경 불필요 | 운영 카드의 글꼴과 규칙을 원본 그대로 읽어 독립 시안에서 대조 |
+| `prototypes/opening-sequence/review-batches.mjs` | 수정 | 보관 명단과 ID를 대조해 획득 순서가 고정된 네 가지 10장 예시를 구성 |
+| `prototypes/opening-sequence/batch-results.mjs` | 수정 | 확정된 10장의 표시, 이미지 재시도, 일반 카드 교체와 복원, 다시 보기·계속하기를 담당 |
+| `prototypes/opening-sequence/empty-stage.mjs` | 수정 | 전원 일반에서 선수 없이 4.2초 동안 밝아지는 경기장과 중앙 카드 공개 시점을 정의 |
+| `tests/opening-sequence-batch.test.mjs` | 수정 | 고정 10장의 표시 사본과 Big Time 우선순위, 미확인·중복·전원 일반 및 종료 중복 방지를 검증 |
+| `tests/opening-sequence-review-batches.test.mjs` | 수정 | 예시별 원래 팩과 10개 항목, 대표와 획득 순서 및 잘못된 예시 배제를 확인 |
+| `services/efsimulator-app/app/components/standard-card.tsx` | 검토 결과 변경 불필요 | 운영 일반 카드는 유지하고 독립 뷰어에서만 공용 그림을 표시 |

@@ -242,6 +242,86 @@ body:has(.expanded){overflow:hidden}
  #stageOptions button:first-child{grid-column:1/-1}
 }
 @media(max-width:660px){#reviewTools{order:3}#reviewTeam{flex-basis:100%;margin-bottom:3px}}
+/* Fixed draws are local review cases. Keep the same 12:17 face in every slot. */
+#reviewSize,#reviewBatch{color:var(--tint);background:#11231e;border:1px solid #35554c;height:36px;padding:0 9px;font-weight:600;font-size:13px}
+#reviewBatch{min-width:0;text-overflow:ellipsis}
+#reviewSize{margin-left:auto;flex:none}
+.sound:not([hidden])~#reviewSize{margin-left:0}
+#standardTools{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;width:100%;font-size:12px;color:var(--dim)}
+#standardTools button,#batchRetry{border:1px solid #344941;color:var(--tint);padding:0 9px;height:32px}
+#standardNote{margin-left:auto}
+#batchOpen{padding:0 16px;font-weight:700;color:#05211a;background:var(--tint)}
+#resultLine{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;justify-content:center}
+#resultLine:has(#batchOpen:not([hidden])){margin-top:12px}
+#standardHero{position:absolute;left:50%;top:48%;aspect-ratio:12/17;pointer-events:none;overflow:hidden;box-shadow:0 10px 42px #000a,0 0 19px #b4ffe62b}
+#standardHero::after{position:absolute;inset:0;content:"";transform:translateX(var(--glint));background:linear-gradient(110deg,transparent 30%,#ebfff841 49%,transparent 65%)}
+.standardFace,.standardLocal{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.standardFace{background:
+ linear-gradient(147deg,#06182400 34%,#ddf6ff25 34.1%,transparent 54%),
+ radial-gradient(ellipse at 65% 10%,#305256 0,transparent 60%),
+ repeating-linear-gradient(127deg,#fff0 0 3px,#90bcbb13 3px 4px),
+ linear-gradient(150deg,#325354,#152e35 55%,#08181e)}
+svg.standardDesign{width:100%;height:100%;stroke:none;fill:none}
+.standardDesign text{fill:#d6f4ef;font:700 15px Arial,sans-serif;letter-spacing:4px}
+#batchDialog{width:min(1040px,calc(100% - 34px),max(680px,calc(170dvh - 246px)));max-width:none;max-height:96vh;max-height:96dvh;color:#f1faf7;padding:22px 25px 20px;background:linear-gradient(145deg,#132b29,#0a1717 60%);border:1px solid #45635e;border-radius:18px;box-shadow:0 24px 100px #000a;overscroll-behavior:contain}
+#batchDialog::backdrop{background:#010808da;backdrop-filter:blur(9px)}
+body:has(#batchDialog[open]){overflow:hidden}
+.batchHead,.batchFoot,.batchMeta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.batchHead h2{font-size:23px;line-height:1.24;margin:0 0 6px;letter-spacing:-.03em}
+.batchHead h2 small{display:inline-block;vertical-align:middle;margin-left:7px;font-size:11px;color:#a1ccc0;border:1px solid #46665d;border-radius:5px;padding:3px 6px;font-weight:500}
+#batchPack{font-size:13px;color:#aec3bf}
+#batchDialog button{padding:0 18px;height:39px;border-radius:9px;font-size:14px;font-weight:650;flex:none}
+#batchTop,#batchBottom{color:#08231d;background:var(--tint)}
+#batchTop:hover,#batchBottom:hover{background:#c5ffe6}
+.batchMeta{margin-top:14px;border-top:1px solid #2e4642;padding-top:12px;color:#c1d4cf;font-size:13px;gap:6px;flex-wrap:wrap}
+#batchLeader{color:var(--tint);font-weight:600}
+#batchGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:13px 0 18px}
+.resultTile{aspect-ratio:12/17;position:relative;isolation:isolate;overflow:hidden;background:#061011;min-width:0;box-shadow:0 2px 10px #0003}
+.resultTile .tileLabels{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:15px/1.6 'DM Sans','Noto Sans KR',sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
+.resultTile .portrait-fallback{font-size:70px}
+.pendingArt,.unresolved{display:grid;place-content:center;text-align:center;overflow-wrap:anywhere;padding:5px;font-size:13px;color:#b8cec7}
+.pendingArt{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(160deg,#193a39,#0a161c)}
+#batchReplay{color:#d8eae5;border:1px solid #43605b}
+.batchFoot{justify-content:flex-start}
+#batchBottom{margin-left:auto}
+#batchDialog #batchRetry{font-size:12px;padding-inline:9px}
+#neutralMarks{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1050px){
+ header{gap:9px}
+ .sound,h1{display:none}
+ header .sound~#reviewSize:not([hidden]){margin-left:auto}
+}
+@media(max-width:715px){
+ header{gap:6px}
+ header .wordmark{font-size:0;gap:0}
+ #reviewCard,#reviewBatch{margin:0;max-width:none;min-width:0;flex:1}
+ #reviewSize,#reviewBatch,#reviewMode,#reviewCard,#view{font-size:12px;padding-inline:5px}
+ #standardTools{order:4}
+ #batchDialog{width:calc(100% - 18px);padding:15px;border-radius:14px}
+ #batchDialog button{font-size:13px;height:38px;padding:0 12px}
+ #batchGrid{gap:8px}
+ .batchHead h2{font-size:19px}
+ #batchPack,.batchMeta{font-size:12px}
+ .batchFoot{gap:6px}
+}
+@media(max-width:565px) and (orientation:portrait){
+ #batchGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:450px){
+ header .wordmark{display:none}
+ #reviewMode{font-size:11px}
+ #reviewBatch,#reviewCard,#view,#reviewSize{padding-inline:2px;font-size:11px}
+ #batchDialog button{padding:0 8px}
+ #batchDialog #batchRetry{padding:0 5px;font-size:11px}
+ #standardNote{margin-left:0}
+}
+@media(max-width:365px){
+ header{gap:3px}
+ .batchHead h2 small{display:none}
+ #batchDialog button{font-size:12px}
+ #reviewMode{padding:0 3px}
+ .batchFoot{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -251,6 +331,8 @@ body:has(.expanded){overflow:hidden}
  <h1>선수팩 개봉</h1>
  <div class="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3zM17 10l5 5m0-5-5 5"/></svg>무음</div>
  <button id="reviewMode" hidden>유니폼 편집</button>
+ <select id="reviewSize" aria-label="개봉 수량" hidden><option value="10">10장</option><option value="1">1장</option></select>
+ <select id="reviewBatch" aria-label="10장 고정 예시" hidden></select>
  <select id="reviewCard" aria-label="단일 개봉 카드" hidden></select>
  <select id="playerSelect" aria-label="선수 예시" hidden></select>
  <select id="view" aria-label="카메라 시점" hidden>
@@ -273,6 +355,30 @@ body:has(.expanded){overflow:hidden}
     <text id="cardName" class="card-name" x="120" y="267" text-anchor="middle" lengthAdjust="spacingAndGlyphs" lang="en"></text>
    </svg></div>
   </div></div>
+  <div id="standardHero" aria-hidden="true" hidden>
+   <div id="standardArt" class="standardFace">
+    <svg class="standardDesign" viewBox="0 0 240 340" aria-hidden="true">
+     <path stroke="#d5f3ed" stroke-width="3" d="M2 2H238V338H2Z"/>
+     <path stroke="#86bdb6" stroke-width="1" d="M10 55V10H55M185 10H230V55M230 285V330H185M55 330H10V285"/>
+     <path fill="#a9d5cd" d="M97 18h13l12 24h-13zm0 24 7-10 4 8-2 2zm18-17 6-7h10l-12 15zm21-7h9l-12 24h-9z"/>
+     <g transform="translate(120 159)">
+      <g stroke="#b8e7d7">
+       <circle r="99" opacity=".12"/><circle r="93" stroke-dasharray="1 5" opacity=".56"/>
+       <circle r="81" fill="#0a2226" fill-opacity=".57" opacity=".58"/>
+       <path d="M-96 0H96M0-95V95" opacity=".16"/>
+      </g>
+      <path d="M-25-54Q0-32 25-54L53-44 73-12 46 3 41-6V59H-41V-6L-46 3-73-12-53-44Z" fill="#699691" opacity=".12" transform="translate(0 5)"/>
+      <g stroke="#b0d7d1" stroke-width="2" stroke-linejoin="round">
+       <path d="M-25-54Q0-32 25-54L53-44 73-12 46 3 41-6V59H-41V-6L-46 3-73-12-53-44Z" fill="#1f4146"/>
+       <path d="M-25-54Q0-16 25-54M-53-44L-41-6M53-44L41-6M-69-18L-50-7M69-18L50-7M-41 52H41"/>
+      </g>
+      <path fill="#9fc5be" opacity=".14" d="M-35 13 33-28V-8L-35 33ZM-35 39 33-2V9L-35 50Z"/>
+     </g>
+     <text x="122" y="292" text-anchor="middle">STANDARD</text>
+     <path d="M86 308H154" stroke="#86bdb6"/>
+    </svg>
+   </div>
+  </div>
   <div id="loading" role="status">경기장을 준비하고 있습니다.<button id="early">건너뛰기</button></div>
   <div id="failure" role="alert" hidden></div>
   <noscript>저장한 HTML을 자바스크립트가 켜진 브라우저에서 열어 주세요.</noscript>
@@ -287,7 +393,7 @@ body:has(.expanded){overflow:hidden}
     <button id="restart" aria-label="처음부터 재생" title="처음부터 재생"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1 1 8M4 3v6h6"/></svg></button>
     <button id="prev" aria-label="이전 프레임" title="이전 프레임 (←)"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5 9 12l9 7z"/></svg></button>
     <button id="next" aria-label="다음 프레임" title="다음 프레임 (→)"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
-    <div class="timer"><span id="now">0.00</span><span>/</span>19.00 s</div><span id="chapter">선수 입장</span>
+    <div class="timer"><span id="now">0.00</span><span>/</span><span id="totalTime">19.00 s</span></div><span id="chapter">선수 입장</span>
    </div>
    <div class="right">
     <select id="speed" aria-label="재생 속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1.0×</option></select>
@@ -296,7 +402,25 @@ body:has(.expanded){overflow:hidden}
    </div>
   </div>
  </div>
+ <dialog id="batchDialog" aria-labelledby="batchHeading" aria-describedby="batchPack batchCount">
+  <div class="batchHead">
+   <div><h2 id="batchHeading">10장 개봉 결과 <small>고정 예시</small></h2><span id="batchPack"></span></div>
+   <button id="batchTop">계속하기 →</button>
+  </div>
+  <div class="batchMeta"><span id="batchLeader"></span><span id="batchCount"></span></div>
+  <div id="batchGrid" role="group" aria-label="개봉한 카드 10장"></div>
+  <div class="batchFoot">
+   <button id="batchReplay" hidden>연출 다시 보기</button>
+   <button id="batchRetry" hidden>이미지 재시도</button>
+   <button id="batchBottom">계속하기 →</button>
+  </div>
+ </dialog>
 </section>
+<nav id="neutralMarks" aria-label="일반 카드 장면 선택" hidden>
+ <button data-cue="0"><span>0.00</span>경기장</button>
+ <button data-cue="1.05"><span>1.05</span>카드 공개</button>
+ <button data-cue="2.88"><span>2.88</span>공용 카드</button>
+</nav>
 <nav id="marks" aria-label="장면 선택" hidden>
  <button data-at="0"><span>0.00</span>선수 입장</button>
  <button data-at="2.4"><span>2.40</span>등급별 불꽃</button>
@@ -310,22 +434,28 @@ body:has(.expanded){overflow:hidden}
  <button data-at="14.8"><span>14.80</span>카드 공개</button>
 </nav>
 <div id="cardStill"></div>
-<div role="status" id="result" hidden>Lamine Yamal　·　RWF　·　OVR 88</div>
-<section id="reviewInfo" aria-label="단일 개봉 정보" hidden>
+<div id="resultLine"><div role="status" id="result" hidden>Lamine Yamal　·　RWF　·　OVR 88</div><button id="batchOpen" hidden>10장 결과 보기</button></div>
+<section id="reviewInfo" aria-label="개봉 정보" hidden>
  <div id="stageCompare" hidden>
   <strong id="stageLabel">무대 비교</strong>
   <div id="stageOptions" role="group" aria-labelledby="stageLabel" aria-describedby="stageNote"></div>
   <span id="stageNote" role="status"></span>
  </div>
- <strong>단일 개봉</strong><span id="reviewGrade"></span>
- <span id="reviewPack"></span><small>표본 카드 <span id="reviewId"></span></small>
- <div class="reviewDetails"><span id="reviewColour" aria-hidden="true"></span><span id="reviewKit"></span></div>
+ <strong id="reviewTitle">단일 개봉</strong><span id="reviewGrade"></span>
+ <span id="reviewPack"></span><small id="reviewIdentity">표본 카드 <span id="reviewId"></span></small>
+ <div id="reviewDetails" class="reviewDetails"><span id="reviewColour" aria-hidden="true"></span><span id="reviewKit"></span></div>
  <div id="reviewTools">
   <span id="reviewTeam"></span><span id="cardStatus" role="status"></span>
   <button id="cardRetry" hidden>다시 시도</button>
   <button id="cardRestore" hidden>원본 복원</button>
   <button id="cardChoose" title="이 탭에서 선택한 카드에만 적용합니다. 이름과 OVR이 포함된 완성 이미지를 선택하세요.">내 이미지로 교체</button>
   <input type="file" id="cardFile" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
+ </div>
+ <div id="standardTools" hidden>
+  <span id="standardNote" role="status">공용 카드</span>
+  <button id="standardReset" hidden>기본값 복원</button>
+  <button id="standardChoose" title="이 탭에 있는 모든 일반 카드에 같은 이미지를 사용합니다.">일반 카드 교체</button>
+  <input type="file" id="standardFile" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
  </div>
 </section>
 <section id="fitting" aria-labelledby="fitHeading" hidden>
@@ -377,7 +507,12 @@ function finishEarly(reason='skip'){
   $('early').hidden=true;
   $('result').hidden=false;
 }
-function earlyKey(event){if(event.key==='Escape')finishEarly('escape');}
+function earlyKey(event){
+  if(event.key==='Escape'&&!$('batchDialog').open){
+    event.preventDefault?.();
+    finishEarly('escape');
+  }
+}
 $('early').onclick=()=>finishEarly();
 document.addEventListener('keydown',earlyKey);
 function failed(error){
@@ -386,7 +521,8 @@ function failed(error){
   review?.finish('error');
   review?.showStill();
   $('stageCompare').hidden=true;
-  $('reviewCard').hidden=$('reviewMode').hidden=true;
+  $('reviewCard').hidden=$('reviewMode').hidden=$('reviewSize').hidden=$('reviewBatch').hidden=true;
+  $('neutralMarks').hidden=true;
   $('loading').hidden=$('controller').hidden=$('marks').hidden=true;
   $('fitting').hidden=$('playerSelect').hidden=$('view').hidden=$('scene').hidden=true;
   $('failure').hidden=$('result').hidden=false;
@@ -396,8 +532,11 @@ function failed(error){
 
 function mount(render) {
   if(ended)return;
-  const start=3,duration=19,seek=$('seek'),speed=$('speed'),screen=$('viewport'),cinema=$('cinema');
-  const marks=[...document.querySelectorAll('[data-at]')];
+  const start=3,seek=$('seek'),speed=$('speed'),screen=$('viewport'),cinema=$('cinema');
+  const specialMarks=[...document.querySelectorAll('[data-at]')];
+  const neutralMarks=[...document.querySelectorAll('[data-cue]')];
+  let duration=review?.profile?.standard?4.2:19,marks=[];
+  const timeOf=button=>Number(button.dataset.at??button.dataset.cue);
   let limited=motion.matches,t=limited||pending?duration:0;
   let running=false,last=null,request=0,sizeRequest=0,scrubRequest=0;
   document.removeEventListener('keydown',earlyKey);
@@ -407,15 +546,25 @@ function mount(render) {
   view.value='film';
   $('controller').hidden=false;
   $('marks').hidden=limited;
-  for(const button of marks){
-    const at=Number(button.dataset.at);
-    if(at){
-      const tick=document.createElement('i');
-      tick.style.left=at/duration*100+'%';
-      $('ticks').append(tick);
+  function setupTimeline(standard){
+    const list=standard?neutralMarks:specialMarks;
+    if(list===marks)return;
+    marks=list;
+    duration=standard?4.2:19;
+    seek.max=String(duration);
+    $('totalTime').textContent=duration.toFixed(2)+' s';
+    $('ticks').textContent='';
+    for(const button of marks){
+      const at=timeOf(button);
+      if(at){
+        const tick=document.createElement('i');
+        tick.style.left=at/duration*100+'%';
+        $('ticks').append(tick);
+      }
+      button.onclick=()=>jump(at);
     }
-    button.onclick=()=>jump(at);
   }
+  setupTimeline(!!review?.profile?.standard);
   const describe=(id,label)=>{
     $(id).title=label;
     $(id).setAttribute('aria-label',label);
@@ -442,21 +591,24 @@ function mount(render) {
     $('fill').style.width=progress*100+'%';
     let chapter='';
     for(let i=0;i<marks.length;i++){
-      const current=t>=Number(marks[i].dataset.at)&&(!marks[i+1]||t<Number(marks[i+1].dataset.at));
+      const current=t>=timeOf(marks[i])&&(!marks[i+1]||t<timeOf(marks[i+1]));
       marks[i].setAttribute('aria-current',String(current));
       if(current)chapter=marks[i].lastChild.textContent;
     }
     $('chapter').textContent=limited?'동작 줄이기':chapter;
-    if(t>=duration)review?.finish(limited?'reduced':'complete');
+    if(!scrubbing&&t>=duration)review?.finish(limited?'reduced':'complete');
     $('result').hidden=t<duration;
     $('prev').disabled=limited||t===0;
     $('next').disabled=$('skip').disabled=limited||t===duration;
   }
   function refresh(scrubbing=false){
     for(const e of [$('play'),$('restart'),seek,speed])e.disabled=limited;
-    if(limited)view.value='film';
-    view.hidden=$('marks').hidden=limited;
-    $('stageCompare').hidden=limited||!review?.profile;
+    const standard=!!profile.standard;
+    if(limited||standard)view.value='film';
+    view.hidden=$('marks').hidden=limited||standard;
+    $('neutralMarks').hidden=limited||!standard;
+    $('stageCompare').hidden=limited||standard||!review?.profile;
+    review?.setReplay(!limited);
     describe('play',running?'일시정지':t===duration?'다시 재생':'재생');
     $('icon').setAttribute('d',running?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4 20 12 7 20Z');
     paint(scrubbing);
@@ -515,21 +667,27 @@ function mount(render) {
   view.onchange=()=>{last=null;refresh();};
   function applyProfile(value){
     profile=value;
-    const brand=render.describe?.(value.kit);
+    setupTimeline(!!value.standard);
+    const brand=value.kit&&render.describe?.(value.kit);
     $('brands').hidden=!brand;
     $('brands').textContent=brand||'';
-    if(!value.cardId)$('result').textContent=[value.name,value.position,value.rating==null?'':'OVR '+value.rating]
+    if(!value.cardId&&!value.standard)$('result').textContent=[value.name,value.position,value.rating==null?'':'OVR '+value.rating]
       .filter(Boolean).join('　·　');
     last=null;
   }
   if(render.configure){
-    const change=value=>{applyProfile(value);refresh();};
+    const change=(value,reset=false)=>{
+      if(reset){stop();view.value='film';}
+      applyProfile(value);
+      if(reset)t=limited?duration:0;
+      refresh();
+    };
     manual=render.configure(value=>{
       manual=value;
       if(!review?.profile)change(value);
     });
     // Compare identical frames, including a paused or finished opening.
-    applyProfile(review?review.connect(change,()=>change(manual),repaint,()=>{stop();refresh();}):manual);
+    applyProfile(review?review.connect(change,reset=>change(manual,reset),repaint,()=>{stop();refresh();}):manual);
   }
   function finish(reason){
     review?.finish(reason);
@@ -549,11 +707,11 @@ function mount(render) {
   seek.onchange=()=>jump(Number(seek.value));
   speed.onchange=()=>{last=null;};
   document.addEventListener('keydown',e=>{
-    if(e.isComposing)return;
+    if(e.isComposing||$('batchDialog').open)return;
     if(e.target?.matches('select,input:not([type=range])')&&!(review?.profile&&e.key==='Escape'))return;
     if(e.key==='Escape'){
       if(cinema.classList.contains('expanded')){cinema.classList.remove('expanded');syncSize();}
-      finish('escape');return;
+      e.preventDefault?.();finish('escape');return;
     }
     if(limited||ended||e.altKey||e.metaKey||e.ctrlKey)return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft')step(e.key==='ArrowRight'?1:-1);
@@ -565,7 +723,7 @@ function mount(render) {
   window.addEventListener('pagehide',pause);
   motion.addEventListener('change',e=>{
     limited=e.matches;
-    if(limited)finish('reduced');else jump(duration);
+    if(limited){review?.setReplay(false);finish('reduced');}else jump(duration);
   });
   window.addEventListener('resize',repaint);
   refresh();

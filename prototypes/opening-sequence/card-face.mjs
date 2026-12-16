@@ -8,6 +8,11 @@ export function cardURL(player){
   return imageUrl==='https://efimg.com/efootballhub22/images/player_cards/'+id+'_l.png'?imageUrl:null;
 }
 
+export function fitCardName(name){
+  name.removeAttribute?.('textLength');
+  if(name.getComputedTextLength?.()>227)name.setAttribute('textLength','227');
+}
+
 export function createCardFace(dom,redraw){
   const $=id=>dom.getElementById(id);
   const face=$('cardFace'),slot=$('cardPicture'),note=$('cardStatus');
@@ -104,8 +109,7 @@ export function createCardFace(dom,redraw){
   function fitName(){
     const name=$('cardName');
     if(!ready||files.has(selected.id)||face.hidden)return;
-    name.removeAttribute?.('textLength');
-    if(name.getComputedTextLength?.()>227)name.setAttribute('textLength','227');
+    fitCardName(name);
   }
   // Start both embedded faces before the first reveal, even on an early
   // skip. Measure the current row again when a late font replaces fallback.
@@ -117,6 +121,7 @@ export function createCardFace(dom,redraw){
     dom.fonts.addEventListener('loadingdone',fitName);
   }
   return {
+    localFile(id){return files.get(id);},
     select(row){
       if(selected===row)return;
       selected=row;

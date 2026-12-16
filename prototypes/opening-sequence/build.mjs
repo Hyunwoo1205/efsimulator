@@ -46,6 +46,7 @@ export async function buildSequence(source,tools,license='/usr/share/common-lice
   const sourceFile=new URL('../../data/research/current-catalog-observations.json',import.meta.url);
   if(marksFile)config.marks=validateMarks(JSON.parse(await readFile(marksFile,'utf8')));
   Object.assign(config,reviewData(JSON.parse(await readFile(sourceFile,'utf8'))));
+  config.initialBatch='mixed';
   const page=await readFile(new URL('viewer.html',import.meta.url),'utf8');
   if(!['/* DATA */','/* MODULES */','/* PORTRAIT */','<!-- NOTICES -->'].every(key=>page.split(key).length===2)){
     throw Error('Unexpected sequence template');
