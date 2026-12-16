@@ -11,7 +11,7 @@ import { createFountains } from './fountains.mjs';
 import { createStadium } from './stadium.mjs';
 import { createBeams, finishLight } from './lights.mjs';
 import { createPitch } from './pitch.mjs';
-import { W,H,lens,cardAt,ease } from './camera.mjs';
+import { W,H,WIDE_AT,lens,cardAt,ease } from './camera.mjs';
 
 const sheet=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 function setLens(cam,{eye,target,x,y,f,roll}){
@@ -59,7 +59,7 @@ export async function start(canvas,data){
     const camera=lens(s,xyz,frame.points[5],s>=14.08,frame.points[0][2]),macro=!!camera.studio;
     renderer.setClearColor(macro?0x010205:0x020712);
     stadium(s);arch(s);fountains(s);light(s,macro);beams(s);field(s,frame.points,xyz,macro);
-    arch.group.visible=s<6.89||s>=11.44&&s<14.185;
+    arch.group.visible=s<6.89||s>=WIDE_AT&&s<14.185;
     player.visible=!macro;ball.visible=s>=6.89;
     if(!macro)update(frame,s,xyz);
     if(macro){
@@ -82,13 +82,13 @@ export async function start(canvas,data){
     m.drawImage(canvas,0,0,mini.width,mini.height);
     b.clearRect(0,0,glow.width,glow.height);b.drawImage(mini,0,0);
     g.save();g.scale(w/W,h/H);
-    g.save();g.globalCompositeOperation='lighter';g.globalAlpha=macro?.16:s<6.89||s>=11.44&&s<14.18?.48:s>=17.2?.27:.22;
+    g.save();g.globalCompositeOperation='lighter';g.globalAlpha=macro?.16:s<6.89?.25:s<WIDE_AT?.13:s<14.18?.37:s>=17.2?.23:.16;
     g.drawImage(glow,0,0,W,H);
     // Narrow horizontal halation, with a second softer, wider falloff.
     g.globalAlpha*=.30;
     g.drawImage(glow,-34,-2,W+68,H+4);g.drawImage(glow,21,0,W-42,H);
     g.restore();
-    finishLight(g,s);
+    finishLight(g,s,(1+ball.position.clone().project(cam).x)*W/2);
     if(s>=17.711){
       const c=cardAt(s);
       g.translate(c.x,c.y);g.rotate(c.roll*Math.PI/180);

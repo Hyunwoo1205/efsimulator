@@ -101,9 +101,9 @@ test('opening sequence: 19 s playback opens paused on the first step and restart
   assert.equal(v.result.hidden, true);
 });
 
-test('opening sequence: eight marks and 25 Hz steps use elapsed time from the first shot', () => {
+test('opening sequence: ten marks and 50 Hz steps use elapsed time from the first shot', () => {
   const v = viewer();
-  const shots = [3, 5.4, 6.89, 8.66, 11.44, 14.08, 16.63, 17.8];
+  const shots = [3, 5.4, 6.89, 8.66, 9.44, 12.72, 14.08, 16.35, 16.63, 17.8];
   assert.equal(v.chapters.length, shots.length);
   v.play.onclick();
   for (const [i, mark] of v.chapters.entries()) {
@@ -118,19 +118,19 @@ test('opening sequence: eight marks and 25 Hz steps use elapsed time from the fi
   v.seek.onchange();
   v.at(5.013);
   v.next.onclick();
-  v.at(5.013 + 1 / 25);
+  v.at(5.013 + 1 / 50);
   v.key('ArrowLeft');
   v.at(5.013);
   v.chapters[0].onclick();
   v.prev.onclick();
   v.at(3);
   v.key('ArrowRight');
-  v.at(3 + 1 / 25);
-  for (let i = 1; i < 475; i++) v.next.onclick();
+  v.at(3 + 1 / 50);
+  for (let i = 1; i < 950; i++) v.next.onclick();
   v.at(22);
   assert.equal(v.next.disabled, true);
   v.prev.onclick();
-  v.at(21.96);
+  v.at(21.98);
   v.key('Escape');
   v.next.onclick();
   v.at(22);

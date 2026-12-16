@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { deform } from '../opening-stage3/player.mjs';
-import { ease } from './camera.mjs';
+import { ease, WIDE_AT } from './camera.mjs';
+import { aisleJets } from './fountains.mjs';
+import { aisleSpill } from './pitch.mjs';
 
 // Bind-space detail stays attached to the material as the shirt flexes.
 // Dark side panels, bright piping and the white print are independent.
@@ -48,7 +50,8 @@ export function createActor(model){
   geometry.setAttribute('finish',new THREE.InterleavedBufferAttribute(surface,3,3));
   geometry.setAttribute('position',points);geometry.setAttribute('normal',normals);
   geometry.setAttribute('color',new THREE.BufferAttribute(color,3));geometry.setIndex(index);
-  const u={gain:{value:new THREE.Vector3()},ball:{value:new THREE.Vector3()},key:{value:new THREE.Vector3()}};
+  const u={gain:{value:new THREE.Vector3()},ball:{value:new THREE.Vector3()},
+    key:{value:new THREE.Vector3()},spill:{value:0}};
   const material=new THREE.ShaderMaterial({
     side:THREE.DoubleSide,vertexColors:true,uniforms:u,
     vertexShader:`
@@ -61,6 +64,7 @@ export function createActor(model){
     fragmentShader:`
       varying vec3 P,N,albedo,tex,surface;
       uniform vec3 gain,ball,key;
+      uniform float spill;
       float ripple(float phase){
         return cos(phase)*(1.-smoothstep(1.1,3.25,fwidth(phase)));
       }
@@ -100,11 +104,19 @@ export function createActor(model){
         col+=sheen*vec3(1.,.96,.86)*keyGain;
         vec3 rim=vec3(.29,.96,.66)*(.27+back+gate*.54)+vec3(.48,.74,1.)*side;
         col+=rim*gain.y*(edge*.56+tex.z*.028);
+        // Rainbow spill is strongest on outward-facing sleeves, boots and
+        // calves. Keep the centre of the shirt clear for the printed number.
+        float facing=abs(n.x);
+        vec3 bounce=mix(vec3(.27,.10,.63),vec3(.55,.032,.33),
+          smoothstep(-.62,.48,n.z));
+        bounce+=vec3(.05,.52,.72)*max(0.,-n.y);
+        col+=bounce*spill*facing*(.17+.68*edge);
         col+=vec3(.13,.032,.009)*skin*max(0.,-nl)*edge*gain.x;
         col*=.44+.56*contact;
         // View-dependent specular is rolled off before the scene bloom pass.
-        vec3 hot=max(col-.78,vec3(0.));
-        gl_FragColor=vec4(min(col,vec3(.78))+hot/(1.+hot*4.1),1.);
+        float shoulder=.71-.042*skin;
+        vec3 hot=max(col-shoulder,vec3(0.));
+        gl_FragColor=vec4(min(col,vec3(shoulder))+hot/(1.+hot*4.45),1.);
       }`
   });
   const player=new THREE.Mesh(geometry,material);
@@ -116,10 +128,16 @@ export function createActor(model){
       at+=part.positions.length;
     }
     points.needsUpdate=normals.needsUpdate=true;
-    const walk=ease(3.08,5.8,s),foot=ease(8.55,8.96,s)*(1-ease(11.39,11.66,s));
+    const walk=ease(3.08,5.8,s),foot=ease(8.55,8.96,s)*(1-ease(WIDE_AT,WIDE_AT+.17,s));
     const kick=ease(13.96,14.46,s),hero=ease(16.79,17.73,s);
-    u.gain.value.set(.06+.165*walk+.37*foot+.68*kick+.13*hero,1.24-.49*kick+.12*hero,
-      s<6.89?2.48-3.08*ease(3.33,6.65,s):s<11.44?.94-1.69*ease(8.68,10.27,s):2.4-3.1*ease(16.99,18,s));
+    u.gain.value.set(.06+.155*walk+.56*foot+.68*kick+.096*hero,1.1-.22*foot-.38*kick+.09*hero,
+      s<6.89?2.48-3.08*ease(3.33,6.65,s):s<WIDE_AT?.94-1.69*ease(8.68,10.27,s):2.4-3.1*ease(16.99,18,s));
+    let spill=0;
+    if(s<6.89)for(const row of aisleJets){
+      const d=frame.points[1][2]-row[0];
+      spill+=aisleSpill(s,row)/(1.+1.5*d*d);
+    }
+    u.spill.value=Math.min(spill*.64,1.);
     u.key.value.set(-.54+.24*hero,.86,.55+.24*hero).normalize();
     if(ball&&s>=8.66)u.ball.value.fromArray(ball);
     else u.ball.value.set(0,-8,0);

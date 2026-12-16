@@ -55,7 +55,7 @@ h1{font-size:14px;font-weight:500;margin:0;padding-left:22px;letter-spacing:-.02
 option{background:#10201d;color:white}
 #skip{font-size:13px;margin:0 8px;padding:0 13px;border:1px solid #3b4e49}
 #skip svg{width:16px}
-nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;border-top:1px solid var(--hair);padding-top:12px}
+nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;border-top:1px solid var(--hair);padding-top:12px}
 nav button{height:auto;align-items:flex-start;flex-direction:column;text-align:left;gap:4px;color:#d3e0db;padding:9px 12px;font-size:14px;min-width:0}
 nav button span{font:12px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:#8fa29c}
 nav [aria-current=true],nav [aria-current=true] span{color:var(--tint)}
@@ -71,9 +71,9 @@ body:has(.expanded){overflow:hidden}
   #controller{padding:0 0 8px}.rail{height:28px}
   nav{padding-top:6px}nav button{padding:8px 10px}
 }
-@media(max-width:850px){
+@media(max-width:985px){
   main{padding-inline:14px}header{height:60px;gap:15px}h1{padding-left:15px}
-  nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}nav button{padding:8px 6px;font-size:13px}#chapter{display:none}
+  nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}nav button{padding:8px 6px;font-size:13px}#chapter{display:none}
   .actions,.right{gap:0}#play{margin-right:5px}#skip{margin:0 4px}
 }
 @media(max-width:615px){
@@ -88,14 +88,14 @@ body:has(.expanded){overflow:hidden}
   #speed{font-size:12px;min-width:48px;padding:0 1px}
   #skip{padding:0 7px;height:34px;font-size:12px;gap:4px}
   nav{gap:3px;padding-top:10px}
-  nav button{padding:8px 2px;align-items:center;font-size:13px;gap:3px}
+  nav button{padding:8px 1px;align-items:center;font-size:12px;gap:3px}
   nav button span{font-size:11px}
   #result{font-size:12px}
 }
 @media(max-width:359px){
   header{gap:10px}h1{padding-left:10px}#skip svg{display:none}
   button{min-width:29px}#play{width:36px;height:36px;margin-right:1px}
-  nav button{font-size:12px}
+  nav button{font-size:11px}
 }
 @media(orientation:landscape) and (max-height:520px){
   main{padding:0 10px}header,nav{display:none}
@@ -144,11 +144,13 @@ body:has(.expanded){overflow:hidden}
 </section>
 <nav id="marks" aria-label="장면 선택" hidden>
  <button data-at="0"><span>0.00</span>선수 입장</button>
- <button data-at="2.4"><span>2.40</span>발걸음</button>
+ <button data-at="2.4"><span>2.40</span>무지개 불꽃</button>
  <button data-at="3.89"><span>3.89</span>공 회전</button>
- <button data-at="5.66"><span>5.66</span>드리블</button>
- <button data-at="8.44"><span>8.44</span>경기장 전경</button>
+ <button data-at="5.66"><span>5.66</span>공 받기</button>
+ <button data-at="6.44"><span>6.44</span>리프팅</button>
+ <button data-at="9.72"><span>9.72</span>전경</button>
  <button data-at="11.08"><span>11.08</span>발리킥</button>
+ <button data-at="13.35"><span>13.35</span>착지 준비</button>
  <button data-at="13.63"><span>13.63</span>공 멈추기</button>
  <button data-at="14.8"><span>14.80</span>카드 공개</button>
 </nav>
@@ -260,8 +262,8 @@ function mount(render) {
   }
   function pause(){if(running){stop();refresh();}}
   function toggle(){if(running)pause();else play(false);}
-  // Match a 25 fps export while retaining millisecond offsets from a seek.
-  function step(dir){jump((Math.round(t*1000)+dir*40)/1000);}
+  // Match a 50 fps export while retaining millisecond offsets from a seek.
+  function step(dir){jump((Math.round(t*1000)+dir*20)/1000);}
   function repaint(){
     cancelAnimationFrame(sizeRequest);
     sizeRequest=requestAnimationFrame(()=>{sizeRequest=0;if(!running)paint();});

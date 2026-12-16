@@ -1,54 +1,80 @@
 import * as THREE from 'three';
-import {ease} from './camera.mjs';
+import {ease,WIDE_AT} from './camera.mjs';
 
-// Reconstruct each ember at an absolute show time. No simulation state to
-// rewind, and a newly ignited jet has to rise from the ground when seeking.
+// Pitch reflections and rim lighting use the same metre positions and clock.
+// The two emitters at each depth light up together ahead of the next stride.
+export const aisleX=1.40;
+export const aisleJets=[
+  // z, ignition, extinction
+  [-4.55,3.04,4.60],[-3.35,3.51,5.16],[-2.15,4.00,5.80],
+  [-.95,4.54,6.60],[.25,5.09,6.89],[1.45,5.63,6.89]
+];
+const spectrum=[
+  [.55,.015,1],[.055,.16,1],[.01,.87,1],[.02,1,.22],
+  [1,.9,.025],[1,.32,.01],[1,.018,.055],[1,.011,.54]
+];
+
+// Reconstruct each ember at absolute show time, including ignition. No
+// simulation history is needed to seek, reverse or change playback speed.
 export function createFountains(scene){
-  const clock={value:0},power={value:0},elapsed={value:0};
+  const clock={value:0},entrance={value:0},wide={value:0},front={value:0};
   const material=new THREE.ShaderMaterial({
-    uniforms:{clock,power,elapsed},transparent:true,depthWrite:false,
+    uniforms:{clock,entrance,wide,front},transparent:true,depthWrite:false,
     blending:THREE.AdditiveBlending,toneMapped:false,
     vertexShader:`
-      uniform float clock,elapsed;
-      attribute vec3 origin;
-      attribute vec4 path;
-      attribute vec4 brush;
+      uniform float clock,entrance,wide,front;
+      attribute vec3 origin,tint;
+      attribute vec4 path,brush;
+      attribute vec2 windowTime;
       varying vec2 local;
       varying vec3 light;
-      varying float haze;
+      varying float shape;
       void main(){
         local=position.xy;
-        haze=brush.w;
+        shape=brush.w;
+        bool aisle=windowTime.y>0.;
+        bool reverse=windowTime.x<0.;
+        float start=aisle?windowTime.x:4.94;
+        if(clock>10.)start=reverse?(clock<16.?14.26:17.25):10.65;
+        float elapsed=clock-start;
+        float gain=reverse?front:wide+entrance;
+        if(aisle)gain=clock>10.?wide*.62:
+          (1.-smoothstep(windowTime.y-.38,windowTime.y,clock))*entrance;
+        if(elapsed<=0.||gain<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
         float age=fract(path.w+elapsed*path.z);
         vec3 p=origin;
         vec2 axis=vec2(0.,1.);
         vec2 radius=brush.xy;
         float heat=smoothstep(0.,.12,elapsed);
-        if(haze<.5){
-          // With apex H, lifetime T = sqrt(8 H / g). The local velocity
-          // sets both the foreshortening and the direction of the hot tail.
+        light=tint*brush.z*gain;
+        if(shape<.5){
+          // A ballistic arc. Project the velocity vector to keep the tail
+          // aligned even during rolls and the move past a nearby emitter.
+          float fade=(1.-smoothstep(.32,.79,age))*step(age,elapsed*path.z);
+          if(fade<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
           float k=4.*origin.y;
-          float rise=k*age*(1.-age);
           float vy=k*(1.-2.*age);
-          float wind=.42*sin(2.2*clock+origin.z+origin.x*.31);
-          p.y=.18+rise;
+          float wind=(aisle?.09:.42)*sin(2.2*clock+origin.z+origin.x*.31);
+          p.y=.055+k*age*(1.-age);
           p.xz+=path.xy*age;
           p.x+=wind*age*age;
-          vec3 v=(modelViewMatrix*vec4(path.x+2.*wind*age,vy,path.y,0.)).xyz;
+          vec3 v=mat3(modelViewMatrix)*vec3(path.x+2.*wind*age,vy,path.y);
           vec3 c=(modelViewMatrix*vec4(p,1.)).xyz;
           vec2 speed=(v.xy+v.z*c.xy/max(.05,-c.z))*path.z;
           axis=normalize(speed+vec2(.00001));
-          radius.y+=min(.48,length(speed)*brush.y);
-          float fade=(1.-smoothstep(.29,.73,age))*step(age,elapsed*path.z);
-          float hot=1.-smoothstep(.04,.58,age);
-          vec3 gold=vec3(1.,.41,.095);
-          vec3 white=vec3(1.,.98,.88);
-          light=mix(gold,white,mix(hot,1.,.23*path.w))*brush.z*fade;
-          if(fade<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
+          radius.y+=min(.50,length(speed)*brush.y);
+          light*=fade*(.88+.12*sin(age*29.+path.w*6.));
         }else{
-          float warmth=.94+.06*sin(clock*4.+path.w*6.);
-          light=brush.z*vec3(1.,.76,.48)*warmth*heat;
-          if(haze>1.5){
+          light*=heat*(.94+.06*sin(clock*4.+path.w*6.));
+          if(shape>2.5){
+            // A tapered, coloured cone rising from the same nozzle as
+            // each stream. The veil reaches its full length gradually.
+            float h=(local.y+1.)*.5;
+            float u=h*smoothstep(0.,.43,elapsed);
+            p.y=.055+origin.y*u;
+            p.xz+=path.xy*u;
+            radius=vec2(radius.x*(.16+.84*u),0.);
+          }else if(shape>1.5){
             p.xz+=local*radius*vec2(1.,-1.);
             radius=vec2(0.);
           }
@@ -58,16 +84,23 @@ export function createFountains(scene){
         gl_Position=projectionMatrix*center;
       }`,
     fragmentShader:`
-      uniform float power;
       varying vec2 local;
       varying vec3 light;
-      varying float haze;
+      varying float shape;
       void main(){
         float r=dot(local,local);
         float halo=max(0.,1.-r);
-        float core=max(0.,1.-2.4*r);
-        float alpha=haze>.5?halo*halo:(core+.2*halo*halo)*(.78+.67*local.y);
-        gl_FragColor=vec4(light,power*alpha);
+        float alpha=halo*halo;
+        if(shape<.5){
+          float core=max(0.,1.-2.5*r);
+          alpha=(core+.25*alpha)*(.85+.74*local.y);
+          alpha+=.42*max(0.,1.-abs(local.x)*4.)*halo;
+        }else if(shape>2.5){
+          float d=max(0.,1.-local.x*local.x);
+          float u=.5-.5*local.y;
+          alpha=d*d*u*u;
+        }
+        gl_FragColor=vec4(light,alpha);
       }`
   });
 
@@ -77,27 +110,43 @@ export function createFountains(scene){
     return seed/4294967296;
   }
   function layer(layout){
-    const origins=[],paths=[],brushes=[],mounts=[];
-    function plume(x,z,height,count,spread){
+    const origins=[],paths=[],brushes=[],tints=[],times=[],mounts=[];
+    function plume(x,z,height,count,spread,start=0,end=0){
+      const aisle=end>0,sign=Math.sign(x);
       mounts.push([x,z]);
-      for(let i=0;i<count;i++){
-        const u=random(),v=random();
-        const apex=height*(.08+.73*(1-u*u)+.24*v);
-        const width=spread*(.13+.83*v*v);
-        const angle=random()*Math.PI*2;
-        const life=Math.sqrt(8*apex/9.81);
-        origins.push(x+(random()-.5)*.09,apex,z+(random()-.5)*.11);
-        paths.push(width*Math.cos(angle)+Math.sign(x)*.74,width*Math.sin(angle),1/life,random());
-        brushes.push(.025+.053*random(),.009+.024*random(),.95+random()*2.1,0);
+      // Arrange colour by launch angle so each fountain opens into
+      // distinct spectral bands. Both sides fan away from the athlete.
+      function add(h,dx,dz,rate,w,l,power,shape,rgb){
+        const jitter=shape===0?(aisle?.045:.115):0;
+        origins.push(x+(random()-.5)*jitter,h,z+(random()-.5)*jitter);
+        paths.push(dx,dz,rate,random());
+        brushes.push(w,l,power,shape);
+        tints.push(...rgb);
+        times.push(start,end);
       }
-      // A reflection on the turf and short hot cores sit at each emitter.
-      origins.push(x,.008,z);
-      paths.push(0,0,0,random());
-      brushes.push(1.22,1.95,.56,2);
-      for(const [h,w,l,k] of [[.25,.74,.41,1.25],[.67,.57,.64,.55],[1.65,1.33,1.63,.11]]){
-        origins.push(x,h,z);
-        paths.push(0,0,0,random());
-        brushes.push(w,l,k,1);
+      for(let i=0;i<count;i++){
+        const index=i%spectrum.length,u=index/7,theta=2*u-1;
+        const band=spectrum[index],white=random()<(aisle?.09:.65);
+        const apex=height*(.18+.86*(1-random()**2))*(1-.23*theta*theta);
+        const life=Math.sqrt(8*apex/9.81);
+        const drift=sign*(.25+theta+(random()-.5)*.30)*spread*apex/height;
+        const depth=(random()-.5)*spread*(aisle?.46:1.25);
+        const rgb=white?[1,.94,.83]:band;
+        const spark=random()<.21;
+        const w=(aisle?.012:.072)*(.58+random())*(spark?1.45:1);
+        const l=(spark?.003:.011+.022*random())*(aisle?1:1.45);
+        add(apex,drift,depth,1/life,w,l,(white&&aisle?.62:1.52)*(.7+random()),0,rgb);
+      }
+      const size=aisle?1:2.4;
+      // Colour spill on the turf, haze at the foot of each jet, and the
+      // lit body of the fan. A thin white core leaves room for chroma.
+      add(.008,0,0,0,.67*size,.95*size,.69,2,aisle?[.57,.27,1]:[1,.65,.36]);
+      add(.096,0,0,0,.16*size,.137*size,1.35,1,[1,.84,.68]);
+      add(.34,0,0,0,.38*size,.46*size,.32,1,aisle?[.4,.38,1]:[1,.84,.60]);
+      for(const [i,tint] of spectrum.entries()){
+        const tilt=i/3.5-1;
+        add(height*.84,sign*(.25+tilt)*spread*.32,0,0,spread*.195,0,
+          aisle?.63:.37,3,aisle?tint:tint.map(c=>.6+.4*c));
       }
     }
     for(const [x,...params] of layout){
@@ -107,30 +156,31 @@ export function createFountains(scene){
     const g=new THREE.InstancedBufferGeometry();
     g.setIndex([0,1,2,2,3,0]);
     g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));
-    g.setAttribute('origin',new THREE.InstancedBufferAttribute(new Float32Array(origins),3));
-    g.setAttribute('path',new THREE.InstancedBufferAttribute(new Float32Array(paths),4));
-    g.setAttribute('brush',new THREE.InstancedBufferAttribute(new Float32Array(brushes),4));
+    for(const [name,array,n] of [['origin',origins,3],['path',paths,4],['brush',brushes,4],
+      ['tint',tints,3],['windowTime',times,2]]){
+      g.setAttribute(name,new THREE.InstancedBufferAttribute(new Float32Array(array),n));
+    }
     const mesh=new THREE.Mesh(g,material);
     mesh.frustumCulled=false;
-    const base=new THREE.InstancedMesh(new THREE.CylinderGeometry(.10,.20,.17,10),
-      new THREE.MeshBasicMaterial({color:0x19282b}),mounts.length);
-    mounts.forEach(([x,z],i)=>base.setMatrixAt(i,new THREE.Matrix4().makeTranslation(x,.085,z)));
+    const base=new THREE.InstancedMesh(new THREE.CylinderGeometry(.047,.079,.052,16),
+      new THREE.MeshBasicMaterial({color:0x0e171d}),mounts.length);
+    mounts.forEach(([x,z],i)=>base.setMatrixAt(i,new THREE.Matrix4().makeTranslation(x,.026,z)));
     mesh.add(base);
     scene.add(mesh);
     return mesh;
   }
-  const gate=layer([[5.63,6.5,8.6,605,4.2],[10.8,6.5,11.1,683,5.7],[13,4,7.4,410,5.4]]);
-  const reverse=layer([[3.6,-5.5,4.8,218,3.8]]);
+  const aisle=layer(aisleJets.map(([z,on,off],i)=>[aisleX,z,2.2+.14*i,438,1.42,on,off]));
+  const gate=layer([[5.63,6.5,8.6,860,3.75],[10.8,6.5,11.1,980,5.3],[13,4,7.4,620,4.6]]);
+  const reverse=layer([[3.6,-5.5,4.8,218,3.8,-1]]);
   function update(s){
     clock.value=s;
-    const back=ease(4.94,5.11,s)*(1-ease(6.82,6.89,s))
-      +ease(11.45,11.82,s)*(1-ease(14.05,14.18,s));
-    const front=ease(14.26,14.56,s)*(1-ease(15.37,15.8,s))
-      +ease(17.25,17.53,s)*(1-ease(21.75,22,s));
-    gate.visible=back>0;
-    reverse.visible=front>0;
-    elapsed.value=Math.max(0,s-(s<6.89?4.94:s<14.2?10.65:s<16?14.26:17.25));
-    power.value=back+.38*front;
+    entrance.value=1-ease(6.80,6.89,s);
+    wide.value=Number(s>=WIDE_AT)*(1-ease(14.05,14.18,s));
+    front.value=.38*(ease(14.26,14.56,s)*(1-ease(15.37,15.8,s)))
+      +.32*ease(17.25,17.53,s)*(1-ease(21.75,22,s));
+    aisle.visible=entrance.value>0||wide.value>0;
+    gate.visible=s>=4.94&&entrance.value>0||wide.value>0;
+    reverse.visible=front.value>0;
   }
   update(3);
   return update;

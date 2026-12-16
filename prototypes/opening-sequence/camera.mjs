@@ -1,6 +1,6 @@
 // All times below use the display clock of the first green passage in E.
 // The lens and 3-D path are original solutions to sparse 2-D observations.
-export const START=3.0, END=22, W=894, H=398, R=.11;
+export const WIDE_AT=12.72, START=3.0, END=22, W=894, H=398, R=.11;
 export const mix=(a,b,u)=>a+(b-a)*u;
 export const clamp=x=>Math.max(0,Math.min(1,x));
 export function ease(a,b,s){const x=clamp((s-a)/(b-a));return x*x*(3-2*x);}
@@ -36,12 +36,20 @@ const crestKeys=[
  [12.421,441,292,345,1.88,18.8,1.34],[12.722,443,296,340,.49,21,.95],
  [13.336,443,297,334,.5,25,.75],[13.965,443,297,333,.56,27,.7]
 ];
-const followKeys=[
- // seconds, ball centre on film, scale (px/m), azimuth, elevation, roll, distance
- [8.66,436,403,763,139,13,2,1.22],[8.876,422,354,648,144,19,4,1.2],
- [9.266,377,271,525,152,9,-9,1.33],[9.61,457,230,578,120,13,-13,1.32],
- [10.13,515,242,676,80,11,-9,1.24],[10.64,432,259,572,116,9,-5,1.04],
- [11.275,415,309,332,162,-3,1,.68],[11.44,402,326,337,165,-2,2,.69]
+// Let the ball cross the image freely. The dolly follows the body, not the ball.
+const juggleKeys=[
+ // time, aim Y/Z, distance, px/m, azimuth, lens height, film X/Y, bank
+ [8.66,.26,-.46,1.61,505,-56,.135,432,201,-4],
+ [9.15,.34,-.43,1.91,410,-48,.19,434,192,-3],
+ [9.44,.43,-.38,2.13,350,-42,.25,440,190,-2],
+ [9.82,.57,-.24,2.52,282,-34,.36,445,188,-1],
+ [10.12,.64,-.13,2.86,248,-24,.48,449,185,0],
+ [10.50,.88,-.02,3.56,197,-12,.59,456,196,1],
+ [10.88,.91,.08,3.82,188,1,.65,460,193,2],
+ [11.52,.93,.21,4.11,176,21,.72,461,199,2.5],
+ [12.00,.93,.30,4.09,178,39,.69,456,199,1],
+ [12.36,.91,.36,3.87,182,52,.63,450,195,-1],
+ [12.72,.88,.40,3.74,189,62,.52,447,189,-3]
 ];
 const closeKeys=[
  [13.99,457,315,612,-27,5,-12,1.36],[14.22,415,260,548,-32,4,-9,1.53],
@@ -75,12 +83,12 @@ function wide(s){
 // the forward movement, leaving the visible weight transfer in the image.
 const entryKeys=[
  // time, height of aim, track angle, height of lens, distance, px/m, composition and bank
- [3,.84,199,.40,3.66,169,304,207,-2.2],
- [3.7,.87,206,.51,3.39,178,319,204,-1],
- [4.43,.78,218,.41,3.22,198,330,183,.6],
- [5.08,.52,219,.19,2.21,270,284,192,-2.7],
- [5.65,.34,213,.105,1.45,412,226,218,-4.1],
- [6.36,.31,208,.087,1.28,491,244,226,-2],
+ [3,.84,188,.40,3.66,169,391,207,-2.2],
+ [3.7,.87,190,.51,3.39,178,397,204,-1],
+ [4.43,.78,193,.41,3.22,198,395,183,.6],
+ [5.08,.52,196,.19,2.21,270,350,192,-2.7],
+ [5.65,.34,202,.105,1.45,412,303,218,-4.1],
+ [6.36,.31,204,.087,1.28,491,277,226,-2],
  [6.89,.35,204,.073,1.32,524,269,247,-.8]
 ];
 export function entrance(s,z){
@@ -95,17 +103,12 @@ export function lens(s,ball,head,front=s>=14.08,rootZ){
     const d=R*Math.hypot(1,2*f/diam);
     return {target:[0,0,0],eye:[0,0,d],f,x,y,roll:0,studio:true};
   }
-  if(s<11.44){
-    const [x,y,scale,az,el,tilt,d]=sample(followKeys,s);
-    return orbit(ball,az,el,d,scale,x,y,tilt);
+  if(s<WIDE_AT){
+    const [aim,z,d,scale,az,h,x,y,bank]=sample(juggleKeys,s);
+    return orbit([0,aim,z],az,Math.asin((h-aim)/d)/rad,d,scale,x,y,bank);
   }
-  if(!front){
-    if(s>=12.063)return wide(s);
-    const u=ease(11.670653,12.063,s),v=ease(11.44,11.670653,s);
-    const overhead=orbit(ball,106+17*v+49*u,63+12*v-35*u,1.79+1.25*v+2*u,
-      485-184*v-120*u,302-37*v+170*u,324-67*v+35*u,64-12*v-30*u);
-    return blend(overhead,wide(12.063),u*u);
-  }
+  // Delay the reverse angle until the fifth touch, then rejoin the original hold.
+  if(!front)return wide(s<13.336?mix(12.063,13.336,(s-WIDE_AT)/(13.336-WIDE_AT)):s);
   const [x,y,scale,az,el,tilt,d]=sample(closeKeys,s);
   const chase=orbit(ball,az,el,d,scale,x,y,tilt);
   if(s<=17.09)return chase;

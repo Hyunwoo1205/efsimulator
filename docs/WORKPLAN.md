@@ -7,14 +7,18 @@
 ## 현재 작업과 매 작업 갱신
 
 - 이전 작업: T048 — 단일 ‘선수팩 선택’ 버튼으로 통합하고 판매중/종료 전환은 창 안에 유지했다.539회귀·관리/타입/공식빌드·v17 실제 단일버튼/탭/선택복귀/초점·원격 동일tree와 구현CI2건 성공을 확인했다.
-- 현재 작업: T059 — 입장·공 제어·무대 조명을 보완한 19초 독립 개봉 시안(C126). 다음은 마지막 발 내림과 공의 반동 대조다.
+- 현재 작업: T059 — 무지개 입장로·양발 리프팅·오른발 정지를 보완한 19초 개인 검토본(C127). 다음은 6단계 단일 고정 결과의 종료 검증이다.
 - 별도 연구 이력: T018 — 진행 중. Stage17에서 binding helper의 등록·인자·필드·원초기화 source18함수/2,278word와 원근거134개를 검증했다. 기존16package의 Blueprint script129개/91,144B·opcode53종·호출1,004개와 framing 오류 입력49건 거부 검사, 개봉 selector4호출·인덱스를 쓰는 원대안3개를 연결했다. 실제 분기·binding 입력은 미선택이며 새 원자산 raw0, 원본 실행·새 pose/GLB/영상0/BLOCKED다. 동결268canonical+4manifest=272논리파일/16,226,553B 중 nonempty264개를 각각 비공개 저장하고 원길이0 script8개는 고정 manifest의 정확한 빈파일 선언으로 보존했다. 별도 인계 파일을 저장했으며 새 통합ZIP의 최종 build·archive·복원은 미확정·새ZIP 저장0이다. 개별보존·문서 검토 뒤 Windows 연결이 해제돼 현재 로컬 확인/Git 정렬은 미완료다. 다음 한 작업: 현재 개봉 Blueprint의 원호출 인덱스 생산자와 native 획득 대상 목록의 writer를 정적으로 연결해 scene/actor 선택 입력 경로를 검증한다. 자동승인 거부된 수집의 재실행과 분리하고, 탐색 probe는 정식 수집·독립 검토 전 확정 근거로 승격하지 않는다.
 - 다음 작업: 없음 — 6단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
-### T059 재시작 · C126
+### T059 재시작 · C127
+
+[19초 개봉 시안](OPENING_3D.md) 15절과 아래 C127을 확인한다. 파일 시각에 3초를 더한 것이 코드 시각이다. 리프팅 안무와 무지개 분사는 별도 설계다. 6단계는 단일 고정 결과로 정상 종료·건너뛰기·실패가 같은 결과를 한 번만 표시하는지 독립 검증한다. 개인 경기장과 내장 영상·HTML을 Git에 넣지 않는다. 운영 2D와 T018은 유지한다.
+
+### C126 당시 재시작 기록
 
 [첫걸음부터 19초](OPENING_3D.md) 14절 → [공개 영상 재검토](OPENING_FRAME_ANALYSIS.md) 13절 → 아래 C126을 확인한다. 파일 시각에 3초를 더한 것이 코드 시각이다. 파일 13.35~13.70초의 공·발·카메라를 분리해 정지 직전 신발의 차이를 줄인다. 기존 보행 접지와 공·카드 위치 검사는 유지한다. 운영 2D 및 T018은 그대로 둔다.
 
@@ -4157,6 +4161,14 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 - **미해결** 손·무릎·머리의 최대 투영 차이는 줄었으나 신발은 40.4px에서 44.0px가 됐다. 연속 충돌, 실제 입장 보폭과 소매 접촉, 음향, 휴대 기기 성능은 미확인이다. 개인 경기장·내장 HTML 및 영상은 Git에서 제외한다.
 - **다음 한 작업** 파일 13.35~13.70초의 발 내림과 공 반동을 함께 대조한다. 6단계의 확정 결과 연결은 이후다. T018, 운영 2D, 추첨·저장·가격·정기 갱신·배포에 변경이 없다.
 
+### C127 · 2026-12-16 KST · T059 양발 리프팅·무지개 분사와 정지 보정
+
+- **요청과 선행 조건** C126 `4157610`과 r0006 개인 경기장, 공용 선수 2종을 기준으로 6~7초의 리프팅, 13.35~13.70초의 동작, 조명과 입장로 불꽃을 보완했다.
+- **구현** 영상 6.44초부터 양발로 번갈아 다섯 번 띄우며 시선·팔과 지지발을 맞췄다. 앞을 가리는 분사는 9.72초 원경에서 다시 켜고 입장로 양쪽 6쌍의 무지개 분사와 반사광을 추가했다. 13.63초 앞꿈치로 멈춘 뒤 13.674초까지 뒤꿈치를 내린다.
+- **검증** [15절](OPENING_3D.md)에 수치와 범위를 기록했다. 두 모델 각각 리프팅 517시점, 정지 351시점에서 검사한 공과 형상 사이에 관통이 없었다. 정지 직전 일반형 신발 투영 차이는 44.0px에서 30.2px로 줄었다. 장면 검사 24개와 전체 Node 625개 통과. Chromium 143 창 세 크기에서 10개 탐색 지점과 재생·종료 동작을 확인했다. 검토 영상은 19초 50fps 950장, 상하 비교본은 16.36초 818장이다.
+- **미해결** 리프팅은 자체 설계다. E의 이전 공 표식 4개는 구도가 달라 직접 대조 대상에서 분리했다. 표본 사이 충돌·실기기 성능·음향은 미검증이다. 개인 경기장·내장 HTML과 두 영상은 Git에서 제외했다.
+- **다음 한 작업** 6단계 독립 시안에서 단일 고정 결과의 정상 종료·건너뛰기·실패를 같은 카드와 한 번의 종료로 연결해 검사한다. T018과 기존 운영 2D, 추첨·저장·가격·정기 갱신·배포는 그대로 둔다.
+
 ### 파일 최신화 검토
 
 | 파일 | 결과 | 근거 |
@@ -4187,29 +4199,32 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `prototypes/opening-stage5/timeline.mjs` | 수정 | 등급별 시안과 효과별 광량 곡선, 두 진입 방식·타이틀 위치·크기 |
 | `tests/opening-stage5-visibility.test.mjs` | 수정 | 두 모델과 세 화면비의 카드·타이틀·얼굴·손 여백, 잘림과 표시 시각 검사 |
 | `tests/opening-stage5.test.mjs` | 수정 | 단일 강조, 조명 분리, 기본 HTML 자급성, 조작과 동작 줄이기 검사 |
-| `prototypes/opening-sequence/actor.mjs` | 수정 | 선수 관절과 유니폼의 질감·가장자리 조명, 공이 만드는 그림자 처리 |
-| `prototypes/opening-sequence/arch.mjs` | 수정 | 입장 때 순차 점등되는 아치와 GK 표식, 반사·깊이·문장 처리 |
+| `prototypes/opening-sequence/actor.mjs` | 수정 | 무지개 분사에 따른 선수 반사광과 공의 가림, 얼굴·의상·신발의 조도 |
+| `prototypes/opening-sequence/arch.mjs` | 수정 | 입장 아치의 밝기와 원경 테두리·문장·장식의 발광 |
 | `prototypes/opening-sequence/ball.mjs` | 수정 | 반지름 11cm인 자체 32패널 공의 굴곡, 봉합선과 표면 무늬 |
 | `prototypes/opening-sequence/build.mjs` | 수정 | 소유자가 공급한 경기장과 공용 선수, 장면 및 뷰어의 단일 HTML 조립 |
-| `prototypes/opening-sequence/camera.mjs` | 수정 | 걷는 선수를 따라 낮아지는 입장 카메라, E의 구도·초점거리·회전과 카드 위치 |
-| `prototypes/opening-sequence/fountains.mjs` | 수정 | 입장과 원경의 분사 시점·포물선과 빛의 잔상, 앞모습에서의 감쇠 |
-| `prototypes/opening-sequence/lights.mjs` | 수정 | 무대 양쪽에서 움직이는 광선과 빛 번짐, 신발 앞을 가로지르는 두 흰 띠 |
-| `prototypes/opening-sequence/motion.mjs` | 수정 | 입장에서 공을 받아 굴리고 발리·어깨 터치·낙하·정지와 공개 자세를 연결 |
-| `prototypes/opening-sequence/scene.mjs` | 수정 | 19초 단일 시계로 입장·공·카메라·실척 경기장과 장면별 빛·카드를 합성 |
-| `prototypes/opening-sequence/stadium.mjs` | 수정 | 실척 관중석·지붕 조명, 높이와 폭이 변하는 녹색 전광판과 객석 점광원 |
-| `prototypes/opening-sequence/viewer.html` | 수정 | 첫걸음부터 19초를 탐색하는 8개 장면, 25fps 한 칸 이동과 배속·종료·접근성 |
-| `tests/opening-sequence.test.mjs` | 수정 | 입장 구도와 E의 공·관절·문장·카드 표식의 독립 투영, 팔과 손 가림 검사 |
-| `tests/opening-sequence-motion.test.mjs` | 수정 | 공의 굴림·비행·소매 접촉·바닥 반동, 지지발과 신발 정점 거리 검사 |
-| `tests/opening-sequence-viewer.test.mjs` | 수정 | 첫 장면과 19초 시계·한 칸 이동·탐색·종료·동작 줄이기·실패의 모의 DOM 검사 |
+| `prototypes/opening-sequence/camera.mjs` | 수정 | 입장로와 리프팅 전신 구도, 늦춘 원경과 발리·정지·카드의 투영 |
+| `prototypes/opening-sequence/fountains.mjs` | 수정 | 입장로 좌우 여섯 쌍의 무지개 분사 시각·위치와 원경 및 역방향 불꽃 |
+| `prototypes/opening-sequence/lights.mjs` | 수정 | 양발 리프팅 뒤의 조명과 공 위치에 따라 밝기를 낮추는 전경 광선 |
+| `prototypes/opening-sequence/motion.mjs` | 수정 | 입장·공 받기·리프팅·발리 연결과 어깨 반동 이후 앞꿈치 정지 및 뒤꿈치 착지 |
+| `prototypes/opening-sequence/scene.mjs` | 수정 | 19초 단일 시계로 선수와 공·경기장·카드를 합성하고 장면별 빛 번짐 조정 |
+| `prototypes/opening-sequence/stadium.mjs` | 수정 | 객석 점광원과 경기장 지붕 조명, 녹색 전광판 폭과 밝기 조절 |
+| `prototypes/opening-sequence/viewer.html` | 수정 | 19초 시안의 10개 장면 탐색과 50fps 단위 이동·배속·종료·접근성 |
+| `tests/opening-sequence.test.mjs` | 수정 | 입장·리프팅 프레이밍, 전경 시각 재배치와 발리 이후 표식·카드 가림 회귀 |
+| `tests/opening-sequence-motion.test.mjs` | 수정 | 지면 굴림과 리프팅 전후의 지지발·공·신발 및 소매 반동 검사 |
+| `tests/opening-sequence-viewer.test.mjs` | 수정 | 10개 구간, 0.02초 이동, 시계·탐색·종료·동작 줄이기와 실패 회귀 |
 | `prototypes/opening-sequence/walk.mjs` | 수정 | 입장 여섯 걸음과 감속, 발끝·뒤꿈치 접지와 골반·팔다리의 이동 |
-| `prototypes/opening-sequence/pitch.mjs` | 수정 | 실척 잔디 표면과 선수·공의 위치에 따른 그림자와 반사광 |
+| `prototypes/opening-sequence/pitch.mjs` | 수정 | 입장로 잔디 반사광과 장면별 지면 밝기·선수와 공의 접지 그림자 |
 | `tests/opening-sequence-walk.test.mjs` | 수정 | 보행 여섯 걸음과 양발 스터드의 접지·발 들림·관절 연속성 검사 |
-| `AGENTS.md` | 수정 | C116~C126 첫걸음·공 제어·구도와 조명·카드와 실척 경기장·화면 관찰·독립 제작, 기준본 보존과 보행 검증 범위, 원본 연구 분리 |
+| `prototypes/opening-sequence/juggle.mjs` | 수정 | 양발 리프팅 5회의 비행·회전·발 접촉과 골반·팔·무릎·시선 |
+| `tests/opening-sequence-juggle.test.mjs` | 수정 | 두 GLB의 다섯 접촉·포물선과 회전·신체 삼각형 거리·손과 허벅지 간격 검사 |
+| `tests/opening-sequence-landing.test.mjs` | 수정 | 두 GLB의 13.35~13.70초 신발 면·공 간격, 반동과 뒤꿈치 안착을 1ms마다 검사 |
+| `AGENTS.md` | 수정 | C116~C127 양발 리프팅·첫걸음·공 제어·구도와 조명·카드와 실척 경기장·화면 관찰·독립 제작, 기준본 보존과 보행 검증 범위, 원본 연구 분리 |
 | `docs/ROADMAP.md` | 수정 | R6 T059 입장·공 제어·조명과 정지 자세 검토, 6단계 고정 결과 검증 명시, T018 별도 보존 |
-| `docs/WORKPLAN.md` | 수정 | C126 재시작 위치·검사 결과·산출물·미확인 항목 기록 |
-| `docs/FILE_SYNC.json` | 수정 | C116 경로 3개, C117 경로 8개, C118~119 경로 9개, C120 뷰어·검사 3개, C121 관찰·실험·회귀 5개, C122 보행·뷰어·검사 7개, C123 경기장과 검사 5개, C124 조명·카드와 검사 9개, C125 독립 장면과 검사 14개 및 연관 파일·갱신 조건 등록, C126 보행·피치·검사 3개와 연관 경로 갱신 |
+| `docs/WORKPLAN.md` | 수정 | C127 재시작 위치·검사 결과·산출물·미확인 항목 기록 |
+| `docs/FILE_SYNC.json` | 수정 | C127 리프팅과 검사 3개, C116 경로 3개, C117 경로 8개, C118~119 경로 9개, C120 뷰어·검사 3개, C121 관찰·실험·회귀 5개, C122 보행·뷰어·검사 7개, C123 경기장과 검사 5개, C124 조명·카드와 검사 9개, C125 독립 장면과 검사 14개 및 연관 파일·갱신 조건 등록, C126 보행·피치·검사 3개와 연관 경로 갱신 |
 | `docs/SIMULATOR_PLAN.md` | 수정 | 가상 카드와 19초 공 제어 시안, 6단계 고정 결과와 실제 앱 계약 구분 |
-| `docs/OPENING_3D.md` | 수정 | 9단계 계획, C121 관측에 따른 4단계 접지·구도·포즈 및 경기장 실측과 5단계 조명·카드 실측, C125 시각별 대조와 C126 입장·공 접촉·조명 검토 |
+| `docs/OPENING_3D.md` | 수정 | 9단계 계획, C121 관측에 따른 4단계 접지·구도·포즈 및 경기장 실측과 5단계 조명·카드 실측, C125 시각별 대조와 C126 입장·공 접촉·조명과 C127 리프팅·반동 비교 |
 | `prototypes/opening-stage3/body.mjs` | 수정 | 두 정밀도에서 반바지 연결면·손목 단면·인쇄 분할 수정 |
 | `prototypes/opening-stage3/build.mjs` | 수정 | 공용 선수 생성과 3~5단계 오프라인 빌드의 공통 모듈 조립 |
 | `prototypes/opening-stage3/rig.mjs` | 수정 | 공용 뼈대 42개와 가중치, 두 시험 동작과 보행에 공유하는 회전 함수 |

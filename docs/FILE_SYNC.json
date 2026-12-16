@@ -7286,14 +7286,16 @@
     },
     {
       "path": "prototypes/opening-sequence/actor.mjs",
-      "role": "선수 관절과 유니폼의 질감·가장자리 조명, 공이 만드는 그림자 처리",
+      "role": "무지개 분사에 따른 선수 반사광과 공의 가림, 얼굴·의상·신발의 조도",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
         "prototypes/opening-sequence/scene.mjs",
         "prototypes/opening-sequence/motion.mjs",
         "prototypes/opening-stage3/player.mjs",
-        "prototypes/opening-sequence/pitch.mjs"
+        "prototypes/opening-sequence/pitch.mjs",
+        "prototypes/opening-sequence/fountains.mjs",
+        "prototypes/opening-sequence/camera.mjs"
       ],
       "update_when": [
         "정점 속성·옷 색·장면별 밝기·윤곽 처리 변경 시"
@@ -7302,7 +7304,7 @@
     },
     {
       "path": "prototypes/opening-sequence/arch.mjs",
-      "role": "입장 때 순차 점등되는 아치와 GK 표식, 반사·깊이·문장 처리",
+      "role": "입장 아치의 밝기와 원경 테두리·문장·장식의 발광",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7349,7 +7351,7 @@
     },
     {
       "path": "prototypes/opening-sequence/camera.mjs",
-      "role": "걷는 선수를 따라 낮아지는 입장 카메라, E의 구도·초점거리·회전과 카드 위치",
+      "role": "입장로와 리프팅 전신 구도, 늦춘 원경과 발리·정지·카드의 투영",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7359,7 +7361,8 @@
         "tests/opening-sequence.test.mjs",
         "data/research/opening-screen-T059.json",
         "docs/OPENING_FRAME_ANALYSIS.md",
-        "prototypes/opening-sequence/walk.mjs"
+        "prototypes/opening-sequence/walk.mjs",
+        "prototypes/opening-sequence/actor.mjs"
       ],
       "update_when": [
         "표본의 시각·좌표·보간·구도·카드 움직임 변경 시"
@@ -7368,14 +7371,16 @@
     },
     {
       "path": "prototypes/opening-sequence/fountains.mjs",
-      "role": "입장과 원경의 분사 시점·포물선과 빛의 잔상, 앞모습에서의 감쇠",
+      "role": "입장로 좌우 여섯 쌍의 무지개 분사 시각·위치와 원경 및 역방향 불꽃",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
         "prototypes/opening-sequence/scene.mjs",
         "prototypes/opening-sequence/camera.mjs",
         "prototypes/opening-sequence/arch.mjs",
-        "prototypes/opening-sequence/lights.mjs"
+        "prototypes/opening-sequence/lights.mjs",
+        "prototypes/opening-sequence/actor.mjs",
+        "prototypes/opening-sequence/pitch.mjs"
       ],
       "update_when": [
         "입자 수·위치·방출 구간·색 변경 시"
@@ -7384,7 +7389,7 @@
     },
     {
       "path": "prototypes/opening-sequence/lights.mjs",
-      "role": "무대 양쪽에서 움직이는 광선과 빛 번짐, 신발 앞을 가로지르는 두 흰 띠",
+      "role": "양발 리프팅 뒤의 조명과 공 위치에 따라 밝기를 낮추는 전경 광선",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7402,7 +7407,7 @@
     },
     {
       "path": "prototypes/opening-sequence/motion.mjs",
-      "role": "입장에서 공을 받아 굴리고 발리·어깨 터치·낙하·정지와 공개 자세를 연결",
+      "role": "입장·공 받기·리프팅·발리 연결과 어깨 반동 이후 앞꿈치 정지 및 뒤꿈치 착지",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7414,7 +7419,10 @@
         "prototypes/opening-stage3/rig.mjs",
         "prototypes/opening-sequence/walk.mjs",
         "tests/opening-sequence-walk.test.mjs",
-        "prototypes/opening-sequence/pitch.mjs"
+        "prototypes/opening-sequence/pitch.mjs",
+        "prototypes/opening-sequence/juggle.mjs",
+        "tests/opening-sequence-juggle.test.mjs",
+        "tests/opening-sequence-landing.test.mjs"
       ],
       "update_when": [
         "공의 궤적·접지·포즈·보간과 시선 변경 시"
@@ -7423,7 +7431,7 @@
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "19초 단일 시계로 입장·공·카메라·실척 경기장과 장면별 빛·카드를 합성",
+      "role": "19초 단일 시계로 선수와 공·경기장·카드를 합성하고 장면별 빛 번짐 조정",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7451,7 +7459,7 @@
     },
     {
       "path": "prototypes/opening-sequence/stadium.mjs",
-      "role": "실척 관중석·지붕 조명, 높이와 폭이 변하는 녹색 전광판과 객석 점광원",
+      "role": "객석 점광원과 경기장 지붕 조명, 녹색 전광판 폭과 밝기 조절",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7467,7 +7475,7 @@
     },
     {
       "path": "prototypes/opening-sequence/viewer.html",
-      "role": "첫걸음부터 19초를 탐색하는 8개 장면, 25fps 한 칸 이동과 배속·종료·접근성",
+      "role": "19초 시안의 10개 장면 탐색과 50fps 단위 이동·배속·종료·접근성",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7482,7 +7490,7 @@
     },
     {
       "path": "tests/opening-sequence.test.mjs",
-      "role": "입장 구도와 E의 공·관절·문장·카드 표식의 독립 투영, 팔과 손 가림 검사",
+      "role": "입장·리프팅 프레이밍, 전경 시각 재배치와 발리 이후 표식·카드 가림 회귀",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7500,7 +7508,7 @@
     },
     {
       "path": "tests/opening-sequence-motion.test.mjs",
-      "role": "공의 굴림·비행·소매 접촉·바닥 반동, 지지발과 신발 정점 거리 검사",
+      "role": "지면 굴림과 리프팅 전후의 지지발·공·신발 및 소매 반동 검사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7516,7 +7524,7 @@
     },
     {
       "path": "tests/opening-sequence-viewer.test.mjs",
-      "role": "첫 장면과 19초 시계·한 칸 이동·탐색·종료·동작 줄이기·실패의 모의 DOM 검사",
+      "role": "10개 구간, 0.02초 이동, 시계·탐색·종료·동작 줄이기와 실패 회귀",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7548,7 +7556,7 @@
     },
     {
       "path": "prototypes/opening-sequence/pitch.mjs",
-      "role": "실척 잔디 표면과 선수·공의 위치에 따른 그림자와 반사광",
+      "role": "입장로 잔디 반사광과 장면별 지면 밝기·선수와 공의 접지 그림자",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7556,7 +7564,8 @@
         "prototypes/opening-sequence/actor.mjs",
         "prototypes/opening-sequence/motion.mjs",
         "prototypes/opening-sequence/camera.mjs",
-        "prototypes/opening-stage4/venue.mjs"
+        "prototypes/opening-stage4/venue.mjs",
+        "prototypes/opening-sequence/fountains.mjs"
       ],
       "update_when": [
         "피치 치수·표면·조명·그림자 좌표 변경 시"
@@ -7577,6 +7586,53 @@
       ],
       "update_when": [
         "입장 동작·부위 이름·접지·시간 간격과 허용치 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/juggle.mjs",
+      "role": "양발 리프팅 5회의 비행·회전·발 접촉과 골반·팔·무릎·시선",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/motion.mjs",
+        "tests/opening-sequence-juggle.test.mjs",
+        "prototypes/opening-stage3/rig.mjs",
+        "prototypes/opening-stage2/camera.mjs"
+      ],
+      "update_when": [
+        "리프팅 시각·위치·팔과 다리·시선·회전 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-juggle.test.mjs",
+      "role": "두 GLB의 다섯 접촉·포물선과 회전·신체 삼각형 거리·손과 허벅지 간격 검사",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/juggle.mjs",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage3/build.mjs"
+      ],
+      "update_when": [
+        "리프팅 접촉·지지발·관절·형상과 허용 오차 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-landing.test.mjs",
+      "role": "두 GLB의 13.35~13.70초 신발 면·공 간격, 반동과 뒤꿈치 안착을 1ms마다 검사",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage3/build.mjs"
+      ],
+      "update_when": [
+        "지면 반동·발바닥 정지·뒤꿈치와 신발 형상 변경 시"
       ],
       "reviewed_in": "T059"
     }

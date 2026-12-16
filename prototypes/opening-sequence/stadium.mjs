@@ -139,15 +139,17 @@ export function createStadium(scene,gltf){
     const [slope]=sample(peaks,s);
     u.clock.value=s;u.gain.value=flare;
     u.height.value=36*slope+1.15;
-    u.width.value=3.0*(1+slope*slope)*(1+1.5*ease(14.81,15.17,s)*(1-.59*ease(15.39,15.70,s)));
+    // Leave dark spacing above and below the high-angle LED wall.
+    u.width.value=2.45*(1+slope*slope)*(1+1.5*ease(14.81,15.17,s)*(1-.59*ease(15.39,15.70,s)));
     const rise=.25+.75*ease(3.,4.22,s);
     const accent=ease(16.8,17.7,s);
     clock.value=s;
-    gain.value=rise*(.44+.18*flare+.42*accent);
+    gain.value=rise*(.44+.18*flare+.42*accent+.30*ease(8.70,10.52,s)*(1-ease(12.54,12.72,s)));
     high.value=flare;
     lamp.color.setRGB(.52,.81,1.).multiplyScalar(rise);
     rim.color.setRGB(.026,.132+.24*flare,.18+.11*flare).multiplyScalar(rise);
-    halos.uniforms.strength.value=rise*(.63-.16*flare);
-    stars.uniforms.strength.value=rise*(.87-.32*flare+.12*accent);
+    const pulledBack=ease(12.08,12.72,s)*(1-ease(13.87,14.18,s));
+    halos.uniforms.strength.value=rise*(.63-.16*flare+.24*pulledBack);
+    stars.uniforms.strength.value=rise*(.87-.32*flare+.12*accent+.37*pulledBack);
   };
 }

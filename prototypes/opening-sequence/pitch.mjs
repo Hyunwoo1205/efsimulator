@@ -1,5 +1,11 @@
 import * as THREE from 'three';
-import { ease } from './camera.mjs';
+import { ease, WIDE_AT } from './camera.mjs';
+import { aisleJets, aisleX } from './fountains.mjs';
+
+// The same timed pairs light the turf and the back of the athlete.
+export function aisleSpill(s,[,on,off]){
+  return ease(on,on+.21,s)*(1-ease(off-.38,off,s));
+}
 
 function surface(w,h){
   return Object.assign(document.createElement('canvas'),{width:w,height:h}).getContext('2d');
@@ -59,7 +65,9 @@ export function createPitch(scene){
     fibre:{value:grass()},shadow:{value:mask.map},
     hip:{value:new THREE.Vector2()},ball:{value:new THREE.Vector3()},
     left:{value:new THREE.Vector3()},right:{value:new THREE.Vector3()},
-    cue:{value:new THREE.Vector3()}
+    cue:{value:new THREE.Vector3()},
+    exposure:{value:1},
+    jetX:{value:aisleX},jets:{value:aisleJets.map(([z])=>new THREE.Vector2(z,0))}
   };
   const material=new THREE.ShaderMaterial({
     uniforms:u,
@@ -75,6 +83,8 @@ export function createPitch(scene){
       uniform sampler2D fibre,shadow;
       uniform vec3 cue,left,right,ball;
       uniform vec2 hip;
+      uniform float exposure,jetX;
+      uniform vec2 jets[${aisleJets.length}];
       float line(float d){
         float w=max(fwidth(d),.00012);
         return clamp((min(d+w*.5,.06)-max(d-w*.5,-.06))/w,0.,1.);
@@ -115,6 +125,27 @@ export function createPitch(scene){
         float beam=pt.y+.36*pt.x-cue.z;
         lit+=vec3(.13,.21,.17)*exp(-beam*beam*1.8)*pool;
         lit+=vec3(.034,.094,.072)*tufts*pool;
+        // Pull down the centre line under the boot close-up so that
+        // the near-white ball and the line have distinct silhouettes.
+        lit*=exposure*(1.-.13*mark);
+        // Wide pools overlap under the sequenced jets. A short, broken
+        // reflection stretches towards the lens across the grass blades.
+        if(ball.y>9.){
+          float dx=abs(pt.x)-jetX;
+          float jitter=(tufts-.53)*.15+(nearBlade-.5)*.09;
+          float broad=0.,glint=0.;
+          for(int i=0;i<${aisleJets.length};i++){
+            float dz=pt.y-jets[i].x;
+            float spill=jets[i].y*exp(-1.7*dz*dz);
+            broad+=spill;
+            float offset=dx+jitter+dz*.15;
+            glint+=jets[i].y*exp(-.87*dz*dz-18.*offset*offset);
+          }
+          vec3 reflected=mix(vec3(.43,.04,.69),vec3(.02,.68,.86),
+            smoothstep(-.44,.25,dx+jitter));
+          lit+=reflected*broad*.23*exp(-1.53*dx*dx);
+          lit+=vec3(.64,.16,.48)*glint*(.08+.37*nearBlade);
+        }
         vec2 uv=.25*v+.5;
         float blur=.003+.003*min(2.,length(v));
         float shape=texture2D(shadow,uv).a*.28;
@@ -145,8 +176,11 @@ export function createPitch(scene){
     }
     if(live)u.ball.value.fromArray(ball);
     else u.ball.value.set(0,10,0);
-    const gate=s<6.89?ease(3,4.5,s):ease(11.39,11.79,s)*(1-ease(13.97,14.19,s));
-    const sweep=s<6.89?8-18*ease(3.08,6.7,s):s<11.44?6-12*ease(8.86,10.4,s):9-16*ease(16.9,17.93,s);
+    const gate=s<6.89?ease(3,4.5,s):ease(WIDE_AT,WIDE_AT+.14,s)*(1-ease(13.97,14.19,s));
+    const sweep=s<6.89?8-18*ease(3.08,6.7,s):s<WIDE_AT?6-12*ease(8.86,10.4,s):9-16*ease(16.9,17.93,s);
     u.cue.value.set(gate,hero,sweep);
+    const close=ease(8.55,8.66,s)*(1-ease(WIDE_AT,WIDE_AT+.19,s));
+    u.exposure.value=s<6.89?.59:1-.30*close-.16*ease(15.7,16.15,s);
+    for(let i=0;i<aisleJets.length;i++)u.jets.value[i].y=aisleSpill(s,aisleJets[i]);
   };
 }

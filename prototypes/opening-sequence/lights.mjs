@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { ease, sample, W, H } from './camera.mjs';
+import { ease, sample, W, H, WIDE_AT } from './camera.mjs';
 
 // Stage luminaires. A soft cone fades to haze, with separate narrow fans
 // and a lens at the base. The actor depth-tests in front of all three.
@@ -52,25 +52,30 @@ export function createBeams(scene){
   });
   const mesh=new THREE.Mesh(geometry,mat);mesh.frustumCulled=false;scene.add(mesh);
   return s=>{
-    mesh.visible=s<6.89||s>=11.44;
+    const juggling=s>=8.66&&s<WIDE_AT;
+    mesh.visible=s<6.89||s>=8.66;
     if(!mesh.visible)return;
     const facing=s>14.18;
-    const cue=facing?.23+.64*ease(16.94,17.72,s):s<6.89?.16+.77*ease(3.16,5.84,s):.94;
+    const cue=juggling?.16+.38*ease(8.9,10.6,s):facing?.23+.64*ease(16.94,17.72,s):s<6.89?.16+.52*ease(3.16,5.84,s):.94;
     mat.uniforms.energy.value=cue;
     let o=0;
     for(const {sign,bank,i,kind} of layout){
-      const x=sign*(facing?2.9+bank*4.4:3.8+bank*4.1);
+      // A semicircle of fixed floor lamps stays behind the player as the
+      // camera moves from boot level to the wide shot.
+      const arc=sign*(.29+bank*.59),tx=juggling?Math.cos(arc):1,tz=juggling?Math.sin(arc):0;
+      const x=juggling?11*tz:sign*(facing?2.9+bank*4.4:3.8+bank*4.1);
       const y=facing?.16+bank*.04:.18;
-      const z=facing?-7.2-bank*3.3:6.89;
+      const z=juggling?-11*tx:facing?-7.2-bank*3.3:6.89;
       const sweep=Math.sin((s-3)*1.25+bank*1.2)*.57;
       const angle=sign*(kind===0?sweep-.25:sweep*.62+i*(.11+.029*Math.sin(s*1.86))+.13);
       const dx=Math.sin(angle),dy=Math.cos(angle);
       const bottom=kind===0?.096:.032,top=kind===0?5.9:.70;
       for(const [side,end] of [[-1,0],[1,0],[-1,1],[1,1]]){
         const d=end*(facing?17:19),r=side*(end?top:bottom);
-        position.array[o++]=x+(kind===2?side*1.6:dx*d+dy*r);
+        const offset=kind===2?side*1.6:dx*d+dy*r;
+        position.array[o++]=x+tx*offset;
         position.array[o++]=y+(kind===2?(end-.5)*2.35:dy*d-dx*r);
-        position.array[o++]=z+(kind===2?0:(facing?-.08:.057)*d);
+        position.array[o++]=z+tz*offset+(kind===2?0:(facing?-.08:.057)*d);
       }
     }
     position.needsUpdate=true;
@@ -83,7 +88,7 @@ const sweep=[
    [9.492,597,756],[9.523,533,716],[9.615,309,555],[9.711,-52,153],[9.744,-225,-30]],
   [[9.888,905,1022],[9.909,747,893],[9.95,341,490],[10.071,-233,-41]]
 ];
-export function finishLight(g,s){
+export function finishLight(g,s,ballX){
   if(s>=6.89&&s<8.66){
     // Out-of-focus pin lights in the dark insert, clear of the silhouette.
     for(let i=0;i<36;i++){
@@ -99,7 +104,9 @@ export function finishLight(g,s){
   for(const rows of sweep){
     if(s<rows[0][0]||s>rows.at(-1)[0])continue;
     const [a,b]=sample(rows,s);
-    g.save();g.translate((a+b)/2,H/2);g.rotate(-.255);
+    g.save();
+    g.globalAlpha=.07+.48*ease(50,330,Math.abs((a+b)/2-ballX));
+    g.translate((a+b)/2,H/2);g.rotate(-.255);
     const d=(b-a)*.9,grad=g.createLinearGradient(-d,0,d,0);
     for(const [stop,v] of [[0,0],[.2,.23],[.38,.87],[.58,.86],[.73,.25],[1,0]]){
       grad.addColorStop(stop,'rgba(230,255,255,'+v+')');

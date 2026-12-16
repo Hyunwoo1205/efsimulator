@@ -12,8 +12,8 @@ const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
 
 test('T059 ball control, high volley, eye line and hands-on-hips hold follow the display clock',()=>{
   const at=t=>perform(model,t).frame;
-  const stand=at(8.1),touch=at(11.275),windup=at(14.47),strike=at(14.64);
-  assert.ok(joint(touch,'hips')[2]-joint(stand,'hips')[2]>.65);
+  const stand=at(8.1),touch=at(11.52),windup=at(14.47),strike=at(14.64);
+  assert.ok(joint(at(12.36),'hips')[2]-joint(stand,'hips')[2]>.65);
   assert.ok(joint(touch,'foot.L')[1]-joint(touch,'foot.R')[1]>.06);
   assert.ok(joint(windup,'shin.R')[1]-joint(windup,'foot.R')[1]>.34);
   assert.ok(joint(strike,'foot.R')[1]-joint(strike,'shin.R')[1]>.09);
@@ -47,10 +47,10 @@ test('T059 two resolutions can seek out of order without overwriting GLB tracks'
 
 test('T059 planted feet stay locked, the ball rolls and the right boot meets both flights',ctx=>{
   const planted=[
-    ['foot.L',8.1,9.55],['foot.R',9.55,10.1],['foot.L',10.1,10.914],
-    ['foot.R',10.914,11.42],['foot.L',11.42,22]
+    ['foot.L',8.1,9.79],['foot.R',9.77,10.47],['foot.L',10.41,11.18],
+    ['foot.R',11.14,11.99],['foot.L',11.89,22]
   ].map(([name,from,to])=>({name,from,to,anchor:joint(perform(model,from).frame,name)}));
-  const contacts=[8.89,9.05,10.79,11.62,12.36,13.23,13.94,14.64,16.63,17.2,22];
+  const contacts=[8.89,9.05,9.44,10.88,12.36,13.16,13.23,13.94,14.64,16.63,17.2,22];
   const times=new Set(contacts);
   for(let i=486;i<=1320;i++)times.add(i/60);
   const boots=models.map(m=>({parts:m.parts.filter(p=>p.name.startsWith('boot.'))}));
@@ -66,7 +66,7 @@ test('T059 planted feet stay locked, the ball rolls and the right boot meets bot
       for(let i=0;i<frame.points.length;i++){
         peak=Math.max(peak,distance(frame.points[i],last.frame.points[i]));
       }
-      if(last.t>=8.66 && t<=13.94){
+      if((last.t>=8.66 && t<=9.44)||(last.t>=13.23 && t<=13.94)){
         assert.equal(ball[1],.11);
         assert.ok(Math.abs((spin-last.spin)*.11-(ball[2]-last.ball[2]))<1e-7);
         assert.ok(Math.abs((sideSpin-last.sideSpin)*.11+(ball[0]-last.ball[0]))<1e-7);
@@ -89,7 +89,7 @@ test('T059 planted feet stay locked, the ball rolls and the right boot meets bot
       assert.ok(Math.abs(ground)<1e-6,'missing ground contact at '+t);
     }
   }
-  assert.ok(drift<1e-6 && peak<.095 && maxGap<.0015);
+  assert.ok(drift<1e-6 && peak<.095 && maxGap<.0015,JSON.stringify({drift,peak,maxGap}));
   ctx.diagnostic(JSON.stringify({frames:times.size,drift,peak,maxGap}));
 });
 

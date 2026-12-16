@@ -1,4 +1,5 @@
 import { walk } from './walk.mjs';
+import { juggle } from './juggle.mjs';
 // Original Studio XI choreography, sampled on the display timeline (seconds).
 // Coordinates in metres, +Y up, +Z towards the arch. Athlete's right is -X.
 import { pose } from '../opening-stage3/player.mjs';
@@ -78,9 +79,13 @@ function football(t){
   ball[2]=curve(t,[[15.267,shoulder[2],.91],[15.87,.52],[16.46,.42]]);
   // Reduced rebound, then rolling resistance as the sole traps the ball.
   const rebound=Math.max(0,t-16.46);
-  ball[1]+=Math.max(0,4.905*rebound*(.138-rebound));
+  // Carry the lateral velocity through the first bounce. Bleed it off
+  // over the last centimetre instead of freezing X before the foot arrives.
+  const drift=curve(t,[[16.46,0,.59],[16.63,.05]])-.05*ease(16.12,16.46,t);
+  ball[0]+=(landing[0]-shoulder[0])*drift;
+  ball[1]+=Math.max(0,4.905*rebound*(.130-rebound));
   const spin=roll-6.65+3.48*u+curve(t,[[16.46,0,2.05],[16.63,.174]]);
-  return {ball,spin,sideSpin:lateral+.62-1.24*u};
+  return {ball,spin,sideSpin:lateral+.62-1.24*(u+drift)};
 }
 
 function feet(t,ball){
@@ -92,25 +97,37 @@ function feet(t,ball){
     [10.10,-.208],[10.64,-.109],[11.42,-.109],[11.62,-.117],
     [13.23,-.227],[13.78,-.224],[13.94,-.208,-.12],[14.19,-.325],
     [14.41,-.364,-.49],[14.64,-.585,-.19],[14.70,-.58],[15.38,-.22],
-    [15.66,-.22],[16.10,-.527],[16.3,-.556],[16.48,-.441,1.36],[16.63,-.282]]);
+    [15.66,-.22],[16.10,-.527],[16.3,-.556],[16.46,-.398,1.72],[16.59,-.282],[16.63,-.282]]);
   const y=channel([[8.49,.092],[8.73,.388],[8.89,.3101],[9.05,.3101],
     [9.127,.335],[9.266,.147,-.35],[9.55,.092],[10.10,.092],[10.36,.155],[10.68,.114],[10.914,.092],
     [11.42,.092],[11.55,.357],[11.62,.3101],[13.23,.3101],[13.46,.38],
     [13.78,.092],[13.90,.111],[13.94,.116,.48],[14.21,.568],[14.39,.523],
     [14.47,.724,3.83],[14.64,1.2537,1.14],[14.70,1.27],[15.38,.092],
-    [15.66,.092],[16.11,.56],[16.35,.57],[16.49,.517,-.69],[16.565,.407,-2.14],[16.63,.3101]]);
+    [15.66,.092],[16.11,.56],[16.35,.57],[16.51,.552,-.78],[16.591,.383,-3.65],[16.63,.3101]]);
   const z=channel([[8.49,-.782],[8.69,-.74,.57],[8.89,-.555,-.18],[9.05,-.502891,.586],
     [9.237,-.573],[9.55,-.516],[10.1,-.516],[10.64,-.1904,.44],[10.914,-.0654],[11.42,-.0654],
     [11.53,.159,2.14],[11.62,.315],[13.23,.205],[13.58,-.045],[13.78,-.045],
     [13.94,.06835,1.20],[14.21,.123],[14.39,.138],[14.47,.218,2.14],
     [14.64,.535,.36],[14.70,.534],[15.38,.076],[15.66,.076],[16.13,.197],[16.3,.19],
-    [16.48,.312,.42],[16.63,.335]]);
+    [16.48,.306,.39],[16.63,.335]]);
   const pitch=channel([[8.50,0],[8.73,-14],[8.89,0],[9.05,0],[9.162,-6],[9.55,0],
     [10.10,0],[10.36,9],[10.7,-6],[10.914,0],[11.42,0],[11.54,-13],[11.62,0],
     [13.23,0],[13.58,9],[13.78,0],[13.88,4.7],[13.94,4,-108],[14.19,-25],[14.39,21],
-    [14.64,-22],[14.81,-15],[15.2,8],[15.38,0],[15.66,0],[16.09,13],[16.29,11],[16.63,0]]);
-  const yaw=channel([[13.94,0],[14.6,-40],[14.80,-38],[15.38,0]]);
-  const right={ankle:control?[ball[0]+.018,.3101,ball[2]-.085]:[x,y,z],q:rotation(pitch,yaw)};
+    [14.64,-22],[14.81,-15],[15.2,8],[15.38,0],[15.66,0],[16.09,13],[16.29,11],[16.515,13],[16.63,4,-180],[16.674,0]]);
+  const yaw=channel([[13.94,0],[14.6,-40],[14.80,-38],[15.38,0],[15.87,0],[16.43,10],[16.63,0]]);
+  const ankle=control?[ball[0]+.018,.3101,ball[2]-.085]:[x,y,z];
+  if(t>16.5&&t<16.674){
+    // Roll the forefoot onto the ball before the heel settles. In sole
+    // space the nearest stud is 15 mm off centre and 14 mm aft at rest.
+    const arcLength=radius*pitch*Math.PI/180;
+    const height=z=>Math.sqrt(radius**2-.015**2-z*z);
+    const dy=height(.014+arcLength)-height(.014);
+    const offset=rotate(rotation(pitch),[0,.2001+dy,-.085-arcLength]);
+    const weight=ease(16.5,16.60,t);
+    ankle[1]+=weight*(offset[1]-.2001);
+    ankle[2]+=weight*(offset[2]+.085);
+  }
+  const right={ankle,q:rotation(pitch,yaw)};
   const step1=ease(9.55,10.1,t),step2=ease(10.914,11.42,t);
   const swing=Math.sin(step1*Math.PI)+Math.sin(step2*Math.PI);
   const left={ankle:[.19+.043*swing-.02*step2,.092+.129*swing,-.83+.553*step1+.297*step2],
@@ -156,7 +173,7 @@ function lowerBody(t,rest,ball,breath,joints,gait){
   const travel=[x,y,z];
   for(const {side,foot,base,upper,lower} of legs){
     const right=side==='.R';
-    const pole=right?[-.20-.42*turn-1.35*pulse(t,13.43,13.89,14.06,14.53)-1.35*pulse(t,15.72,16.05,16.31,16.72),1.31*turn+.48*pulse(t,14.1,14.43,14.48,14.6),1]:[.16,0,1];
+    const pole=foot.pole??(right?[-.20-.42*turn-1.35*pulse(t,13.43,13.89,14.06,14.53)-1.35*pulse(t,15.72,16.05,16.31,16.72),1.31*turn+.48*pulse(t,14.1,14.43,14.48,14.6),1]:[.16,0,1]);
     const [thigh,shin]=solve(upper,lower,sub(foot.ankle,add(base,travel)),pole);
     joints['thigh'+side]=mul(inverse(hips),thigh);
     joints['shin'+side]=mul(inverse(thigh),shin);
@@ -214,9 +231,10 @@ function upperBody(t,rest,breath,joints){
 // model's authored clips untouched. No integration or previous frame needed.
 export function perform(model,s){
   const rest=restPose(model);
-  const {ball,spin,sideSpin}=football(s);
   const breath=Math.sin((s-5.23)*2*Math.PI/3.25),joints={};
-  const gait=s<8.1?walk(s,breath):null;
+  const freestyle=juggle(s,breath,curve);
+  const {ball,spin,sideSpin}=freestyle??football(s);
+  const gait=s<8.1?walk(s,breath):freestyle;
   const travel=lowerBody(s,rest,ball,breath,joints,gait);
   upperBody(s,rest,breath,joints);
   if(gait){

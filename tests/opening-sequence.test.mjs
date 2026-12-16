@@ -74,19 +74,42 @@ test('T059 · ball centre and tangent diameter follow the 21 E/P circle fits',()
   }
 });
 
-test('T059 · tracking, overhead and volley keep the ball on the 14 E landmarks',ctx=>{
-  const tracked=evidence.landmarks.observations.filter(({xy})=>xy.ball);
-  assert.equal(tracked.length,14);
+test('T059 · moving camera frames the sphere and both feet throughout the five lifts',ctx=>{
+  const hits=[9.44,10.12,10.88,11.52,12.36],rises=[];
+  let minMargin=Infinity;
+  // The projected cube encloses the perspective silhouette even off axis.
+  for(let i=0;i/120<12.72-8.66;i++){
+    const {ball,project,frame}=shot(8.66+i/120);
+    for(const x of [-R,R])for(const y of [-R,R])for(const z of [-R,R]){
+      const [u,v]=project(ball[0]+x,ball[1]+y,ball[2]+z);
+      minMargin=Math.min(minMargin,u,v,W-u,H-v);
+    }
+    for(const side of ['L','R']){
+      const [u,v]=project(...frame.points[full.bones.findIndex(b=>b.name==='foot.'+side)]);
+      assert.ok(u>0&&u<W&&v>0&&v<H);
+    }
+  }
+  const y=t=>{const {project,ball}=shot(t);return project(...ball)[1];};
+  for(const [i,t] of hits.entries())rises.push(y(t)-y((t+(hits[i+1]??12.94))/2));
+  ctx.diagnostic(JSON.stringify({minMargin,rises}));
+  assert.ok(minMargin>6);
+  assert.ok(rises.slice(0,4).every(n=>n>73)&&rises[4]>41);
+});
+
+test('T059 · volley and trap keep the ball on the 10 late E landmarks',ctx=>{
+  const tracked=evidence.landmarks.observations.filter(({xy,t})=>xy.ball&&t>=14);
+  assert.equal(tracked.length,10);
   const maximum={head:0,boot:0,knee:0,hand:0},cache=[];
   for(const {t,xy} of tracked){
     const {project,ball,frame}=shot(t);
     const parts=deform(full,frame,cache);
     for(const [key,name] of [['head','head'],['handL','hand.R'],['handR','hand.L'],
-      ['boot',t>11.44&&t<12?'boot.L':'boot.R'],['otherBoot','boot.L']]){
+      ['boot','boot.R'],['otherBoot','boot.L']]){
       if(!xy[key])continue;
       const centre=partCentre(parts,name,project);
       const group=name.split('.')[0];
       maximum[group]=Math.max(maximum[group],distance(centre,xy[key]));
+      if(key==='boot'&&t>16.59&&t<16.61)assert.ok(distance(centre,xy.boot)<33);
       if(key==='boot'&&xy.otherBoot){
         assert.ok(centre[0]>partCentre(parts,'boot.L',project)[0]=== (xy.boot[0]>xy.otherBoot[0]),
           'boot order at '+t);
@@ -103,11 +126,12 @@ test('T059 · tracking, overhead and volley keep the ball on the 14 E landmarks'
   assert.ok(maximum.head<30&&maximum.boot<45&&maximum.knee<60&&maximum.hand<50);
 });
 
-test('T059 · rear camera settles on the two crest anchors with clockwise roll',()=>{
+test('T059 · retimed rear camera settles on the two crest anchors with clockwise roll',()=>{
   const arch=rows.filter(r=>r.pass==='P'&&r.gateLX!==null);
   assert.equal(arch.length,54);
   for(const r of arch){
-    const {project}=shot(r.t);
+    const t=r.t<13.336?12.72+Math.max(0,r.t-12.063)*(13.336-12.72)/(13.336-12.063):r.t;
+    const {project}=shot(t);
     // Rear view reverses world X. These are the shield mounts in arch.mjs.
     const l=project(7.8,3.25,8),q=project(-7.8,3.25,8);
     const tilt=Math.atan2(q[1]-l[1],q[0]-l[0])/rad;

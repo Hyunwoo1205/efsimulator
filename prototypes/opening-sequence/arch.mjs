@@ -8,7 +8,7 @@ export function createArch(scene){
   group.position.z=8;
   group.rotation.y=Math.PI;
   scene.add(group);
-  const clock={value:0},power={value:0};
+  const clock={value:0},power={value:0},wide={value:0};
   function add(geometry,material,x=0,y=0,z=0){
     const mesh=new THREE.Mesh(geometry,material);
     mesh.position.set(x,y,z);group.add(mesh);return mesh;
@@ -16,7 +16,7 @@ export function createArch(scene){
   const basic=color=>new THREE.MeshBasicMaterial({color,toneMapped:false});
   const metal=0x152231;
   const paint=(fragment,glow=false)=>new THREE.ShaderMaterial({
-    uniforms:{clock,power},side:THREE.DoubleSide,toneMapped:false,
+    uniforms:{clock,power,wide},side:THREE.DoubleSide,toneMapped:false,
     transparent:glow,depthWrite:!glow,blending:glow?THREE.AdditiveBlending:THREE.NormalBlending,
     vertexShader:`
       varying vec3 local;
@@ -26,7 +26,7 @@ export function createArch(scene){
       }`,
     fragmentShader:`
       varying vec3 local;
-      uniform float clock,power;
+      uniform float clock,power,wide;
       // Filter thin details at the far end of a camera move.
       float strip(float distance,float width){
         float aa=.52*fwidth(distance)+.001;
@@ -88,7 +88,7 @@ export function createArch(scene){
       col+=vec3(.012,.038,.04)+ice*(.26*spec+.5*sheen)*(.4+.6*cos(r*31.));
       col+=mint*.8*strip(r-4.01,.041)+green*.6*strip(r-4.29,.023);
     }else if(r<4.6){
-      col=mix(green,ice,.20+.65*arc)*(1.-.96*rib)*(.64+.48*radial);
+      col=mix(green,ice,.12+.61*arc+.23*wide)*(1.-.96*rib)*(.64+.48*radial);
     }else if(r<4.92){
       col+=vec3(.002,.017,.019)+mint*.14*rails(72.*u,.18)*(.24+spec);
       col+=ice*.74*strip(r-4.84,.024);
@@ -98,9 +98,13 @@ export function createArch(scene){
       col*=(.75+.25*cos(22.*r))*(1.-.98*rib)*(1.-.19*rails(146.*u,.119));
     }else{
       col+=vec3(.001,.038,.026)*wave+mint*.13*spec;
-      col+=ice*.84*strip(r-5.82,.029);
+      col+=ice*.84*strip(r-5.82,.029+.043*wide);
       col+=green*.68*strip(r-5.95,.025);
     }
+    // Preserve a luminous rim inside a darker shell as the camera approaches.
+    // After the cut the gate occupies much less of the sensor.
+    float trim=strip(r-4.33,.024)+strip(r-3.28,.028)+strip(r-5.95,.021);
+    col*=mix(.125+.16*trim,1.03,wide);
     col*=1.-.18*rails(local.y*9.,.11);
     col*=.018+.982*ignition;
   `),0,2.5);
@@ -113,7 +117,7 @@ export function createArch(scene){
     band+=hot*.47*exp(-2.4*abs(r-4.01));
     band+=.09*exp(-2.*abs(r-3.45));
     band*=1.-smoothstep(6.12,7.35,r);
-    col=vec3(.023,.88,.29)*band*power*smoothstep(-5.2,-4.9,local.y);
+    col=vec3(.023,.88,.29)*band*power*smoothstep(-5.2,-4.9,local.y)*mix(.26,.88,wide);
   `,true),0,5.2,-.085);
 
   // Bent LED wings recede towards the tips. The front silhouette is cut
@@ -130,11 +134,11 @@ export function createArch(scene){
     float energy=.5+.5*cos(1.88*x+clock*1.22);
     col=vec3(.001,.021,.034)+vec3(.0,.073,.063)*energy;
     col+=green*(.128+.69*energy)*k*smoothstep(8.74,9.18,x);
-    col+=green*.32*strip(d-.43,.11)+ice*.85*strip(d-.19,.027);
+    col+=green*.32*strip(d-.43,.11)+ice*.85*strip(d-.19,.027+.034*wide);
     col+=mint*.88*strip(min(d,tail)-.033,.026);
     col+=mint*.72*strip(tail-.21,.046);
     col*=1.-.26*rails(y*8.,.13);
-    col*=.08+.92*power;
+    col*=(.08+.92*power)*mix(.17,1.04,wide);
   `);
   for(const sign of [-1,1]){
     const geom=new THREE.BufferGeometry();
@@ -153,6 +157,7 @@ export function createArch(scene){
     float sweep=pow(roll,8.);
     vec3 base=mix(vec3(.29,.42,.47),vec3(.95,1.,1.),smoothstep(-1.1,.32,local.y));
     col=(base+vec3(.36,.44,.45)*sweep)*(.003+.997*smoothstep(.35,.92,power));
+    col*=mix(.49,1.,wide);
   `),bevel=basic(0x337870),edge=basic(metal);
   const path=points=>new THREE.Shape(points.map(([x,y])=>new THREE.Vector2(x,y)));
   const glyphs=[
@@ -190,6 +195,7 @@ export function createArch(scene){
   function update(s){
     clock.value=s-3;
     power.value=ramp((s-3.04)/1.18);
+    wide.value=ramp((s-11.42)/.82);
     bevel.color.setHex(0x337870).multiplyScalar(.06+.94*power.value);
     edge.color.setHex(metal).multiplyScalar(.14+.86*power.value);
     const show=ramp((s-11.84)/.22);
