@@ -7370,7 +7370,7 @@
     },
     {
       "path": "prototypes/opening-sequence/lights.mjs",
-      "role": "무대 광선과 신발 앞을 가로지르는 빛, 근접 장면의 흐린 점광원",
+      "role": "무대 광선과 신발 앞을 가로지르는 빛, 근접 장면의 흐린 점광원과 상향 구도의 노출 조절",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7379,7 +7379,7 @@
         "data/research/opening-screen-T059.json"
       ],
       "update_when": [
-        "광선 배치·전경 가림·통과 시각 변경 시"
+        "광선 배치·전경 가림·통과 시각·노출 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7429,7 +7429,7 @@
     },
     {
       "path": "prototypes/opening-sequence/stadium.mjs",
-      "role": "실척 관중석·지붕과 좌석 위치의 점광원 및 천장 전광 띠",
+      "role": "실척 관중석·지붕과 좌석 위치의 점광원과 상향 구도에 따라 폭을 바꾸는 천장 전광 띠",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",

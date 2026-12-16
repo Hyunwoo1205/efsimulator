@@ -85,11 +85,11 @@ export function createStadium(scene,gltf){
         float y=(pt.y-height)/width+.24*sin(4.*a-3.*t);
         float pulse=.5+.5*cos(12.*a-6.*t);
         float tile=smoothstep(.04,.19,abs(sin(a*92.)));
-        float band=line(y,.58)*(.65+.35*tile)*(.66+.34*pulse);
+        float band=line(y,.63)*(.79+.21*tile)*(.78+.22*pulse);
         float core=line(y+.69,.035)+line(y-.82,.057)+line(y-1.17,.019);
         float glow=exp(-1.8*abs(y));
-        vec3 c=vec3(.025,.86,.29)*(band+.84*glow)+vec3(.56,1.,.77)*core;
-        c+=vec3(.08,.71,.55)*line(y+1.23,.14)*tile*pulse;
+        vec3 c=vec3(.063,.51,.078)*(band+.23*glow)+vec3(.29,.72,.38)*core;
+        c+=vec3(.047,.48,.096)*line(y+1.23,.14)*tile*pulse;
         gl_FragColor=vec4(c*gain,1.);
       }`
   });
@@ -106,9 +106,9 @@ export function createStadium(scene,gltf){
     const [slope]=sample(peaks,s);
     u.clock.value=s;u.gain.value=flare;
     u.height.value=36*slope+1.15;
-    u.width.value=3.90*(1+slope*slope);
-    led.color.setRGB(.003,.045+.41*flare,.063+.10*flare);
-    rim.color.setRGB(.026,.132+.65*flare,.18+.11*flare);
+    u.width.value=3.0*(1+slope*slope)*(1+1.5*ease(14.81,15.17,s)*(1-.59*ease(15.39,15.70,s)));
+    led.color.setRGB(.003,.045+.18*flare,.063+.10*flare);
+    rim.color.setRGB(.026,.132+.24*flare,.18+.11*flare);
     halos.uniforms.strength.value=.32+.23*flare;
     stars.uniforms.strength.value=.96-.36*flare;
   };

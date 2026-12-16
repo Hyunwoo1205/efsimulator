@@ -87,6 +87,11 @@ export function finishLight(g,s){
     }
     g.fillStyle=grad;g.globalCompositeOperation='lighter';g.fillRect(-d,-H,d*2,2*H);g.restore();
   }
+  // Close the exposure during the upward sweep as the LED wall fills the frame.
+  const iris=ease(14.49,14.84,s)*(1-ease(15.49,16.05,s));
+  if(iris>0){
+    g.fillStyle='rgba(0,0,0,'+(.16*iris)+')';g.fillRect(0,0,W,H);
+  }
   const vignette=g.createRadialGradient(W*.5,H*.47,128,W*.5,H*.47,510);
   vignette.addColorStop(0,'rgba(0,0,0,0)');
   vignette.addColorStop(1,'rgba(0,0,8,.49)');
