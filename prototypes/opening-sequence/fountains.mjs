@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {ease,WIDE_AT,VOLLEY_AT} from './camera.mjs';
+import {grades} from '../opening-stage5/timeline.mjs';
 
 // Pitch reflections and rim lighting use the same metre positions and clock.
 // The two emitters at each depth light up together ahead of the next stride.
@@ -14,16 +15,31 @@ const spectrum=[
   [1,.9,.025],[1,.32,.01],[1,.018,.055],[1,.011,.54]
 ];
 
+// Relative apex, horizontal spread, fraction of live sparks and spectral
+// fringe. The ballistic clock compensates for changes in launch velocity.
+const fans=new Map([
+  [grades[7].name,[1.12,1.08,1,.06]],
+  [grades[5].name,[1,.96,.91,.32]],
+  [grades[8].name,[.89,1.18,.82,.51]],
+  [grades[3].name,[.95,.59,.66,.09]],
+  [grades[6].name,[.65,.91,.56,.07]],
+  [grades.unknown.name,[.44,.47,.31,0]]
+]);
+
 // Reconstruct each ember at absolute show time, including ignition. No
 // simulation history is needed to seek, reverse or change playback speed.
 export function createFountains(scene){
   const clock={value:0},entrance={value:0},wide={value:0},front={value:0};
+  const fan={value:new THREE.Vector4()},warm={value:new THREE.Color()},accent={value:new THREE.Color()};
   const material=new THREE.ShaderMaterial({
-    uniforms:{clock,entrance,wide,front},transparent:true,depthWrite:false,
+    uniforms:{clock,entrance,wide,front,fan,warm,accent},transparent:true,depthWrite:false,
     blending:THREE.AdditiveBlending,toneMapped:false,
     vertexShader:`
       uniform float clock,entrance,wide,front;
-      attribute vec3 origin,tint;
+      uniform vec4 fan;
+      uniform vec3 warm,accent;
+      attribute vec3 origin;
+      attribute vec4 tint;
       attribute vec4 path,brush;
       attribute vec2 windowTime;
       varying vec2 local;
@@ -41,27 +57,35 @@ export function createFountains(scene){
         // Let the lens pass the near row before the aisle relights.
         if(aisle)gain=clock>10.?wide*.35*smoothstep(13.10,13.35,clock):
           (1.-smoothstep(windowTime.y-.38,windowTime.y,clock))*entrance;
-        if(elapsed<=0.||gain<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
-        float age=fract(path.w+elapsed*path.z);
+        if(elapsed<=0.||gain<=0.||tint.w>fan.z){gl_Position=vec4(2.,2.,2.,1.);return;}
+        float rate=path.z*inversesqrt(fan.x);
+        float age=fract(path.w+elapsed*rate);
+        vec2 drift=path.xy*fan.y;
         vec3 p=origin;
         vec2 axis=vec2(0.,1.);
         vec2 radius=brush.xy;
         float heat=smoothstep(0.,.12,elapsed);
-        light=tint*brush.z*gain;
+        // Colour by launch direction. Retain a fine rainbow fringe and
+        // an incandescent centre rather than tinting the entire render.
+        float core=clamp(1.-abs(path.x)*1.8/max(.01,origin.y),0.,1.);
+        vec3 dye=mix(warm,accent,.64*core);
+        float hot=smoothstep(.65,.94,min(min(tint.r,tint.g),tint.b));
+        dye=mix(dye,tint.rgb,fan.w*(1.-.67*core));
+        light=mix(dye,vec3(1.),.39*hot)*brush.z*gain;
         if(shape<.5){
           // A ballistic arc. Project the velocity vector to keep the tail
           // aligned even during rolls and the move past a nearby emitter.
-          float fade=(1.-smoothstep(.32,.79,age))*step(age,elapsed*path.z);
+          float fade=(1.-smoothstep(.32,.79,age))*step(age,elapsed*rate);
           if(fade<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
-          float k=4.*origin.y;
+          float k=4.*origin.y*fan.x;
           float vy=k*(1.-2.*age);
           float wind=(aisle?.09:.42)*sin(2.2*clock+origin.z+origin.x*.31);
           p.y=.055+k*age*(1.-age);
-          p.xz+=path.xy*age;
+          p.xz+=drift*age;
           p.x+=wind*age*age;
-          vec3 v=mat3(modelViewMatrix)*vec3(path.x+2.*wind*age,vy,path.y);
+          vec3 v=mat3(modelViewMatrix)*vec3(drift.x+2.*wind*age,vy,drift.y);
           vec3 c=(modelViewMatrix*vec4(p,1.)).xyz;
-          vec2 speed=(v.xy+v.z*c.xy/max(.05,-c.z))*path.z;
+          vec2 speed=(v.xy+v.z*c.xy/max(.05,-c.z))*rate;
           axis=normalize(speed+vec2(.00001));
           radius.y+=min(.50,length(speed)*brush.y);
           light*=fade*(.88+.12*sin(age*29.+path.w*6.));
@@ -72,9 +96,9 @@ export function createFountains(scene){
             // each stream. The veil reaches its full length gradually.
             float h=(local.y+1.)*.5;
             float u=h*smoothstep(0.,.43,elapsed);
-            p.y=.055+origin.y*u;
-            p.xz+=path.xy*u;
-            radius=vec2(radius.x*(.16+.84*u),0.);
+            p.y=.055+origin.y*fan.x*u;
+            p.xz+=drift*u;
+            radius=vec2(radius.x*fan.y*(.16+.84*u),0.);
           }else if(shape>1.5){
             p.xz+=local*radius*vec2(1.,-1.);
             radius=vec2(0.);
@@ -122,7 +146,9 @@ export function createFountains(scene){
         origins.push(x+(random()-.5)*jitter,h,z+(random()-.5)*jitter);
         paths.push(dx,dz,rate,random());
         brushes.push(w,l,power,shape);
-        tints.push(...rgb);
+        // A fixed per-instance rank thins only sparks. Never sample the
+        // animation clock, which would introduce noise between frames.
+        tints.push(...rgb,shape===0?(brushes.length/4*.61803398875)%1:0);
         times.push(start,end);
       }
       for(let i=0;i<count;i++){
@@ -158,7 +184,7 @@ export function createFountains(scene){
     g.setIndex([0,1,2,2,3,0]);
     g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));
     for(const [name,array,n] of [['origin',origins,3],['path',paths,4],['brush',brushes,4],
-      ['tint',tints,3],['windowTime',times,2]]){
+      ['tint',tints,4],['windowTime',times,2]]){
       g.setAttribute(name,new THREE.InstancedBufferAttribute(new Float32Array(array),n));
     }
     const mesh=new THREE.Mesh(g,material);
@@ -173,12 +199,16 @@ export function createFountains(scene){
   const aisle=layer(aisleJets.map(([z,on,off],i)=>[aisleX,z,2.2+.14*i,438,1.42,on,off]));
   const gate=layer([[5.63,6.5,8.6,860,3.75],[10.8,6.5,11.1,980,5.3],[13,4,7.4,620,4.6]]);
   const reverse=layer([[3.6,-5.5,4.8,218,3.8,-1]]);
-  function update(s){
+  function update(s,stage=grades[5]){
+    fan.value.fromArray(fans.get(stage.name)??fans.get(grades.unknown.name));
+    warm.value.set(stage.warm);
+    accent.value.set(stage.accent);
+    const energy=.22+.78*stage.strength;
     clock.value=s;
-    entrance.value=1-ease(6.80,6.89,s);
-    wide.value=s<VOLLEY_AT?ease(WIDE_AT-.41,WIDE_AT+.24,s):0;
-    front.value=.38*(ease(14.26,14.56,s)*(1-ease(15.37,15.8,s)))
-      +.32*ease(17.25,17.53,s)*(1-ease(21.75,22,s));
+    entrance.value=energy*(1-ease(6.80,6.89,s));
+    wide.value=s<VOLLEY_AT?energy*ease(WIDE_AT-.41,WIDE_AT+.24,s):0;
+    front.value=energy*(.38*ease(14.26,14.56,s)*(1-ease(15.37,15.8,s))
+      +.32*ease(17.25,17.53,s)*(1-ease(21.75,22,s)));
     aisle.visible=entrance.value>0||(s>13.10&&wide.value>0);
     gate.visible=s>=4.94&&entrance.value>0||wide.value>0;
     reverse.visible=front.value>0;

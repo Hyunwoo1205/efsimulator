@@ -67,8 +67,8 @@ export function createCardFace(dom,redraw){
       }
       slot.append(next);
       $('cardLabels').hidden=!!local;
-      $('cardOverall').textContent=row.overallRating??'';
-      $('cardPosition').textContent=row.position??'';
+      $('cardOverall').textContent=row.overallRating??'—';
+      $('cardPosition').textContent=row.position??'—';
       const name=$('cardName');
       name.textContent=row.name;
       name.removeAttribute?.('textLength');
@@ -107,7 +107,15 @@ export function createCardFace(dom,redraw){
     name.removeAttribute?.('textLength');
     if(name.getComputedTextLength?.()>227)name.setAttribute('textLength','227');
   }
-  dom.fonts?.addEventListener('loadingdone',fitName);
+  // Start both embedded faces before the first reveal, even on an early
+  // skip. Measure the current row again when a late font replaces fallback.
+  if(dom.fonts){
+    for(const font of ['400 47px eFootballStencil','800 28.125px eFootballSans']){
+      dom.fonts.load(font).catch(()=>{}); // A disabled webfont still permits the site fallback stack.
+    }
+    dom.fonts.ready.then(fitName);
+    dom.fonts.addEventListener('loadingdone',fitName);
+  }
   return {
     select(row){
       if(selected===row)return;

@@ -7366,7 +7366,7 @@
     },
     {
       "path": "prototypes/opening-sequence/arch.mjs",
-      "role": "입장과 원경에서 같은 +Z 전광판과 양쪽 구단 문장을 표시",
+      "role": "입장·전경의 등급별 방사 패턴과 글자, 포지션과 구단 문장을 같은 전광판에 표시",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7377,14 +7377,18 @@
         "prototypes/opening-sequence/profile.mjs",
         "prototypes/opening-sequence/position-glyphs.mjs",
         "tests/opening-sequence-letters.test.mjs",
-        "prototypes/opening-sequence/marks.mjs"
+        "prototypes/opening-sequence/marks.mjs",
+        "prototypes/opening-sequence/stage.mjs",
+        "tests/opening-sequence-stage.test.mjs",
+        "prototypes/opening-stage5/timeline.mjs"
       ],
       "update_when": [
         "아치 치수·문장 기준점·페이드·막 배치 변경 시",
         "포지션 글꼴·게이트 방향과 등장·소등 구간 변경 시",
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
         "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
-        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시"
+        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시",
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7405,7 +7409,7 @@
     },
     {
       "path": "prototypes/opening-sequence/build.mjs",
-      "role": "카드 표본 9필드와 팀·인쇄 정보, 선택한 표식 자료와 공용 모델을 독립 HTML에 결합",
+      "role": "운영 카드의 글꼴·CSS와 보관 카드, 공용 모델, 지역 표식 자료를 독립 뷰어에 결합",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7422,7 +7426,14 @@
         "data/research/current-catalog-observations.json",
         "prototypes/opening-sequence/marks.mjs",
         "prototypes/opening-sequence/review-packs.mjs",
-        "prototypes/opening-sequence/review.mjs"
+        "prototypes/opening-sequence/review.mjs",
+        "prototypes/opening-sequence/card-face.mjs",
+        "tests/opening-sequence-card-face.test.mjs",
+        "services/efsimulator-app/app/globals.css",
+        "services/efsimulator-app/app/components/catalog-ui.tsx",
+        "services/efsimulator-app/public/fonts/README.md",
+        "services/efsimulator-app/public/fonts/eFootballSans-Bold.woff",
+        "services/efsimulator-app/public/fonts/eFootballStencil-Regular.woff"
       ],
       "update_when": [
         "독립 빌드 입력·텍스트 대체·라이선스·출력 변경 시",
@@ -7430,7 +7441,8 @@
         "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
         "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
-        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시"
+        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
+        "운영 카드의 글꼴·벡터 표기·이미지 아래 대기 문구 또는 폭 조정 방식 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7472,7 +7484,7 @@
     },
     {
       "path": "prototypes/opening-sequence/fountains.mjs",
-      "role": "전광판 쪽 분사 방향을 유지하고 카메라가 통로를 지난 뒤 근거리 분사를 재점화",
+      "role": "같은 시각의 입자 궤적을 재현하고 무대에 맞춰 분사 높이·너비·밀도·색상을 조정",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7481,18 +7493,22 @@
         "prototypes/opening-sequence/arch.mjs",
         "prototypes/opening-sequence/lights.mjs",
         "prototypes/opening-sequence/actor.mjs",
-        "prototypes/opening-sequence/pitch.mjs"
+        "prototypes/opening-sequence/pitch.mjs",
+        "prototypes/opening-sequence/stage.mjs",
+        "tests/opening-sequence-stage.test.mjs",
+        "prototypes/opening-stage5/timeline.mjs"
       ],
       "update_when": [
         "입자 수·위치·방출 구간·색 변경 시",
         "게이트 방향·분사 위치·광량과 감쇠 구간 변경 시",
-        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시"
+        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시",
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-sequence/lights.mjs",
-      "role": "리프팅 조명과 전광판 조명 사이의 밝기를 바꾸고 발리 컷에서 전면 조명으로 전환",
+      "role": "무대에 따라 빛줄기 수·각도와 광량·색상, 가장자리 조명을 조절",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7501,12 +7517,17 @@
         "data/research/opening-screen-T059.json",
         "prototypes/opening-sequence/arch.mjs",
         "prototypes/opening-sequence/stadium.mjs",
-        "prototypes/opening-sequence/fountains.mjs"
+        "prototypes/opening-sequence/fountains.mjs",
+        "prototypes/opening-sequence/stage.mjs",
+        "prototypes/opening-sequence/pitch.mjs",
+        "tests/opening-sequence-stage.test.mjs",
+        "prototypes/opening-stage5/timeline.mjs"
       ],
       "update_when": [
         "광선 배치·전경 가림·통과 시각·노출 변경 시",
         "원경과 근접 구간의 광선 방향·세기 보간 변경 시",
-        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시"
+        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시",
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7542,7 +7563,7 @@
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "공용 선수와 전광판을 합성하고 원본 이미지가 표시될 때 기존 합성 카드 중복을 방지",
+      "role": "공용 선수와 원본 카드의 시계를 맞추고 선택 무대를 조명·전광판·불꽃과 잔디에 적용",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7571,7 +7592,8 @@
         "prototypes/opening-sequence/marks.mjs",
         "prototypes/opening-sequence/review.mjs",
         "prototypes/opening-sequence/single-result.mjs",
-        "prototypes/opening-sequence/card-face.mjs"
+        "prototypes/opening-sequence/card-face.mjs",
+        "prototypes/opening-sequence/stage.mjs"
       ],
       "update_when": [
         "장면 순서·시계·선수 표시·효과 합성·전환 변경 시",
@@ -7580,7 +7602,8 @@
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
         "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
-        "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시"
+        "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7602,7 +7625,7 @@
     },
     {
       "path": "prototypes/opening-sequence/viewer.html",
-      "role": "개봉 시각과 원본 카드 위치·문구를 일치시키고 구단 대조·그림 복원·오류와 정지 결과를 표시",
+      "role": "동일 시점의 여섯 무대 비교, 운영 카드 글자와 대기 문구, 재생·정지·복원과 실패 처리",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7614,7 +7637,11 @@
         "prototypes/opening-sequence/fitting.mjs",
         "prototypes/opening-sequence/review.mjs",
         "prototypes/opening-sequence/single-result.mjs",
-        "prototypes/opening-sequence/card-face.mjs"
+        "prototypes/opening-sequence/card-face.mjs",
+        "prototypes/opening-sequence/stage.mjs",
+        "tests/opening-sequence-card-face.test.mjs",
+        "services/efsimulator-app/app/globals.css",
+        "services/efsimulator-app/app/components/catalog-ui.tsx"
       ],
       "update_when": [
         "마커·탐색·재생·접근성·예외 처리 변경 시",
@@ -7624,7 +7651,9 @@
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
         "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
-        "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시"
+        "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
+        "운영 카드의 글꼴·벡터 표기·이미지 아래 대기 문구 또는 폭 조정 방식 변경 시",
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7672,7 +7701,7 @@
     },
     {
       "path": "tests/opening-sequence-viewer.test.mjs",
-      "role": "검토 뷰어의 79장 선택·표시, 실구단과 등번호 분리, 건너뛰기·재생·오류 검증",
+      "role": "79장 선택·표시와 종료·오류, 같은 프레임에서 무대만 전환하고 자동으로 복귀하는지 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7685,7 +7714,8 @@
         "prototypes/opening-sequence/review-packs.mjs",
         "prototypes/opening-sequence/review.mjs",
         "prototypes/opening-sequence/single-result.mjs",
-        "prototypes/opening-sequence/card-face.mjs"
+        "prototypes/opening-sequence/card-face.mjs",
+        "prototypes/opening-sequence/stage.mjs"
       ],
       "update_when": [
         "뷰어 조작·초기화·재생 예외 처리 변경 시",
@@ -7693,7 +7723,8 @@
         "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
-        "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시"
+        "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7717,7 +7748,7 @@
     },
     {
       "path": "prototypes/opening-sequence/pitch.mjs",
-      "role": "실척 잔디·그림자와 +Z 전광판 위치가 일치하는 바닥 반사",
+      "role": "잔디와 공·발 그림자를 유지하고 입장로 불꽃 및 전광판의 색과 밝기를 반사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7727,12 +7758,16 @@
         "prototypes/opening-sequence/camera.mjs",
         "prototypes/opening-stage4/venue.mjs",
         "prototypes/opening-sequence/fountains.mjs",
-        "prototypes/opening-sequence/arch.mjs"
+        "prototypes/opening-sequence/arch.mjs",
+        "prototypes/opening-sequence/stage.mjs",
+        "prototypes/opening-sequence/lights.mjs",
+        "prototypes/opening-stage5/timeline.mjs"
       ],
       "update_when": [
         "피치 치수·표면·조명·그림자 좌표 변경 시",
         "공과 접지 좌표의 단위 또는 게이트·이동광의 반사 위치 변경 시",
-        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시"
+        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시",
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8288,7 +8323,7 @@
     },
     {
       "path": "prototypes/opening-sequence/review.mjs",
-      "role": "고정 단일 결과의 재생과 종료를 관리하고 카드 원본·구단 이름 대조와 편집 모드를 연결",
+      "role": "고정 단일 결과를 유지하고 카드 선택·모드 전환에서 무대 비교와 결과를 분리",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8297,11 +8332,13 @@
         "prototypes/opening-sequence/uniforms.mjs",
         "prototypes/opening-sequence/viewer.html",
         "tests/opening-sequence-viewer.test.mjs",
-        "prototypes/opening-sequence/card-face.mjs"
+        "prototypes/opening-sequence/card-face.mjs",
+        "prototypes/opening-sequence/stage.mjs"
       ],
       "update_when": [
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
-        "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시"
+        "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8323,7 +8360,7 @@
     },
     {
       "path": "prototypes/opening-sequence/card-face.mjs",
-      "role": "선택한 ID의 카드 그림을 표시하고 문구 맞춤·대체·재시도·기기 이미지 복원과 늦은 응답을 관리",
+      "role": "현재 ID의 그림을 읽고 운영 글꼴 준비·이름 폭 조정·응답 순서·완성 이미지 교체와 복원을 관리",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8332,25 +8369,70 @@
         "prototypes/opening-sequence/camera.mjs",
         "prototypes/opening-sequence/scene.mjs",
         "tests/opening-sequence-card-face.test.mjs",
-        "services/efsimulator-app/app/components/catalog-ui.tsx"
+        "services/efsimulator-app/app/components/catalog-ui.tsx",
+        "prototypes/opening-sequence/build.mjs",
+        "services/efsimulator-app/app/globals.css"
       ],
       "update_when": [
-        "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시"
+        "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
+        "운영 카드의 글꼴·벡터 표기·이미지 아래 대기 문구 또는 폭 조정 방식 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "tests/opening-sequence-card-face.test.mjs",
-      "role": "79개 URL과 ID 일치, 미확인 경로·응답 순서·시간 초과·재생 시점·이미지 교체 및 복원 검증",
+      "role": "79개 이미지 연결과 교체, 운영 WOFF 바이트·CSS·SVG·글꼴 지연과 이름 맞춤을 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
         "prototypes/opening-sequence/card-face.mjs",
         "prototypes/opening-sequence/review-packs.mjs",
-        "prototypes/opening-sequence/viewer.html"
+        "prototypes/opening-sequence/viewer.html",
+        "prototypes/opening-sequence/build.mjs",
+        "services/efsimulator-app/app/globals.css",
+        "services/efsimulator-app/app/components/catalog-ui.tsx",
+        "services/efsimulator-app/public/fonts/README.md",
+        "services/efsimulator-app/public/fonts/eFootballSans-Bold.woff",
+        "services/efsimulator-app/public/fonts/eFootballStencil-Regular.woff"
       ],
       "update_when": [
-        "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시"
+        "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
+        "운영 카드의 글꼴·벡터 표기·이미지 아래 대기 문구 또는 폭 조정 방식 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/stage.mjs",
+      "role": "원본 등급과 분리된 무대 비교값·버튼 순서와 자동 복귀를 관리",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/review.mjs",
+        "prototypes/opening-sequence/viewer.html",
+        "tests/opening-sequence-stage.test.mjs",
+        "tests/opening-sequence-viewer.test.mjs",
+        "services/efsimulator-app/lib/catalog-order.mjs",
+        "prototypes/opening-stage5/timeline.mjs"
+      ],
+      "update_when": [
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-stage.test.mjs",
+      "role": "자동 등급의 원본 숫자 타입과 미분류 처리, 여섯 무대의 분리와 비교 후 원복을 검증",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/stage.mjs",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-stage5/timeline.mjs",
+        "services/efsimulator-app/lib/catalog-order.mjs"
+      ],
+      "update_when": [
+        "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시"
       ],
       "reviewed_in": "T059"
     }

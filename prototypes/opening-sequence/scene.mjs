@@ -9,6 +9,7 @@ import { readVenue } from '../opening-stage4/venue.mjs';
 import { decode } from '../opening-stage3/player.mjs';
 import { createCard } from '../opening-stage5/card.mjs';
 import { grades } from '../opening-stage5/timeline.mjs';
+import { stageFor } from './stage.mjs';
 import { perform } from './motion.mjs';
 import { createActor } from './actor.mjs';
 import { createArch } from './arch.mjs';
@@ -87,10 +88,11 @@ export async function start(canvas,data){
   scene.add(ball,player);
   // Retain only the current print and card, even after many edits.
   let width=0,height=0,active=null,card=null;
-  function render(s,w,h,view='film',selection=0,linkedFace=false){
+  function render(s,w,h,view='film',selection=0,linkedFace=false,preview='auto'){
     if(lost||renderer.getContext().isContextLost())throw Error('WebGL context lost');
     const profile=typeof selection==='number'?examples[selection]:selection;
     if(!profile)return null; // Anonymous, missing or cancelled result.
+    const stage=profile.cardId?stageFor(profile,preview):grades[5];
     if(profile!==active){
       select(profile,marks.get(profile.kit.id));
       active=profile;
@@ -115,8 +117,8 @@ export async function start(canvas,data){
     // In the inspection views keep the floodlights steady, even during
     // the insert. Do not modify the action clock, pose or ball transform.
     const board=view==='board';
-    stadium(check?16.4:s);arch(board?13.1:s,profile);fountains(check?8:s);light(check?16.4:s,macro);
-    beams(check?8:s);field(check?16.4:s,frame.points,xyz,macro);
+    stadium(check?16.4:s);arch(board?13.1:s,profile,stage);fountains(check?8:s,stage);light(check?16.4:s,macro);
+    beams(check?8:s,stage);field(check?16.4:s,frame.points,xyz,macro,stage);
     arch.group.visible=board||!check&&(s<6.89||s>=8.66&&s<VOLLEY_AT);
     player.visible=!macro;ball.visible=!!check||s>=6.89;
     if(!macro)update(frame,s,xyz,!!check);
@@ -143,11 +145,11 @@ export async function start(canvas,data){
     g.globalAlpha*=.30;
     g.drawImage(glow,-34,-2,W+68,H+4);g.drawImage(glow,21,0,W-42,H);
     g.restore();
-    finishLight(g,s,(1+ball.position.clone().project(cam).x)*W/2);
+    finishLight(g,s,(1+ball.position.clone().project(cam).x)*W/2,stage);
     if(!linkedFace&&s>=17.711){
       const c=cardAt(s);
       g.translate(c.x,c.y);g.rotate(c.roll*Math.PI/180);
-      const palette=profile.grade&&Object.hasOwn(grades,profile.playerType)?grades[profile.playerType]:grades.unknown;
+      const palette=stageFor(profile);
       card(g,model,palette,{x:-c.w/2,y:-c.h/2,w:c.w,h:c.h,alpha:c.opacity});
     }
     g.restore();return canvas;

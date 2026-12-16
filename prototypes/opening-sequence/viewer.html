@@ -11,7 +11,7 @@
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 48% 8%,#112320 0,transparent 60%) no-repeat,#050908;color:var(--ink);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;word-break:keep-all}
 main{max-width:1560px;margin:auto;padding:0 clamp(14px,4vw,60px) 20px}
-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg:where(:not(.card-labels)){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 button,input,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button,select{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;border:0;padding:0;white-space:nowrap;min-width:40px;height:40px;border-radius:9px}
 button:hover:not(:disabled),select:hover:not(:disabled){background:#ffffff0f;color:white}
@@ -213,17 +213,34 @@ body:has(.expanded){overflow:hidden}
 }
 @media(max-width:359px){header{gap:5px}header .wordmark{display:none}}
 #cardWindow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;pointer-events:none}
-#cardFace{position:absolute;width:240px;height:340px;left:50%;top:50%;margin:-170px 0 0 -120px;pointer-events:none;filter:drop-shadow(0 5px 11px #000a);overflow:hidden}
-#cardPicture img,#cardLabels,#cardLabels svg{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-#cardLabels svg{fill:white;stroke:none;font:800 22.5px "Arial Narrow",Arial,sans-serif;text-anchor:middle;text-shadow:0 1px 3px #000d}
-#cardOverall{font:900 47px "Arial Black",Arial,sans-serif;letter-spacing:-2px}
-#cardName{font-size:28.125px;letter-spacing:-.5px}
+/* PORTRAIT */
+/* Same Latin face as the site's Google Fonts stylesheet, used by the ef. underlay only. */
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:700;font-display:swap;src:url('https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2') format('woff2')}
+#cardFace{position:absolute;width:240px;height:340px;left:50%;top:50%;margin:-170px 0 0 -120px;pointer-events:none;overflow:hidden;font:15px/1.6 'DM Sans','Noto Sans KR',sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
+#cardLabels{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 #cardStill #cardFace{position:relative;inset:auto;margin:16px auto}
 #reviewTools{width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
 #reviewTeam{margin-right:auto;color:#e2ede9;overflow-wrap:anywhere}
 #cardStatus{font-size:12px;color:var(--dim)}
 #cardStatus[data-state=failed]{color:#ffcc96}
 #reviewTools button{height:32px;color:var(--tint);font-size:12px;line-height:1.4;border:1px solid #344941;padding:0 10px}
+#stageCompare{display:flex;align-items:center;gap:10px 20px;flex-basis:100%;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--hair)}
+#stageOptions{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:1;gap:5px;max-width:870px}
+#stageOptions button{height:36px;font-size:13px;color:#ced8d8;background:#ffffff05;border:1px solid #263935;border-radius:7px}
+#stageOptions button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--stage)}
+#stageOptions button[aria-pressed=true]{color:var(--stage);border-color:var(--stage);background:color-mix(in srgb,var(--stage) 11%,transparent);font-weight:700}
+#stageOptions button:hover{background:#ffffff10}
+#stageNote{color:var(--dim);font-size:12px}
+@media(max-width:1080px){
+ #stageCompare{flex-wrap:wrap;gap:9px}
+ #stageOptions{max-width:none;flex-basis:100%;order:1}
+ #stageNote{margin-left:auto}
+}
+@media(max-width:740px){
+ #stageOptions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #stageOptions button{font-size:12px;gap:5px}
+ #stageOptions button:first-child{grid-column:1/-1}
+}
 @media(max-width:660px){#reviewTools{order:3}#reviewTeam{flex-basis:100%;margin-bottom:3px}}
 </style>
 </head>
@@ -246,12 +263,14 @@ body:has(.expanded){overflow:hidden}
 <section id="cinema" aria-label="선수 공개 영상">
  <div id="viewport">
   <canvas id="scene" width="894" height="398" aria-hidden="true"></canvas>
-  <div id="cardWindow" aria-hidden="true"><div id="cardFace" hidden>
+  <div id="cardWindow" aria-hidden="true"><div id="cardFace" class="portrait featured" hidden>
    <div id="cardPicture"></div>
-   <div id="cardLabels"><svg viewBox="0 0 240 340">
-    <text id="cardOverall" x="43" y="50"></text>
-    <text id="cardPosition" x="43" y="76"></text>
-    <text id="cardName" x="120" y="267" lengthAdjust="spacingAndGlyphs" lang="en"></text>
+   <div id="cardLabels">
+    <span aria-hidden="true" class="portrait-fallback">ef<span>.</span></span>
+    <svg class="card-labels" viewBox="0 0 240 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+    <text id="cardOverall" class="card-overall" x="43" y="50" text-anchor="middle"></text>
+    <text id="cardPosition" class="card-position" x="43" y="76" text-anchor="middle"></text>
+    <text id="cardName" class="card-name" x="120" y="267" text-anchor="middle" lengthAdjust="spacingAndGlyphs" lang="en"></text>
    </svg></div>
   </div></div>
   <div id="loading" role="status">경기장을 준비하고 있습니다.<button id="early">건너뛰기</button></div>
@@ -280,7 +299,7 @@ body:has(.expanded){overflow:hidden}
 </section>
 <nav id="marks" aria-label="장면 선택" hidden>
  <button data-at="0"><span>0.00</span>선수 입장</button>
- <button data-at="2.4"><span>2.40</span>무지개 불꽃</button>
+ <button data-at="2.4"><span>2.40</span>등급별 불꽃</button>
  <button data-at="3.89"><span>3.89</span>공 회전</button>
  <button data-at="5.66"><span>5.66</span>공 받기</button>
  <button data-at="6.44"><span>6.44</span>리프팅</button>
@@ -293,6 +312,11 @@ body:has(.expanded){overflow:hidden}
 <div id="cardStill"></div>
 <div role="status" id="result" hidden>Lamine Yamal　·　RWF　·　OVR 88</div>
 <section id="reviewInfo" aria-label="단일 개봉 정보" hidden>
+ <div id="stageCompare" hidden>
+  <strong id="stageLabel">무대 비교</strong>
+  <div id="stageOptions" role="group" aria-labelledby="stageLabel" aria-describedby="stageNote"></div>
+  <span id="stageNote" role="status"></span>
+ </div>
  <strong>단일 개봉</strong><span id="reviewGrade"></span>
  <span id="reviewPack"></span><small>표본 카드 <span id="reviewId"></span></small>
  <div class="reviewDetails"><span id="reviewColour" aria-hidden="true"></span><span id="reviewKit"></span></div>
@@ -361,6 +385,7 @@ function failed(error){
   ended=true;
   review?.finish('error');
   review?.showStill();
+  $('stageCompare').hidden=true;
   $('reviewCard').hidden=$('reviewMode').hidden=true;
   $('loading').hidden=$('controller').hidden=$('marks').hidden=true;
   $('fitting').hidden=$('playerSelect').hidden=$('view').hidden=$('scene').hidden=true;
@@ -408,7 +433,7 @@ function mount(render) {
     const h=Math.max(1,Math.round(w*398/894));
     try{
       const linkedFace=review?.place(start+t,view.value,width)??false;
-      render(start+t,w,h,view.value,profile,linkedFace);
+      render(start+t,w,h,view.value,profile,linkedFace,review?.preview);
     }catch(error){stop();failed(error);return;}
     const progress=t/duration;
     $('now').textContent=t.toFixed(2);
@@ -431,6 +456,7 @@ function mount(render) {
     for(const e of [$('play'),$('restart'),seek,speed])e.disabled=limited;
     if(limited)view.value='film';
     view.hidden=$('marks').hidden=limited;
+    $('stageCompare').hidden=limited||!review?.profile;
     describe('play',running?'일시정지':t===duration?'다시 재생':'재생');
     $('icon').setAttribute('d',running?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4 20 12 7 20Z');
     paint(scrubbing);
@@ -502,7 +528,8 @@ function mount(render) {
       manual=value;
       if(!review?.profile)change(value);
     });
-    applyProfile(review?review.connect(change,()=>change(manual),repaint):manual);
+    // Compare identical frames, including a paused or finished opening.
+    applyProfile(review?review.connect(change,()=>change(manual),repaint,()=>{stop();refresh();}):manual);
   }
   function finish(reason){
     review?.finish(reason);

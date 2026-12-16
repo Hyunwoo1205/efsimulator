@@ -57,7 +57,11 @@ function viewer({ reduced = false, deferred = false, single = false } = {}) {
     },
   });
   const ready = () => {
-    function render(s,w,h,view,player){draws.push({s,w,h,view,player});return elements.scene;}
+    function render(s,w,h,view,player,linked,preview){
+      const frame={s,w,h,view,player};
+      if(single)frame.preview=preview;
+      draws.push(frame);return elements.scene;
+    }
     render.configure=changed=>createFitting(changed,document);
     mount(render);
   };
@@ -446,4 +450,56 @@ test('T059 one result per run, separate manual kit and no marking guessed for un
   assert.equal(v.frame().player.kit.id,'GEN');
   assert.equal(v.frame().player.number,null);
   assert.match(v.reviewKit.textContent,/등번호 미확인/);
+});
+
+test('T059 stage comparisons pause at the current time without changing the pack, card or final event',()=>{
+  const v=viewer({single:true});
+  const buttons=v.stageOptions.children;
+  assert.equal(v.stageCompare.hidden,false);
+  assert.deepEqual(buttons.map(b=>b.textContent),['자동','Big Time','Epic','Show Time','Trend','Highlight','미분류']);
+  const original=v.frame().player;
+  assert.equal(v.frame().preview,'auto');
+  v.play.onclick();v.tick(100);v.tick(1200);
+  for(const [i,key] of ['auto',7,5,8,3,6,'unknown'].entries()){
+    if(!i)continue;
+    buttons[i].onclick();
+    v.tick(8900);
+    v.at(4.1);
+    assert.equal(v.queue.size,0);
+    assert.equal(v.frame().preview,key);
+    assert.equal(v.frame().player,original);
+    assert.equal(v.reviewGrade.textContent,'Show Time');
+    assert.equal(v.result.hidden,true);
+    assert.deepEqual(buttons.filter(b=>b['aria-pressed']==='true'),[buttons[i]]);
+  }
+  v.skip.onclick();v.at(22);
+  buttons[1].onclick();v.at(22);
+  assert.equal(v.result.dataset.card,original.cardId);
+  assert.equal(v.result.dataset.reason,'skip');
+  assert.match(v.result.textContent,/Raphinha.*Show Time/);
+  v.chapters[5].onclick();v.at(12.72);
+  assert.equal(v.frame().preview,7);
+  buttons[0].onclick();v.at(12.72);
+  assert.equal(v.frame().preview,'auto');
+});
+
+test('T059 stage comparison resets for a different card or the editor and hides on reduced motion and failure',()=>{
+  const v=viewer({single:true});
+  v.stageOptions.children[1].onclick();
+  v.reviewCard.value='52904333543847';v.reviewCard.onchange();
+  assert.equal(v.frame().preview,'auto');
+  assert.equal(v.reviewGrade.textContent,'Trend');
+  v.stageOptions.children[2].onclick();
+  v.reviewMode.onclick();
+  assert.equal(v.stageCompare.hidden,true);
+  v.reviewMode.onclick();
+  assert.equal(v.stageCompare.hidden,false);
+  assert.equal(v.frame().preview,'auto');
+  v.motion.emit('change',{matches:true});
+  assert.equal(v.stageCompare.hidden,true);
+  v.motion.emit('change',{matches:false});
+  assert.equal(v.stageCompare.hidden,false);
+  v.scene.emit('contextlost');
+  assert.equal(v.stageCompare.hidden,true);
+  assert.equal(viewer({single:true,reduced:true}).stageCompare.hidden,true);
 });

@@ -134,3 +134,68 @@ test('T059 a complete local image belongs only to its chosen ID and never receiv
   assert.equal(get('cardRestore').hidden,true);
   assert.equal(get('cardLabels').hidden,false);
 });
+
+test('T059 builds the catalogue faces byte for byte and leaves the original label rules intact',async()=>{
+  const {portraitCSS}=await import('../prototypes/opening-sequence/build.mjs');
+  const site=new URL('../services/efsimulator-app/',import.meta.url);
+  const original=readFileSync(new URL('app/globals.css',site),'utf8');
+  const embedded=await portraitCSS();
+  const fonts=[...embedded.matchAll(/data:font\/woff;base64,([a-zA-Z0-9+/=]+)/g)];
+  assert.equal(fonts.length,2);
+  let restored=embedded;
+  for(const [i,file] of ['eFootballStencil-Regular.woff','eFootballSans-Bold.woff'].entries()){
+    const bytes=readFileSync(new URL('public/fonts/'+file,site));
+    assert.deepEqual(Buffer.from(fonts[i][1],'base64'),bytes);
+    restored=restored.replace(fonts[i][0],'/fonts/'+file);
+  }
+  for(const line of restored.split('\n'))assert.ok(original.includes(line),line);
+  for(const selector of ['.card-labels','.card-overall','.card-position','.card-name',
+    '.portrait-fallback','.portrait-fallback>span','.portrait.featured .portrait-fallback']){
+    assert.ok(embedded.includes(selector+'{'),selector);
+  }
+});
+
+test('T059 the opening uses the catalogue SVG coordinates, anchoring and name compression',()=>{
+  const site=readFileSync(new URL('../services/efsimulator-app/app/components/catalog-ui.tsx',import.meta.url),'utf8');
+  const html=readFileSync(new URL('../prototypes/opening-sequence/viewer.html',import.meta.url),'utf8');
+  const tags=src=>src.match(/<svg class="card-labels"[^>]*>[\s\S]*?<\/svg>/)[0].match(/<(?:svg|text) [^>]*>/g);
+  assert.equal(html.split('/* PORTRAIT */').length,2);
+  const underlay='class="portrait-fallback">ef<span>.</span></span>';
+  assert.ok(site.replaceAll('className=','class=').includes(underlay));
+  assert.ok(html.slice(html.indexOf('id="cardLabels"'),html.indexOf('class="card-labels"')).includes(underlay));
+  assert.deepEqual(tags(html.replace(/ id="card(?:Name|Overall|Position)"/g,'')),
+    tags(site.replaceAll('className=','class=').replaceAll('textAnchor=','text-anchor=').replace(' ref={nameRef}','')));
+  assert.match(site,/getComputedTextLength\(\) > 227/);
+});
+
+test('T059 the site fonts are requested before reveal and late measurements fit only the current name',async()=>{
+  const elements={},loads=[];
+  let finish,loaded;
+  const ready=new Promise(done=>{finish=done;});
+  const get=id=>elements[id]??={
+    style:{},dataset:{},append(){},setAttribute(k,v){this[k]=v;},removeAttribute(k){delete this[k];}
+  };
+  const img={naturalWidth:240,naturalHeight:340};
+  const face=createCardFace({
+    getElementById:get,createElement:()=>img,
+    fonts:{load:async font=>{loads.push(font);},ready,addEventListener(key,cb){assert.equal(key,'loadingdone');loaded=cb;}}
+  },()=>{});
+  assert.deepEqual(loads,['400 47px eFootballStencil','800 28.125px eFootballSans']);
+  const name=get('cardName');
+  let width=227;
+  name.getComputedTextLength=()=>width;
+  face.select(cards[0]);img.onload();face.place(22,'film',894);
+  assert.equal(name.textLength,undefined);
+  width=227.1;
+  finish();await ready;
+  assert.equal(name.textLength,'227');
+  face.select({...cards[1],overallRating:null,position:null});img.onload();
+  assert.equal(get('cardOverall').textContent,'—');
+  assert.equal(get('cardPosition').textContent,'—');
+  face.showStill();
+  assert.equal(name.textLength,'227');
+  width=129;loaded();
+  assert.equal(name.textContent,cards[1].name);
+  assert.equal(name.textLength,undefined);
+  face.select(null);loaded();
+});

@@ -1,6 +1,7 @@
 import { playerGrade } from '../../services/efsimulator-app/lib/catalog-order.mjs';
 import { createSingleOpening } from './single-result.mjs';
 import { createCardFace } from './card-face.mjs';
+import { createStagePicker } from './stage.mjs';
 import { snapshotUniform } from './uniforms.mjs';
 
 // A deterministic, read-only test harness. No simulator engine, catalogue
@@ -43,7 +44,7 @@ export function createReview(data,dom=document){
   }
   select.value=cases.has('106800804376628')?'106800804376628':cases.keys().next().value;
   const colours=new Map();
-  let active=null,profile=null,changed,repaint;
+  let active=null,profile=null,changed,repaint,stage;
   const face=createCardFace(dom,()=>repaint?.());
   function show(value){
     profile=value;
@@ -103,17 +104,20 @@ export function createReview(data,dom=document){
   begin();
   return {
     get profile(){return profile;},
+    get preview(){return stage?.value;},
     get finished(){return active?.phase==='finished';},
     finish:reason=>active?.finish(reason),
     replay(){if(active)begin();},
     place:face.place,
     showStill:face.showStill,
-    connect(update,edit,invalidate){
+    connect(update,edit,invalidate,compare){
       repaint=invalidate;
       changed=update;
+      stage=createStagePicker(dom,compare);
       controls(true);
-      select.onchange=()=>begin();
+      select.onchange=()=>{stage.reset();begin();};
       $('reviewMode').onclick=()=>{
+        stage.reset();
         if(active){cancel();controls(false);edit();}
         else{controls(true);begin();}
       };

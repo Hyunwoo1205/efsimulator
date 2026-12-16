@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { ease, WIDE_AT } from './camera.mjs';
 import { aisleJets, aisleX } from './fountains.mjs';
+import { grades } from '../opening-stage5/timeline.mjs';
 
 // The same timed pairs light the turf and the back of the athlete.
 export function aisleSpill(s,[,on,off]){
@@ -66,6 +67,7 @@ export function createPitch(scene){
     hip:{value:new THREE.Vector2()},ball:{value:new THREE.Vector3()},
     left:{value:new THREE.Vector3()},right:{value:new THREE.Vector3()},
     cue:{value:new THREE.Vector3()},
+    warm:{value:new THREE.Color()},accent:{value:new THREE.Color()},
     exposure:{value:1},
     jetX:{value:aisleX},jets:{value:aisleJets.map(([z])=>new THREE.Vector2(z,0))}
   };
@@ -81,7 +83,7 @@ export function createPitch(scene){
     fragmentShader:`
       varying vec2 pt;
       uniform sampler2D fibre,shadow;
-      uniform vec3 cue,left,right,ball;
+      uniform vec3 cue,left,right,ball,warm,accent;
       uniform vec2 hip;
       uniform float exposure,jetX;
       uniform vec2 jets[${aisleJets.length}];
@@ -121,7 +123,7 @@ export function createPitch(scene){
         vec3 lit=pigment*(.26+.13*cue.x+pool*(.94+cue.y*.54));
         vec2 stage=(pt-vec2(0.,7.86))*vec2(.104,.31);
         float spill=exp(-dot(stage,stage))*cue.x;
-        lit+=vec3(.026,.39,.17)*spill*(.55+.4*abs(sin(.86*pt.x)));
+        lit+=warm*.44*spill*(.55+.4*abs(sin(.86*pt.x)));
         float beam=pt.y+.36*pt.x-cue.z;
         lit+=vec3(.13,.21,.17)*exp(-beam*beam*1.8)*pool;
         lit+=vec3(.034,.094,.072)*tufts*pool;
@@ -141,10 +143,9 @@ export function createPitch(scene){
             float offset=dx+jitter+dz*.15;
             glint+=jets[i].y*exp(-.87*dz*dz-18.*offset*offset);
           }
-          vec3 reflected=mix(vec3(.43,.04,.69),vec3(.02,.68,.86),
-            smoothstep(-.44,.25,dx+jitter));
-          lit+=reflected*broad*.23*exp(-1.53*dx*dx);
-          lit+=vec3(.64,.16,.48)*glint*(.08+.37*nearBlade);
+          vec3 reflected=mix(warm,accent,smoothstep(-.44,.25,dx+jitter));
+          lit+=reflected*broad*.18*exp(-1.53*dx*dx);
+          lit+=accent*glint*(.06+.26*nearBlade);
         }
         vec2 uv=.25*v+.5;
         float blur=.003+.003*min(2.,length(v));
@@ -164,9 +165,11 @@ export function createPitch(scene){
   pitch.rotation.x=-Math.PI/2;
   scene.add(pitch);
   const toe=new THREE.Vector3();
-  return function update(s,points,ball,macro){
+  return function update(s,points,ball,macro,stage=grades[5]){
     pitch.visible=!macro;
     if(macro)return;
+    u.warm.value.set(stage.warm).multiplyScalar(stage.strength);
+    u.accent.value.set(stage.accent).multiplyScalar(stage.strength);
     const live=s>=8.66,hero=ease(16.79,17.73,s);
     mask.update(points,live?ball:null,hero);
     u.hip.value.set(points[1][0],points[1][2]);
