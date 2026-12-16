@@ -7574,7 +7574,7 @@
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "공용 모델과 빈 무대의 화면비에 맞춰 3D 카메라와 대체 카드를 투영",
+      "role": "공용 선수와 일반 무대의 카메라·카드 투영 및 재생 종료 시 3D 자원 개수 제공",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7609,7 +7609,8 @@
         "prototypes/opening-sequence/empty-stage.mjs",
         "tests/opening-sequence-viewer.test.mjs",
         "prototypes/opening-sequence/composition.mjs",
-        "tests/opening-sequence-composition.test.mjs"
+        "tests/opening-sequence-composition.test.mjs",
+        "prototypes/opening-sequence/playback-panel.mjs"
       ],
       "update_when": [
         "장면 순서·시계·선수 표시·효과 합성·전환 변경 시",
@@ -7621,7 +7622,8 @@
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
         "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
         "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
-        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
+        "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7643,7 +7645,7 @@
     },
     {
       "path": "prototypes/opening-sequence/viewer.html",
-      "role": "재생 시계, 자동·고정 화면비와 프레임 이동, 개봉 수량·무대·결과·오류 복귀를 관리",
+      "role": "화면비·재생·개봉 결과와 복귀, 3D 그래픽 설정과 완주별 측정의 시작·취소·종료를 연결",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7663,7 +7665,8 @@
         "prototypes/opening-sequence/batch-results.mjs",
         "prototypes/opening-sequence/review-batches.mjs",
         "prototypes/opening-sequence/empty-stage.mjs",
-        "prototypes/opening-sequence/composition.mjs"
+        "prototypes/opening-sequence/composition.mjs",
+        "prototypes/opening-sequence/playback-panel.mjs"
       ],
       "update_when": [
         "마커·탐색·재생·접근성·예외 처리 변경 시",
@@ -7677,7 +7680,8 @@
         "운영 카드의 글꼴·벡터 표기·이미지 아래 대기 문구 또는 폭 조정 방식 변경 시",
         "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
         "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
-        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
+        "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7727,7 +7731,7 @@
     },
     {
       "path": "tests/opening-sequence-viewer.test.mjs",
-      "role": "단일·10장·일반의 결과, 오류·재생과 무대 비교, 화면비 전환 및 30·50·60Hz 이동과 종료 검증",
+      "role": "재생·회차 결과와 예외 복귀 및 품질 전환·중단 표본 배제·재실행 하향의 통합 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7745,7 +7749,11 @@
         "prototypes/opening-sequence/review-batches.mjs",
         "prototypes/opening-sequence/batch-results.mjs",
         "prototypes/opening-sequence/empty-stage.mjs",
-        "prototypes/opening-sequence/composition.mjs"
+        "prototypes/opening-sequence/composition.mjs",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/playback-panel.mjs",
+        "tests/opening-sequence-playback-metrics.test.mjs",
+        "tests/opening-sequence-playback-quality.test.mjs"
       ],
       "update_when": [
         "뷰어 조작·초기화·재생 예외 처리 변경 시",
@@ -7756,7 +7764,8 @@
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
         "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
         "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
-        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
+        "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8660,6 +8669,85 @@
       ],
       "update_when": [
         "입장 2.40초 전환·하체 구도 또는 발리 구간의 회전·가림·프레임 간격 검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/playback-metrics.mjs",
+      "role": "연속 프레임 시각의 간격과 발리·카드 공개 구간의 p95·최대·전환 중간 횟수 계산",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/playback-panel.mjs",
+        "prototypes/opening-sequence/camera.mjs",
+        "prototypes/opening-sequence/composition.mjs",
+        "tests/opening-sequence-playback-metrics.test.mjs"
+      ],
+      "update_when": [
+        "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/playback-quality.mjs",
+      "role": "화면비·기기 픽셀 비율과 재생 상태별 해상도, 다음 회차 자동 하향 판단",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/playback-panel.mjs",
+        "prototypes/opening-sequence/viewer.html",
+        "tests/opening-sequence-playback-quality.test.mjs"
+      ],
+      "update_when": [
+        "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/playback-panel.mjs",
+      "role": "전체 재생의 성능 기록과 설정, 요약 표시 및 첫 회와 최근 20회 JSON 내보내기",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/viewer.html",
+        "prototypes/opening-sequence/playback-quality.mjs",
+        "prototypes/opening-sequence/playback-metrics.mjs",
+        "tests/opening-sequence-playback-quality.test.mjs",
+        "tests/opening-sequence-viewer.test.mjs"
+      ],
+      "update_when": [
+        "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-playback-metrics.test.mjs",
+      "role": "30·60Hz 간격, 긴 지연과 구간 교차, 전환 표본, 중복과 범위 검증",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/playback-metrics.mjs",
+        "prototypes/opening-sequence/camera.mjs",
+        "prototypes/opening-sequence/composition.mjs"
+      ],
+      "update_when": [
+        "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-playback-quality.test.mjs",
+      "role": "기존 해상도 보존, 픽셀 수 변화와 자동 조절, 첫 기록과 최근 20회 보관 검증",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/playback-quality.mjs",
+        "prototypes/opening-sequence/playback-panel.mjs",
+        "prototypes/opening-sequence/playback-metrics.mjs"
+      ],
+      "update_when": [
+        "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시"
       ],
       "reviewed_in": "T059"
     }

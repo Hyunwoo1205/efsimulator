@@ -1,3 +1,4 @@
+export { createPlaybackPanel } from './playback-panel.mjs';
 export { createReview } from './review.mjs';
 export { createBatchOpening, createSingleOpening } from './single-result.mjs';
 import { loadMarks, drawMark } from './marks.mjs';
@@ -182,6 +183,13 @@ export async function start(canvas,data){
     const art=marks.get(kit.id);
     return art?[art.maker,art.partner].join('  ·  '):'';
   };
+  // Snapshot only at completion. These are live Three.js resource counts,
+  // not memory sizes or a measurement of other contexts on the device.
+  render.resources=()=>({
+    geometries:renderer.info.memory.geometries,
+    textures:renderer.info.memory.textures,
+    programs:renderer.info.programs.length
+  });
   render.configure=createFitting;
   // Prototype adapter only. Resolve once per confirmed card, then pass the
   // resulting profile to render for each frame. Never touch simulator state.

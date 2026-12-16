@@ -1,3 +1,4 @@
+import { createPlaybackPanel } from '../prototypes/opening-sequence/playback-panel.mjs';
 import test from 'node:test';
 import { createFitting } from '../prototypes/opening-sequence/fitting.mjs';
 import { samples, resolveUniform, solidKits, clubKits } from '../prototypes/opening-sequence/uniforms.mjs';
@@ -64,6 +65,7 @@ function viewer({ reduced = false, deferred = false, batch, single = !!batch } =
     requestAnimationFrame(fn) { const id = nextId++; queue.set(id, fn); return id; },
     cancelAnimationFrame(id) { queue.delete(id); },
     venueApp: {
+      createPlaybackPanel,
       createReview:data=>createReview(data,document),
       start(canvas) {
         assert.equal(canvas, elements.scene);
@@ -667,4 +669,71 @@ test('T059 aspect changes preserve a paused draw and 30/50/60 Hz arrow steps do 
     v.at(18.013);
     assert.equal(v.batchDialog.opens,undefined);
   }
+});
+
+test('T059 backing resolution changes leave the frame, clock, card and single completion intact',()=>{
+  const v=viewer({batch:'mixed'});
+  v.aspect.value='9:16';v.aspect.onchange();
+  v.play.onclick();v.tick(50);v.tick(14800);
+  const {player,s}=v.frame();
+  for(const [key,h] of [['high',900],['balanced',720],['low',540],['auto',900]]){
+    v.quality.value=key;v.quality.onchange();
+    assert.equal(v.frame().h,h);
+    assert.equal(v.frame().s,s);
+    assert.equal(v.frame().player,player);
+    assert.equal(v.queue.size,1);
+  }
+  v.tick(19050);
+  assert.equal(v.result.dataset.reason,'complete');
+  assert.equal(v.batchDialog.opens,1);
+  assert.equal(v.measurementCount.textContent,'0회 완료');
+  assert.ok(v.saveStats.disabled);
+});
+
+test('T059 count only uninterrupted full openings, including one missed fade between callbacks',()=>{
+  const v=viewer({single:true});
+  v.aspect.value='16:9';v.aspect.onchange();
+  for(const cancel of [
+    ()=>v.play.onclick(),()=>v.skip.onclick(),()=>v.key('Escape'),
+    ()=>v.chapters[2].onclick(),()=>v.speed.onchange(),()=>v.view.onchange(),
+    ()=>v.quality.onchange(),()=>v.aspect.onchange(),()=>v.reviewCard.onchange(),
+    ()=>{v.document.hidden=true;v.document.emit('visibilitychange');v.document.hidden=false;},
+    ()=>{v.viewport.clientWidth=360;v.tick(2500);}
+  ]){
+    v.restart.onclick();v.tick(0);v.tick(500);cancel();v.tick(20000);
+    assert.equal(v.measurementCount.textContent,'0회 완료');
+  }
+  v.restart.onclick();
+  for(let i=0;i<=1140;i++)if(i<=882||i>=894)v.tick(i*1000/60);
+  assert.equal(v.measurementCount.textContent,'1회 완료');
+  assert.equal(v.revealGap.textContent,'200.0 ms');
+  assert.equal(v.fadeCount.textContent,'0회');
+  assert.match(v.meterState.textContent,/중간 프레임 없음/);
+  assert.equal(v.lastP95.textContent,'16.7 ms');
+  assert.equal(v.queue.size,0);
+  v.skip.onclick();
+  assert.equal(v.measurementCount.textContent,'1회 완료');
+});
+
+test('T059 adaptive decision waits for replay and keeps standard results independent of a special opening',()=>{
+  const v=viewer({batch:'standard'});
+  v.aspect.value='16:9';v.aspect.onchange();
+  v.play.onclick();
+  for(let i=0;i<=105;i++){
+    v.tick(40*i);
+    if(i<105)assert.equal(v.frame().w,1100);
+  }
+  assert.equal(v.measurementCount.textContent,'1회 완료');
+  assert.equal(v.lastP95.textContent,'40.0 ms');
+  assert.equal(v.fadeCount.textContent,'—');
+  assert.equal(v.volleyP95.textContent,'—');
+  assert.equal(v.batchDialog.opens,1);
+  v.batchReplay.onclick();
+  assert.equal(v.frame().w,880);
+  assert.equal(v.queue.size,1);
+  v.scene.emit('contextlost');
+  assert.equal(v.queue.size,0);
+  assert.equal(v.batchDialog.opens,2);
+  assert.equal(v.result.dataset.reason,'error');
+  assert.equal(v.measurementCount.textContent,'1회 완료');
 });
