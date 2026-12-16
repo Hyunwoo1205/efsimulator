@@ -7,14 +7,18 @@
 ## 현재 작업과 매 작업 갱신
 
 - 이전 작업: T048 — 단일 ‘선수팩 선택’ 버튼으로 통합하고 판매중/종료 전환은 창 안에 유지했다.539회귀·관리/타입/공식빌드·v17 실제 단일버튼/탭/선택복귀/초점·원격 동일tree와 구현CI2건 성공을 확인했다.
-- 현재 작업: T059 — C130 공용 신체 보정과 외형 전환 검토. 다음은 인중과 앞머리의 각도별 대조다.
+- 현재 작업: T059 — C131 공용 선수의 유니폼·등판·전광판 적용. 다음은 6단계 고정 단일 결과 검증이다.
 - 별도 연구 이력: T018 — 진행 중. Stage17에서 binding helper의 등록·인자·필드·원초기화 source18함수/2,278word와 원근거134개를 검증했다. 기존16package의 Blueprint script129개/91,144B·opcode53종·호출1,004개와 framing 오류 입력49건 거부 검사, 개봉 selector4호출·인덱스를 쓰는 원대안3개를 연결했다. 실제 분기·binding 입력은 미선택이며 새 원자산 raw0, 원본 실행·새 pose/GLB/영상0/BLOCKED다. 동결268canonical+4manifest=272논리파일/16,226,553B 중 nonempty264개를 각각 비공개 저장하고 원길이0 script8개는 고정 manifest의 정확한 빈파일 선언으로 보존했다. 별도 인계 파일을 저장했으며 새 통합ZIP의 최종 build·archive·복원은 미확정·새ZIP 저장0이다. 개별보존·문서 검토 뒤 Windows 연결이 해제돼 현재 로컬 확인/Git 정렬은 미완료다. 다음 한 작업: 현재 개봉 Blueprint의 원호출 인덱스 생산자와 native 획득 대상 목록의 writer를 정적으로 연결해 scene/actor 선택 입력 경로를 검증한다. 자동승인 거부된 수집의 재실행과 분리하고, 탐색 probe는 정식 수집·독립 검토 전 확정 근거로 승격하지 않는다.
 - 다음 작업: 없음 — 6단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
-### T059 재시작 · C130
+### T059 재시작 · C131
+
+[19절](OPENING_3D.md)과 아래 C131을 확인한다. 공용 얼굴과 신체를 유지하고 카드에 맞춰 옷과 문구만 바꾼다. C130의 얼굴 추가 조정은 사용자 요청에 따라 중단했다. 19초 뷰어에서 15.46초 등판 확대와 전광판을 확인한다. 다음은 6단계 고정 단일 결과에서 명단의 한 카드에 맞는 옷·문구와 한 번의 종료를 함께 검증하는 일이다. 실제 추첨과 운영 앱은 그대로 둔다.
+
+### C130 당시 재시작 기록
 
 [18절](OPENING_3D.md)과 아래 C130을 확인한다. 기본 선수의 어깨·팔꿈치부터 다듬고, 같은 모션과 몸에 얼굴·머리카락·피부색·유니폼을 바꾸도록 수정했다. 19초 개인 검토본의 재생 시각에 3초를 더하면 코드 시각이다. 15.46초 등판 확대에서 두 외형을 전환한다. 정면·측면 사진의 기준점만으로 얼굴 유사도 95%를 판정할 수 없다. 다음은 인중과 앞머리의 각도별 대조다. 전광판과 6단계는 보류하며 T018, 운영 2D, 추첨·저장과 자동화는 유지한다.
 
@@ -4205,6 +4209,14 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 - **미해결** 일부 촬영각과 표정은 추정했다. 얼굴 유사도 95% 달성 여부, 의복 전체 충돌, 실기기 성능, 공개 권한은 미확인이다. 개인 검토 자료와 원본 사진을 Git에 넣지 않는다. T018, 6단계, 추첨·저장·가격·카탈로그·정기 갱신과 운영 2D를 건드리지 않았다.
 - **다음 한 작업** 정면과 3/4 방향에서 인중·앞머리 길이를 다듬은 뒤 측면 윤곽과 비교한다.
 
+### C131 · 2026-12-16 KST · T059 공용 선수의 유니폼·등판과 전광판
+
+- **요청과 선행 조건** C130 `8ad785e`의 공용 어깨·팔꿈치와 19초 연출을 유지한다. 사용자 지시에 따라 개인 얼굴 작업을 중단하고 유니폼만 구별한다. 운영 선수 9필드는 변경하지 않는다.
+- **구현** 클럽 36종, 단색 24종, 포지션 13종, 한글·라틴 이름과 등번호를 하나의 선수 모델에 적용했다. 카드별 보조 정보와 상의 색을 읽는 함수, 사진을 기기에서만 판독하는 편집 화면을 추가했다. [19절](OPENING_3D.md)에 동작 순서와 한계를 기록했다.
+- **검증** 전체 회귀 677건, 독립 장면 검사 76건과 프로젝트 검사 472파일·60작업·28변경 경로 통과. 19초 50fps 개봉 영상의 인코딩 전 28개 시점을 다시 그린 결과가 일치했다. 7개 예시를 2초씩 담은 14초 비교 영상과 36종·24색 비교표를 별도로 만들었다. Chromium 3개 창 크기에서 10개 시점, 탐색·건너뛰기·재시작과 동작 줄이기를 확인했다. 15.46초에서 18회 화면을 비교해 유니폼, 상의 재선택, 등판과 전광판 변경 및 복귀를 확인했다. 79장에 같은 시험 색을 주어 클럽 54건과 단색 25건으로 구분했다.
+- **미해결** 조사 표본 밖의 팀 정보와 실제 등번호, 외부 이미지의 CORS 허용 여부, 카드별 자동 판독 정확도와 실기기 성능은 미확인이다. T018, 앱 2D, 가격·추첨·저장·정기 갱신·API·배포는 유지했다. 개인용 HTML, 경기장, 사진, 영상, GLB는 Git에서 제외한다.
+- **다음 한 작업** 6단계의 고정 단일 특수 결과 한 장으로 정상 재생, 건너뛰기와 이미지 실패가 한 번만 같은 결과로 끝나는지 검증한다.
+
 ### 파일 최신화 검토
 
 | 파일 | 결과 | 근거 |
@@ -4231,48 +4243,60 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `prototypes/opening-stage5/entry.mjs` | 수정 | 토트넘 뷰어에 5단계 조립 함수를 전달하는 진입점 |
 | `prototypes/opening-stage5/show.mjs` | 수정 | 실척 경기장, 조명, 보행과 카드의 그리기 순서 및 최종 화면 |
 | `prototypes/opening-stage5/light.mjs` | 수정 | 실제 투영을 이용한 광선, 중력에 따른 분사, 전경 입자와 등급 타이틀 |
-| `prototypes/opening-stage5/card.mjs` | 수정 | 선택한 선수의 초상과 포지션·번호·카드 정보 및 기본 가상 카드 합성 |
+| `prototypes/opening-stage5/card.mjs` | 수정 | 5단계 기존 시안 유지, 개봉 장면에서 선택한 이름·클럽·포지션·등번호·OVR과 초상 합성 |
 | `prototypes/opening-stage5/timeline.mjs` | 수정 | 등급별 시안과 효과별 광량 곡선, 두 진입 방식·타이틀 위치·크기 |
 | `tests/opening-stage5-visibility.test.mjs` | 수정 | 두 모델과 세 화면비의 카드·타이틀·얼굴·손 여백, 잘림과 표시 시각 검사 |
 | `tests/opening-stage5.test.mjs` | 수정 | 단일 강조, 조명 분리, 기본 HTML 자급성, 조작과 동작 줄이기 검사 |
-| `prototypes/opening-sequence/actor.mjs` | 수정 | 단일 몸체의 자세와 색 갱신, 머리·유니폼 메시 교체와 얼굴 질감·조명 합성 |
-| `prototypes/opening-sequence/arch.mjs` | 수정 | 입장과 전경 게이트 방향, 선수별 입체 포지션 문자·조명 및 문양 선택 |
+| `prototypes/opening-sequence/actor.mjs` | 수정 | 고정된 공용 선수에 바인드 자세 기준으로 한 장의 유니폼 인쇄면과 소매·양말 색 적용 |
+| `prototypes/opening-sequence/arch.mjs` | 수정 | 포지션 글자 세 자리의 형상 재사용, 양편 전광판과 클럽 배색 갱신 |
 | `prototypes/opening-sequence/ball.mjs` | 수정 | 반지름 11cm인 자체 32패널 공의 굴곡, 봉합선과 표면 무늬 |
-| `prototypes/opening-sequence/build.mjs` | 수정 | 개인 경기장과 한 몸체, 외형별 차이 및 선택적 사진 입력을 단일 뷰어에 포함 |
-| `prototypes/opening-sequence/camera.mjs` | 수정 | 첫 리프팅부터 연속인 카메라와 등판·얼굴 정면 및 측면을 포함한 8개 시점 |
+| `prototypes/opening-sequence/build.mjs` | 수정 | 독립 시안에 공용 GLB 하나와 조사 표본의 카드 ID별 팀 이름만 포함 |
+| `prototypes/opening-sequence/camera.mjs` | 수정 | 첫 리프팅부터 연속인 카메라와 등판·가슴·전광판 등 관찰 시점 |
 | `prototypes/opening-sequence/fountains.mjs` | 수정 | 입장과 정면 전경, 발리 후 무지개 분사 위치와 발광·감쇠 계산 |
 | `prototypes/opening-sequence/lights.mjs` | 수정 | 연속 카메라 이동에 맞춘 전경 조명 위치·세기 및 공 추적 구간의 빛 번짐 |
 | `prototypes/opening-sequence/motion.mjs` | 수정 | 입장·공 접촉·정지·시선과 공용 공개 자세에서 양팔 각도와 손 위치 조정 |
-| `prototypes/opening-sequence/scene.mjs` | 수정 | 공용 모션과 무대를 유지하며 한 몸의 옷·얼굴·표면색과 카드 초상만 전환 |
+| `prototypes/opening-sequence/scene.mjs` | 수정 | 선택 결과로 몸·동작을 유지하며 유니폼·전광판과 카드 초상 갱신 |
 | `prototypes/opening-sequence/stadium.mjs` | 수정 | 객석 점광원과 경기장 지붕 조명, 녹색 전광판 폭과 밝기 조절 |
-| `prototypes/opening-sequence/viewer.html` | 수정 | 19초 독립 개봉, 같은 시각의 외형과 8개 시점 선택, 탐색·종료·동작 줄이기 |
+| `prototypes/opening-sequence/viewer.html` | 수정 | 같은 재생 시점의 유니폼·문구 편집과 관찰 시점, 탐색·동작 줄이기·종료 |
 | `tests/opening-sequence.test.mjs` | 수정 | 공과 신발 여백, 원경 이동 연속성과 발리·카드 및 두 선수의 팔·손 가림 회귀 |
 | `tests/opening-sequence-motion.test.mjs` | 수정 | 세 모델의 지지발·신발·공 궤적·소매 접촉과 탐색 독립성 검사 |
-| `tests/opening-sequence-viewer.test.mjs` | 수정 | 같은 시각의 외형과 8개 시점 전환, 탐색·동작 줄이기·종료와 오류 처리 |
+| `tests/opening-sequence-viewer.test.mjs` | 수정 | 시간 유지와 10개 시점, 이름·번호·포지션·클럽·단색 선택 및 오류·종료 회귀 |
 | `prototypes/opening-sequence/walk.mjs` | 수정 | 여섯 걸음과 감속 시 발끝·뒤꿈치 고정, 골반·어깨·손목·손끝의 위상 차이 |
 | `prototypes/opening-sequence/pitch.mjs` | 수정 | 실척 경기장의 잔디와 그림자, 선수·공·게이트 방향에 따른 반사광 |
 | `tests/opening-sequence-walk.test.mjs` | 수정 | 발 디딤 간격, 세 모델의 스터드 접지와 골반 가속도·무릎 변화율 검사 |
 | `prototypes/opening-sequence/juggle.mjs` | 수정 | 다섯 번의 양발 리프팅과 비행·접촉, 상체의 체중 이동과 팔·손의 반동 |
 | `tests/opening-sequence-juggle.test.mjs` | 수정 | 세 모델의 리프팅과 공 접촉·신체 삼각형 거리·손과 허벅지 간격 검사 |
 | `tests/opening-sequence-landing.test.mjs` | 수정 | 세 모델의 13.35~13.70초 신발 면과 공·뒤꿈치 안착을 1ms마다 확인 |
-| `prototypes/opening-sequence/export.mjs` | 수정 | 공용 동작 키와 표정 가중치·공 궤적을 한 번 계산해 외형별 외부 대조본 출력 |
+| `prototypes/opening-sequence/export.mjs` | 수정 | 공용 19초 모션·표정과 공을 포함한 무인쇄 GLB 한 개 출력 |
 | `prototypes/opening-sequence/expression.mjs` | 수정 | 머리 기준 좌표에서 시선·눈꺼풀·눈썹·입술·턱 변형과 절대 시각 표정 계산 |
 | `tests/opening-sequence-detail.test.mjs` | 수정 | 원본 형상과 접지·구도 보존, 어깨 외곽 폭과 양 팔꿈치의 굽힌 단면 검사 |
-| `tests/opening-sequence-export.test.mjs` | 수정 | 휴대형 GLB의 관절·공과 얼굴 변형 키를 원래 시각과 대조 |
+| `tests/opening-sequence-export.test.mjs` | 수정 | 무인쇄 공용 GLB의 관절·표정·모션 채널과 공 키 일치 및 내보내기 검증 |
 | `tests/opening-sequence-performance.test.mjs` | 수정 | 리프팅과 발리 중 머리 방향, 팔·손가락 감속과 공개 후 체중 이동 검사 |
 | `prototypes/opening-stage3/physique.mjs` | 수정 | GLB 한 개의 공용 신체를 복원하고 교체 가능한 머리·의복·색 범위를 검증 |
 | `prototypes/opening-stage3/kit.mjs` | 수정 | 공용 신체의 피부·양말·신발 색 대응과 유니폼 인쇄 및 소매 패턴 |
 | `prototypes/opening-sequence/profile.mjs` | 수정 | 공용 기준 신장과 독립 검토용 이름·등번호·포지션·등급 자료 |
 | `tests/opening-sequence-profile.test.mjs` | 수정 | 외부 검토본의 몸체·관절·표정·공·키 시각 일치와 접촉 회귀 |
 | `tests/opening-sequence-wardrobe.test.mjs` | 수정 | 단일 GLB의 공용 메모리 참조·외형 교체 경계·얼굴 관찰 각도·두피 가림 회귀 |
-| `AGENTS.md` | 수정 | C116~C130 공용 신체·선수별 외형·연속 카메라·공용 선수·양발 리프팅·첫걸음·공 제어·구도와 조명·카드와 실척 경기장·화면 관찰·독립 제작, 기준본 보존과 보행 검증 범위, 원본 연구 분리 |
-| `docs/ROADMAP.md` | 수정 | R6 T059 공용 신체와 외형 전환, 각도별 검토, 6단계 고정 결과 검증 명시, T018 별도 보존 |
-| `docs/WORKPLAN.md` | 수정 | C130 재시작 위치·검사 결과·산출물·미확인 항목 기록 |
-| `docs/FILE_SYNC.json` | 수정 | C130 신체 공유·교체와 신규 회귀 1경로, C129 외형·체형·유니폼과 검사 4경로, C128 표정·내보내기와 검사 5개, C127 리프팅과 검사 3개, C116 경로 3개, C117 경로 8개, C118~119 경로 9개, C120 뷰어·검사 3개, C121 관찰·실험·회귀 5개, C122 보행·뷰어·검사 7개, C123 경기장과 검사 5개, C124 조명·카드와 검사 9개, C125 독립 장면과 검사 14개 및 연관 파일·갱신 조건 등록, C126 보행·피치·검사 3개와 연관 경로 갱신 |
-| `docs/SIMULATOR_PLAN.md` | 수정 | 한 몸체와 두 외형, 연속 카메라 검토 범위, 6단계 고정 결과와 실제 앱 계약 구분 |
-| `docs/OPENING_3D.md` | 수정 | 9단계 계획, C121 관측에 따른 4단계 접지·구도·포즈 및 경기장 실측과 5단계 조명·카드 실측, C125 시각별 대조와 C126 입장·공 접촉·조명과 C127 리프팅·반동과 C128 고정밀 모델·모션 및 C129 야말·연속 카메라와 C130 신체 보정 및 얼굴 측정 |
+| `prototypes/opening-sequence/card-input.mjs` | 수정 | 확정 카드 문자열 ID로 당회 선수와 별도 팀·인쇄 정보를 읽고 미확인 값 제거 |
+| `prototypes/opening-sequence/card-uniform.mjs` | 수정 | 선택 카드 한 장의 상의 판독과 중단·제한 시간·차단 처리 |
+| `prototypes/opening-sequence/fitting.mjs` | 수정 | 일곱 예시와 직접 입력, 로컬 이미지 자동 판독 및 사용자가 선택한 부분의 재판독 |
+| `prototypes/opening-sequence/position-glyphs.mjs` | 수정 | 13개 포지션과 공용 XI의 전광판 글자 윤곽과 배치 |
+| `prototypes/opening-sequence/printing.mjs` | 수정 | 상의 앞뒤와 반바지의 무늬·표식·선수명·0~99 숫자를 생성하는 공용 인쇄면 |
+| `prototypes/opening-sequence/shirt-colour.mjs` | 수정 | 카드 상의 표본의 배경·피부 영향 완화와 Oklab 기반 단색 선택 |
+| `prototypes/opening-sequence/uniforms.mjs` | 수정 | 클럽 36종과 단색 24종 정의, 정확한 팀 이름·카드 색·직접 선택에 따른 유니폼 결정 |
+| `tests/opening-sequence-colour.test.mjs` | 수정 | 피부·외곽·투명도·밝기·명시한 범위에 따른 색상 추정 회귀 |
+| `tests/opening-sequence-input.test.mjs` | 수정 | 확정 카드와 선수의 연결, 번호·색 부가 정보, 외부 이미지 취소와 실패 처리 |
+| `tests/opening-sequence-letters.test.mjs` | 수정 | 전광판 전 포지션 글자와 공개 카드 인쇄·긴 이름·누락 필드 확인 |
+| `tests/opening-sequence-uniforms.test.mjs` | 수정 | 공용 모델 하나와 클럽·단색·기존 79장 연결 검증 |
+| `data/research/current-catalog-observations.json` | 검토 결과 변경 불필요 | 기존 조사 표본의 카드 ID와 팀만 읽음 |
+| `AGENTS.md` | 수정 | C116~C131 유니폼·전광판과 공용 신체·선수별 외형·연속 카메라·공용 선수·양발 리프팅·첫걸음·공 제어·구도와 조명·카드와 실척 경기장·화면 관찰·독립 제작, 기준본 보존과 보행 검증 범위, 원본 연구 분리 |
+| `docs/ROADMAP.md` | 수정 | R6 T059 공용 선수와 카드별 유니폼, 6단계 고정 결과 검증 명시, T018 별도 보존 |
+| `docs/WORKPLAN.md` | 수정 | C131 재시작 위치·검사 결과·산출물·미확인 항목 기록 |
+| `docs/FILE_SYNC.json` | 수정 | C131 유니폼·전광판과 신규 구현 7경로 및 검사 4경로, C130 신체 공유·교체와 신규 회귀 1경로, C129 외형·체형·유니폼과 검사 4경로, C128 표정·내보내기와 검사 5개, C127 리프팅과 검사 3개, C116 경로 3개, C117 경로 8개, C118~119 경로 9개, C120 뷰어·검사 3개, C121 관찰·실험·회귀 5개, C122 보행·뷰어·검사 7개, C123 경기장과 검사 5개, C124 조명·카드와 검사 9개, C125 독립 장면과 검사 14개 및 연관 파일·갱신 조건 등록, C126 보행·피치·검사 3개와 연관 경로 갱신 |
+| `docs/SIMULATOR_PLAN.md` | 수정 | 카드별 표시용 유니폼과 문구, 연속 카메라 검토 범위, 6단계 고정 결과와 실제 앱 계약 구분 |
+| `docs/OPENING_3D.md` | 수정 | 9단계 계획, C121 관측에 따른 4단계 접지·구도·포즈 및 경기장 실측과 5단계 조명·카드 실측, C125 시각별 대조와 C126 입장·공 접촉·조명과 C127 리프팅·반동과 C128 고정밀 모델·모션 및 C129 야말·연속 카메라와 C130 신체 보정 및 얼굴 측정, C131 공용 유니폼과 문구 |
 | `prototypes/opening-stage3/body.mjs` | 수정 | 기본 어깨·소매·팔꿈치 곡면과 팔·다리 중복 생성 없는 유니폼 추가 |
-| `prototypes/opening-stage3/build.mjs` | 수정 | 공용 형상 한 번 조립과 외형용 형상·색의 분리, 한 뼈대로 직렬화 |
+| `prototypes/opening-stage3/build.mjs` | 수정 | 공용 기본 선수의 고정 인쇄와 동작 클립 제거, C130 비교 경로 보존 |
 | `prototypes/opening-stage3/rig.mjs` | 수정 | 공용 관절 42개와 팔꿈치 굽힘 가중치, 시험 동작 및 보행 회전 |
 | `prototypes/opening-stage3/head.mjs` | 수정 | 공용 머리와 사진 두 방향에서 조정한 얼굴 각 부위·곱슬머리·피부색 |
 | `prototypes/opening-stage3/export.mjs` | 수정 | 스킨과 관절 회전·선택적 루트 이동의 GLB 2.0 직렬화 |

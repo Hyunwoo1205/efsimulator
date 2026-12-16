@@ -16,14 +16,37 @@ function gradient(g,end,stops){
   return fill;
 }
 
-// Print the portrait once from the actual bind pose. Cache the last palette
-// per model, so switching studies doesn't accumulate a texture per choice.
+// Keep high contrast against both white and dark shirts. The portrait
+// study uses the kit palette without changing the actual draw grade.
+function colours(palette,kit){
+  if(!kit)return palette;
+  const tint=(hex,target,weight)=>'#'+[1,3,5].map(i=>
+    Math.round(parseInt(hex.slice(i,i+2),16)*(1-weight)+target*weight).toString(16).padStart(2,'0')).join('');
+  return {accent:tint(kit.accent,255,.57),warm:kit.second,ink:tint(kit.main,9,.56)};
+}
+
+function caption(g,name){
+  g.fillStyle='#ffffff';g.font='italic 900 108px Arial,sans-serif';
+  if(g.measureText(name).width<=1010){
+    g.fillText(name,42,905,622);return;
+  }
+  // Prefer a word boundary near the middle. A long unspaced name can
+  // still wrap at a grapheme boundary without splitting a surrogate pair.
+  const chars=typeof Intl.Segmenter==='function'
+    ?Array.from(new Intl.Segmenter().segment(name),p=>p.segment):Array.from(name);
+  const centre=Math.floor(chars.length/2);
+  let cut=centre;
+  for(let i=0;i<=Math.floor(chars.length/4);i++){
+    if(chars[centre+i]===' '){cut=centre+i;break;}
+    if(chars[centre-i]===' '){cut=centre-i;break;}
+  }
+  g.font='italic 900 58px Arial,sans-serif';
+  g.fillText(chars.slice(0,cut).join(''),48,854,616);
+  g.fillText(chars.slice(cut).join('').trimStart(),48,917,616);
+}
+
 function print(makeCanvas,model,palette,portrait,profile){
-  // The club colourway is a portrait study, independent of draw grades.
-  const club=profile?.id==='yamal';
-  const {accent,warm,ink,name}=club
-    ?{accent:'#ffda7a',warm:'#b32a54',ink:'#192b65',name:'FC Barcelona'}
-    :palette;
+  const {accent,warm,ink}=colours(palette,profile?.kit);
   const canvas=makeCanvas(720,1020),g=canvas.getContext('2d');
   const foil=gradient(g,[0,0,580,1020],[[0,'#fffde6'],[.19,accent],[.38,ink],[.54,'#fffdeb'],[.76,warm],[1,accent]]);
   path(g,0);g.fillStyle=foil;g.fill();
@@ -56,14 +79,33 @@ function print(makeCanvas,model,palette,portrait,profile){
   }
   g.fillStyle=gradient(g,[0,530,0,807],[[0,'#04091a00'],[.62,'#060d20e8'],[1,'#040a18']]);
   g.fillRect(0,530,720,500);
-  g.fillStyle=accent;g.font='bold 42px Arial,sans-serif';g.fillText(club?profile.position:'OVR',57,96);
-  g.fillStyle='#ffffff';g.font='italic 900 169px Arial,sans-serif';g.fillText(String(club?profile.rating:sample.ovr),39,239);
-  g.fillStyle=accent;g.fillRect(57,265,72,7);
-  g.textAlign='right';g.font='italic 900 49px Arial,sans-serif';g.fillText(club?'#'+profile.number:'XI',663,97);
+  const position=profile?profile.position:'OVR';
+  const rating=profile?profile.rating:sample.ovr;
+  const number=profile?profile.number:null;
+  const title=profile?profile.club:palette.name;
+  g.fillStyle=accent;g.font='bold 42px Arial,sans-serif';
+  if(position)g.fillText(position,57,96,235);
+  if(Number.isInteger(rating)&&rating>0){
+    g.fillStyle='#ffffff';g.font='italic 900 169px Arial,sans-serif';
+    g.fillText(String(rating),39,239,260);
+    g.fillStyle=accent;g.fillRect(57,265,72,7);
+  }
+  g.textAlign='right';g.font='italic 900 49px Arial,sans-serif';
+  if(!profile)g.fillText('XI',663,97);
+  else if(Number.isInteger(number)&&number>=0&&number<=99){
+    // A light secondary fabric can put the halo directly behind the digits.
+    g.fillStyle='#031021dc';g.fillRect(550,43,132,71);
+    g.fillStyle=accent;g.fillText('#'+number,665,97,99);
+  }
   g.textAlign='left';g.font='bold 53px Arial,sans-serif';
-  g.fillText(name.toUpperCase(),55,784,601);
-  g.fillStyle='#ffffff';g.font='italic 900 108px Arial,sans-serif';
-  g.fillText(club?profile.name:sample.name,42,905,622);
+  if(title)g.fillText(title.toUpperCase(),55,784,601);
+  if(profile){
+    const name=profile.name?.trim();
+    if(name)caption(g,name);
+  }else{
+    g.fillStyle='#ffffff';g.font='italic 900 108px Arial,sans-serif';
+    g.fillText(sample.name,42,905,622);
+  }
   g.fillStyle=foil;g.fillRect(53,941,606,4);
   for(let i=0;i<5;i++){
     const x=312+i*24;

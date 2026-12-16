@@ -1,4 +1,6 @@
-import { unpackLooks } from '../opening-stage3/physique.mjs';
+import { resolveOpening } from './card-uniform.mjs';
+import { samples,resolveUniform } from './uniforms.mjs';
+import { createFitting } from './fitting.mjs';
 import * as THREE from 'three';
 import { readVenue } from '../opening-stage4/venue.mjs';
 import { decode } from '../opening-stage3/player.mjs';
@@ -68,27 +70,25 @@ export async function start(canvas,data){
   const stadium=createStadium(scene,await readVenue(data));
   // One skeleton, one animation clock and one physical body. Changing
   // appearances leaves the camera, contact solver and pitch coordinates alone.
-  const rig=decode(Uint8Array.from(atob(data.model),c=>c.charCodeAt(0)));
-  const wardrobe=unpackLooks(rig,data.looks),model=wardrobe.body;
-  async function texture(detail){
-    if(!detail)return null;
-    const map=await new THREE.TextureLoader().loadAsync(detail);
-    map.flipY=false; // Bind-space UVs start at the top of the reference.
-    return map;
-  }
-  const details=await Promise.all(data.looks.map(({detail,side})=>Promise.all([texture(detail),texture(side)])));
-  const {player,update,select}=createActor(wardrobe,details);
-  const ball=createBall(),cards=[];
+  const model=decode(Uint8Array.from(atob(data.model),c=>c.charCodeAt(0)));
+  const {player,update,select}=createActor(model);
+  const examples=samples.map(p=>resolveUniform(p)),ball=createBall();
   const field=createPitch(scene),arch=createArch(scene),fountains=createFountains(scene);
   const beams=createBeams(scene),light=studioLight(scene);
   scene.add(ball,player);
-  let width=0,height=0;
-  return function render(s,w,h,view='film',index=0){
-    const {profile}=data.looks[index];
-    select(index,profile);
-    if(!cards[index]){
+  // Retain only the current print and card, even after many edits.
+  let width=0,height=0,active=null,card=null;
+  function render(s,w,h,view='film',selection=0){
+    const profile=typeof selection==='number'?examples[selection]:selection;
+    if(!profile)return null; // Anonymous, missing or cancelled result.
+    if(profile!==active){
+      select(profile);
+      active=profile;
+      card=null;
+    }
+    if(!card&&view==='film'&&s>=17.711){
       player.visible=true;
-      cards[index]=createCard(sheet,portrait(renderer,model,player,update),profile);
+      card=createCard(sheet,portrait(renderer,model,player,update),profile);
       scene.add(player);
       width=height=0;
     }
@@ -102,9 +102,10 @@ export async function start(canvas,data){
     renderer.setClearColor(macro?0x010205:0x020712);
     // In the inspection views keep the floodlights steady, even during
     // the insert. Do not modify the action clock, pose or ball transform.
-    stadium(check?16.4:s);arch(s,profile);fountains(check?8:s);light(check?16.4:s,macro);
+    const board=view==='board';
+    stadium(check?16.4:s);arch(board?13.1:s,profile);fountains(check?8:s);light(check?16.4:s,macro);
     beams(check?8:s);field(check?16.4:s,frame.points,xyz,macro);
-    arch.group.visible=!check&&(s<6.89||s>=8.66&&s<14.28);
+    arch.group.visible=board||!check&&(s<6.89||s>=8.66&&s<14.28);
     player.visible=!macro;ball.visible=!!check||s>=6.89;
     if(!macro)update(frame,s,xyz,!!check);
     if(macro){
@@ -134,8 +135,17 @@ export async function start(canvas,data){
     if(s>=17.711){
       const c=cardAt(s);
       g.translate(c.x,c.y);g.rotate(c.roll*Math.PI/180);
-      cards[index](g,model,grades[5],{x:-c.w/2,y:-c.h/2,w:c.w,h:c.h,alpha:c.opacity});
+      card(g,model,grades[5],{x:-c.w/2,y:-c.h/2,w:c.w,h:c.h,alpha:c.opacity});
     }
     g.restore();return canvas;
+  }
+  render.configure=createFitting;
+  // Prototype adapter only. Resolve once per confirmed card, then pass the
+  // resulting profile to render for each frame. Never touch simulator state.
+  render.opening=(snapshot,result,options={})=>{
+    const id=result?.cardId;
+    const meta={...data.teams?.[id],...options.metadata?.[id]};
+    return resolveOpening(snapshot,result,{...options,metadata:{[id]:meta}});
   };
+  return render;
 }

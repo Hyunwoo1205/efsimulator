@@ -1,4 +1,6 @@
 import test from 'node:test';
+import { createFitting } from '../prototypes/opening-sequence/fitting.mjs';
+import { samples, resolveUniform, solidKits, clubKits } from '../prototypes/opening-sequence/uniforms.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
@@ -10,8 +12,8 @@ function node() {
   const listeners = new Map();
   const classes = new Set();
   return {
-    hidden: false, style: {}, matches: () => false,
-    append() {},
+    hidden: false, style: { setProperty(k,v){this[k]=v;} }, matches: () => false,
+    children: [], dataset: {}, append(child){this.children.push(child);},
     setAttribute(key, value) { this[key] = value; },
     addEventListener(key, fn) { listeners.set(key, fn); },
     removeEventListener(key, fn) { if (listeners.get(key) === fn) listeners.delete(key); },
@@ -49,7 +51,11 @@ function viewer({ reduced = false, deferred = false } = {}) {
       },
     },
   });
-  const ready = () => mount((s, w, h, view, player) => { draws.push({ s, w, h, view, player }); return elements.scene; });
+  const ready = () => {
+    function render(s,w,h,view,player){draws.push({s,w,h,view,player});return elements.scene;}
+    render.configure=changed=>createFitting(changed,document);
+    mount(render);
+  };
   if (!deferred) ready();
   return {
     ...elements, document, window, chapters: marks, motion, errors, ready, mount, fail, queue, draws,
@@ -62,7 +68,7 @@ function viewer({ reduced = false, deferred = false } = {}) {
 
 test('opening sequence: 19 s playback opens paused on the first step and restarts there', () => {
   const v = viewer();
-  assert.deepEqual(v.frame(), { s: 3, w: 1788, h: 796, view: 'film', player: 0 });
+  assert.deepEqual(v.frame(), { s: 3, w: 1788, h: 796, view: 'film', player: resolveUniform(samples[0]) });
   assert.equal(v.queue.size, 0);
   assert.equal(v.chapter.textContent, '선수 입장');
   assert.equal(v.chapters[0]['aria-current'], 'true');
@@ -239,7 +245,7 @@ test('opening sequence: setup and render failures keep the accessible result and
 test('opening sequence: player inspection retains the action clock and skip restores the film',()=>{
   const v=viewer();
   v.chapters[4].onclick();
-  for(const view of ['front','side','back','shirt','face','portrait','profile','film']){
+  for(const view of ['front','side','back','shirt','chest','board','face','portrait','profile','film']){
     v.view.value=view;
     v.view.onchange();
     v.at(9.44);
@@ -261,12 +267,12 @@ test('opening sequence: change the athlete without seeking or relaunching the sc
   const opening=v.frame();
   v.playerSelect.value='1';
   v.playerSelect.onchange();
-  assert.deepEqual(v.frame(),{...opening,player:1});
+  assert.deepEqual(v.frame(),{...opening,player:resolveUniform(samples[1])});
   v.skip.onclick();
   assert.match(v.result.textContent,/STUDIO XI.*96/);
   v.playerSelect.value='0';
   v.playerSelect.onchange();
-  assert.equal(v.frame().player,0);
+  assert.deepEqual(v.frame().player,resolveUniform(samples[0]));
   v.at(22);
   assert.match(v.result.textContent,/Lamine Yamal.*RWF.*88/);
   assert.equal(v.queue.size,0);
@@ -275,4 +281,69 @@ test('opening sequence: change the athlete without seeking or relaunching the sc
   reduced.playerSelect.onchange();
   reduced.at(22);
   assert.equal(reduced.queue.size,0);
+});
+
+
+test('opening sequence: change the print, gate, club or colour without seeking',()=>{
+  const v=viewer();
+  v.chapters[5].onclick();
+  v.view.value='shirt';v.view.onchange();
+  const check=()=>{
+    const {s,view,player}=v.frame();
+    assert.equal(s,12.72);assert.equal(view,'shirt');
+    return player;
+  };
+  assert.equal(v.fitSolids.children.length,solidKits.length);
+  assert.equal(v.fitClub.children.length,clubKits.length+1);
+  v.fitName.value='한 이준';v.fitName.oninput({});
+  v.fitPosition.value='DMF';v.fitPosition.onchange();
+  v.fitNumber.value='0';v.fitNumber.oninput({});
+  assert.equal(check().shirtName,'한 이준');
+  assert.equal(check().rating,null);
+  assert.equal(check().position,'DMF');
+  assert.equal(check().number,0);
+  for(const kit of clubKits){
+    v.fitClub.value=kit.id;v.fitClub.onchange();
+    assert.equal(check().kit.id,kit.id);
+    assert.equal(check().club,kit.club);
+  }
+  v.fitModeSolid.onclick();
+  for(const swatch of v.fitSolids.children){
+    swatch.onclick();
+    assert.equal(check().kit.id,swatch.dataset.kit);
+    assert.equal(swatch['aria-pressed'],'true');
+  }
+  v.fitModeClub.onclick();
+  assert.equal(check().kit.id,clubKits.at(-1).id);
+  v.fitNumber.value='';v.fitNumber.oninput({});
+  assert.equal(check().number,null);
+  v.fitReset.onclick();
+  assert.deepEqual(check(),resolveUniform(samples[0]));
+  v.fitModeCard.onclick();
+  assert.equal(check().source,'default');
+  assert.equal(v.fitCards.hidden,false);
+  v.playerSelect.value=String(samples.length-1);v.playerSelect.onchange();
+  assert.equal(check().source,'color');
+  assert.equal(v.fitImageBox.hidden,true);
+});
+
+test('opening sequence: protect names, number editing and IME input from shortcuts',()=>{
+  const v=viewer();
+  const original=v.frame();
+  v.fitName.value='';v.fitName.oninput({});
+  assert.equal(v.fitMessage.hidden,false);
+  assert.equal(v.frame(),original);
+  v.fitName.value='서';v.fitName.oninput({isComposing:true});
+  const target={matches:()=>true};
+  for(const key of ['Escape',' ','ArrowRight'])v.document.emit('keydown',{key,target});
+  assert.equal(v.frame(),original);
+  v.fitName.oncompositionend();
+  assert.equal(v.frame().player.name,'서');
+  const before=v.frame();
+  v.fitNumber.value='-1';v.fitNumber.oninput({});
+  assert.equal(v.fitMessage.hidden,false);
+  assert.equal(v.frame(),before);
+  v.fitNumber.value='13';v.fitNumber.oninput({});
+  assert.equal(v.frame().player.number,13);
+  assert.equal(v.fitMessage.hidden,true);
 });

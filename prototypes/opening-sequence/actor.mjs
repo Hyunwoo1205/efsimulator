@@ -1,4 +1,4 @@
-import { isOverlay } from '../opening-stage3/physique.mjs';
+import { printUniform,sheetSize } from './printing.mjs';
 import * as THREE from 'three';
 import { expression, animateFace } from './expression.mjs';
 import { deform } from '../opening-stage3/player.mjs';
@@ -39,7 +39,7 @@ function surfaceBuffers(parts){
   let offset=0;
   for(const {rgb,name,positions,indices} of parts){
     rest.set(positions,offset);
-    const region=['','head','hair','eye','kit','sleeve','sock','neck','lip','brow','ear'].indexOf(name.split('.')[0]);
+    const region=['','head','hair','eye','kit','sleeve','sock','neck','lip','brow','ear','shorts','collar'].indexOf(name.split('.')[0]);
     regions.fill(region,offset/3,(offset+positions.length)/3);
     // Keep the GLB palette intact for card portraits and repeated construction.
     finish(name,positions,fabric,offset);
@@ -54,13 +54,6 @@ function surfaceBuffers(parts){
   geometry.setAttribute('finish',new THREE.InterleavedBufferAttribute(surface,3,3));
   geometry.setAttribute('position',points);geometry.setAttribute('normal',normals);
   geometry.setAttribute('color',new THREE.BufferAttribute(color,3));geometry.setIndex(index);
-  function tint(parts){
-    let at=0;
-    for(const {rgb} of parts){
-      for(let j=0;j<rgb.length;j++)color[at++]=rgb[j]/255;
-    }
-    geometry.attributes.color.needsUpdate=true;
-  }
   function poseSurface(frame,m,state){
     let at=0,i=0;
     for(const part of deform({parts},frame,cache)){
@@ -70,20 +63,23 @@ function surfaceBuffers(parts){
     }
     points.needsUpdate=normals.needsUpdate=true;
   }
-  return {geometry,tint,poseSurface};
+  return {geometry,poseSurface};
 }
 
-export function createActor({body:model,shared,variants},details=[]){
-  const skin=surfaceBuffers(shared);
-  const looks=variants.map(parts=>({
-    ...surfaceBuffers(parts.filter(p=>isOverlay(p.name))),
-    dyes:parts.filter(p=>!isOverlay(p.name))
-  }));
+export function createActor(model){
+  const skin=surfaceBuffers(model.parts);
+  const sheet=document.createElement('canvas');
+  sheet.width=sheet.height=sheetSize;
+  const wardrobe=new THREE.CanvasTexture(sheet);
+  wardrobe.flipY=false;
+  wardrobe.anisotropy=4;
   const bone=name=>model.bones.findIndex(b=>b.name===name);
   const head=bone('head'),left=bone('hand.L'),right=bone('hand.R');
   const u={clock:{value:0},chin:{value:new THREE.Vector3()},
     leftHand:{value:new THREE.Vector3()},rightHand:{value:new THREE.Vector3()},gain:{value:new THREE.Vector3()},ball:{value:new THREE.Vector3()},
-    key:{value:new THREE.Vector3()},spill:{value:0},custom:{value:0},portrait:{value:null},hasDetail:{value:0},cheek:{value:null},hasSide:{value:0}};
+    key:{value:new THREE.Vector3()},spill:{value:0},wardrobe:{value:wardrobe},
+    shirt:{value:new THREE.Vector3()},trim:{value:new THREE.Vector3()},sleeve:{value:new THREE.Vector3()},
+    stockings:{value:new THREE.Vector3()},trunks:{value:new THREE.Vector3()},style:{value:0}};
   const material=new THREE.ShaderMaterial({
     side:THREE.DoubleSide,vertexColors:true,uniforms:u,
     vertexShader:`
@@ -101,41 +97,44 @@ export function createActor({body:model,shared,variants},details=[]){
       varying vec3 P,N,albedo,tex,surface,rest,eye;
       varying float region;
       uniform vec3 gain,ball,key,chin,leftHand,rightHand;
-      uniform float spill,clock,custom,hasDetail,hasSide;
-      uniform sampler2D portrait,cheek;
-      // The fitted face is ~143 mm wide at eye height. Keep all detail in
-      // bind space so the expression and the head carry the surface with them.
-      vec3 complexion(vec3 paint,vec3 xyz,float id){
-        vec3 mm=xyz*1000.;
-        float x=mm.x,y=mm.y;
-        float central=1.-smoothstep(40.,68.,abs(x));
-        float mask=central*smoothstep(43.,83.,mm.z)*smoothstep(1581.,1597.,y)
-                  *(1.-smoothstep(1730.,1761.,y));
-        float lower=1.-smoothstep(1627.,1691.,y);
-        vec2 p=vec2(503.+x*1.151+2.7*lower,174.+1.124*(1692.5-y)-.029*x);
-        p.y+=.188*max(0.,1624.-y);
-        // Exclude photographed irises and the hairline. The animated lids,
-        // pupil, mouth seam and individual curls are actual geometry.
-        vec2 orbital=(vec2(abs(x),y)-vec2(32.5,1692.5))/vec2(17.7,6.7);
-        mask*=smoothstep(.82,1.35,length(orbital));
-        vec3 texel=texture2D(portrait,p*.001).rgb;
-        texel*=vec3(1.055,1.06,1.045);
-        if(id==8.)texel=mix(texel,paint,.15);
-        if(id==9.)texel=min(texel,paint*2.+.016);
-        if(id==1.&&hasSide>.5){
-          // Fade the side photograph into the lateral cheek only. Exclude
-          // eyes, ears, jaw silhouette, neck, background and hair.
-          float q=.242*abs(x)-.970*mm.z;
-          vec2 at=vec2(485.+1.846*q+.071*(1658.-y),
-                       365.+1.844*(1692.-y)-.071*(q+76.));
-          float side=smoothstep(36.,59.,abs(x))*smoothstep(335.,393.,at.x)
-                    *(1.-smoothstep(465.,505.,at.x))*smoothstep(295.,349.,at.y)
-                    *(1.-smoothstep(482.,546.,at.y+.50*(at.x-410.)));
-          vec3 pigment=texture2D(cheek,at/vec2(1000.,1250.)).rgb;
-          paint=mix(paint,pigment*vec3(.85,.91,.96),.54*side);
+      uniform float spill,clock,style;
+      uniform sampler2D wardrobe;
+      uniform vec3 shirt,trim,sleeve,stockings,trunks;
+      // Project in the rest pose, so the same ink moves with every fold.
+      // Atlas coordinates are fixed even as the mesh turns or bends.
+      vec3 uniformDye(float id,vec3 p){
+        if(id==4.){
+          vec2 uv=vec2(p.z<0.?768.-p.x:256.+p.x,1560.-p.y);
+          vec3 c=texture2D(wardrobe,uv/1024.).rgb;
+          return mix(shirt,c,smoothstep(3.,19.,abs(p.z)));
         }
-        if(id==8.&&paint.g<.17)texel*=.69;
-        return mix(paint,texel,.88*mask);
+        if(id==11.){
+          vec3 c=trunks;
+          if(p.z>35.)c=texture2D(wardrobe,vec2(256.+p.x,1680.-p.y)/1024.).rgb;
+          if(style>0.){
+            float outer=abs(p.x)+.09*abs(p.z);
+            c=mix(c,shirt,smoothstep(192.,201.,outer));
+            if((outer>197.&&outer<201.)||(p.y<697.&&p.y>690.))c=trim;
+          }
+          return c;
+        }
+        if(id==5.){
+          vec3 c=sleeve;
+          if(style==2.)c=p.x>0.?shirt:sleeve;
+          if(style==3.)c=mix(shirt,sleeve,smoothstep(62.,69.,abs(p.z)));
+          if(style>0.){
+            if(p.y<1329.)c=shirt*.72;
+            if(p.y>1315.&&p.y<1323.)c=trim;
+            if(p.y>1430.&&abs(p.z+7.)<6.)c=trim;
+          }
+          return c;
+        }
+        if(id==6.){
+          if(style>0.&&((p.y>415.&&p.y<422.)||(p.y>429.&&p.y<434.)))return trim;
+          return stockings*(.89+.11*smoothstep(100.,291.,p.y));
+        }
+        if(style>0.&&p.y+34.*pow(max(0.,p.z/95.),7.)<1514.)return trim;
+        return shirt*.78;
       }
       float ripple(float phase){
         return cos(phase)*(1.-smoothstep(1.1,3.25,fwidth(phase)));
@@ -167,6 +166,7 @@ export function createActor({body:model,shared,variants},details=[]){
         float id=floor(region+.5);
         bool face=id==1.,hair=id==2.,eyes=id==3.;
         if(cloth>.5){
+          ink=uniformDye(id,rest*1000.);
           // Diagonal stress folds along the waist and seam. Bend their normals
           // across the torso as the centre of pressure changes sides.
           float side=rest.x<0.?-1.:1.;
@@ -196,16 +196,12 @@ export function createActor({body:model,shared,variants},details=[]){
           if(face&&rest.z>.02){
             float jaw=(1.-smoothstep(1.615,1.664,rest.y-.30*xy.x))*smoothstep(.02,.066,rest.z);
             float beard=jaw*(1.-spot(xy,vec2(.0,1.625),vec2(.031,.014)));
-            ink*=1.+beard*(1.-.93*custom)*(.105*grain-.058);
+            ink*=1.+beard*(.105*grain-.058);
             ink*=1.-.19*spot(xy,vec2(.024,1.744),vec2(.064,.014));
             ink*=1.-.14*spot(xy,vec2(.013,1.646),vec2(.011,.005));
             satin=.036+.057*spot(xy,vec2(.0,1.67),vec2(.016,.03));
           }
           if(id==7.)ao*=.76+.24*smoothstep(.031,.126,length(chin-P));
-        }
-        if(hasDetail>.5&&(face||id==8.||id==9.)){
-          ink=complexion(ink,rest,id);
-          if(id==8.)satin=.007;
         }
         if(hair){
           float grainAngle=rest.x-.34*rest.y-.31*rest.z;
@@ -247,13 +243,12 @@ export function createActor({body:model,shared,variants},details=[]){
         // the unlit side. Keep a soft roll-off across the lip contours.
         if(face||id==8.||id==7.||id==10.){
           illumination+=vec3(.33,.238,.188)*max(0.,n.x)*gain.x;
-          if(id==8.&&custom>.5){
-            illumination=mix(illumination,vec3(1.07,1.02,.98)*(.42+.67*gain.x),.58);
-          }
         }
         // A soft rear lamp catches the shirt lettering before the ground insert.
         float entry=1.-smoothstep(5.14,6.59,clock);
         illumination+=vec3(.38,.34,.30)*entry*max(0.,-n.z);
+        // A soft box above the print table balances the rear inspection.
+        if(gain.z < -1.9)illumination+=vec3(.58,.43,.29)*max(0.,-n.z);
         vec3 col=ink*illumination*ao;
         float halfDot=max(0.,dot(n,normalize(key+v)));
         float sheen=pow(halfDot,32.+boot*31.+skin*28.)*(.026+satin+.018*skin);
@@ -264,7 +259,7 @@ export function createActor({body:model,shared,variants},details=[]){
         // skin from the bowl. Leave the midtones warm and keep the eyes clear.
         float kick=pow(max(0.,dot(n,normalize(vec3(.93,.42,-.14)))),4.);
         col+=vec3(.23,.48,.67)*kick*(.22+.50*edge)*(skin+(hair?.86:0.))*gain.x;
-        if(id==7.)col+=vec3(.052,.039,.03)*max(0.,n.z)+vec3(.056,.027,.016)*custom*gain.x;
+        if(id==7.)col+=vec3(.052,.039,.03)*max(0.,n.z);
         if(hair)col+=vec3(.063,.089,.098)*pow(halfDot,10.);
         vec3 bounce=mix(vec3(.27,.10,.63),vec3(.55,.032,.33),smoothstep(-.62,.48,n.z));
         bounce+=vec3(.05,.52,.72)*max(0.,-n.y);
@@ -272,7 +267,6 @@ export function createActor({body:model,shared,variants},details=[]){
         if(eyes){
           col=mix(col,albedo,albedo.g>.92?.95:.41);
           if(albedo.g<.92)col*=.84;
-          col*=1.-.105*custom;
         }
         col*=.38+.62*floorShade;
         float shoulder=.68-.068*skin;
@@ -281,21 +275,21 @@ export function createActor({body:model,shared,variants},details=[]){
       }
       `
   });
-  const player=new THREE.Group();
-  const body=new THREE.Mesh(skin.geometry,material),outfit=new THREE.Mesh(looks[0].geometry,material);
-  body.frustumCulled=outfit.frustumCulled=false;
-  player.add(body,outfit);
-  let active;
-  function select(index,profile){
-    if(active===looks[index])return;
-    active=looks[index];
-    outfit.geometry=active.geometry;
-    skin.tint(active.dyes);
-    u.custom.value=profile?1:0;
-    u.portrait.value=details[index]?.[0]??null;
-    u.cheek.value=details[index]?.[1]??null;
-    u.hasSide.value=u.cheek.value?1:0;
-    u.hasDetail.value=u.portrait.value?1:0;
+  const player=new THREE.Mesh(skin.geometry,material);
+  player.frustumCulled=false;
+  const dye=(uniform,hex)=>uniform.value.fromArray([1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255));
+  function select(profile){
+    const {kit:k}=profile;
+    printUniform(sheet,profile);
+    wardrobe.needsUpdate=true;
+    const split=k.pattern==='blau'||k.pattern==='split';
+    const striped=['stripes','thin','hoops'].includes(k.pattern);
+    u.style.value=k.pattern==='plain'?0:split?2:striped?3:1;
+    dye(u.shirt,k.main);
+    dye(u.trim,k.accent);
+    dye(u.sleeve,k.pattern==='sleeves'||striped||split?k.second:k.main);
+    dye(u.stockings,k.socks);
+    dye(u.trunks,k.shorts);
   }
   function update(frame,s,ball,inspect=false){
     const state=expression(s);
@@ -306,7 +300,6 @@ export function createActor({body:model,shared,variants},details=[]){
     const locate=k=>m[k+1]*1.585+m[k+2]*.063+m[k+3];
     u.chin.value.set(locate(0),locate(4),locate(8));
     skin.poseSurface(frame,m,state);
-    active.poseSurface(frame,m,state);
     const walk=ease(3.08,5.8,s),foot=ease(8.55,8.96,s)*(1-ease(WIDE_AT-.44,WIDE_AT+.25,s));
     const kick=ease(13.96,14.46,s),hero=ease(16.79,17.73,s);
     const centre=ease(12.16,12.72,s)*(1-kick);

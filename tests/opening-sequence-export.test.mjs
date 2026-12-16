@@ -3,19 +3,45 @@ import assert from 'node:assert/strict';
 import { assemble } from '../prototypes/opening-stage3/build.mjs';
 import { encodeGLB } from '../prototypes/opening-stage3/export.mjs';
 import { decode, pose } from '../prototypes/opening-stage3/player.mjs';
-import { buildPerformance } from '../prototypes/opening-sequence/export.mjs';
+import { buildPerformance, makeUniformBase } from '../prototypes/opening-sequence/export.mjs';
 import { animateFace, expression } from '../prototypes/opening-sequence/expression.mjs';
 import { perform } from '../prototypes/opening-sequence/motion.mjs';
 
-const bytes=buildPerformance(),end=20+bytes.readUInt32LE(12);
-const doc=JSON.parse(bytes.toString('utf8',20,end));
-const clip=doc.animations[0],node=doc.nodes.findIndex(n=>n.name==='Football');
-function read(id){
-  const a=doc.accessors[id],view=doc.bufferViews[a.bufferView];
-  const offset=bytes.byteOffset+end+8+view.byteOffset;
-  const ArrayType=a.componentType===5123?Uint16Array:Float32Array;
-  return new ArrayType(bytes.buffer,offset,view.byteLength/ArrayType.BYTES_PER_ELEMENT);
+function inspect(bytes){
+  const end=20+bytes.readUInt32LE(12);
+  const doc=JSON.parse(bytes.toString('utf8',20,end));
+  function read(id){
+    const a=doc.accessors[id],view=doc.bufferViews[a.bufferView];
+    const offset=bytes.byteOffset+end+8+view.byteOffset;
+    const ArrayType=a.componentType===5123?Uint16Array:Float32Array;
+    return new ArrayType(bytes.buffer,offset,view.byteLength/ArrayType.BYTES_PER_ELEMENT);
+  }
+  return {bytes,end,doc,read};
 }
+
+const {bytes,end,doc,read}=inspect(buildPerformance());
+const clip=doc.animations[0],node=doc.nodes.findIndex(n=>n.name==='Football');
+
+test('T059 uniform export removes fixed print and retains the complete shared performance',()=>{
+  const base=inspect(makeUniformBase());
+  const names=d=>d.meshes[0].primitives.map(p=>p.extras.part);
+  assert.ok(names(doc).includes('print'));
+  assert.deepEqual(names(base.doc),names(doc).filter(n=>n!=='print'));
+  assert.deepEqual(base.doc.scenes,doc.scenes);
+  assert.equal(base.doc.scenes[0].extras.athlete,undefined);
+  assert.deepEqual(base.doc.nodes,doc.nodes);
+  assert.equal(base.doc.skins[0].joints.length,42);
+  assert.deepEqual(base.doc.skins,doc.skins);
+  assert.equal(base.doc.animations.length,1);
+  const motion=base.doc.animations[0];
+  assert.deepEqual(motion.channels,clip.channels);
+  assert.equal(motion.samplers.length,clip.samplers.length);
+  for(const [i,s] of motion.samplers.entries()){
+    assert.equal(s.interpolation,clip.samplers[i].interpolation);
+    assert.deepEqual(base.read(s.input),read(clip.samplers[i].input));
+    assert.deepEqual(base.read(s.output),read(clip.samplers[i].output));
+  }
+});
 
 test('T059 exported ball is a separate 22 cm mesh with an embedded panel finish',()=>{
   assert.equal(bytes.readUInt32LE(8),bytes.length);

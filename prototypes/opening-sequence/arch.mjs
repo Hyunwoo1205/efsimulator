@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { positionLabel, positionWord } from './position-glyphs.mjs';
 
 // Studio XI stage in metres. The two shield centres anchor the wide view.
 export function createArch(scene){
@@ -152,41 +153,47 @@ export function createArch(scene){
 
   // Chamfered custom letterforms. No font, external logo or image needed.
   const porcelain=paint(`
-    float roll=.5+.5*cos(local.x*1.54+local.y*.82-clock*2.2);
+    float roll=.5+.5*cos(local.x*.028+local.y*.016-clock*2.2);
     float sweep=pow(roll,8.);
-    vec3 base=mix(vec3(.29,.42,.47),vec3(.95,1.,1.),smoothstep(-1.1,.32,local.y));
+    vec3 base=mix(vec3(.29,.42,.47),vec3(.95,1.,1.),smoothstep(-52.,17.,local.y));
     col=(base+vec3(.36,.44,.45)*sweep)*(.003+.997*smoothstep(.35,.92,power));
     col*=mix(.49,1.,wide);
   `),bevel=basic(0x337870),edge=basic(metal);
   const path=points=>new THREE.Shape(points.map(([x,y])=>new THREE.Vector2(x,y)));
-  const keeper=[
-    [[-.02,.65],[-.42,1.09],[-1.58,1.09],[-2.04,.63],[-2.04,-.61],[-1.58,-1.07],[-.38,-1.07],[-.02,-.69],[-.02,.15],[-1.12,.15],[-1.12,-.27],[-.58,-.27],[-.58,-.45],[-.74,-.59],[-1.31,-.59],[-1.48,-.40],[-1.48,.42],[-1.30,.61],[-.72,.61],[-.55,.44]],
-    [[.21,1.09],[.79,1.09],[.79,.22],[1.52,1.09],[2.20,1.09],[1.26,.04],[2.17,-1.07],[1.46,-1.07],[.79,-.25],[.79,-1.07],[.21,-1.07]]
-  ];
-  const winger=[
-    [[-2.38,-.86],[-2.38,.86],[-1.31,.86],[-1.00,.55],[-1.00,.02],[-1.29,-.25],[-.92,-.86],[-1.45,-.86],[-1.78,-.30],[-1.93,-.30],[-1.93,-.86]],
-    [[-.88,.86],[-.45,.86],[-.33,-.17],[-.12,.60],[.21,.60],[.42,-.17],[.54,.86],[.97,.86],[.69,-.86],[.26,-.86],[.05,-.12],[-.17,-.86],[-.60,-.86]],
-    [[1.11,-.86],[1.11,.86],[2.38,.86],[2.38,.45],[1.56,.45],[1.56,.13],[2.25,.13],[2.25,-.27],[1.56,-.27],[1.56,-.86]]
-  ];
-  function letters(label,glyphs,y){
-    const text=new THREE.Group();
-    text.name=label;text.position.y=y;
-    group.add(text);
-    const slant=points=>path(points.map(([x,y])=>[x+.15*y,y]));
-    for(const points of glyphs){
-      const shape=slant(points);
-      if(points===winger[0]){
-        shape.holes.push(slant([[-1.93,.46],[-1.93,.08],[-1.55,.08],[-1.45,.18],[-1.45,.36],[-1.55,.46]]));
-      }
-      for(const [material,z,settings] of [[edge,-.35,{depth:.055,bevelThickness:.015,bevelSize:.05,bevelSegments:1}],
-        [[porcelain,bevel],-.277,{depth:.13,bevelEnabled:false}]]){
-        const mesh=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,settings),material);
-        mesh.position.z=z;text.add(mesh);
+  // Build the geometry once per character. A change of player reuses
+  // the same three slots, face materials and bevels for the next word.
+  const font=new Map();
+  function character({key,outline,holes}){
+    if(!font.has(key)){
+      const slant=points=>path(points.map(([x,y])=>[x+.15*(y-50),y-50]));
+      const shape=slant(outline);
+      for(const hole of holes)shape.holes.push(slant(hole));
+      font.set(key,{
+        border:new THREE.ExtrudeGeometry(shape,{depth:.055,bevelThickness:.015,bevelSize:2.1,bevelSegments:1}),
+        face:new THREE.ExtrudeGeometry(shape,{depth:.13,bevelEnabled:false})
+      });
+    }
+    return font.get(key);
+  }
+  const slots=[];
+  let active;
+  function setPosition(position){
+    const label=positionLabel(position);
+    if(active===label)return;
+    const {letters,y,scaleX,scaleY}=positionWord(label);
+    for(let i=0;i<letters.length;i++){
+      const letter=letters[i],{border,face}=character(letter);
+      if(!slots[i])slots.push([add(border,edge,0,0,-.35),add(face,[porcelain,bevel],0,0,-.277)]);
+      for(const [part,mesh] of slots[i].entries()){
+        mesh.geometry=part?face:border;
+        mesh.position.x=letter.x;mesh.position.y=y;
+        mesh.scale.set(scaleX,scaleY,1);
+        mesh.visible=true;
       }
     }
-    return text;
+    if(letters.length===2&&slots[2])for(const mesh of slots[2])mesh.visible=false;
+    active=label;
   }
-  const gk=letters('GK',keeper,4.65),rwf=letters('RWF',winger,4.43);
 
   const shields=new THREE.Group();
   group.add(shields);
@@ -210,11 +217,12 @@ export function createArch(scene){
   }
   const ramp=t=>{const a=Math.min(1,Math.max(0,t));return a*a*(3-2*a);};
   function update(s,profile=null){
-    const club=profile?.id==='yamal';
-    gk.visible=!club;rwf.visible=club;
-    blue.color.setHex(club?0x254ab2:0x145bee);
-    indigo.color.setHex(club?0xa01f47:0x10299e);
-    cyan.color.setHex(club?0xffcf55:0x69dbff);
+    setPosition(profile?.position);
+    const kit=profile?.kit;
+    // The white inlay stays legible even for an all-white shirt.
+    blue.color.set(kit?.main??0x145bee).multiplyScalar(.60);
+    indigo.color.set(kit?.second??0x10299e).multiplyScalar(.39);
+    cyan.color.set(kit?.accent??0x69dbff);
     // Use the opposite end during the action. Relocate only while the
     // isolated ball occupies the frame, never during the continuous dolly.
     const front=s>=8.66;

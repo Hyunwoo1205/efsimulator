@@ -3,13 +3,13 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assemble, applyLook } from '../opening-stage3/build.mjs';
+import { assemble, applyLook, uniformBody } from '../opening-stage3/build.mjs';
 import { encodeGLB } from '../opening-stage3/export.mjs';
 import { decode } from '../opening-stage3/player.mjs';
 import { START, END, R } from './camera.mjs';
 import { animateFace, expression } from './expression.mjs';
 import { perform } from './motion.mjs';
-import { featured, sharedHeight } from './profile.mjs';
+import { sharedHeight } from './profile.mjs';
 
 const unit=v=>{const d=Math.hypot(...v);return v.map(x=>x/d);};
 const dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0);
@@ -236,8 +236,7 @@ function addDetails(glb,ball,model,{poses,weights},profile){
 
 // Portable GLBs are snapshots. Derive all 45 animation channels from
 // the same base actor, including the ball and expression weights.
-export function preparePerformance(){
-  const base=assemble(false,true);
+function prepare(base){
   const bind=decode(encodeGLB({...base,clips:[]}));
   const {clip,ball}=bake(bind),expressions=expressionTrack(bind,clip.times);
   return (profile=null)=>{
@@ -247,17 +246,24 @@ export function preparePerformance(){
   };
 }
 
+export function preparePerformance(){
+  return prepare(assemble(false,true));
+}
+
 export function buildPerformance(profile=null){
   return preparePerformance()(profile);
+}
+
+// The viewer applies kit graphics at draw time. External tools get the
+// same detailed garment without a player name, number or fixed print.
+export function makeUniformBase(){
+  return prepare(uniformBody())();
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const dir=new URL('../../artifacts/sequence/',import.meta.url);
   await mkdir(dir,{recursive:true});
-  const snapshot=preparePerformance();
-  for(const [name,profile] of [['StudioXI_Base_C130.glb',null],['StudioXI_C130.glb',featured]]){
-    const out=new URL(name,dir),glb=snapshot(profile);
-    await writeFile(out,glb);
-    console.log(fileURLToPath(out),glb.length);
-  }
+  const out=new URL('StudioXI_Base_C131.glb',dir),glb=makeUniformBase();
+  await writeFile(out,glb);
+  console.log(fileURLToPath(out),glb.length);
 }

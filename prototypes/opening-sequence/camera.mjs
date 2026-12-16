@@ -105,6 +105,8 @@ export function entrance(s,z){
 export function inspectionLens(view,frame){
   const [x,y,z]=frame.points[5];
   if(view==='face')return orbit([x,y+.014,z+.05],-14,1.5,1.56,785,W/2,H/2);
+  if(view==='board')return orbit([0,3.66,-8],0,0,21,36,W/2,H/2);
+  if(view==='chest')return orbit([0,1.293,frame.points[0][2]],0,1,3.6,365,W/2,H/2);
   if(view==='shirt')return orbit([0,1.293,frame.points[0][2]],180,1,3.6,365,W/2,H/2);
   if(view==='portrait'||view==='profile'){
     // Attach close-ups to the orientation of the head, even during a turn.

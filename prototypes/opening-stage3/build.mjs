@@ -20,6 +20,13 @@ export function assemble(low=false,detailed=false,profile=null){
   return applyLook(base,profile);
 }
 
+// A single unprinted player for all C131 uniforms. The shared garment
+// carries the print in its bind coordinates, with no fixed 11 underneath.
+export function uniformBody(){
+  const body=assemble(false,true);
+  return {...body,parts:body.parts.filter(p=>p.name!=='print'),clips:[]};
+}
+
 // Derive a portable snapshot without rebuilding the skeleton or limbs.
 export function applyLook(base,profile){
   if(!profile)return base;
