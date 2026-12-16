@@ -212,6 +212,19 @@ body:has(.expanded){overflow:hidden}
  #reviewInfo small{order:2}
 }
 @media(max-width:359px){header{gap:5px}header .wordmark{display:none}}
+#cardWindow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;pointer-events:none}
+#cardFace{position:absolute;width:240px;height:340px;left:50%;top:50%;margin:-170px 0 0 -120px;pointer-events:none;filter:drop-shadow(0 5px 11px #000a);overflow:hidden}
+#cardPicture img,#cardLabels,#cardLabels svg{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#cardLabels svg{fill:white;stroke:none;font:800 22.5px "Arial Narrow",Arial,sans-serif;text-anchor:middle;text-shadow:0 1px 3px #000d}
+#cardOverall{font:900 47px "Arial Black",Arial,sans-serif;letter-spacing:-2px}
+#cardName{font-size:28.125px;letter-spacing:-.5px}
+#cardStill #cardFace{position:relative;inset:auto;margin:16px auto}
+#reviewTools{width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+#reviewTeam{margin-right:auto;color:#e2ede9;overflow-wrap:anywhere}
+#cardStatus{font-size:12px;color:var(--dim)}
+#cardStatus[data-state=failed]{color:#ffcc96}
+#reviewTools button{height:32px;color:var(--tint);font-size:12px;line-height:1.4;border:1px solid #344941;padding:0 10px}
+@media(max-width:660px){#reviewTools{order:3}#reviewTeam{flex-basis:100%;margin-bottom:3px}}
 </style>
 </head>
 <body>
@@ -233,6 +246,14 @@ body:has(.expanded){overflow:hidden}
 <section id="cinema" aria-label="선수 공개 영상">
  <div id="viewport">
   <canvas id="scene" width="894" height="398" aria-hidden="true"></canvas>
+  <div id="cardWindow" aria-hidden="true"><div id="cardFace" hidden>
+   <div id="cardPicture"></div>
+   <div id="cardLabels"><svg viewBox="0 0 240 340">
+    <text id="cardOverall" x="43" y="50"></text>
+    <text id="cardPosition" x="43" y="76"></text>
+    <text id="cardName" x="120" y="267" lengthAdjust="spacingAndGlyphs" lang="en"></text>
+   </svg></div>
+  </div></div>
   <div id="loading" role="status">경기장을 준비하고 있습니다.<button id="early">건너뛰기</button></div>
   <div id="failure" role="alert" hidden></div>
   <noscript>저장한 HTML을 자바스크립트가 켜진 브라우저에서 열어 주세요.</noscript>
@@ -269,11 +290,19 @@ body:has(.expanded){overflow:hidden}
  <button data-at="13.63"><span>13.63</span>공 멈추기</button>
  <button data-at="14.8"><span>14.80</span>카드 공개</button>
 </nav>
+<div id="cardStill"></div>
 <div role="status" id="result" hidden>Lamine Yamal　·　RWF　·　OVR 88</div>
 <section id="reviewInfo" aria-label="단일 개봉 정보" hidden>
  <strong>단일 개봉</strong><span id="reviewGrade"></span>
  <span id="reviewPack"></span><small>표본 카드 <span id="reviewId"></span></small>
  <div class="reviewDetails"><span id="reviewColour" aria-hidden="true"></span><span id="reviewKit"></span></div>
+ <div id="reviewTools">
+  <span id="reviewTeam"></span><span id="cardStatus" role="status"></span>
+  <button id="cardRetry" hidden>다시 시도</button>
+  <button id="cardRestore" hidden>원본 복원</button>
+  <button id="cardChoose" title="이 탭에서 선택한 카드에만 적용합니다. 이름과 OVR이 포함된 완성 이미지를 선택하세요.">내 이미지로 교체</button>
+  <input type="file" id="cardFile" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
+ </div>
 </section>
 <section id="fitting" aria-labelledby="fitHeading" hidden>
  <div class="fitHead">
@@ -331,6 +360,7 @@ function failed(error){
   if(ended)return;
   ended=true;
   review?.finish('error');
+  review?.showStill();
   $('reviewCard').hidden=$('reviewMode').hidden=true;
   $('loading').hidden=$('controller').hidden=$('marks').hidden=true;
   $('fitting').hidden=$('playerSelect').hidden=$('view').hidden=$('scene').hidden=true;
@@ -377,7 +407,8 @@ function mount(render) {
     const w=Math.max(2,Math.round(Math.min(bound,width*Math.max(1,window.devicePixelRatio||1))));
     const h=Math.max(1,Math.round(w*398/894));
     try{
-      render(start+t,w,h,view.value,profile);
+      const linkedFace=review?.place(start+t,view.value,width)??false;
+      render(start+t,w,h,view.value,profile,linkedFace);
     }catch(error){stop();failed(error);return;}
     const progress=t/duration;
     $('now').textContent=t.toFixed(2);
@@ -471,7 +502,7 @@ function mount(render) {
       manual=value;
       if(!review?.profile)change(value);
     });
-    applyProfile(review?review.connect(change,()=>change(manual)):manual);
+    applyProfile(review?review.connect(change,()=>change(manual),repaint):manual);
   }
   function finish(reason){
     review?.finish(reason);

@@ -14,7 +14,7 @@ function textOn(hex){
 function home(id,label,club,aliases,pattern,main,second,accent,shorts,socks,ink=textOn(main)){
   return Object.freeze({id,label,club,aliases,pattern,main,second,accent,shorts,socks,ink});
 }
-export const clubKits=Object.freeze([
+const originalKits=[
   home('BAR','바르셀로나','FC Barcelona','Barcelona|Barça|Barca|FC 바르셀로나','blau','#173f9b','#af163c',gold,'#13265b','#183782',gold),
   home('RMA','레알 마드리드','Real Madrid','Madrid Chamartin B|Real Madrid CF|레알 마드리드 CF','piping',white,'#393083','#e0b25a',white,white),
   home('ATM','아틀레티코 마드리드','Atlético Madrid','Madrid Rosas RB|Atletico de Madrid|아틀레티코','stripes','#d51630',white,'#103773','#123b94','#cf1d31','#142d64'),
@@ -28,8 +28,8 @@ export const clubKits=Object.freeze([
   home('NEW','뉴캐슬 유나이티드','Newcastle United','Newcastle WB|Newcastle United FC|뉴캐슬','stripes','#151925',white,'#19bdd0','#171923','#171923'),
   home('AVL','아스톤 빌라','Aston Villa','Aston RB|Aston Villa FC|애스턴 빌라','sleeves','#811c42','#98d6f4',gold,white,'#98d6f4'),
   home('BHA','브라이턴','Brighton & Hove Albion','Brighton WB|Brighton|브라이튼','stripes','#1661cd',white,'#e4bc4d','#1651b3',white,dark),
-  home('MIL','AC 밀란','AC Milan','Milan|AC밀란','stripes','#cf1e36','#141722',white,white,'#131520'),
-  home('INT','인테르','Inter Milan','Internazionale Milano|FC Internazionale Milano|Inter|인터 밀란|인테르 밀란','stripes','#1544bb','#111623','#6ae3f5','#101520','#101520','#6ae3f5'),
+  home('MIL','AC 밀란','AC Milan','Milano RN|Milano NR|Milan|AC밀란','stripes','#cf1e36','#141722',white,white,'#131520'),
+  home('INT','인테르','Inter Milan','Lombardia NA|Internazionale Milano|FC Internazionale Milano|Inter|인터 밀란|인테르 밀란','stripes','#1544bb','#111623','#6ae3f5','#101520','#101520','#6ae3f5'),
   home('JUV','유벤투스','Juventus','Piemonte BN|Juventus FC','thin',white,'#10131c','#ffb1d1',white,white,dark),
   home('ROM','AS 로마','AS Roma','Roma|Roma GR|로마','bands','#8f1c2f','#ad2734','#ffa72d',white,'#87112c',gold),
   home('NAP','나폴리','SSC Napoli','Napoli|Napoli A','piping','#148eea','#0555b0',white,white,'#148eea',white),
@@ -51,6 +51,35 @@ export const clubKits=Object.freeze([
   home('FLA','플라멩구','CR Flamengo','Flamengo','hoops','#d91832','#14151d',white,white,'#171820'),
   home('MIA','인터 마이애미','Inter Miami CF','Inter Miami','piping','#ffaacb','#211d29','#30242b','#ffaacb','#ffaacb'),
   home('NSR','알 나스르','Al Nassr','Al Nassr FC|알나스르','bands','#ffe030','#234ab6','#124baf','#2354af','#ffe030')
+];
+
+// Keep the original private atlas usable without guessing which clubs it covers.
+export const legacyKitIds=Object.freeze(originalKits.map(k=>k.id));
+export const clubKits=Object.freeze([
+  ...originalKits,
+  home('AMD','아메드스포르','Amed SK','Amed SFK|Amedspor|Amed Sportif Faaliyetler','stripes','#008442','#d32632','#e6bb43','#008442','#008442','#fffefd'),
+  home('BJK','베식타시','Beşiktaş JK','Besiktas JK|Beşiktaş|Besiktas Istanbul','piping','#fbfbfd','#191b20','#cc1722','#fbfbfd','#fbfbfd','#121619'),
+  home('BRU','클뤼프 브뤼허','Club Brugge KV','Brugge BZ|Club Brugge|브뤼헤|클럽 브뤼헤','pins','#101319','#083566','#1587dc','#101319','#101319','#f7f8ff'),
+  home('GEN','제노아','Genoa CFC','Genova RB|Genoa|Genoa Cricket and Football Club','split','#aa2138','#0e2641','#f5cd48','#0e2641','#0e2641','#f5cd48'),
+  home('KAS','카슴파샤','Kasımpaşa SK','Kasimpasa SK|Kasımpaşa|Kasimpasa','stripes','#214792','#f6f8ff','#0f2956','#f6f8ff','#f6f8ff','#0f2956'),
+  home('NFO','노팅엄 포레스트','Nottingham Forest','Nottingham RW|Nottingham Forest FC|노팅엄 포리스트','pins','#d6162f','#ae0d20','#f6f8ff','#f6f8ff','#d6162f','#f6f8ff'),
+  home('PFC','파리 FC','Paris FC','Paris Football Club','threads','#0a1930','#1e3955','#97d3fc','#0a1930','#0a1930','#f6f8ff'),
+  home('RSO','레알 소시에다드','Real Sociedad','Vasco Gipuzkoa AB|Real Sociedad de Fútbol|Real Sociedad San Sebastián','stripes','#2187da','#f6f8ff','#102447','#f6f8ff','#f6f8ff','#102447'),
+  home('TRA','트라브존스포르','Trabzonspor','Trabzonspor SK','stripes','#79203b','#83c3e6','#690e34','#83c3e6','#79203b','#f6f8ff'),
+  home('VAL','발렌시아','Valencia CF','Valencia BN|Valencia|Valencia Club de Fútbol','piping','#f7f8fc','#e8ecf3','#191b20','#191b20','#191b20','#18191d'),
+  home('VEN','베네치아','Venezia FC','Venezia ANV|Venezia|Venezia Football Club','venice','#10182c','#184333','#f56f23','#121318','#121318','#f6f8ff'),
+  home('FCT','FC 도쿄','FC Tokyo','FC TOKYO|ＦＣ東京','centre','#17398e','#dd193b','#171c38','#17398e','#df1936','#f9fafc'),
+  home('FAG','파지아노 오카야마','Fagiano Okayama','Fagiano Okayama FC|ファジアーノ岡山','sleeves','#b40738','#f9fafa','#23346a','#b40738','#b40738','#f9fafc'),
+  home('KAW','가와사키 프론탈레','Kawasaki Frontale','Kawasaki Frontale FC|川崎フロンターレ','threads','#38b4e8','#101723','#15639b','#10151e','#10151e','#10151e'),
+  home('SHI','시미즈 S펄스','Shimizu S-Pulse','Shimizu S Pulse|시미즈 에스펄스|清水エスパルス','ripple','#ff8917','#f46009','#172a52','#ff8917','#ff8917','#172a52'),
+  home('URA','우라와 레즈','Urawa Red Diamonds','Urawa Reds|浦和レッズ','piping','#dd102a','#171820','#f7f8fe','#f7f8fe','#14161c','#f9fafc'),
+  home('VIS','비셀 고베','Vissel Kobe','ヴィッセル神戸','sash','#920b32','#360e1b','#ba2441','#920b32','#920b32','#f9fafc'),
+  home('BOT','보타포구','Botafogo FR','Botafogo de Futebol e Regatas|Botafogo','stripes','#101117',white,white,'#101117','#96989d',dark),
+  home('CHA','샤페코엔시','Associação Chapecoense de Futebol','Chapecoense AF|Chapecoense|AA Chapecoense','stripes','#068541','#087d40',white,'#068541','#068541',white),
+  home('CRU','크루제이루','Cruzeiro EC','Cruzeiro Esporte Clube|Cruzeiro','sleeves','#1143ad',white,white,white,white,white),
+  home('FLU','플루미넨시','Fluminense FC','Fluminense Football Club|Fluminense','stripes','#751b39','#006443',white,white,white,white),
+  home('PAL','파우메이라스','SE Palmeiras','Sociedade Esportiva Palmeiras|Palmeiras','piping','#006437','#005738',white,white,'#006437',white),
+  home('SAO','상파울루','São Paulo FC','Sao Paulo F.C.|São Paulo Futebol Clube|São Paulo','tricolor',white,'#d8112c','#11131b',white,white,dark)
 ]);
 
 const colours=[

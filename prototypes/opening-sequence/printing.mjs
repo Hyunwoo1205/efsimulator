@@ -22,12 +22,26 @@ function fabric(g,{id,pattern,main,second,accent,ink},rear){
     const w=pattern==='thin'?39:pattern==='blau'?79:63;
     for(let x=-w*4+(pattern==='blau'?0:w/2);x<256;x+=w*2){
       line(x,w);line(x+2,1,'#ffffff26');line(x+w-3,1,'#00000033');
+      if(id==='FLU'){line(x-4,8,accent);line(x+w-4,8,accent);}
       if(pattern==='blau'){
         const grad=g.createLinearGradient(x-w,0,x+w,0);
         grad.addColorStop(0,'#03093e72');grad.addColorStop(.5,'#ffffff0b');grad.addColorStop(1,'#08082d61');
         line(x-w,w*2,grad);
       }
     }
+  }else if(pattern==='pins'){
+    if(id==='BRU')for(let x=-188;x<200;x+=90)line(x,16,accent);
+    else for(let x=-240;x<256;x+=30)line(x,2,'#ffffff99');
+  }else if(pattern==='venice'){
+    for(const side of [-1,1]){
+      g.save();g.scale(side,1);
+      patch(g,'#008356',[[209,84],[198,211],[160,530],[122,561],[143,398]]);
+      patch(g,accent,[[204,80],[201,143],[142,415],[122,561],[129,387]]);
+      g.restore();
+    }
+  }else if(pattern==='tricolor'){
+    rect(second,-256,127,512,40);
+    rect(accent,-256,177,512,40);
   }else if(pattern==='hoops'){
     for(let y=41;y<630;y+=130){
       rect(second,-256,y,512,65);rect('#00000024',-256,y,512,3);
@@ -62,13 +76,14 @@ function fabric(g,{id,pattern,main,second,accent,ink},rear){
       g.stroke();
     }
   }
+  if(id==='FAG')for(let x=-252;x<256;x+=28)line(x,2,'#ffffff40');
   if(id==='VIL'){line(-5,10);line(-10,2);line(8,2);}
   if(pattern!=='plain'){
     for(const k of [-1,1]){
       g.save();g.scale(k,1);
       patch(g,pattern==='sleeves'?second:accent,[[63,27],[214,60],[224,77],[65,36]]);
-      patch(g,second,[[187,216],[221,186],[230,591],[133,591],[139,472],[160,389]]);
-      patch(g,accent,[[137,492],[141,462],[162,392],[161,412]]);
+      if(!['pins','venice','tricolor'].includes(pattern))patch(g,second,[[187,216],[221,186],[230,591],[133,591],[139,472],[160,389]]);
+      if(!['pins','venice','tricolor'].includes(pattern))patch(g,accent,[[137,492],[141,462],[162,392],[161,412]]);
       g.restore();
     }
     rect(accent,-256,558,512,4);rect('#0c15284d',-256,565,512,19);

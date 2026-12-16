@@ -4,6 +4,18 @@ import { cardMetadata } from './card-input.mjs';
 // prints refer to 2025/26 club shirts, keyed by card and observed team,
 // never a live roster or a guessed match on a player's name.
 const shirts=new Map([
+  // https://www.realsociedad.eus/es/noticias/detalle/dorsales-definitivos
+  // https://www.laliga.com/en-GB/match/temporada-2025-2026-laliga-ea-sports-real-sociedad-real-madrid-4
+  ['106798388457476',['Vasco Gipuzkoa AB',10,'OYARZABAL']],
+  ['52904333532168',['Vasco Gipuzkoa AB',14,'TAKE']],
+  // https://www.uefa.com/newsfiles/uefacup/2026/2048141_FR.pdf#page=1
+  ['106798388461815',['Nottingham RW',10,'GIBBS-WHITE']],
+  // https://www.uefa.com/newsfiles/UCL/2026/2047767_LU.pdf#page=1
+  ['52912655086762',['Brugge BZ',7,'TRESOLDI']],
+  // https://veneziafc.it/news/serie-b-25-26-i-numeri-di-maglia
+  ['52904333545669',['Venezia ANV',1,'STANKOVIĆ']],
+  // https://www.valenciacf.com/valencia-cf-squad-numbers-for-the-2025-26-season
+  ['105896176893674',['Valencia BN',7,'DANJUMA']],
   // https://www.uefa.com/newsfiles/UCL/2026/2047764_FR.pdf#page=1
   ['105891076647661',['Borussia Dortmund',1,'KOBEL']],
   ['105891076647663',['Borussia Dortmund',3,'ANTON']],

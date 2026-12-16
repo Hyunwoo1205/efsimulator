@@ -87,7 +87,7 @@ export async function start(canvas,data){
   scene.add(ball,player);
   // Retain only the current print and card, even after many edits.
   let width=0,height=0,active=null,card=null;
-  function render(s,w,h,view='film',selection=0){
+  function render(s,w,h,view='film',selection=0,linkedFace=false){
     if(lost||renderer.getContext().isContextLost())throw Error('WebGL context lost');
     const profile=typeof selection==='number'?examples[selection]:selection;
     if(!profile)return null; // Anonymous, missing or cancelled result.
@@ -96,7 +96,7 @@ export async function start(canvas,data){
       active=profile;
       card=null;
     }
-    if(!card&&view==='film'&&s>=17.711){
+    if(!linkedFace&&!card&&view==='film'&&s>=17.711){
       player.visible=true;
       const art=marks.get(profile.kit.id);
       const crest=art?g=>drawMark(g,art,'crest',119,390,145,156):null;
@@ -144,7 +144,7 @@ export async function start(canvas,data){
     g.drawImage(glow,-34,-2,W+68,H+4);g.drawImage(glow,21,0,W-42,H);
     g.restore();
     finishLight(g,s,(1+ball.position.clone().project(cam).x)*W/2);
-    if(s>=17.711){
+    if(!linkedFace&&s>=17.711){
       const c=cardAt(s);
       g.translate(c.x,c.y);g.rotate(c.roll*Math.PI/180);
       const palette=profile.grade&&Object.hasOwn(grades,profile.playerType)?grades[profile.playerType]:grades.unknown;

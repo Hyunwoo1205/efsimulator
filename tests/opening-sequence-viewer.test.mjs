@@ -383,7 +383,7 @@ test('T059 the single opening selector keeps kit, player and final card tied to 
       v.chapters[5].onclick();
     }
   }
-  assert.deepEqual([seen.size,printed,club],[79,32,54]);
+  assert.deepEqual([seen.size,printed,club],[79,38,79]);
   await Promise.resolve();
   v.at(12.72);
 });
@@ -437,7 +437,13 @@ test('T059 one result per run, separate manual kit and no marking guessed for un
   assert.equal(v.fitting.hidden,true);
   assert.equal(v.frame().player.name,'Erling Haaland');
   v.reviewCard.value='105896176893674';v.reviewCard.onchange();
+  assert.equal(v.frame().player.number,7);
+  assert.equal(v.frame().player.source,'club');
+  assert.equal(v.frame().player.kit.id,'VAL');
+  assert.equal(v.reviewTeam.textContent,'Valencia BN → Valencia CF');
+  assert.match(v.reviewKit.textContent,/25\/26 등번호 7/);
+  v.reviewCard.value='105896176886332';v.reviewCard.onchange();
+  assert.equal(v.frame().player.kit.id,'GEN');
   assert.equal(v.frame().player.number,null);
-  assert.equal(v.frame().player.source,'default');
   assert.match(v.reviewKit.textContent,/등번호 미확인/);
 });

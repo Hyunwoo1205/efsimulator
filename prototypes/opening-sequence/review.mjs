@@ -1,5 +1,6 @@
 import { playerGrade } from '../../services/efsimulator-app/lib/catalog-order.mjs';
 import { createSingleOpening } from './single-result.mjs';
+import { createCardFace } from './card-face.mjs';
 import { snapshotUniform } from './uniforms.mjs';
 
 // A deterministic, read-only test harness. No simulator engine, catalogue
@@ -42,12 +43,15 @@ export function createReview(data,dom=document){
   }
   select.value=cases.has('106800804376628')?'106800804376628':cases.keys().next().value;
   const colours=new Map();
-  let active=null,profile=null,changed;
+  let active=null,profile=null,changed,repaint;
+  const face=createCardFace(dom,()=>repaint?.());
   function show(value){
     profile=value;
     const {kit,source,number,grade,cardId}=profile;
     $('reviewPack').textContent=cases.get(cardId).snapshot.packTitle;
     $('reviewId').textContent=cardId;
+    const team=cases.get(cardId).metadata[cardId].team;
+    $('reviewTeam').textContent=team===kit.club||!kit.club?team:team+' → '+kit.club;
     $('reviewGrade').textContent=grade;
     $('reviewKit').textContent=[kit.label,source==='card'?'카드 색상':source==='default'?'기본 색상':'',
       number==null?'등번호 미확인':'25/26 등번호 '+number].filter(Boolean).join(' · ');
@@ -69,9 +73,9 @@ export function createReview(data,dom=document){
     active=run;
     $('result').hidden=true;
     $('result').dataset.card=$('result').dataset.reason='';
+    face.select(run.entry.player);
     show(prepared);
-    // No image is needed for an identified club. Only the newly selected
-    // card may replace its own default solid colour.
+    // The colour reader is independent of the displayed card artwork.
     run.prepare().then(value=>{
       if(!value||run!==active||run.phase!=='playing')return;
       if(value.source==='card'){
@@ -87,6 +91,7 @@ export function createReview(data,dom=document){
   function cancel(){
     active?.finish('cancel');
     active=profile=null;
+    face.select(null);
     $('result').dataset.card=$('result').dataset.reason='';
   }
   function controls(enabled){
@@ -101,7 +106,10 @@ export function createReview(data,dom=document){
     get finished(){return active?.phase==='finished';},
     finish:reason=>active?.finish(reason),
     replay(){if(active)begin();},
-    connect(update,edit){
+    place:face.place,
+    showStill:face.showStill,
+    connect(update,edit,invalidate){
+      repaint=invalidate;
       changed=update;
       controls(true);
       select.onchange=()=>begin();

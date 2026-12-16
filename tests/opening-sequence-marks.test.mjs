@@ -8,7 +8,7 @@ import { clubKits, solidKits } from '../prototypes/opening-sequence/uniforms.mjs
 function fixture(){
   const clubs=Object.fromEntries(clubKits.map(({id},i)=>[id,{
     maker:'Factory',partner:'Partner '+i,
-    crest:[i*3,0,16,24],makerLogo:[0,24,32,12],sponsor:[0,36,128,32]
+    crest:[i,0,16,24],makerLogo:[0,24,32,12],sponsor:[0,36,128,32]
   }]));
   Object.assign(clubs.ARS,{badge:[0,68,22,16],back:[0,84,58,14],sleeve:[0,98,55,30]});
   return {version:1,width:128,height:128,clubs,
@@ -51,7 +51,22 @@ test('T059 every required and optional print stays inside its declared atlas',()
   }
 });
 
-test('T059 decode one shared atlas for 36 clubs and reject incompatible bitmaps',async()=>{
+test('T059 C132 compatibility accepts only the exact legacy set and never fabricates marks',async()=>{
+  const pack=fixture();
+  const original='BAR RMA ATM VIL ARS CHE LIV MCI MUN TOT NEW AVL BHA MIL INT JUV ROM NAP LAZ BAY BVB B04 PSG OM OL BEN SCP POR AJA PSV FEY GAL FEN FLA MIA NSR'.split(' ');
+  const clubs=Object.fromEntries(original.map(id=>[id,pack.clubs[id]]));
+  const legacy={...pack,clubs};
+  const marks=await loadMarks(legacy,()=>({naturalWidth:128,naturalHeight:128,async decode(){}}));
+  assert.deepEqual(new Set(marks.keys()),new Set(original));
+  assert.equal(marks.has('RSO'),false);
+  const {BAR,...partial}=clubs;
+  assert.throws(()=>validateMarks({...pack,clubs:partial}));
+  assert.throws(()=>validateMarks({...pack,clubs:{...partial,RSO:pack.clubs.RSO}}));
+  assert.throws(()=>validateMarks({...pack,clubs:{...clubs,RSO:pack.clubs.RSO}}));
+  assert.throws(()=>validateMarks({...pack,clubs:{...clubs,BAR:{...BAR,crest:null}}}));
+});
+
+test('T059 decode one shared atlas for 59 clubs and reject incompatible bitmaps',async()=>{
   const pack=fixture();
   let created=0,decoded=0;
   const atlas={naturalWidth:128,naturalHeight:128,async decode(){
@@ -59,7 +74,7 @@ test('T059 decode one shared atlas for 36 clubs and reject incompatible bitmaps'
     decoded++;
   }};
   const marks=await loadMarks(pack,()=>{created++;return atlas;});
-  assert.deepEqual([created,decoded,marks.size],[1,1,36]);
+  assert.deepEqual([created,decoded,marks.size],[1,1,59]);
   for(const {id} of clubKits){
     assert.equal(marks.get(id).atlas,atlas);
     assert.deepEqual(marks.get(id).crest,pack.clubs[id].crest);
@@ -107,11 +122,14 @@ test('T059 shirt layouts distinguish stacked, centred and two-sided chest marks'
     assert.deepEqual(g.images.map(i=>i.src),[art.badge??art.crest,art.makerLogo,art.sponsor],id);
     assert.equal(sponsor.x,0,id);
     assert.ok(sponsor.y-sponsor.h/2>=Math.max(badge.y+badge.h/2,maker.y+maker.h/2),id);
-    if(id==='TOT'||id==='OL'){
+    if(id==='TOT'||id==='OL'||id==='URA'){
       assert.equal(badge.x,0,id);
       assert.equal(maker.x,0,id);
-      const [upper,lower]=id==='TOT'?[badge,maker]:[maker,badge];
+      const [upper,lower]=id==='OL'?[maker,badge]:[badge,maker];
       assert.ok(upper.y+upper.h/2<=lower.y-lower.h/2,id);
+    }else if(id==='SAO'){
+      assert.equal(badge.x,0,id);
+      assert.ok(maker.x+maker.w/2<=badge.x-badge.w/2,id);
     }else{
       assert.ok(badge.x>0,id);
       if(id==='PSV')assert.equal(maker.x,0);
