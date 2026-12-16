@@ -5,8 +5,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
+import { reviewData } from '../prototypes/opening-sequence/review-packs.mjs';
+import { createReview } from '../prototypes/opening-sequence/review.mjs';
+import { playerGrade } from '../services/efsimulator-app/lib/catalog-order.mjs';
+const archive=reviewData(JSON.parse(readFileSync(new URL('../data/research/current-catalog-observations.json',import.meta.url))));
 const html = readFileSync(new URL('../prototypes/opening-sequence/viewer.html', import.meta.url), 'utf8');
-const script = html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('/* DATA */', '{}');
+const script = html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('/* DATA */', 'fixtures');
 
 function node() {
   const listeners = new Map();
@@ -26,7 +30,7 @@ function node() {
 }
 
 // Run the shipped controls; substitute only the rendering context, DOM and clock.
-function viewer({ reduced = false, deferred = false } = {}) {
+function viewer({ reduced = false, deferred = false, single = false } = {}) {
   const elements = Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(([, id]) => [id, node()]));
   const marks = [...html.matchAll(/<button data-at="([\d.]+)"><span>.*?<\/span>([^<]+)<\/button>/g)]
     .map(([, at, textContent]) => ({ ...node(), dataset: { at }, lastChild: { textContent } }));
@@ -41,10 +45,11 @@ function viewer({ reduced = false, deferred = false } = {}) {
   const queue = new Map(), draws = [], errors = [];
   let nextId = 1, mount, fail;
   runInNewContext(script, {
-    document, window, console: { error: error => errors.push(error) },
+    document, window, fixtures:single?archive:{}, console: { error: error => errors.push(error) },
     requestAnimationFrame(fn) { const id = nextId++; queue.set(id, fn); return id; },
     cancelAnimationFrame(id) { queue.delete(id); },
     venueApp: {
+      createReview:data=>createReview(data,document),
       start(canvas) {
         assert.equal(canvas, elements.scene);
         return { then(fn) { mount = fn; return { catch(reject) { fail = reject; } }; } };
@@ -346,4 +351,93 @@ test('opening sequence: protect names, number editing and IME input from shortcu
   v.fitNumber.value='13';v.fitNumber.oninput({});
   assert.equal(v.frame().player.number,13);
   assert.equal(v.fitMessage.hidden,true);
+});
+
+test('T059 the single opening selector keeps kit, player and final card tied to each archived ID',async()=>{
+  const v=viewer({single:true});
+  assert.equal(v.reviewCard.children.length,9);
+  assert.equal(v.reviewCard.children.flatMap(g=>g.children).length,79);
+  const seen=new Set();
+  let printed=0,club=0;
+  v.chapters[5].onclick();
+  for(const pack of archive.packs){
+    for(const row of pack.players){
+      assert.equal(Object.keys(row).length,9);
+      v.reviewCard.value=row.id;v.reviewCard.onchange();
+      v.at(12.72);
+      const {player}=v.frame();
+      assert.equal(player.cardId,row.id);
+      assert.equal(player.position,row.position);
+      assert.equal(player.rating,row.overallRating);
+      assert.equal(player.name,row.name);
+      assert.equal(player.grade,playerGrade(row).label);
+      assert.equal(v.reviewPack.textContent,pack.packTitle);
+      if(player.number!=null)printed++;
+      if(player.source==='club')club++;
+      assert.equal(v.result.hidden,true);
+      v.skip.onclick();
+      assert.equal(v.result.dataset.card,row.id);
+      assert.equal(v.result.dataset.reason,'skip');
+      assert.ok(v.result.textContent.includes(row.name));
+      seen.add(row.id);
+      v.chapters[5].onclick();
+    }
+  }
+  assert.deepEqual([seen.size,printed,club],[79,32,54]);
+  await Promise.resolve();
+  v.at(12.72);
+});
+
+test('T059 preparation, context loss, late errors and reduced motion keep the selected result',()=>{
+  const expected='106800804376628';
+  for(const reason of ['escape','skip','reduced','error']){
+    const v=viewer({deferred:true,single:true,reduced:reason==='reduced'});
+    if(reason==='escape')v.key('Escape');
+    if(reason==='skip')v.early.onclick();
+    if(reason==='error')v.fail(Error('No WebGL'));
+    assert.equal(v.result.dataset.card,expected);
+    assert.equal(v.result.dataset.reason,reason);
+    assert.match(v.result.textContent,/Raphinha.*CF.*85.*Show Time/);
+    v.ready();
+    if(reason!=='error')v.at(22);
+    v.fail(Error('late'));
+    assert.equal(v.result.dataset.reason,reason);
+    assert.equal(v.result.hidden,false);
+  }
+  const v=viewer({single:true});
+  v.play.onclick();v.tick(0);v.tick(4500);
+  v.scene.emit('contextlost');
+  v.key('Escape');v.tick(22000);
+  assert.equal(v.result.dataset.reason,'error');
+  assert.equal(v.result.dataset.card,expected);
+  assert.equal(v.queue.size,0);
+});
+
+test('T059 one result per run, separate manual kit and no marking guessed for unknown cards',()=>{
+  const v=viewer({single:true});
+  const begin=v.frame().player;
+  assert.equal(begin.shirtName,'RAPHINHA');
+  assert.equal(begin.number,11);
+  v.play.onclick();v.tick(0);v.tick(19000);
+  assert.equal(v.result.dataset.reason,'complete');
+  v.key('Escape');
+  assert.equal(v.result.dataset.reason,'complete');
+  v.restart.onclick();v.tick(0);v.tick(9900);
+  v.reviewCard.value='52904333543847';v.reviewCard.onchange();
+  v.at(12.9);
+  assert.equal(v.frame().player.number,9);
+  v.key('Escape');
+  assert.equal(v.result.dataset.reason,'escape');
+  assert.match(v.result.textContent,/Erling Haaland.*97.*Trend/);
+  v.reviewMode.onclick();
+  assert.equal(v.fitting.hidden,false);
+  v.fitName.value='Edit';v.fitName.oninput({});
+  assert.equal(v.result.dataset.card,'');
+  v.reviewMode.onclick();
+  assert.equal(v.fitting.hidden,true);
+  assert.equal(v.frame().player.name,'Erling Haaland');
+  v.reviewCard.value='105896176893674';v.reviewCard.onchange();
+  assert.equal(v.frame().player.number,null);
+  assert.equal(v.frame().player.source,'default');
+  assert.match(v.reviewKit.textContent,/등번호 미확인/);
 });

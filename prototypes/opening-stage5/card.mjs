@@ -101,6 +101,11 @@ function print(makeCanvas,model,palette,portrait,profile,crest){
     g.fillStyle=accent;g.fillText('#'+number,665,97,99);
   }
   g.textAlign='left';g.font='bold 53px Arial,sans-serif';
+  if(profile?.grade){
+    g.fillStyle=palette.accent;g.font='bold 42px Arial,sans-serif';
+    g.fillText(profile.grade.toUpperCase(),55,718,601);
+    g.fillStyle=accent;g.font='bold 49px Arial,sans-serif';
+  }
   if(title)g.fillText(title.toUpperCase(),55,784,601);
   if(profile){
     const name=profile.name?.trim();

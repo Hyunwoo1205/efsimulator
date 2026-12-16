@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {ease,WIDE_AT} from './camera.mjs';
+import {ease,WIDE_AT,VOLLEY_AT} from './camera.mjs';
 
 // Pitch reflections and rim lighting use the same metre positions and clock.
 // The two emitters at each depth light up together ahead of the next stride.
@@ -38,7 +38,8 @@ export function createFountains(scene){
         if(clock>10.)start=reverse?(clock<16.?14.26:17.25):10.65;
         float elapsed=clock-start;
         float gain=reverse?front:.72*wide+entrance;
-        if(aisle)gain=clock>10.?wide*.35:
+        // Let the lens pass the near row before the aisle relights.
+        if(aisle)gain=clock>10.?wide*.35*smoothstep(13.10,13.35,clock):
           (1.-smoothstep(windowTime.y-.38,windowTime.y,clock))*entrance;
         if(elapsed<=0.||gain<=0.){gl_Position=vec4(2.,2.,2.,1.);return;}
         float age=fract(path.w+elapsed*path.z);
@@ -175,11 +176,10 @@ export function createFountains(scene){
   function update(s){
     clock.value=s;
     entrance.value=1-ease(6.80,6.89,s);
-    gate.rotation.y=s>=8.66?Math.PI:0;
-    wide.value=ease(WIDE_AT-.41,WIDE_AT+.24,s)*(1-ease(13.78,14.22,s));
+    wide.value=s<VOLLEY_AT?ease(WIDE_AT-.41,WIDE_AT+.24,s):0;
     front.value=.38*(ease(14.26,14.56,s)*(1-ease(15.37,15.8,s)))
       +.32*ease(17.25,17.53,s)*(1-ease(21.75,22,s));
-    aisle.visible=entrance.value>0||wide.value>0;
+    aisle.visible=entrance.value>0||(s>13.10&&wide.value>0);
     gate.visible=s>=4.94&&entrance.value>0||wide.value>0;
     reverse.visible=front.value>0;
   }

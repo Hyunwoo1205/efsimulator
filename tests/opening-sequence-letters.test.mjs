@@ -4,7 +4,7 @@ import { positionLabel, positionWord } from '../prototypes/opening-sequence/posi
 import { buildGLB } from '../prototypes/opening-stage3/build.mjs';
 import { decode } from '../prototypes/opening-stage3/player.mjs';
 import { perform } from '../prototypes/opening-sequence/motion.mjs';
-import { lens, W, H, R } from '../prototypes/opening-sequence/camera.mjs';
+import { lens, W, H, R, WIDE_AT, VOLLEY_AT } from '../prototypes/opening-sequence/camera.mjs';
 import { createCard } from '../prototypes/opening-stage5/card.mjs';
 import { grades, sample } from '../prototypes/opening-stage5/timeline.mjs';
 
@@ -40,13 +40,13 @@ test('T059 the illuminated wide view keeps all position faces in frame, above th
   for(const code of [...codes,'XI']){
     const {letters,y,scaleX,scaleY}=positionWord(code);
     for(const letter of letters)for(const [a,b] of letter.outline){
-      // The arch sits at -8 m. Front extrusion runs from -0.277 to -0.147 m.
-      vertices.push([letter.x+scaleX*(a+.15*(b-50)),y+scaleY*(b-50),-8.147]);
+      // The gate faces the player at +8 m. Rotate its local X and Z by 180°.
+      vertices.push([-letter.x-scaleX*(a+.15*(b-50)),y+scaleY*(b-50),8.147]);
     }
   }
   let margin=Infinity,head=Infinity,ball=Infinity;
-  for(let i=0;i<=80;i++){
-    const t=12.72+i*.016,state=perform(model,t);
+  for(let i=0; WIDE_AT+i/120<VOLLEY_AT; i++){
+    const t=WIDE_AT+i/120,state=perform(model,t);
     const cam=lens(t,state.ball,state.frame.points[5],state.frame.points[0][2]);
     const ray=cam.target.map((x,j)=>x-cam.eye[j]),d=Math.hypot(...ray);
     const [a,b,c]=ray.map(x=>x/d),h=Math.hypot(a,c),angle=cam.roll*Math.PI/180;
@@ -73,7 +73,8 @@ test('T059 the illuminated wide view keeps all position faces in frame, above th
     ball=Math.min(ball,gap(state.ball,R));
   }
   ctx.diagnostic(JSON.stringify({margin,head,ball}));
-  assert.ok(margin>20&&head>7&&ball>65);
+  // Include the ball rising off the ground just before the cut.
+  assert.ok(margin>20&&head>7&&ball>45);
 });
 
 // Exercise the real canvas print path without a WebGL or font dependency.
@@ -99,6 +100,8 @@ test('T059 the reveal prints the selected club, Unicode name and valid number, w
   const profile={kit,position:'DMF',rating:101,number:0,name:'Été 한별',club:'서울 XI'};
   const {labels,inks}=readCard(profile);
   assert.deepEqual(labels,['DMF','101','#0','서울 XI','Été 한별']);
+  assert.deepEqual(readCard({...profile,grade:'Show Time'}).labels,
+    ['DMF','101','#0','SHOW TIME','서울 XI','Été 한별']);
   assert.ok(inks.includes(kit.second));
   assert.deepEqual(readCard({name:'가람',kit}).labels,['가람']);
   assert.deepEqual(readCard({name:'가람',kit,number:100,rating:null,club:''}).labels,['가람']);

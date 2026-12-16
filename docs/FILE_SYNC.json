@@ -7253,7 +7253,7 @@
     },
     {
       "path": "prototypes/opening-stage5/card.mjs",
-      "role": "기존 5단계 합성을 유지하며 개봉 시안의 카드에 현재 구단 문장 및 선수 정보 인쇄",
+      "role": "공용 인물과 클럽 문장·포지션·등번호·OVR·카드별 등급을 인쇄하고 5단계 시안 보존",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7274,7 +7274,8 @@
         "외부 초상 캔버스와 캐시 동작 변경 시",
         "외형과 연동한 카드 초상·번호·포지션·팔레트 변경 시",
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
-        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
+        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7365,7 +7366,7 @@
     },
     {
       "path": "prototypes/opening-sequence/arch.mjs",
-      "role": "세 자리 포지션 윤곽과 양쪽 전광판의 단일 구단 문장 텍스처 재사용",
+      "role": "입장과 원경에서 같은 +Z 전광판과 양쪽 구단 문장을 표시",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7382,7 +7383,8 @@
         "아치 치수·문장 기준점·페이드·막 배치 변경 시",
         "포지션 글꼴·게이트 방향과 등장·소등 구간 변경 시",
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
-        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
+        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7403,7 +7405,7 @@
     },
     {
       "path": "prototypes/opening-sequence/build.mjs",
-      "role": "공용 GLB 하나·표본 팀 정보와 선택한 비공개 표식 한 장을 독립 뷰어에 포함",
+      "role": "카드 표본 9필드와 팀·인쇄 정보, 선택한 표식 자료와 공용 모델을 독립 HTML에 결합",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7418,20 +7420,23 @@
         "prototypes/opening-sequence/card-input.mjs",
         "tests/opening-sequence-uniforms.test.mjs",
         "data/research/current-catalog-observations.json",
-        "prototypes/opening-sequence/marks.mjs"
+        "prototypes/opening-sequence/marks.mjs",
+        "prototypes/opening-sequence/review-packs.mjs",
+        "prototypes/opening-sequence/review.mjs"
       ],
       "update_when": [
         "독립 빌드 입력·텍스트 대체·라이선스·출력 변경 시",
         "내장 모델·선수 프로필 배열과 출력 방식 변경 시",
         "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
-        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
+        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-sequence/camera.mjs",
-      "role": "첫 리프팅부터 연속인 카메라와 등판·가슴·전광판 등 관찰 시점",
+      "role": "리프팅부터 후면 원경까지 연속 회전·후퇴, 발리 근접 컷과 9개 관찰 시점",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7452,20 +7457,22 @@
         "prototypes/opening-sequence/pitch.mjs",
         "prototypes/opening-sequence/fountains.mjs",
         "tests/opening-sequence-wardrobe.test.mjs",
-        "tests/opening-sequence-viewer.test.mjs"
+        "tests/opening-sequence-viewer.test.mjs",
+        "tests/opening-sequence-letters.test.mjs"
       ],
       "update_when": [
         "표본의 시각·좌표·보간·구도·카드 움직임 변경 시",
         "관찰 시점과 연출 전환 변경 시",
         "전후 이동 보간·최대 거리·공 추적 경계 변경 시",
         "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
-        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시"
+        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
+        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-sequence/fountains.mjs",
-      "role": "입장과 정면 전경, 발리 후 무지개 분사 위치와 발광·감쇠 계산",
+      "role": "전광판 쪽 분사 방향을 유지하고 카메라가 통로를 지난 뒤 근거리 분사를 재점화",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7478,13 +7485,14 @@
       ],
       "update_when": [
         "입자 수·위치·방출 구간·색 변경 시",
-        "게이트 방향·분사 위치·광량과 감쇠 구간 변경 시"
+        "게이트 방향·분사 위치·광량과 감쇠 구간 변경 시",
+        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-sequence/lights.mjs",
-      "role": "연속 카메라 이동에 맞춘 전경 조명 위치·세기 및 공 추적 구간의 빛 번짐",
+      "role": "리프팅 조명과 전광판 조명 사이의 밝기를 바꾸고 발리 컷에서 전면 조명으로 전환",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7497,7 +7505,8 @@
       ],
       "update_when": [
         "광선 배치·전경 가림·통과 시각·노출 변경 시",
-        "원경과 근접 구간의 광선 방향·세기 보간 변경 시"
+        "원경과 근접 구간의 광선 방향·세기 보간 변경 시",
+        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7533,7 +7542,7 @@
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "선택된 팀의 표식을 한 번 로드하고 공용 선수·전광판·카드와 편집기에 전달",
+      "role": "공용 선수·고정 게이트·실제 등급 카드 합성 및 WebGL 손실 전달",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7559,14 +7568,17 @@
         "prototypes/opening-stage3/physique.mjs",
         "prototypes/opening-sequence/card-uniform.mjs",
         "prototypes/opening-sequence/fitting.mjs",
-        "prototypes/opening-sequence/marks.mjs"
+        "prototypes/opening-sequence/marks.mjs",
+        "prototypes/opening-sequence/review.mjs",
+        "prototypes/opening-sequence/single-result.mjs"
       ],
       "update_when": [
         "장면 순서·시계·선수 표시·효과 합성·전환 변경 시",
         "선수 교체·카드 캐시·피치 단위·카메라 중복 렌더 여부 변경 시",
         "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
-        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
+        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7588,7 +7600,7 @@
     },
     {
       "path": "prototypes/opening-sequence/viewer.html",
-      "role": "19초 개봉과 시점·문구·색상 편집 및 선택한 클럽의 제조사와 주 스폰서 표시",
+      "role": "고정 카드 선택·직접 편집 분리, 재생별 한 번의 종료와 준비·오류·감소 모션 복귀",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7597,7 +7609,9 @@
         "tests/opening-sequence-viewer.test.mjs",
         "prototypes/opening-sequence/camera.mjs",
         "prototypes/opening-sequence/profile.mjs",
-        "prototypes/opening-sequence/fitting.mjs"
+        "prototypes/opening-sequence/fitting.mjs",
+        "prototypes/opening-sequence/review.mjs",
+        "prototypes/opening-sequence/single-result.mjs"
       ],
       "update_when": [
         "마커·탐색·재생·접근성·예외 처리 변경 시",
@@ -7605,13 +7619,14 @@
         "선수 교체·시점 유지·종료 상태 문구 변경 시",
         "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
-        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
+        "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
+        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "tests/opening-sequence.test.mjs",
-      "role": "공과 신발 여백, 원경 이동 연속성과 발리·카드 및 두 선수의 팔·손 가림 회귀",
+      "role": "리프팅 추적, 측면에서 후면으로 도는 연속 궤도·후면 전광판과 발리 컷·공·카드 여백 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7623,11 +7638,13 @@
         "prototypes/opening-sequence/walk.mjs",
         "prototypes/opening-stage3/export.mjs",
         "prototypes/opening-stage3/build.mjs",
-        "prototypes/opening-sequence/profile.mjs"
+        "prototypes/opening-sequence/profile.mjs",
+        "prototypes/opening-sequence/scene.mjs"
       ],
       "update_when": [
         "표식·허용 간격·카드 기울기·표시 시점 변경 시",
-        "원경 이동 경계·크레스트 표식·선수별 손과 카드의 여백 변경 시"
+        "원경 이동 경계·크레스트 표식·선수별 손과 카드의 여백 변경 시",
+        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7651,7 +7668,7 @@
     },
     {
       "path": "tests/opening-sequence-viewer.test.mjs",
-      "role": "시간 유지와 10개 시점, 이름·번호·포지션·클럽·단색 선택 및 오류·종료 회귀",
+      "role": "뷰어 시간·시점·편집, 79장 선택과 복귀, 준비·재생 오류 및 재생별 한 번의 종료 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7660,13 +7677,17 @@
         "prototypes/opening-sequence/camera.mjs",
         "tests/opening-sequence-wardrobe.test.mjs",
         "prototypes/opening-sequence/fitting.mjs",
-        "prototypes/opening-sequence/uniforms.mjs"
+        "prototypes/opening-sequence/uniforms.mjs",
+        "prototypes/opening-sequence/review-packs.mjs",
+        "prototypes/opening-sequence/review.mjs",
+        "prototypes/opening-sequence/single-result.mjs"
       ],
       "update_when": [
         "뷰어 조작·초기화·재생 예외 처리 변경 시",
         "재생 중 선택 변경·결과 접근성·탐색 시각 변경 시",
         "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
-        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시"
+        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
+        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7690,7 +7711,7 @@
     },
     {
       "path": "prototypes/opening-sequence/pitch.mjs",
-      "role": "실척 경기장의 잔디와 그림자, 선수·공·게이트 방향에 따른 반사광",
+      "role": "실척 잔디·그림자와 +Z 전광판 위치가 일치하는 바닥 반사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7699,11 +7720,13 @@
         "prototypes/opening-sequence/motion.mjs",
         "prototypes/opening-sequence/camera.mjs",
         "prototypes/opening-stage4/venue.mjs",
-        "prototypes/opening-sequence/fountains.mjs"
+        "prototypes/opening-sequence/fountains.mjs",
+        "prototypes/opening-sequence/arch.mjs"
       ],
       "update_when": [
         "피치 치수·표면·조명·그림자 좌표 변경 시",
-        "공과 접지 좌표의 단위 또는 게이트·이동광의 반사 위치 변경 시"
+        "공과 접지 좌표의 단위 또는 게이트·이동광의 반사 위치 변경 시",
+        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8144,16 +8167,18 @@
     },
     {
       "path": "tests/opening-sequence-letters.test.mjs",
-      "role": "전광판 전 포지션 글자와 공개 카드 인쇄·긴 이름·누락 필드 확인",
+      "role": "후면 원경 포지션의 여백, 등급과 구단·OVR·이름·번호 인쇄 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
         "prototypes/opening-sequence/arch.mjs",
         "prototypes/opening-sequence/position-glyphs.mjs",
-        "prototypes/opening-stage5/card.mjs"
+        "prototypes/opening-stage5/card.mjs",
+        "prototypes/opening-sequence/camera.mjs"
       ],
       "update_when": [
-        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시"
+        "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
+        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8210,6 +8235,74 @@
       ],
       "update_when": [
         "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/single-result.mjs",
+      "role": "확정된 단일 배치와 당회 명단에서 표시 카드를 찾아 준비·중단·오류·종료를 한 번 처리",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "services/efsimulator-app/lib/simulator/result-order.mjs",
+        "services/efsimulator-app/lib/catalog-order.mjs",
+        "prototypes/opening-sequence/card-uniform.mjs",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/review.mjs",
+        "tests/opening-sequence-single.test.mjs"
+      ],
+      "update_when": [
+        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/review-packs.mjs",
+      "role": "보관된 관측을 팩별 9필드 표본으로 분리하고 카드 ID와 팀이 일치한 25/26 인쇄만 추가",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "data/research/current-catalog-observations.json",
+        "prototypes/opening-sequence/build.mjs",
+        "prototypes/opening-sequence/card-input.mjs",
+        "prototypes/opening-sequence/review.mjs",
+        "tests/opening-sequence-viewer.test.mjs"
+      ],
+      "update_when": [
+        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/review.mjs",
+      "role": "카드마다 독립된 고정 1회 배치와 재생 상태 관리, 판독 색 보존과 편집 분리",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/review-packs.mjs",
+        "prototypes/opening-sequence/single-result.mjs",
+        "prototypes/opening-sequence/uniforms.mjs",
+        "prototypes/opening-sequence/viewer.html",
+        "tests/opening-sequence-viewer.test.mjs"
+      ],
+      "update_when": [
+        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-single.test.mjs",
+      "role": "단일 획득 원본 참조·오류·중단·재진입·늦은 응답·익명 및 불명확한 결과의 분리 검증",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/single-result.mjs",
+        "prototypes/opening-sequence/card-input.mjs",
+        "prototypes/opening-sequence/card-uniform.mjs",
+        "data/research/current-catalog-observations.json"
+      ],
+      "update_when": [
+        "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시"
       ],
       "reviewed_in": "T059"
     }

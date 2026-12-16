@@ -1,3 +1,5 @@
+export { createReview } from './review.mjs';
+export { createSingleOpening } from './single-result.mjs';
 import { loadMarks, drawMark } from './marks.mjs';
 import { resolveOpening } from './card-uniform.mjs';
 import { samples,resolveUniform } from './uniforms.mjs';
@@ -15,7 +17,7 @@ import { createFountains } from './fountains.mjs';
 import { createStadium } from './stadium.mjs';
 import { createBeams, finishLight } from './lights.mjs';
 import { createPitch } from './pitch.mjs';
-import { W,H,WIDE_AT,lens,inspectionLens,cardAt,ease } from './camera.mjs';
+import { W,H,WIDE_AT,VOLLEY_AT,lens,inspectionLens,cardAt,ease } from './camera.mjs';
 
 const sheet=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 function setLens(cam,{eye,target,x,y,f,roll}){
@@ -65,6 +67,11 @@ function portrait(renderer,model,player,update){
 
 export async function start(canvas,data){
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+  let lost=false;
+  renderer.domElement.addEventListener('webglcontextlost',()=>{
+    lost=true;
+    canvas.dispatchEvent(new Event('contextlost'));
+  });
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,W/H,.02,315);
   const g=canvas.getContext('2d',{alpha:false}),mini=sheet(224,100),m=mini.getContext('2d');
   const glow=sheet(224,100),b=glow.getContext('2d');b.filter='contrast(215%) brightness(138%) blur(2.3px)';
@@ -81,6 +88,7 @@ export async function start(canvas,data){
   // Retain only the current print and card, even after many edits.
   let width=0,height=0,active=null,card=null;
   function render(s,w,h,view='film',selection=0){
+    if(lost||renderer.getContext().isContextLost())throw Error('WebGL context lost');
     const profile=typeof selection==='number'?examples[selection]:selection;
     if(!profile)return null; // Anonymous, missing or cancelled result.
     if(profile!==active){
@@ -109,7 +117,7 @@ export async function start(canvas,data){
     const board=view==='board';
     stadium(check?16.4:s);arch(board?13.1:s,profile);fountains(check?8:s);light(check?16.4:s,macro);
     beams(check?8:s);field(check?16.4:s,frame.points,xyz,macro);
-    arch.group.visible=board||!check&&(s<6.89||s>=8.66&&s<14.28);
+    arch.group.visible=board||!check&&(s<6.89||s>=8.66&&s<VOLLEY_AT);
     player.visible=!macro;ball.visible=!!check||s>=6.89;
     if(!macro)update(frame,s,xyz,!!check);
     if(macro){
@@ -139,7 +147,8 @@ export async function start(canvas,data){
     if(s>=17.711){
       const c=cardAt(s);
       g.translate(c.x,c.y);g.rotate(c.roll*Math.PI/180);
-      card(g,model,grades[5],{x:-c.w/2,y:-c.h/2,w:c.w,h:c.h,alpha:c.opacity});
+      const palette=profile.grade&&Object.hasOwn(grades,profile.playerType)?grades[profile.playerType]:grades.unknown;
+      card(g,model,palette,{x:-c.w/2,y:-c.h/2,w:c.w,h:c.h,alpha:c.opacity});
     }
     g.restore();return canvas;
   }

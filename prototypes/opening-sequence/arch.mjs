@@ -9,7 +9,7 @@ export function createArch(scene,marks=new Map()){
   group.position.z=8;
   group.rotation.y=Math.PI;
   scene.add(group);
-  const clock={value:0},power={value:0},wide={value:0},opacity={value:1};
+  const clock={value:0},power={value:0},wide={value:0};
   function add(geometry,material,x=0,y=0,z=0){
     const mesh=new THREE.Mesh(geometry,material);
     mesh.position.set(x,y,z);group.add(mesh);return mesh;
@@ -17,7 +17,7 @@ export function createArch(scene,marks=new Map()){
   const basic=color=>new THREE.MeshBasicMaterial({color,toneMapped:false,transparent:true});
   const metal=0x152231;
   const paint=(fragment,glow=false)=>new THREE.ShaderMaterial({
-    uniforms:{clock,power,wide,opacity},side:THREE.DoubleSide,toneMapped:false,
+    uniforms:{clock,power,wide},side:THREE.DoubleSide,toneMapped:false,
     transparent:true,forceSinglePass:true,depthWrite:!glow,blending:glow?THREE.AdditiveBlending:THREE.NormalBlending,
     vertexShader:`
       varying vec3 local;
@@ -27,7 +27,7 @@ export function createArch(scene,marks=new Map()){
       }`,
     fragmentShader:`
       varying vec3 local;
-      uniform float clock,power,wide,opacity;
+      uniform float clock,power,wide;
       // Filter thin details at the far end of a camera move.
       float strip(float distance,float width){
         float aa=.52*fwidth(distance)+.001;
@@ -41,7 +41,7 @@ export function createArch(scene,marks=new Map()){
       void main(){
         vec3 col;
         ${fragment}
-        gl_FragColor=vec4(max(col,vec3(0.)),opacity);
+        gl_FragColor=vec4(max(col,vec3(0.)),1.);
         ${glow?'':'#include <colorspace_fragment>'}
       }`
   });
@@ -231,15 +231,10 @@ export function createArch(scene,marks=new Map()){
   function update(s,profile=null){
     setPosition(profile?.position);
     selectCrest(marks.get(profile?.kit?.id));
-    // Use the opposite end during the action. Relocate only while the
-    // isolated ball occupies the frame, never during the continuous dolly.
-    const front=s>=8.66;
-    group.position.z=front?-8:8;
-    group.rotation.y=front?0:Math.PI;
-    opacity.value=1-ramp((s-13.93)/.35);
-    for(const m of [screen,bevel,edge])m.opacity=opacity.value;
+    // Keep the entrance gate at +8 m. The lens circles the player
+    // to see this same face again, including the club screens.
     clock.value=s-3;
-    power.value=front?.05+.95*ramp((s-10.55)/1.47):ramp((s-3.04)/1.18);
+    power.value=s>=8.66?.05+.95*ramp((s-10.55)/1.47):ramp((s-3.04)/1.18);
     wide.value=ramp((s-11.42)/.82);
     bevel.color.setHex(0x337870).multiplyScalar(.06+.94*power.value);
     edge.color.setHex(metal).multiplyScalar(.14+.86*power.value);

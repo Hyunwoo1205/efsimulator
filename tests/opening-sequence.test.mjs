@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {encodeGLB} from '../prototypes/opening-stage3/export.mjs';
 import {buildGLB,assemble} from '../prototypes/opening-stage3/build.mjs';
 import {decode,deform} from '../prototypes/opening-stage3/player.mjs';
-import {lens,R,W,H,START,END,cardAt} from '../prototypes/opening-sequence/camera.mjs';
+import {lens,R,W,H,START,END,WIDE_AT,VOLLEY_AT,cardAt} from '../prototypes/opening-sequence/camera.mjs';
 import {featured} from '../prototypes/opening-sequence/profile.mjs';
 import {perform} from '../prototypes/opening-sequence/motion.mjs';
 
@@ -91,7 +91,7 @@ test('T059 · moving camera frames the sphere and both feet throughout the five 
   const boots={...full,parts:full.parts.filter(p=>p.name.startsWith('boot.'))},cache=[];
   assert.equal(boots.parts.length,2);
   let minMargin=Infinity,bootMargin=Infinity;
-  for(let i=0;i/120<12.72-8.66;i++){
+  for(let i=0;i/120<WIDE_AT-8.66;i++){
     const {ball,project,frame}=shot(8.66+i/120);
     minMargin=Math.min(minMargin,ballMargin(project,ball));
     for(const {positions:p} of deform(boots,frame,cache)){
@@ -138,38 +138,47 @@ test('T059 · volley and trap keep the ball on the 10 late E landmarks',ctx=>{
   assert.ok(maximum.head<30&&maximum.boot<45&&maximum.knee<60&&maximum.hand<50);
 });
 
-test('T059 · the single dolly pulls back to the opposite gate and closes in without a cut',ctx=>{
-  const apex=13.336,step=1/120;
+test('T059 · continuous side-to-rear pullback holds until a single cut for the volley',ctx=>{
+  assert.equal(VOLLEY_AT-START,11.08);
+  const step=1/120;
   const delta=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
-  let peakSpeed=0,peakStep=0,margin=Infinity,previous;
-  for(let i=0;8.66+i*step<=15.09;i++){
+  let peakSpeed=0,peakStep=0,turnRate=0,margin=Infinity,previous;
+  for(let i=0;8.66+i*step<VOLLEY_AT;i++){
     const t=8.66+i*step;
     const {project,cam,d,ball}=shot(t);
-    // The lens stays on the pitch, inside the 36 m LED ring and on the
-    // player's front side. Follow a fixed mark independently of ball impact.
-    assert.ok(!cam.studio&&cam.eye[1]>.1&&cam.eye[2]>cam.target[2]);
-    assert.ok(Math.hypot(cam.eye[0],cam.eye[2])<10);
+    const azimuth=Math.atan2(cam.eye[0]-cam.target[0],cam.eye[2]-cam.target[2])/rad;
+    assert.ok(!cam.studio&&cam.eye[1]>.1&&Math.hypot(cam.eye[0],cam.eye[2])<20);
     const mark=project(0,1,.2);
     if(previous){
-      if(t<=apex)assert.ok(d>=previous.d,'pullback at '+t);
-      if(t-step>=apex&&t<=14.64)assert.ok(d<=previous.d,'approach at '+t);
+      assert.ok(d>=previous.d-1e-9,'pullback at '+t);
+      assert.ok(azimuth>=previous.azimuth-1e-9,'orbit at '+t);
       peakSpeed=Math.max(peakSpeed,delta(cam.eye,previous.cam.eye)/step);
+      turnRate=Math.max(turnRate,(azimuth-previous.azimuth)/step);
       peakStep=Math.max(peakStep,distance(mark,previous.mark));
-      assert.ok(Math.abs(cam.f-previous.cam.f)<8&&Math.abs(cam.roll-previous.cam.roll)<.6);
+      assert.ok(Math.abs(cam.f-previous.cam.f)<4&&Math.abs(cam.roll-previous.cam.roll)<.1);
     }
-    previous={cam,d,mark};
-    if(t>=12.72)margin=Math.min(margin,ballMargin(project,ball));
+    previous={cam,d,azimuth,mark};
+    if(t>=WIDE_AT)margin=Math.min(margin,ballMargin(project,ball));
   }
-  ctx.diagnostic(JSON.stringify({peakSpeed,peakStep,margin}));
-  assert.ok(peakSpeed<15&&peakStep<7&&margin>6);
-  // Finite differences on both sides of the former edit points and
-  // direction changes catch a stop or a kink even between display frames.
+  ctx.diagnostic(JSON.stringify({peakSpeed,turnRate,peakStep,margin}));
+  assert.ok(peakSpeed<30&&turnRate<155&&peakStep<4&&margin>15);
+  // At the fifth contact the lens is still alongside the body. The
+  // camera then retreats behind the player, not back toward the face.
+  const side=shot(12.36).cam;
+  assert.ok(side.eye[0]>4&&side.eye[2]>side.target[2]);
+  assert.ok(previous.cam.eye[2]<-18.9&&Math.abs(previous.cam.eye[0])<.01);
+  const cut=shot(VOLLEY_AT);
+  assert.ok(cut.cam.eye[2]>cut.ball[2]&&cut.d<1.5);
+
+  // Check one-sided derivatives of all projection channels around the old
+  // cut and every key of the new curve. Do not interpolate the volley cut.
   const dt=1e-5;
   const state=t=>{
     const {eye,target,f,x,y,roll}=shot(t).cam;
     return [...eye,...target,f,x,y,roll];
   };
-  for(const t of [9.44,12.36,12.72,apex,13.996,14.08,14.181,14.47,14.64]){
+  for(const t of [9.15,9.44,9.82,10.12,10.50,10.88,11.52,11.96,12.36,12.65,
+    WIDE_AT,12.87,13.13,13.336,13.965,13.996]){
     const a=state(t-dt),b=state(t),c=state(t+dt);
     b.forEach((v,i)=>{
       const velocityChange=Math.abs((c[i]-v)/dt-(v-a[i])/dt);
@@ -178,14 +187,25 @@ test('T059 · the single dolly pulls back to the opposite gate and closes in wit
   }
 });
 
-test('T059 · three E crest pairs bracket the widest front view',()=>{
-  // The rear hold was replaced by travel. Only the apex of that travel
-  // shares the recorded framing. Left and right now face the opposite gate.
-  const arch=rows.filter(r=>r.pass==='P'&&r.gateLX!==null&&r.t>=13.30&&r.t<13.40);
-  assert.equal(arch.length,3);
+test('T059 · the volley close-up preserves the full ball between measured landmarks',ctx=>{
+  let clearance=Infinity;
+  for(let i=0;VOLLEY_AT+i/120<16.8;i++){
+    const {cam,ball,d}=shot(VOLLEY_AT+i/120);
+    assert.deepEqual(cam.target,ball);
+    const radius=cam.f*R/Math.sqrt(d*d-R*R);
+    clearance=Math.min(clearance,cam.x-radius,W-cam.x-radius,cam.y-radius,H-cam.y-radius);
+  }
+  ctx.diagnostic(JSON.stringify({clearance}));
+  assert.ok(clearance>15);
+});
+
+test('T059 · rear hold matches the original +Z gate landmarks through the last wide frame',()=>{
+  const arch=rows.filter(r=>r.pass==='P'&&r.gateLX!==null&&r.t>=13.3);
+  assert.equal(arch.length,21);
   for(const r of arch){
     const {project}=shot(r.t);
-    const l=project(-7.8,3.25,-8),q=project(7.8,3.25,-8);
+    // From behind, the left crest has a positive world X.
+    const l=project(7.8,3.25,8),q=project(-7.8,3.25,8);
     const tilt=Math.atan2(q[1]-l[1],q[0]-l[0])/rad;
     assert.ok(distance(l,[r.gateLX,r.gateLY])<3,'left crest at '+r.t);
     assert.ok(distance(q,[r.gateRX,r.gateRY])<3,'right crest at '+r.t);

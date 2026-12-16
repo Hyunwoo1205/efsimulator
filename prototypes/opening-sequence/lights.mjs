@@ -1,9 +1,22 @@
 import * as THREE from 'three';
-import { ease, sample, W, H, WIDE_AT } from './camera.mjs';
+import { ease, sample, W, H, WIDE_AT, VOLLEY_AT } from './camera.mjs';
 
 // Stage luminaires. A soft cone fades to haze, with separate narrow fans
 // and a lens at the base. The actor depth-tests in front of all three.
 export function createBeams(scene){
+  // Crossfade real banks on either side of the pitch so a moving beam
+  // never travels through the player or the camera on the way to the gate.
+  const arc=bank(scene,true),gate=bank(scene,false);
+  return s=>{
+    const wide=ease(WIDE_AT-.79,WIDE_AT+.06,s);
+    const kick=s>=VOLLEY_AT;
+    arc(s,s<8.66?0:kick?.23+.64*ease(16.94,17.72,s):
+      (.16+.38*ease(8.9,10.6,s))*(1-wide),kick);
+    gate(s,s<6.89?.16+.52*ease(3.16,5.84,s):kick?0:.94*wide,false);
+  };
+}
+
+function bank(scene,onArc){
   const layout=[];
   for(const sign of [-1,1]){
     for(let bank=0;bank<3;bank++){
@@ -51,22 +64,17 @@ export function createBeams(scene){
       }`
   });
   const mesh=new THREE.Mesh(geometry,mat);mesh.frustumCulled=false;scene.add(mesh);
-  return s=>{
-    const live=s>=8.66;
-    mesh.visible=s<6.89||s>=8.66;
+  return (s,energy,kick)=>{
+    mesh.visible=energy>0;
     if(!mesh.visible)return;
-    const spread=ease(WIDE_AT-.96,WIDE_AT+.41,s),kick=ease(13.7,14.52,s);
-    const cue=live?.16+.38*ease(8.9,10.6,s)+.4*spread-.71*kick+.64*ease(16.94,17.72,s)
-      :.16+.52*ease(3.16,5.84,s);
-    mat.uniforms.energy.value=cue;
+    mat.uniforms.energy.value=energy;
     let o=0;
     for(const {sign,bank,i,kind} of layout){
-      // Stay on the same side of the field through the pullback and volley.
-      const arc=live?sign*(.29+bank*.59)*(1.-spread):0;
+      const arc=onArc&&!kick?sign*(.29+bank*.59):0;
       const tx=Math.cos(arc),tz=Math.sin(arc);
-      const x=11*tz+sign*(live?spread:1)*(3.8+bank*4.1+kick*(-.9+bank*.3));
-      const y=.18+kick*(-.02+bank*.04);
-      const z=live?-11*tx+spread*4.11-kick*(.31+bank*3.3):6.89;
+      const x=kick?sign*(2.9+bank*4.4):onArc?11*tz:sign*(3.8+bank*4.1);
+      const y=kick?.16+bank*.04:.18;
+      const z=kick?-7.2-bank*3.3:onArc?-11*tx:6.89;
       const sweep=Math.sin((s-3)*1.25+bank*1.2)*.57;
       const angle=sign*(kind===0?sweep-.25:sweep*.62+i*(.11+.029*Math.sin(s*1.86))+.13);
       const dx=Math.sin(angle),dy=Math.cos(angle);
@@ -76,7 +84,7 @@ export function createBeams(scene){
         const offset=kind===2?side*1.6:dx*d+dy*r;
         position.array[o++]=x+tx*offset;
         position.array[o++]=y+(kind===2?(end-.5)*2.35:dy*d-dx*r);
-        position.array[o++]=z+tz*offset+(kind===2?0:(live?-.08:.057)*d);
+        position.array[o++]=z+tz*offset+(kind===2?0:(onArc?-.08:.057)*d);
       }
     }
     position.needsUpdate=true;

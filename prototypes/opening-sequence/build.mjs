@@ -1,5 +1,5 @@
 import { validateMarks } from './marks.mjs';
-import { cardMetadata } from './card-input.mjs';
+import { reviewData } from './review-packs.mjs';
 import { encodeGLB } from '../opening-stage3/export.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -16,7 +16,7 @@ export async function buildSequence(source,tools,license='/usr/share/common-lice
   config.model=encodeGLB(uniformBody()).toString('base64');
   const sourceFile=new URL('../../data/research/current-catalog-observations.json',import.meta.url);
   if(marksFile)config.marks=validateMarks(JSON.parse(await readFile(marksFile,'utf8')));
-  config.teams=cardMetadata(JSON.parse(await readFile(sourceFile,'utf8')));
+  Object.assign(config,reviewData(JSON.parse(await readFile(sourceFile,'utf8'))));
   const page=await readFile(new URL('viewer.html',import.meta.url),'utf8');
   if(!['/* DATA */','/* MODULES */','<!-- NOTICES -->'].every(key=>page.split(key).length===2)){
     throw Error('Unexpected sequence template');

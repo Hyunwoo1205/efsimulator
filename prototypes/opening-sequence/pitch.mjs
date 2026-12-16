@@ -119,7 +119,7 @@ export function createPitch(scene){
         vec2 v=pt-hip;
         float pool=exp(-.21*dot(v,v));
         vec3 lit=pigment*(.26+.13*cue.x+pool*(.94+cue.y*.54));
-        vec2 stage=(pt-vec2(0.,ball.y>9.?7.86:-7.86))*vec2(.104,.31);
+        vec2 stage=(pt-vec2(0.,7.86))*vec2(.104,.31);
         float spill=exp(-dot(stage,stage))*cue.x;
         lit+=vec3(.026,.39,.17)*spill*(.55+.4*abs(sin(.86*pt.x)));
         float beam=pt.y+.36*pt.x-cue.z;
