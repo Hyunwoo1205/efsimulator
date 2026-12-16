@@ -6363,13 +6363,28 @@
         "prototypes/opening-stage5/card.mjs",
         "prototypes/opening-stage5/timeline.mjs",
         "tests/opening-stage5-visibility.test.mjs",
-        "tests/opening-stage5.test.mjs"
+        "tests/opening-stage5.test.mjs",
+        "prototypes/opening-sequence/actor.mjs",
+        "prototypes/opening-sequence/arch.mjs",
+        "prototypes/opening-sequence/ball.mjs",
+        "prototypes/opening-sequence/build.mjs",
+        "prototypes/opening-sequence/camera.mjs",
+        "prototypes/opening-sequence/fountains.mjs",
+        "prototypes/opening-sequence/lights.mjs",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/stadium.mjs",
+        "prototypes/opening-sequence/viewer.html",
+        "tests/opening-sequence.test.mjs",
+        "tests/opening-sequence-motion.test.mjs",
+        "tests/opening-sequence-viewer.test.mjs"
       ],
       "update_when": [
         "공통 무대·카드·모션·성능 목표나 검증 범위, 확정 결과 연동을 변경할 때",
         "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때",
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
-        "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
+        "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시",
+        "공 공개 시안의 장면 구성·개인 경기장 로딩·검증 기준 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7022,7 +7037,7 @@
     },
     {
       "path": "prototypes/opening-stage4/venue.mjs",
-      "role": "실척 경기장의 GLB 표시와 간소화 복귀, 등급별 발광·좌석 점광원 및 장면 선택",
+      "role": "실척 경기장의 GLB 표시와 간소화 복귀, 등급별 발광·좌석 점광원 및 장면 선택 및 독립 장면용 경기장 판독과 잔디 공유",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7035,11 +7050,14 @@
         "prototypes/opening-stage3/player.mjs",
         "prototypes/opening-stage5/entry.mjs",
         "prototypes/opening-stage5/show.mjs",
-        "prototypes/opening-stage5/timeline.mjs"
+        "prototypes/opening-stage5/timeline.mjs",
+        "prototypes/opening-sequence/build.mjs",
+        "prototypes/opening-sequence/scene.mjs"
       ],
       "update_when": [
         "경기장 파일 구조·피치 규격·광원·지면·렌더링과 대체 경로 변경 시",
-        "발광 재질·조명·로딩 오류 처리·장면 전달 변경 시"
+        "발광 재질·조명·로딩 오류 처리·장면 전달 변경 시",
+        "공 공개 시안의 장면 구성·개인 경기장 로딩·검증 기준 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7253,6 +7271,236 @@
       ],
       "update_when": [
         "광량·카드 인쇄·독립 조립·재생 제어 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/actor.mjs",
+      "role": "공용 선수의 관절 변형을 WebGL에 전달하고 청록색 유니폼과 윤곽 조명을 적용",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-stage3/player.mjs"
+      ],
+      "update_when": [
+        "정점 속성·옷 색·장면별 밝기·윤곽 처리 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/arch.mjs",
+      "role": "녹색 원형 아치, GK 표식, 두 문장과 통로의 입체 구조 및 점등",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/camera.mjs",
+        "tests/opening-sequence.test.mjs"
+      ],
+      "update_when": [
+        "아치 치수·문장 기준점·페이드·막 배치 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/ball.mjs",
+      "role": "반지름 11cm인 자체 32패널 공의 굴곡, 봉합선과 표면 무늬",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-sequence/camera.mjs"
+      ],
+      "update_when": [
+        "축구공 크기·패널 형상·재질·인쇄 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/build.mjs",
+      "role": "소유자가 공급한 경기장과 공용 선수, 장면 및 뷰어의 단일 HTML 조립",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/viewer.html",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-stage4/build-venue.mjs",
+        "tests/opening-sequence-viewer.test.mjs"
+      ],
+      "update_when": [
+        "독립 빌드 입력·텍스트 대체·라이선스·출력 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/camera.mjs",
+      "role": "E의 화면 표식을 기준으로 설계한 시간별 카메라·초점거리·회전과 카드 위치",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-sequence/arch.mjs",
+        "tests/opening-sequence.test.mjs",
+        "data/research/opening-screen-T059.json",
+        "docs/OPENING_FRAME_ANALYSIS.md"
+      ],
+      "update_when": [
+        "표본의 시각·좌표·보간·구도·카드 움직임 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/fountains.mjs",
+      "role": "원경과 앞모습의 백색 분사, 잔디 반사와 시간별 입자 이동",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/camera.mjs",
+        "prototypes/opening-sequence/arch.mjs"
+      ],
+      "update_when": [
+        "입자 수·위치·방출 구간·색 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/lights.mjs",
+      "role": "무대 광선과 신발 앞을 가로지르는 빛, 근접 장면의 흐린 점광원",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/camera.mjs",
+        "data/research/opening-screen-T059.json"
+      ],
+      "update_when": [
+        "광선 배치·전경 가림·통과 시각 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/motion.mjs",
+      "role": "축구공 드리블·발리·하강과 한 발 정지, 양팔과 시선의 시간별 관절 계산",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/actor.mjs",
+        "tests/opening-sequence-motion.test.mjs",
+        "prototypes/opening-sequence/ball.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage3/rig.mjs"
+      ],
+      "update_when": [
+        "공의 궤적·접지·포즈·보간과 시선 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/scene.mjs",
+      "role": "16.60초 시안의 단일 시계, 경기장·선수·공·카메라와 카드 합성",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/actor.mjs",
+        "prototypes/opening-sequence/arch.mjs",
+        "prototypes/opening-sequence/ball.mjs",
+        "prototypes/opening-sequence/camera.mjs",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-sequence/lights.mjs",
+        "prototypes/opening-sequence/fountains.mjs",
+        "prototypes/opening-sequence/stadium.mjs",
+        "prototypes/opening-sequence/build.mjs",
+        "prototypes/opening-sequence/viewer.html",
+        "prototypes/opening-stage4/venue.mjs",
+        "prototypes/opening-stage3/player.mjs",
+        "prototypes/opening-stage5/card.mjs",
+        "prototypes/opening-stage5/timeline.mjs"
+      ],
+      "update_when": [
+        "장면 순서·시계·선수 표시·효과 합성·전환 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/stadium.mjs",
+      "role": "실척 관중석·지붕과 좌석 위치의 점광원 및 천장 전광 띠",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/camera.mjs",
+        "prototypes/opening-stage4/venue.mjs"
+      ],
+      "update_when": [
+        "경기장 노드·성능 단순화·천장 띠의 높이와 시점 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/viewer.html",
+      "role": "장면 탐색, 배속·일시정지·단계 이동·전체 화면과 동작 줄이기를 지원하는 독립 뷰어",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/build.mjs",
+        "tests/opening-sequence-viewer.test.mjs"
+      ],
+      "update_when": [
+        "마커·탐색·재생·접근성·예외 처리 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence.test.mjs",
+      "role": "E의 공·문장·카드 표식에 대한 독립 투영과 두 모델의 팔·손 가림 검사",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/camera.mjs",
+        "prototypes/opening-sequence/arch.mjs",
+        "prototypes/opening-sequence/motion.mjs",
+        "data/research/opening-screen-T059.json",
+        "prototypes/opening-stage3/player.mjs"
+      ],
+      "update_when": [
+        "표식·허용 간격·카드 기울기·표시 시점 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-motion.test.mjs",
+      "role": "발리·시선·공의 굴림과 정지, 두 모델의 지지발과 신발 정점 거리 검사",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-sequence/ball.mjs",
+        "prototypes/opening-stage3/player.mjs"
+      ],
+      "update_when": [
+        "관절·공 반지름·접촉 키·허용 오차 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-viewer.test.mjs",
+      "role": "시계·배속·탐색·조기 종료·동작 줄이기·실패에 대한 모의 DOM 검사",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/viewer.html",
+        "prototypes/opening-sequence/build.mjs",
+        "prototypes/opening-sequence/camera.mjs"
+      ],
+      "update_when": [
+        "뷰어 조작·초기화·재생 예외 처리 변경 시"
       ],
       "reviewed_in": "T059"
     }

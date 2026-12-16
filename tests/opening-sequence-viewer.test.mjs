@@ -1,0 +1,194 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+const html = readFileSync(new URL('../prototypes/opening-sequence/viewer.html', import.meta.url), 'utf8');
+const script = html.match(/<script>([\s\S]*?)<\/script>/)[1].replace('/* DATA */', '{}');
+
+function node() {
+  const listeners = new Map();
+  const classes = new Set();
+  return {
+    hidden: false, style: {}, matches: () => false,
+    append() {},
+    setAttribute(key, value) { this[key] = value; },
+    addEventListener(key, fn) { listeners.set(key, fn); },
+    removeEventListener(key, fn) { if (listeners.get(key) === fn) listeners.delete(key); },
+    emit(key, e) { listeners.get(key)?.(e); },
+    classList: {
+      toggle(key) { if (!classes.delete(key)) classes.add(key); },
+      contains: key => classes.has(key), remove: key => classes.delete(key),
+    },
+  };
+}
+
+// Run the shipped controls; substitute only the rendering context, DOM and clock.
+function viewer({ reduced = false, deferred = false } = {}) {
+  const elements = Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(([, id]) => [id, node()]));
+  const marks = [...html.matchAll(/<button data-at="([\d.]+)"><span>.*?<\/span>([^<]+)<\/button>/g)]
+    .map(([, at, textContent]) => ({ ...node(), dataset: { at }, lastChild: { textContent } }));
+  const motion = { ...node(), matches: reduced };
+  const document = { ...node(), getElementById: id => elements[id], createElement: node,
+    querySelectorAll: selector => selector === '[data-at]' ? marks : [] };
+  const window = { ...node(), devicePixelRatio: 2, matchMedia: () => motion };
+  Object.assign(elements.viewport, { clientWidth: 1440, clientHeight: 900 });
+  elements.speed.value = '1';
+  elements.result.hidden = elements.failure.hidden = true;
+  const queue = new Map(), draws = [], errors = [];
+  let nextId = 1, mount, fail;
+  runInNewContext(script, {
+    document, window, console: { error: error => errors.push(error) },
+    requestAnimationFrame(fn) { const id = nextId++; queue.set(id, fn); return id; },
+    cancelAnimationFrame(id) { queue.delete(id); },
+    venueApp: {
+      start(canvas) {
+        assert.equal(canvas, elements.scene);
+        return { then(fn) { mount = fn; return { catch(reject) { fail = reject; } }; } };
+      },
+    },
+  });
+  const ready = () => mount((s, w, h) => { draws.push({ s, w, h }); return elements.scene; });
+  if (!deferred) ready();
+  return {
+    ...elements, document, window, chapters: marks, motion, errors, ready, mount, fail, queue, draws,
+    frame() { return draws.at(-1); },
+    at(s) { assert.ok(Math.abs(draws.at(-1).s - s) < 1e-8, 'expected ' + s + ', got ' + draws.at(-1).s); },
+    key(key) { document.emit('keydown', { key, code: key === ' ' ? 'Space' : key, target: node(), preventDefault() {} }); },
+    tick(ms) { const calls = [...queue.values()]; queue.clear(); for (const fn of calls) fn(ms); },
+  };
+}
+
+test('opening sequence: preview does not autoplay or advance the 16.6 s playback clock', () => {
+  const v = viewer();
+  assert.deepEqual(v.frame(), { s: 13.36, w: 1788, h: 796 });
+  assert.equal(v.queue.size, 0);
+  assert.equal(v.now.textContent, '0.00');
+  assert.equal(v.result.hidden, true);
+  v.scene.onclick();
+  v.at(5.4);
+  assert.equal(v.frame().w, 1100);
+  v.tick(100);
+  v.tick(600);
+  v.at(5.9);
+  v.speed.value = '.5';
+  v.speed.onchange();
+  v.tick(610);
+  v.tick(1010);
+  v.at(6.1);
+  v.key(' ');
+  assert.equal(v.queue.size, 0);
+  assert.equal(v.frame().w, 1788);
+  v.viewport.clientWidth = 480;
+  v.restart.onclick();
+  v.at(5.4);
+  assert.equal(v.frame().w, 900);
+  v.tick(5000);
+  v.tick(39000);
+  v.at(22);
+  assert.equal(v.queue.size, 0);
+  assert.equal(v.now.textContent, '16.60');
+  assert.equal(v.result.hidden, false);
+  v.play.onclick();
+  v.at(5.4);
+  assert.equal(v.result.hidden, true);
+});
+
+test('opening sequence: seven marks, scrub and 30 Hz steps use elapsed time from the first shot', () => {
+  const v = viewer();
+  const shots = [5.4, 6.89, 8.66, 11.44, 14.08, 16.63, 17.8];
+  assert.equal(v.chapters.length, shots.length);
+  v.play.onclick();
+  for (const [i, mark] of v.chapters.entries()) {
+    mark.onclick();
+    v.at(shots[i]);
+    assert.equal(v.queue.size, 0);
+    assert.equal(mark['aria-current'], 'true');
+    assert.equal(v.chapters.filter(m => m['aria-current'] === 'true').length, 1);
+  }
+  v.seek.value = '2.013';
+  v.seek.oninput();
+  v.at(7.413);
+  v.next.onclick();
+  v.at(7.413 + 1 / 30);
+  v.key('ArrowLeft');
+  v.at(7.413);
+  v.chapters[0].onclick();
+  v.prev.onclick();
+  v.at(5.4);
+  v.key('ArrowRight');
+  v.at(5.4 + 1 / 30);
+  v.key('Escape');
+  v.next.onclick();
+  v.at(22);
+  assert.equal(v.skip.disabled, true);
+});
+
+test('opening sequence: hidden tabs stay paused, skip and Escape produce the same final still', async () => {
+  const v = viewer();
+  v.play.onclick();
+  v.tick(0);
+  v.tick(300);
+  v.document.hidden = true;
+  v.document.emit('visibilitychange');
+  v.document.hidden = false;
+  v.document.emit('visibilitychange');
+  v.tick(30000);
+  v.at(5.7);
+  assert.equal(v.queue.size, 0);
+  v.play.onclick();
+  v.skip.onclick();
+  v.at(22);
+  const last = v.frame();
+  await v.fullscreen.onclick();
+  assert.ok(v.cinema.classList.contains('expanded'));
+  v.restart.onclick();
+  v.key('Escape');
+  v.tick(31000);
+  assert.equal(v.cinema.classList.contains('expanded'), false);
+  assert.deepEqual(v.frame(), last);
+  assert.equal(v.result.hidden, false);
+  assert.equal(v.queue.size, 0);
+});
+
+test('opening sequence: preparation skip and reduced motion bypass the entire clip', () => {
+  for (const skip of [v => v.early.onclick(), v => v.key('Escape')]) {
+    const v = viewer({ deferred: true });
+    skip(v);
+    assert.equal(v.result.hidden, false);
+    v.ready();
+    assert.equal(v.draws.length, 1);
+    v.at(22);
+  }
+  const v = viewer({ reduced: true });
+  v.key('ArrowLeft');
+  v.key(' ');
+  v.scene.onclick();
+  assert.deepEqual(v.draws.map(d => d.s), [22]);
+  assert.equal(v.play.disabled, true);
+  assert.equal(v.marks.hidden, true);
+  v.motion.emit('change', { matches: false });
+  v.play.onclick();
+  v.at(5.4);
+  v.motion.emit('change', { matches: true });
+  v.at(22);
+  assert.equal(v.queue.size, 0);
+});
+
+test('opening sequence: setup and render failures keep the accessible result and browser guidance', () => {
+  const error = new Error('context lost');
+  for (const failsAtStart of [true, false]) {
+    const v = viewer({ deferred: true });
+    if (failsAtStart) v.fail(error);
+    else {
+      v.mount(s => { if (s === 5.4) throw error; });
+      v.play.onclick();
+    }
+    assert.deepEqual(v.errors, [error]);
+    assert.equal(v.controller.hidden, true);
+    assert.equal(v.failure.hidden, false);
+    assert.match(v.failure.textContent, /WebGL 2/);
+    assert.equal(v.result.hidden, false);
+    assert.equal(v.queue.size, 0);
+  }
+});

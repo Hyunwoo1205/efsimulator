@@ -12,7 +12,7 @@ import { ease } from '../opening-stage2/camera.mjs';
 const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const sheet=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 
-async function readVenue({decoder,stadium}){
+export async function readVenue({decoder,stadium}){
   const manager=new THREE.LoadingManager(),files=new Map();
   for(const [name,data] of Object.entries(decoder)){
     files.set(name,URL.createObjectURL(new Blob([unpack(data)])));
@@ -34,7 +34,7 @@ async function readVenue({decoder,stadium}){
 
 // Paint in world metres on the turf itself. The source models have separate
 // grass and line surfaces up to 17 mm above the player's ground plane.
-function turf(){
+export function turf(){
   const material=new THREE.ShaderMaterial({
     uniforms:{energy:{value:1},root:{value:new THREE.Vector2()},feet:{value:Array.from({length:6},()=>new THREE.Vector3())}},
     vertexShader:`

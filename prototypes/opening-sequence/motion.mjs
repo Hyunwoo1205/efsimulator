@@ -1,0 +1,207 @@
+// Original Studio XI choreography, sampled on the display timeline (seconds).
+// Coordinates in metres, +Y up, +Z towards the arch. Athlete's right is -X.
+import { pose } from '../opening-stage3/player.mjs';
+import { rotation } from '../opening-stage3/rig.mjs';
+import { ease, mix } from '../opening-stage2/camera.mjs';
+
+const add=(a,b)=>a.map((v,i)=>v+b[i]);
+const sub=(a,b)=>a.map((v,i)=>v-b[i]);
+const scale=(a,s)=>a.map(v=>v*s);
+const length=a=>Math.hypot(...a);
+const unit=a=>scale(a,1/length(a));
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
+const inverse=([x,y,z,w])=>[-x,-y,-z,w];
+const mul=(a,b)=>[...add(cross(a,b),add(scale(a.slice(0,3),b[3]),scale(b.slice(0,3),a[3]))),
+  a[3]*b[3]-dot(a.slice(0,3),b)];
+const rotate=(q,v)=>mul(mul(q,[...v,0]),inverse(q)).slice(0,3);
+const align=(from,to)=>unit([...cross(from,to),length(from)*length(to)+dot(from,to)]);
+const pulse=(t,a,b,c,d)=>ease(a,b,t)*(1-ease(c,d,t));
+
+const radius=.11;
+const restPoses=new WeakMap();
+function restPose(model){
+  if(!restPoses.has(model)){
+    const {points}=pose(model);
+    restPoses.set(model,Object.fromEntries(model.bones.map((b,i)=>[b.name,points[i]])));
+  }
+  return restPoses.get(model);
+}
+
+// Cubic Hermite channel [time, value, optional velocity]. A held key has
+// zero velocity. Planted soles stay in world space as the pelvis moves.
+function curve(t,knots) {
+  for(let i=1;i<knots.length;i++){
+    const [a,x,u=0]=knots[i-1], [b,y,v=0]=knots[i];
+    if(t<=a)return x;
+    if(t<=b){
+      const k=(t-a)/(b-a);
+      return mix(x,y,ease(a,b,t))+(b-a)*k*(1-k)*((1-k)*u-k*v);
+    }
+  }
+  return knots.at(-1)[1];
+}
+
+// Parabolic flight in retimed footage. 'lift' is g*(physical duration)^2/2.
+// A second touch near the shoulder is our interpretation of the dip at 15.267.
+function football(t){
+  const x=curve(t,[[8.72,.017],[8.89,-.16],[9.23,-.19],[10.48,-.14],
+    [11.56,-.135],[12.36,-.245],[13.23,-.245],[13.94,-.235],[14.64,-.65,.69],
+    [15.267,-.155],[15.56,-.087],[16.46,-.30]]);
+  if(t<13.94){
+    const z=curve(t,[[8.74,-.362],[8.89,-.47],[9.23,-.305,.58],
+      [10.32,.07,.25],[10.65,.139,.19],[11.28,.37,.18],
+      [11.62,.4],[12.36,.29],[13.23,.29],[13.94,.338]]);
+    const y=.11+Math.max(0,.735-10.65*Math.max(0,t-8.572)**2);
+    return {ball:[x,y,z],spin:(z+.45)/radius+4*Math.min(0,t-8.86)};
+  }
+  const first=t<14.64;
+  const u=first?(t-13.94)/.7:Math.min(1,(t-14.64)/1.82);
+  const inward=t<15.267;
+  const v=first?u:inward?(t-14.64)/.627:curve(t,[[15.267,0,.9],[15.877,.588,.9],[16.12,.81,.56],[16.46,1,.59]]);
+  const lift=first?3.6:inward?1.48:3.75;
+  const z=first?mix(.338,.625,v):inward?mix(.625,.11,v):curve(t,[[15.267,.11,.86],[15.87,.52],[16.46,.42]]);
+  const y=(first?mix(.11,1.382,v):inward?mix(1.382,1.579,v):mix(1.579,.11,v))+lift*v*(1-v);
+  const bounce=Math.max(0,4*(t-16.46)*(16.63-t)*ease(-16.63,-16.58,-t));
+  const spin=.788/radius+(first?-5*u:-5+11*u)+Math.min(.28,Math.max(0,(t-16.46)*1.65));
+  return {ball:[x,y+bounce,z],spin};
+}
+
+function feet(t,ball){
+  const channel=knots=>curve(t,knots);
+  const roll=t>=8.89&&t<=9.05;
+  const pin=t>=11.62&&t<=13.23;
+  const control=roll||pin||t>=16.63;
+  const x=channel([[8.49,-.205],[8.72,-.305],[8.89,-.142],[9.05,-.155678,-.131],[9.266,-.292],[9.55,-.208],
+    [10.10,-.208],[10.64,-.109],[11.42,-.109],[11.62,-.117],
+    [13.23,-.227],[13.78,-.224],[13.94,-.206],[14.19,-.325],
+    [14.41,-.364,-.49],[14.64,-.585,-.19],[14.70,-.58],[15.38,-.22],
+    [15.66,-.22],[16.10,-.527],[16.3,-.556],[16.48,-.488,.99],[16.63,-.282]]);
+  const y=channel([[8.49,.092],[8.73,.388],[8.89,.3101],[9.05,.3101],
+    [9.127,.335],[9.266,.147,-.35],[9.55,.092],[10.10,.092],[10.36,.155],[10.68,.114],[10.914,.092],
+    [11.42,.092],[11.55,.357],[11.62,.3101],[13.23,.3101],[13.46,.38],
+    [13.78,.092],[13.94,.116,.23],[14.21,.568],[14.39,.523],
+    [14.47,.724,3.83],[14.64,1.2537,1.14],[14.70,1.27],[15.38,.092],
+    [15.66,.092],[16.11,.56],[16.37,.575],[16.553,.523,-.68],[16.596,.432,-4.01],[16.63,.3101]]);
+  const z=channel([[8.49,-.782],[8.69,-.74,.57],[8.89,-.555],[9.05,-.502891,.586],
+    [9.237,-.573],[9.55,-.516],[10.1,-.516],[10.64,-.1904,.44],[10.914,-.0654],[11.42,-.0654],
+    [11.53,.159,2.14],[11.62,.315],[13.23,.205],[13.58,-.045],[13.78,-.045],
+    [13.94,.03685,1.17],[14.21,.123],[14.39,.138],[14.47,.218,2.14],
+    [14.64,.535,.36],[14.70,.534],[15.38,.076],[15.66,.076],[16.13,.197],[16.3,.19],
+    [16.48,.312,.42],[16.63,.335]]);
+  const pitch=channel([[8.50,0],[8.73,-14],[8.89,0],[9.05,0],[9.162,-6],[9.55,0],
+    [10.10,0],[10.36,9],[10.7,-6],[10.914,0],[11.42,0],[11.54,-13],[11.62,0],
+    [13.23,0],[13.58,9],[13.78,0],[13.94,-11],[14.19,-25],[14.39,21],
+    [14.64,-22],[14.81,-15],[15.2,8],[15.38,0],[15.66,0],[16.09,13],[16.29,11],[16.63,0]]);
+  const yaw=channel([[13.94,0],[14.6,-40],[14.80,-38],[15.38,0]]);
+  const right={ankle:control?[ball[0]+.018,.3101,ball[2]-.085]:[x,y,z],q:rotation(pitch,yaw)};
+  const step1=ease(9.55,10.1,t),step2=ease(10.914,11.42,t);
+  const swing=Math.sin(step1*Math.PI)+Math.sin(step2*Math.PI);
+  const left={ankle:[.19+.043*swing-.02*step2,.092+.129*swing,-.83+.553*step1+.297*step2],
+    q:rotation(11*Math.sin(2*Math.PI*(step1+step2))*swing)};
+  return [left,right];
+}
+
+// Same two-link reach constraint as the entrance. The bend plane rotates
+// up through the volley so the knee cannot flip as the leg goes horizontal.
+function solve(upper,lower,axis,pole){
+  const d=length(axis),n=unit(axis);
+  const a=(length(upper)**2-length(lower)**2+d*d)/(2*d);
+  const forward=unit(sub(pole,scale(n,dot(n,pole))));
+  const bend=add(scale(n,a),scale(forward,Math.sqrt(Math.max(0,length(upper)**2-a*a))));
+  return [align(upper,bend),align(lower,sub(axis,bend))];
+}
+
+function lowerBody(t,rest,ball,breath,joints){
+  const x=curve(t,[[8.1,0],[8.88,.076],[9.7,-.085],[10.33,.084],[11.19,-.05],
+    [11.84,.071],[13.61,.076],[14.55,.046],[15.42,.03],[16.29,.097],[17.33,.057]]);
+  const z=curve(t,[[8.13,-.74],[8.96,-.682,.177],[9.65,-.445,.45],
+    [10.38,-.223,.27],[11.28,-.044,.17],[11.68,.019],[13.68,.026],
+    [14.58,.081],[15.32,.028],[16.19,.049],[17.29,.03]]);
+  const turn=pulse(t,13.78,14.58,14.89,15.8);
+  const hips=joints.hips=rotation(0,curve(t,[[8.15,-6],[8.89,9],[9.93,-7],
+    [10.95,10],[11.6,4],[12.5,6],[13.84,-7],[14.58,-27],[15.58,2],[17.25,8]]),x*32+7*turn);
+  const legs=feet(t,ball).map((foot,i)=>{
+    const side=i?'.R':'.L';
+    const base=add(rest.hips,rotate(hips,sub(rest['thigh'+side],rest.hips)));
+    const upper=sub(rest['shin'+side],rest['thigh'+side]);
+    const lower=sub(rest['foot'+side],rest['shin'+side]);
+    return {side,base,upper,lower,reach:length(upper)+length(lower),foot};
+  });
+  let y=-.018+.003*breath-.047*pulse(t,8.1,8.73,9.19,9.81)
+    -.068*pulse(t,13.31,13.78,13.84,14.38)-.047*pulse(t,14.9,15.42,15.61,16.16)
+    -.043*pulse(t,16.36,16.7,16.73,17.41);
+  for(const {foot,base,reach} of legs){
+    const [dx,dy,dz]=sub(foot.ankle,add(base,[x,0,z]));
+    const cap=dy+Math.sqrt((reach-.006)**2-dx*dx-dz*dz);
+    y=(y+cap-Math.hypot(y-cap,.005))/2;
+  }
+  const travel=[x,y,z];
+  for(const {side,foot,base,upper,lower} of legs){
+    const right=side==='.R';
+    const pole=right?[-.20-.42*turn-1.35*pulse(t,13.43,13.89,14.06,14.53)-1.35*pulse(t,15.72,16.05,16.31,16.72),1.31*turn,1]:[.16,0,1];
+    const [thigh,shin]=solve(upper,lower,sub(foot.ankle,add(base,travel)),pole);
+    joints['thigh'+side]=mul(inverse(hips),thigh);
+    joints['shin'+side]=mul(inverse(thigh),shin);
+    joints['foot'+side]=mul(inverse(shin),foot.q);
+  }
+  return travel;
+}
+
+function upperBody(t,rest,breath,joints){
+  const dribble=pulse(t,7.9,8.71,11.67,12.41);
+  const swing=dribble*Math.cos((t-8.88)*4.45);
+  const gather=pulse(t,12.77,13.73,13.85,14.35);
+  const kick=pulse(t,13.84,14.56,14.76,15.71);
+  const catchBall=pulse(t,15.81,16.43,16.63,17.29);
+  const balance=pulse(t,15.3,15.89,16.065,16.31);
+  const poseWeight=ease(16.35,17.26,t);
+  const tracking=curve(t,[[6.81,0],[8.68,24],[11.62,17],[12.48,2],[13.86,21],
+    [14.43,10],[14.67,13],[15.32,-27],[15.58,-20],[16.54,30],[16.72,26],[17.6,-3],[18.75,3],[19.56,-1]]);
+  const look=curve(t,[[6.9,1],[8.82,-13],[11.76,-3],[12.52,8],[13.86,-8],[14.7,-21],
+    [15.5,-9],[16.52,-18],[17.67,-7],[19,3],[20.47,-3]]);
+  joints.spine=rotation(8*dribble+14*gather-15*kick+9*catchBall-2*poseWeight-breath,
+    -7*swing+14*kick-3*poseWeight,-5*dribble-12*kick-6*catchBall-3*poseWeight);
+  joints.chest=rotation(-1.4*breath+5*gather-9*kick,-5*swing+12*kick-4*poseWeight,-2*kick);
+  joints.neck=rotation(.35*tracking+8*kick,.35*look);
+  joints.head=rotation(.65*tracking+10*kick,.65*look,1.7*breath-3*kick);
+  for(const s of [1,-1]){
+    const side=s>0?'.L':'.R';
+    const spread=(s>0?78:10)*kick+11*dribble+21*gather+39*catchBall+balance*(s>0?9:18);
+    const shoulder=rotation(0,3*swing,s*7*kick);
+    joints['clavicle'+side]=shoulder;
+    const arm=rotation(-16*s*swing-13*gather+(s>0?14:43)*kick-11*catchBall-(s>0?24:21)*balance,0,s*(spread+1.5*breath));
+    const elbow=rotation(-12-14*dribble-8*catchBall-14*kick-64*balance,-28*balance,s*4*kick);
+    const wrist=rotation(-3,0,s*4*kick);
+    const upper=sub(rest['forearm'+side],rest['upperArm'+side]);
+    const lower=sub(rest['hand'+side],rest['forearm'+side]);
+    const target=sub([s*.213,1.105,.063],rest['upperArm'+side]);
+    const [a,b]=solve(upper,lower,target,[s,0,-.43]);
+    const blend=(from,to)=>unit(add(scale(from,1-poseWeight),scale(to,poseWeight*(dot(from,to)<0?-1:1))));
+    joints['upperArm'+side]=blend(arm,a);
+    joints['forearm'+side]=blend(elbow,mul(inverse(a),b));
+    joints['hand'+side]=blend(wrist,mul(inverse(b),rotation(-25,0,-s*21)));
+    for(const digit of ['thumb','index','middle','ring','pinky']){
+      const bend=(digit==='thumb'?4:12)*(1-.6*kick-.77*poseWeight);
+      joints[digit+side]=rotation(0,0,-s*bend);
+      joints[digit+'Tip'+side]=rotation(0,0,-s*bend);
+    }
+  }
+}
+
+// A pair of equal keys feeds the existing GLB skinning path, leaving the
+// model's authored clips untouched. No integration or previous frame needed.
+export function perform(model,s){
+  const rest=restPose(model);
+  const {ball,spin}=football(s);
+  const breath=Math.sin((s-5.23)*2*Math.PI/3.25),joints={};
+  const travel=lowerBody(s,rest,ball,breath,joints);
+  upperBody(s,rest,breath,joints);
+  const tracks=[{id:0,path:'translation',keys:[...travel,...travel]}];
+  model.bones.forEach(({name},id)=>{
+    const q=joints[name];
+    if(q)tracks.push({id,path:'rotation',keys:Float64Array.from([...q,...q])});
+  });
+  const frame=pose({...model,clips:[{times:[0,1],duration:1,tracks}]},0);
+  return {frame,ball,spin};
+}
