@@ -192,13 +192,13 @@ export function createBatchResults(dom,face){
     },
     setReplay(enabled){again.hidden=!enabled;},
     // The same clip clock controls the 3D camera, card and highlight.
-    place(s,width){
+    place(s,width,aspect=W/H){
       const active=current?.mode==='standard'&&s>=4.05;
       hero.hidden=!active;
       if(!active)return;
       const progress=ease(4.05,4.99,s),glint=ease(4.58,5.88,s);
-      const h=width*H/W;
-      hero.style.height=h*.68+'px';
+      const h=width/aspect;
+      hero.style.height=Math.min(h*.68,width*.95)+'px';
       hero.style.opacity=String(ease(4.05,4.47,s));
       hero.style.transform='translate(-50%,-50%) perspective(950px) translateY('+((1-progress)*h*.09)+
         'px) rotateY('+(-66*(1-progress))+'deg) scale('+(.76+.24*progress)+')';

@@ -19,16 +19,18 @@ import { createEmptyStage } from './empty-stage.mjs';
 import { createStadium } from './stadium.mjs';
 import { createBeams, finishLight } from './lights.mjs';
 import { createPitch } from './pitch.mjs';
-import { W,H,WIDE_AT,VOLLEY_AT,lens,inspectionLens,cardAt,ease } from './camera.mjs';
+import { W,H,WIDE_AT,VOLLEY_AT,lens,inspectionLens,ease } from './camera.mjs';
+import { compose, composedCard, original } from './composition.mjs';
 
 const sheet=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
-function setLens(cam,{eye,target,x,y,f,roll}){
+function setLens(cam,{eye,target,x,y,f,roll},aspect){
+  cam.aspect=aspect;
   cam.position.fromArray(eye);cam.lookAt(...target);cam.rotateZ(roll*Math.PI/180);
   cam.fov=360/Math.PI*Math.atan(H/(2*f));
   cam.updateProjectionMatrix();
   // A shifted optical centre keeps the action on the measured pixel at any resolution.
   const p=cam.projectionMatrix.elements;
-  p[8]=1-2*x/W;p[9]=2*y/H-1;
+  p[8]=1-2*x/(H*aspect);p[9]=2*y/H-1;
   cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
   cam.updateMatrixWorld(true);
 }
@@ -99,7 +101,7 @@ export async function start(canvas,data){
   }
   // Retain only the current print and card, even after many edits.
   let width=0,height=0,active=null,card=null;
-  function render(s,w,h,view='film',selection=0,linkedFace=false,preview='auto'){
+  function render(s,w,h,view='film',selection=0,linkedFace=false,preview='auto',aspect=original){
     if(lost||renderer.getContext().isContextLost())throw Error('WebGL context lost');
     const profile=typeof selection==='number'?examples[selection]:selection;
     if(!profile)return null; // Missing or cancelled result.
@@ -108,7 +110,7 @@ export async function start(canvas,data){
       cast.visible=false;
       empty.group.visible=true;
       resize(w,h);
-      setLens(cam,empty.update(s));
+      setLens(cam,compose(empty.update(s),s,aspect,'standard'),aspect);
       renderer.setClearColor(0x020712);
       renderer.render(scene,cam);
       g.drawImage(renderer.domElement,0,0);
@@ -150,7 +152,7 @@ export async function start(canvas,data){
     }else{
       ball.position.fromArray(xyz);ball.rotation.set(spin,.28,.13+sideSpin,'ZXY');
     }
-    setLens(cam,camera);
+    setLens(cam,compose(camera,s,aspect,view),aspect);
     renderer.render(scene,cam);
     g.drawImage(renderer.domElement,0,0);
     if(check)return canvas;
@@ -168,7 +170,8 @@ export async function start(canvas,data){
     g.restore();
     finishLight(g,s,(1+ball.position.clone().project(cam).x)*W/2,stage);
     if(!linkedFace&&s>=17.711){
-      const c=cardAt(s);
+      const c=composedCard(s,aspect);
+      g.scale(original/aspect,1);
       g.translate(c.x,c.y);g.rotate(c.roll*Math.PI/180);
       const palette=stageFor(profile);
       card(g,model,palette,{x:-c.w/2,y:-c.h/2,w:c.w,h:c.h,alpha:c.opacity});

@@ -98,6 +98,16 @@ export function entrance(s,z){
   return orbit([0,aim,z],az,Math.asin((h-aim)/d)/rad,d,scale,x,y,bank);
 }
 
+// The empty stage uses the same absolute clock but no field/studio cuts.
+export const standardTime=s=>Math.max(0,Math.min(4.2,s-START));
+export function standardLens(s){
+  const move=1-(1-standardTime(s)/4.2)**3;
+  return {
+    eye:[-3.65*(1-move),6.28-4.69*move,-22.5+13.3*move],
+    target:[0,2.17+.34*move,0],x:W/2,y:H/2,f:388+57*move,roll:-2.1*(1-move)
+  };
+}
+
 // Inspection follows translation only. Keep the full limb motion visible
 // while the main camera cuts away for the isolated ball and card.
 export function inspectionLens(view,frame){

@@ -1,6 +1,7 @@
 // Keep linked card art in an ordinary image layer. The stadium canvas stays
 // exportable even when the image host does not grant cross-origin pixel reads.
-import { cardAt,W,H } from './camera.mjs';
+import { H } from './camera.mjs';
+import { composedCard, original } from './composition.mjs';
 
 export function cardURL(player){
   const {id,imageUrl}=player??{};
@@ -137,16 +138,16 @@ export function createCardFace(dom,redraw){
     },
     // CSS uses the same centred "contain" rectangle as the film, including
     // letterboxing in portrait and full-screen layouts. No extra clock.
-    place(s,view,width){
+    place(s,view,width,aspect=original){
       const visible=ready&&view==='film'&&s>=17.711;
       const wasHidden=face.hidden;
       face.hidden=!visible;
       if(!visible)return !!selected&&note.dataset.state==='loading';
-      const c=cardAt(s),scale=width/W;
+      const c=composedCard(s,aspect),span=H*aspect,scale=width/span;
       const frame=$('cardWindow');
       frame.style.width=width+'px';
       frame.style.height=H*scale+'px';
-      face.style.transform='translate('+((c.x-W/2)*scale)+'px,'+((c.y-H/2)*scale)+'px) rotate('+c.roll+'deg) scale('+(c.w*scale/240)+')';
+      face.style.transform='translate('+((c.x-span/2)*scale)+'px,'+((c.y-H/2)*scale)+'px) rotate('+c.roll+'deg) scale('+(c.w*scale/240)+')';
       face.style.opacity=String(c.opacity);
       if(wasHidden)fitName();
       return true;

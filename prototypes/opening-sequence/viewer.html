@@ -322,6 +322,20 @@ body:has(#batchDialog[open]){overflow:hidden}
  #reviewMode{padding:0 3px}
  .batchFoot{flex-wrap:wrap}
 }
+/* Frame controls are separate from the clip clock and acquisition order. */
+#framing{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:0 0 14px;font-size:13px;color:var(--dim)}
+#framing label{display:flex;align-items:center;gap:8px}
+#framing select{padding:0 8px;height:34px;color:var(--tint);border-radius:7px;background:#11231e;border:1px solid #35554c;font-weight:600}
+#format{font:12px/1.3 ui-monospace,monospace;margin-left:auto}
+#framing .counter{font-variant-numeric:tabular-nums}
+#viewport{aspect-ratio:var(--aspect,894/398);align-self:center}
+#cinema.expanded #viewport,#cinema:fullscreen #viewport{aspect-ratio:auto}
+@media(max-width:670px){
+ #framing{gap:8px;font-size:12px;justify-content:space-between;padding:0 0 10px}
+ #framing label{gap:4px}#framing select{font-size:12px;padding:0 3px}
+ #format{display:none}
+}
+@media(max-width:490px){#framing .counter{display:none}}
 </style>
 </head>
 <body>
@@ -416,6 +430,17 @@ body:has(#batchDialog[open]){overflow:hidden}
   </div>
  </dialog>
 </section>
+<div id="framing" hidden>
+ <label>화면비<select id="aspect">
+  <option value="auto">자동</option><option value="16:9">16:9</option>
+  <option value="4:3">4:3</option><option value="9:16">9:16</option>
+  <option value="wide">원본 와이드</option>
+ </select></label>
+ <label>프레임 이동<select id="cadence" title="일시 정지 후 화살표로 이동하는 간격">
+  <option value="30">30 fps</option><option value="50" selected>50 fps</option><option value="60">60 fps</option>
+ </select></label>
+ <span class="counter" id="frameStep"></span><span id="format"></span>
+</div>
 <nav id="neutralMarks" aria-label="일반 카드 장면 선택" hidden>
  <button data-cue="0"><span>0.00</span>경기장</button>
  <button data-cue="1.05"><span>1.05</span>카드 공개</button>
@@ -574,18 +599,32 @@ function mount(render) {
     cancelAnimationFrame(request);request=0;
     cancelAnimationFrame(scrubRequest);scrubRequest=0;
   }
+  const aspect=$('aspect'),cadence=$('cadence');
+  const formats={'16:9':16/9,'4:3':4/3,'9:16':9/16,wide:894/398};
+  function chooseFormat(){
+    const shape=window.innerWidth/window.innerHeight;
+    const key=aspect.value==='auto'?(shape<.74?'9:16':shape<1.34?'4:3':'16:9'):aspect.value;
+    const ratio=formats[key]||formats.wide;
+    screen.style.setProperty('--aspect',String(ratio));
+    $('format').textContent=key==='wide'?'894 × 398':key;
+    return ratio;
+  }
+  let ratio=chooseFormat();
+  const rate=()=>Number(cadence.value)||50;
+  $('framing').hidden=false;
   function paint(scrubbing=false){
     if(ended)return;
-    const width=Math.min(screen.clientWidth,screen.clientHeight*894/398);
+    const width=Math.max(1,Math.min(screen.clientWidth,screen.clientHeight*ratio));
     const bound=scrubbing?894:running?(width<680?900:1100):1788;
-    const w=Math.max(2,Math.round(Math.min(bound,width*Math.max(1,window.devicePixelRatio||1))));
-    const h=Math.max(1,Math.round(w*398/894));
+    const w=Math.max(2,Math.round(Math.min(bound,ratio*bound,width*Math.max(1,window.devicePixelRatio||1))));
+    const h=Math.max(1,Math.round(w/ratio));
     try{
-      const linkedFace=review?.place(start+t,view.value,width)??false;
-      render(start+t,w,h,view.value,profile,linkedFace,review?.preview);
+      const linkedFace=review?.place(start+t,view.value,width,ratio)??false;
+      render(start+t,w,h,view.value,profile,linkedFace,review?.preview,ratio);
     }catch(error){stop();failed(error);return;}
     const progress=t/duration;
     $('now').textContent=t.toFixed(2);
+    $('frameStep').textContent=(1000/rate()).toFixed(2)+' ms / 프레임';
     seek.value=t.toFixed(3);
     seek.setAttribute('aria-valuetext',t.toFixed(3)+'초');
     $('fill').style.width=progress*100+'%';
@@ -622,8 +661,10 @@ function mount(render) {
   }
   function tick(ms){
     if(!running||document.hidden||ended)return;
-    if(last!==null)t+=Math.max(0,ms-last)*Number(speed.value)/1000;
-    last=ms;
+    // Measure from a fixed clock origin. Repeated additions drift past
+    // the 14.80 s reveal marker and the 19 s finish by one rAF at 30/60 Hz.
+    if(last===null)last={ms,t};
+    t=Math.max(t,Math.round((last.t+(ms-last.ms)*Number(speed.value)/1000)*1e9)/1e9);
     if(t>=duration){jump(duration);return;}
     paint();
     if(running)request=requestAnimationFrame(tick);
@@ -641,8 +682,13 @@ function mount(render) {
   }
   function pause(){if(running){stop();refresh();}}
   function toggle(){if(running)pause();else play(false);}
-  // Match a 50 fps export while retaining millisecond offsets from a seek.
-  function step(dir){jump((Math.round(t*1000)+dir*20)/1000);}
+  // Manual inspection only. Playback always advances by elapsed time.
+  function step(dir){
+    const frames=t*rate()+dir;
+    jump((Math.abs(frames-Math.round(frames))<1e-7?Math.round(frames):frames)/rate());
+  }
+  aspect.onchange=()=>{ratio=chooseFormat();paint();};
+  cadence.onchange=()=>paint();
   function repaint(){
     cancelAnimationFrame(sizeRequest);
     sizeRequest=requestAnimationFrame(()=>{sizeRequest=0;if(!running)paint();});
@@ -725,7 +771,8 @@ function mount(render) {
     limited=e.matches;
     if(limited){review?.setReplay(false);finish('reduced');}else jump(duration);
   });
-  window.addEventListener('resize',repaint);
+  window.addEventListener('resize',()=>{ratio=chooseFormat();repaint();});
+  if(window.ResizeObserver)new window.ResizeObserver(repaint).observe(screen);
   refresh();
   $('loading').hidden=true;
 }

@@ -622,3 +622,49 @@ test('T059 early skip, reduced motion and WebGL loss keep one gallery even under
     }
   }
 });
+
+test('T059 nominal clocks hit the reveal and close on the exact final tick in all 18 cases',()=>{
+  for(const shape of ['16:9','4:3','9:16'])for(const fps of [30,60]){
+    for(const batch of ['single','mixed','standard']){
+      const v=viewer({batch:batch==='single'?undefined:batch,single:true});
+      const [w,h]=shape.split(':').map(Number),standard=batch==='standard';
+      v.viewport.clientWidth=w*60;v.viewport.clientHeight=h*60;
+      v.aspect.value=shape;v.aspect.onchange();
+      assert.ok(Math.abs(v.frame().w/v.frame().h-w/h)<.002);
+      const total=Math.round(fps*(standard?4.2:19)),cue=standard?1.05:14.80;
+      v.play.onclick();
+      for(let i=0;i<=total;i++){
+        v.tick(8276.349+1000*i/fps);
+        v.at(3+i/fps);
+        if(i===Math.ceil(cue*fps))assert.equal(v.chapter.textContent,'카드 공개');
+        if(i<total)assert.equal(v.result.hidden,true);
+      }
+      assert.equal(v.result.dataset.reason,'complete');
+      assert.equal(v.batchDialog.opens??0,batch==='single'?0:1);
+      assert.equal(v.queue.size,0);
+    }
+  }
+});
+
+test('T059 aspect changes preserve a paused draw and 30/50/60 Hz arrow steps do not drift',()=>{
+  const v=viewer({batch:'mixed'});
+  v.seek.value='15.013';v.seek.onchange();
+  for(const fps of [30,50,60]){
+    v.cadence.value=String(fps);v.cadence.onchange();
+    v.next.onclick();v.at(18.013+1/fps);
+    v.prev.onclick();v.at(18.013);
+    for(let i=0;i<fps;i++)v.next.onclick();
+    v.at(19.013);
+    for(let i=0;i<fps;i++)v.prev.onclick();
+    v.at(18.013);
+  }
+  v.aspect.value='auto';
+  for(const [width,height,key] of [[1280,720,'16:9'],[960,720,'4:3'],[540,960,'9:16']]){
+    v.window.innerWidth=width;v.window.innerHeight=height;
+    v.window.emit('resize');v.tick(20);
+    assert.equal(v.format.textContent,key);
+    assert.equal(v.frame().player.cardId,'106800804376628');
+    v.at(18.013);
+    assert.equal(v.batchDialog.opens,undefined);
+  }
+});

@@ -139,9 +139,9 @@ export function createReview(data,dom=document){
     get finished(){return active?.phase==='finished';},
     finish:reason=>active?.finish(reason),
     replay(){if(active)begin();},
-    place(s,view,width){
-      gallery.place(s,width);
-      return face.place(s,view,width);
+    place(s,view,width,aspect){
+      gallery.place(s,width,aspect);
+      return face.place(s,view,width,aspect);
     },
     setReplay:gallery.setReplay,
     showStill(){

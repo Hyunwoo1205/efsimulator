@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { ease, W, H, START } from './camera.mjs';
+import { ease, START, standardLens, standardTime } from './camera.mjs';
 
 // The empty arena shares the stadium but has its own midfield projection.
 // Its only foreground element, the anonymous card, lives outside WebGL.
@@ -7,7 +7,6 @@ export function createEmptyStage(scene,stadium){
   const group=new THREE.Group();
   scene.add(group);
   const clock={value:0},rise={value:0},pulse={value:0};
-  const lens={eye:[0,0,0],target:[0,0,0],x:W/2,y:H/2,f:0,roll:0};
   function surface(width,height,fragmentShader,glow=false){
     const material=new THREE.ShaderMaterial({
       uniforms:{clock,rise,pulse},side:THREE.DoubleSide,forceSinglePass:true,
@@ -85,22 +84,14 @@ export function createEmptyStage(scene,stadium){
   haze.position.set(0,9,2.6);
 
   function update(s){
-    const t=Math.max(0,Math.min(4.2,s-START));
+    const t=standardTime(s);
     // Stay within the stadium's uninterrupted 3–6.89 second cue. This
     // avoids the cut to a dark studio used by the special-card sequence.
     stadium(START+.56+.75*t);
     clock.value=t;
     rise.value=.14+.86*ease(0,.95,t);
     pulse.value=ease(.54,1.13,t)*(1-ease(1.13,1.98,t));
-    // Decelerate toward the centre spot, then settle with the card.
-    const move=1-(1-t/4.2)**3;
-    lens.eye[0]=-3.65*(1-move);
-    lens.eye[1]=6.28-4.69*move;
-    lens.eye[2]=-22.5+13.3*move;
-    lens.target[1]=2.17+.34*move;
-    lens.f=388+57*move;
-    lens.roll=-2.1*(1-move);
-    return lens;
+    return standardLens(s);
   }
   return {group,update};
 }

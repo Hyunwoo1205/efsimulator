@@ -7452,7 +7452,7 @@
     },
     {
       "path": "prototypes/opening-sequence/camera.mjs",
-      "role": "리프팅부터 후면 원경까지 연속 회전·후퇴, 발리 근접 컷과 9개 관찰 시점",
+      "role": "원본 와이드의 카메라와 카드 이동, 공 확대·발리 컷 및 전원 일반용 시간과 렌즈를 계산",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7474,7 +7474,11 @@
         "prototypes/opening-sequence/fountains.mjs",
         "tests/opening-sequence-wardrobe.test.mjs",
         "tests/opening-sequence-viewer.test.mjs",
-        "tests/opening-sequence-letters.test.mjs"
+        "tests/opening-sequence-letters.test.mjs",
+        "prototypes/opening-sequence/composition.mjs",
+        "prototypes/opening-sequence/empty-stage.mjs",
+        "tests/opening-sequence-camera-path.test.mjs",
+        "tests/opening-sequence-composition.test.mjs"
       ],
       "update_when": [
         "표본의 시각·좌표·보간·구도·카드 움직임 변경 시",
@@ -7482,7 +7486,8 @@
         "전후 이동 보간·최대 거리·공 추적 경계 변경 시",
         "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
-        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시"
+        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시",
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7567,7 +7572,7 @@
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "대표 카드의 등급별 연출과 선수 없이 일반 카드만 공개하는 무대를 분리",
+      "role": "공용 모델과 빈 무대의 화면비에 맞춰 3D 카메라와 대체 카드를 투영",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7600,7 +7605,9 @@
         "prototypes/opening-sequence/stage.mjs",
         "prototypes/opening-sequence/batch-results.mjs",
         "prototypes/opening-sequence/empty-stage.mjs",
-        "tests/opening-sequence-viewer.test.mjs"
+        "tests/opening-sequence-viewer.test.mjs",
+        "prototypes/opening-sequence/composition.mjs",
+        "tests/opening-sequence-composition.test.mjs"
       ],
       "update_when": [
         "장면 순서·시계·선수 표시·효과 합성·전환 변경 시",
@@ -7611,7 +7618,8 @@
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
         "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
-        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7633,7 +7641,7 @@
     },
     {
       "path": "prototypes/opening-sequence/viewer.html",
-      "role": "1장·10장 모드, 카드와 무대 선택, 결과 창과 반응형 그리드, 그림 교체와 오류 처리",
+      "role": "재생 시계, 자동·고정 화면비와 프레임 이동, 개봉 수량·무대·결과·오류 복귀를 관리",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7652,7 +7660,8 @@
         "services/efsimulator-app/app/components/catalog-ui.tsx",
         "prototypes/opening-sequence/batch-results.mjs",
         "prototypes/opening-sequence/review-batches.mjs",
-        "prototypes/opening-sequence/empty-stage.mjs"
+        "prototypes/opening-sequence/empty-stage.mjs",
+        "prototypes/opening-sequence/composition.mjs"
       ],
       "update_when": [
         "마커·탐색·재생·접근성·예외 처리 변경 시",
@@ -7665,7 +7674,8 @@
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
         "운영 카드의 글꼴·벡터 표기·이미지 아래 대기 문구 또는 폭 조정 방식 변경 시",
         "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
-        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7713,7 +7723,7 @@
     },
     {
       "path": "tests/opening-sequence-viewer.test.mjs",
-      "role": "단일 79장과 여섯 무대, 고정 10장 결과·다시 보기·전원 일반과 오류 복귀를 검증",
+      "role": "단일·10장·일반의 결과, 오류·재생과 무대 비교, 화면비 전환 및 30·50·60Hz 이동과 종료 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7730,7 +7740,8 @@
         "prototypes/opening-sequence/stage.mjs",
         "prototypes/opening-sequence/review-batches.mjs",
         "prototypes/opening-sequence/batch-results.mjs",
-        "prototypes/opening-sequence/empty-stage.mjs"
+        "prototypes/opening-sequence/empty-stage.mjs",
+        "prototypes/opening-sequence/composition.mjs"
       ],
       "update_when": [
         "뷰어 조작·초기화·재생 예외 처리 변경 시",
@@ -7740,7 +7751,8 @@
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
         "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
-        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8342,7 +8354,7 @@
     },
     {
       "path": "prototypes/opening-sequence/review.mjs",
-      "role": "고정 단일·10장 선택, 무대 비교, 같은 결과로 건너뛰기와 다시 보기를 연결",
+      "role": "단일·10장과 무대 비교, 재시작 및 화면비를 실제 카드와 공용 카드에 전달",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8361,7 +8373,8 @@
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
         "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
-        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8383,7 +8396,7 @@
     },
     {
       "path": "prototypes/opening-sequence/card-face.mjs",
-      "role": "운영 카드 이미지와 글꼴·이름 폭을 관리하고 대표 카드와 결과 창에 로컬 그림 교체·복원을 반영",
+      "role": "운영 카드 글꼴·이미지와 교체를 관리하고 화면비별 공개 구도에 맞춰 배치",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8396,12 +8409,15 @@
         "prototypes/opening-sequence/build.mjs",
         "services/efsimulator-app/app/globals.css",
         "prototypes/opening-sequence/batch-results.mjs",
-        "tests/opening-sequence-viewer.test.mjs"
+        "tests/opening-sequence-viewer.test.mjs",
+        "prototypes/opening-sequence/composition.mjs",
+        "tests/opening-sequence-composition.test.mjs"
       ],
       "update_when": [
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
         "운영 카드의 글꼴·벡터 표기·이미지 아래 대기 문구 또는 폭 조정 방식 변경 시",
-        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8480,7 +8496,7 @@
     },
     {
       "path": "prototypes/opening-sequence/batch-results.mjs",
-      "role": "확정된 10장의 표시, 이미지 재시도, 일반 카드 교체와 복원, 다시 보기·계속하기를 담당",
+      "role": "확정 10장과 다시 보기, 재시도 및 일반 카드 교체·화면비별 크기를 관리",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8491,23 +8507,27 @@
         "tests/opening-sequence-viewer.test.mjs"
       ],
       "update_when": [
-        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-sequence/empty-stage.mjs",
-      "role": "전원 일반에서 선수 없이 4.2초 동안 밝아지는 경기장과 중앙 카드 공개 시점을 정의",
+      "role": "전원 일반의 경기장 조명과 별도 렌즈를 같은 4.2초 시계로 갱신",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
         "prototypes/opening-sequence/scene.mjs",
         "prototypes/opening-sequence/viewer.html",
         "prototypes/opening-sequence/review.mjs",
-        "tests/opening-sequence-viewer.test.mjs"
+        "tests/opening-sequence-viewer.test.mjs",
+        "prototypes/opening-sequence/camera.mjs",
+        "tests/opening-sequence-camera-path.test.mjs"
       ],
       "update_when": [
-        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8538,6 +8558,79 @@
       ],
       "update_when": [
         "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/composition.mjs",
+      "role": "16:9·4:3·9:16에서 카메라 초점거리·광학 중심 및 12:17 카드 배치를 함께 계산",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/camera.mjs",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/card-face.mjs",
+        "prototypes/opening-sequence/viewer.html",
+        "tests/opening-sequence-composition.test.mjs"
+      ],
+      "update_when": [
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-camera-path.test.mjs",
+      "role": "두 시계의 렌즈 경로와 컷, 방향·속도 및 전원 일반 감속을 검증",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/camera.mjs",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-sequence/empty-stage.mjs",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/export.mjs",
+        "prototypes/opening-stage3/player.mjs"
+      ],
+      "update_when": [
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-contact.test.mjs",
+      "role": "30·60Hz의 공용 GLB 지지 스터드·공 위의 발과 순간 접촉, 전신 관절·포즈를 검증",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-sequence/walk.mjs",
+        "prototypes/opening-sequence/juggle.mjs",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/export.mjs",
+        "prototypes/opening-stage3/player.mjs"
+      ],
+      "update_when": [
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-composition.test.mjs",
+      "role": "세 구도의 공·축구화 여백과 카드·얼굴·손·팔 간격, 기존 와이드와 일반 중심을 검증",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/composition.mjs",
+        "prototypes/opening-sequence/camera.mjs",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-sequence/card-face.mjs",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/export.mjs",
+        "prototypes/opening-stage3/player.mjs"
+      ],
+      "update_when": [
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
       ],
       "reviewed_in": "T059"
     }
