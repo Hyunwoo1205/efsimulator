@@ -45,7 +45,8 @@ function step(a,b){
 // FOV), and pixels on the reference film. Intentional edits are independent
 // of the physical camera. They never contribute to within-shot motion.
 const shots=[
-  ['entry',3,[3,14,8,111]],
+  ['tracking',3,[1.8,12,4,22]],
+  ['fireworks',5.4,[3,14,8,111]],
   ['insert',6.89,[1.5,.001,.001,1450]],
   ['pullback',8.66,[30,152,22,241]],
   ['volley',14.08,[23,485,56,990]]
@@ -76,12 +77,14 @@ function inspect(ctx,sample,segments,duration){
         peaks[channel][k]=Math.max(peaks[channel][k],rate);
       });
     }
-    assert.deepEqual(cuts,segments.slice(1).map(([,t])=>Math.ceil((t-START)*hz)));
+    // Use the playback clock itself: (5.4 - 3) * 30 rounds just above 72.
+    const expected=segments.slice(1).map(([,t])=>frames.findIndex((_,i)=>START+i/hz>=t));
+    assert.deepEqual(cuts,expected);
     ctx.diagnostic(JSON.stringify({hz,cuts,peaks:peaks.map(p=>p.map(v=>+v.toFixed(3)))}));
   }
 }
 
-test('T059 the 19-second special has three cuts and identical 30/60 Hz camera samples',ctx=>{
+test('T059 the 19-second special has four cuts and identical 30/60 Hz camera samples',ctx=>{
   assert.equal(END-START,19);
   inspect(ctx,specialLens,shots,19);
   for(const [,t] of shots.slice(1)){

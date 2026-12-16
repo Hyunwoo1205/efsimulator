@@ -93,7 +93,20 @@ const entryKeys=[
  [6.36,.31,204,.087,1.28,491,277,226,-2],
  [6.89,.35,204,.073,1.32,524,269,247,-.8]
 ];
-export function entrance(s,z){
+// The first walking shot ends exactly on the existing 2.40 s fireworks
+// marker. Keep its path outside entryKeys because moving those keys
+// would alter the Hermite tangents used by the following shot.
+export const FIREWORKS_AT=START+2.40;
+export function entrance(s,z,portrait=false){
+  if(s<FIREWORKS_AT){
+    const u=ease(START,FIREWORKS_AT,s);
+    // Track from the side inside the aisle. In portrait follow the heels
+    // from below the shirt so both boots fit even at full stride.
+    const [aim,az,h,d,scale,x,y,roll]=portrait?
+      [.36-.016*u,190-4*u,.18-.05*u,1.78-.13*u,396+18*u,0,179,1.2-2.7*u]:
+      [.34-.07*u,272-14*u,.17-.075*u,1.19-.055*u,444+49*u,373-20*u,188+13*u,1.8-4*u];
+    return orbit([0,aim,z],az,Math.asin((h-aim)/d)/rad,d,scale,x,y,roll);
+  }
   const [aim,az,h,d,scale,x,y,bank]=sample(entryKeys,s);
   return orbit([0,aim,z],az,Math.asin((h-aim)/d)/rad,d,scale,x,y,bank);
 }

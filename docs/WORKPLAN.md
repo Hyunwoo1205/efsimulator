@@ -7,14 +7,18 @@
 ## 현재 작업과 매 작업 갱신
 
 - 이전 작업: T048 — 단일 ‘선수팩 선택’ 버튼으로 통합하고 판매중/종료 전환은 창 안에 유지했다.539회귀·관리/타입/공식빌드·v17 실제 단일버튼/탭/선택복귀/초점·원격 동일tree와 구현CI2건 성공을 확인했다.
-- 현재 작업: T059 — C137 7-1의 세 화면비 구도 및 30·60fps 검증을 마쳤다. 다음은 7-2 발리 회전과 불규칙한 프레임 간격 검토다.
+- 현재 작업: T059 — C138 입장 첫 구도 수정과 7-2 발리 회전·지연 검증을 마쳤다. 다음은 8-1 모바일 품질 설정과 측정 준비다.
 - 별도 연구 이력: T018 — 진행 중. Stage17에서 binding helper의 등록·인자·필드·원초기화 source18함수/2,278word와 원근거134개를 검증했다. 기존16package의 Blueprint script129개/91,144B·opcode53종·호출1,004개와 framing 오류 입력49건 거부 검사, 개봉 selector4호출·인덱스를 쓰는 원대안3개를 연결했다. 실제 분기·binding 입력은 미선택이며 새 원자산 raw0, 원본 실행·새 pose/GLB/영상0/BLOCKED다. 동결268canonical+4manifest=272논리파일/16,226,553B 중 nonempty264개를 각각 비공개 저장하고 원길이0 script8개는 고정 manifest의 정확한 빈파일 선언으로 보존했다. 별도 인계 파일을 저장했으며 새 통합ZIP의 최종 build·archive·복원은 미확정·새ZIP 저장0이다. 개별보존·문서 검토 뒤 Windows 연결이 해제돼 현재 로컬 확인/Git 정렬은 미완료다. 다음 한 작업: 현재 개봉 Blueprint의 원호출 인덱스 생산자와 native 획득 대상 목록의 writer를 정적으로 연결해 scene/actor 선택 입력 경로를 검증한다. 자동승인 거부된 수집의 재실행과 분리하고, 탐색 probe는 정식 수집·독립 검토 전 확정 근거로 승격하지 않는다.
 - 다음 작업: 없음 — 이후 단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
-### T059 재시작 · C137
+### T059 재시작 · C138
+
+[26절](OPENING_3D.md)과 아래 C138에서 재개한다. 8-1은 모바일 품질 설정과 측정 준비다. 사용자 요청에 따라 2.40초 이후 구도와 동작을 그대로 둔다. 200ms 지연 때 카드 전환 생략이 관찰되어 실기기 검증에 포함한다. 운영 앱과 독립 검토본을 계속 분리한다.
+
+### C137 당시 재시작 기록
 
 [25절](OPENING_3D.md)과 아래 C137에서 재개한다. 7-2에서는 11.56초 부근 발리 회전과 불규칙한 프레임 간격을 확인한다. 원래 컷과 공 접촉을 유지하며 이동량과 가림을 대조한다. 실기기 성능은 8단계에서 검증한다. 운영 2D와 T018은 유지하고 검토본과 외부 자료는 Git과 공개 배포에서 제외한다.
 
@@ -4284,6 +4288,13 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 - **검증** Node 24.19.0과 npm 11.9.0에서 장면 126건, 전체 727건을 통과했다. 같은 시각의 30·60Hz 재생 3,807건, 단일과 대표 5,136건, 자동과 직접 선택 11,412건의 차이는 0이었다. 지지발 미끄러짐 0m, 특수 카드 79장 픽셀 차이 0개, 비교 영상 696프레임과 검증 페이지의 9개 시점을 확인했다. 조건은 [25절](OPENING_3D.md)에 기록했다. 실제 휴대기기 성능은 8단계에 남긴다.
 - **다음** T059 7-2에서 빠른 발리 회전과 불규칙한 프레임 간격을 검토한다. 운영 사이트·2D·추첨·저장·가격·API·정기 갱신·T018은 변경하지 않았다.
 
+### C138 · 2026-12-17 KST · T059 입장과 7-2 발리·프레임 간격
+
+- **추가 요청 및 선행** C137 `7528ad3`의 7-1 이후 입장에서 등을 숨기고 이후는 바꾸지 말라는 요청을 받았다. 입장 구도와 2.40초 전환을 먼저 수정한 다음 7-2의 발리·지연을 검증하고 수정 전후를 비교했다.
+- **수정 범위** 가로와 와이드는 낮은 측면, 세로는 상의 아래를 따라간다. 4:3과 9:16에서 보폭이 클 때의 발 잘림을 보완했다. 240Hz와 컷 직전에서 상의는 화면 위, 두 축구화는 안쪽이었다. 불꽃부터의 기존 키·접선과 선수·카드·전원 일반을 유지했다.
+- **검증** Node 24.19.0과 npm 11.9.0에서 장면 129건과 전체 730건 통과. C137과 120Hz 투영 9,992건, 2.40초부터 실제 3D 캔버스 180회, 전원 일반 54회가 일치했다. 인코딩 전 각 696장 중 첫 72장만 달라졌다. 발리 공 가림은 1,431개 표본에서 0건이다. 100ms 간격 최대 회전은 42.434°다. 합성 시계 54조합 32,652표본과 조작 90건을 확인했다.
+- **한계와 다음** 14.70~14.90초 간격에서 카드가 바로 보일 수 있다. 결과 누락과 중복은 없었다. 실기기 성능은 미확인이다. T059 8-1에서 모바일 품질 설정과 측정을 준비한다. 운영 사이트·2D·추첨·저장·가격·API·정기 갱신·T018과 공개 배포 상태는 유지했다.
+
 ### 파일 최신화 검토
 
 | 파일 | 결과 | 근거 |
@@ -4314,24 +4325,24 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `prototypes/opening-stage5/timeline.mjs` | 수정 | 등급별 시안과 효과별 광량 곡선, 두 진입 방식·타이틀 위치·크기 |
 | `tests/opening-stage5-visibility.test.mjs` | 수정 | 두 모델과 세 화면비의 카드·타이틀·얼굴·손 여백, 잘림과 표시 시각 검사 |
 | `tests/opening-stage5.test.mjs` | 수정 | 단일 강조, 조명 분리, 기본 HTML 자급성, 조작과 동작 줄이기 검사 |
-| `prototypes/opening-sequence/actor.mjs` | 검토 결과 변경 불필요 | 공용 모델의 30·60Hz 포즈와 지지점이 일치해 원래 동작 유지 |
-| `prototypes/opening-sequence/arch.mjs` | 수정 | 입장·전경의 등급별 방사 패턴과 글자, 포지션과 구단 문장을 같은 전광판에 표시 |
+| `prototypes/opening-sequence/actor.mjs` | 검토 결과 변경 불필요 | 240Hz 입장과 발리 접촉에서 공용 동작과 시간 기준 유지 |
+| `prototypes/opening-sequence/arch.mjs` | 검토 결과 변경 불필요 | 구도 변경 전후에 경기장과 불꽃의 위치·시각 유지 |
 | `prototypes/opening-sequence/ball.mjs` | 수정 | 반지름 11cm인 자체 32패널 공의 굴곡, 봉합선과 표면 무늬 |
 | `prototypes/opening-sequence/build.mjs` | 수정 | 보관 명단, 운영 카드 스타일과 글꼴, 공용 모델 및 표식, 고정 10장과 빈 무대를 독립 뷰어로 결합 |
-| `prototypes/opening-sequence/camera.mjs` | 수정 | 원본 와이드의 카메라와 카드 이동, 공 확대·발리 컷 및 전원 일반용 시간과 렌즈를 계산 |
-| `prototypes/opening-sequence/fountains.mjs` | 수정 | 같은 시각의 입자 궤적을 재현하고 무대에 맞춰 분사 높이·너비·밀도·색상을 조정 |
-| `prototypes/opening-sequence/lights.mjs` | 수정 | 무대에 따라 빛줄기 수·각도와 광량·색상, 가장자리 조명을 조절 |
-| `prototypes/opening-sequence/motion.mjs` | 검토 결과 변경 불필요 | 공용 모델의 30·60Hz 포즈와 지지점이 일치해 원래 동작 유지 |
-| `prototypes/opening-sequence/scene.mjs` | 수정 | 공용 모델과 빈 무대의 화면비에 맞춰 3D 카메라와 대체 카드를 투영 |
+| `prototypes/opening-sequence/camera.mjs` | 수정 | 입장 측면·세로 하체와 불꽃 전환, 공 확대·발리·카드 이동 및 일반 시간과 렌즈 계산 |
+| `prototypes/opening-sequence/fountains.mjs` | 검토 결과 변경 불필요 | 구도 변경 전후에 경기장과 불꽃의 위치·시각 유지 |
+| `prototypes/opening-sequence/lights.mjs` | 검토 결과 변경 불필요 | 구도 변경 전후에 경기장과 불꽃의 위치·시각 유지 |
+| `prototypes/opening-sequence/motion.mjs` | 검토 결과 변경 불필요 | 240Hz 입장과 발리 접촉에서 공용 동작과 시간 기준 유지 |
+| `prototypes/opening-sequence/scene.mjs` | 검토 결과 변경 불필요 | 불꽃 이후와 일반 장면의 투영, 재생 시계, 카드와 결과 일치 |
 | `prototypes/opening-sequence/stadium.mjs` | 수정 | 객석 점광원과 경기장 지붕 조명, 녹색 전광판 폭과 밝기 조절 |
-| `prototypes/opening-sequence/viewer.html` | 수정 | 재생 시계, 자동·고정 화면비와 프레임 이동, 개봉 수량·무대·결과·오류 복귀를 관리 |
-| `tests/opening-sequence.test.mjs` | 수정 | 리프팅 추적, 측면에서 후면으로 도는 연속 궤도·후면 전광판과 발리 컷·공·카드 여백 검증 |
+| `prototypes/opening-sequence/viewer.html` | 검토 결과 변경 불필요 | 불꽃 이후와 일반 장면의 투영, 재생 시계, 카드와 결과 일치 |
+| `tests/opening-sequence.test.mjs` | 수정 | 낮은 입장 시선과 보행, 리프팅 추적·전광판·발리 컷 및 공·카드 여백 검증 |
 | `tests/opening-sequence-motion.test.mjs` | 수정 | 세 모델의 지지발·신발·공 궤적·소매 접촉과 탐색 독립성 검사 |
-| `tests/opening-sequence-viewer.test.mjs` | 수정 | 단일·10장·일반의 결과, 오류·재생과 무대 비교, 화면비 전환 및 30·50·60Hz 이동과 종료 검증 |
-| `prototypes/opening-sequence/walk.mjs` | 검토 결과 변경 불필요 | 공용 모델의 30·60Hz 포즈와 지지점이 일치해 원래 동작 유지 |
-| `prototypes/opening-sequence/pitch.mjs` | 수정 | 잔디와 공·발 그림자를 유지하고 입장로 불꽃 및 전광판의 색과 밝기를 반사 |
+| `tests/opening-sequence-viewer.test.mjs` | 검토 결과 변경 불필요 | 접지·시계·조작 검사가 최신 구현에서 통과 |
+| `prototypes/opening-sequence/walk.mjs` | 검토 결과 변경 불필요 | 240Hz 입장과 발리 접촉에서 공용 동작과 시간 기준 유지 |
+| `prototypes/opening-sequence/pitch.mjs` | 검토 결과 변경 불필요 | 구도 변경 전후에 경기장과 불꽃의 위치·시각 유지 |
 | `tests/opening-sequence-walk.test.mjs` | 수정 | 발 디딤 간격, 세 모델의 스터드 접지와 골반 가속도·무릎 변화율 검사 |
-| `prototypes/opening-sequence/juggle.mjs` | 검토 결과 변경 불필요 | 공용 모델의 30·60Hz 포즈와 지지점이 일치해 원래 동작 유지 |
+| `prototypes/opening-sequence/juggle.mjs` | 검토 결과 변경 불필요 | 240Hz 입장과 발리 접촉에서 공용 동작과 시간 기준 유지 |
 | `tests/opening-sequence-juggle.test.mjs` | 수정 | 세 모델의 리프팅과 공 접촉·신체 삼각형 거리·손과 허벅지 간격 검사 |
 | `tests/opening-sequence-landing.test.mjs` | 수정 | 세 모델의 13.35~13.70초 신발 면과 공·뒤꿈치 안착을 1ms마다 확인 |
 | `prototypes/opening-sequence/export.mjs` | 수정 | 공용 19초 모션·표정과 공을 포함한 무인쇄 GLB 한 개 출력 |
@@ -4360,20 +4371,20 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `tests/opening-sequence-marks.test.mjs` | 수정 | 기존 36개와 확장 59개 표식 묶음의 무결성, 중앙 배치와 크기 검사 |
 | `prototypes/opening-sequence/single-result.mjs` | 수정 | 단일 또는 10장 획득 결과를 검증하고 표시 사본의 대표 선정과 재생당 한 번의 종료를 관리 |
 | `prototypes/opening-sequence/review-packs.mjs` | 수정 | 79장의 팀과 표시 정보를 분리하고 카드 ID와 구단이 일치하는 38장만 25/26 등번호를 적용 |
-| `prototypes/opening-sequence/review.mjs` | 수정 | 단일·10장과 무대 비교, 재시작 및 화면비를 실제 카드와 공용 카드에 전달 |
+| `prototypes/opening-sequence/review.mjs` | 검토 결과 변경 불필요 | 불꽃 이후와 일반 장면의 투영, 재생 시계, 카드와 결과 일치 |
 | `tests/opening-sequence-single.test.mjs` | 수정 | 단일 획득 원본 참조·오류·중단·재진입·늦은 응답·익명 및 불명확한 결과의 분리 검증 |
-| `AGENTS.md` | 수정 | C137 재시작 지점과 7-2 범위 |
-| `docs/ROADMAP.md` | 수정 | 세 화면비와 시계 검증 및 다음 작업 |
-| `docs/WORKPLAN.md` | 수정 | C137 처리 순서와 검사·후속 범위 |
-| `docs/FILE_SYNC.json` | 수정 | 구도 모듈과 검사 세 파일 추가 및 연관 경로 갱신 |
-| `docs/SIMULATOR_PLAN.md` | 수정 | 구도와 시간 보정의 적용 범위 |
-| `docs/OPENING_3D.md` | 수정 | 구도별 수정 전후·시계·카메라·가림·접지 비교 및 한계 |
+| `AGENTS.md` | 수정 | C138 재시작 지점과 8-1 및 후속 연출 보존 |
+| `docs/ROADMAP.md` | 수정 | 입장 변경과 7-2 검증·다음 단계 |
+| `docs/WORKPLAN.md` | 수정 | C138의 추가 요청·선행·처리 순서·검사와 다음 범위 |
+| `docs/FILE_SYNC.json` | 수정 | 발리 검사 등록과 입장 카메라·관련 검사의 연관 경로 최신화 |
+| `docs/SIMULATOR_PLAN.md` | 수정 | 2.40초 전후의 연출 범위와 8-1 |
+| `docs/OPENING_3D.md` | 수정 | 입장 첫 구도, 불꽃 전환, 발리·프레임 간격 검증 및 한계 |
 | `prototypes/opening-stage3/body.mjs` | 수정 | 기본 어깨·소매·팔꿈치 곡면과 팔·다리 중복 생성 없는 유니폼 추가 |
-| `prototypes/opening-stage3/build.mjs` | 수정 | 공용 기본 선수의 고정 인쇄와 동작 클립 제거, C130 비교 경로 보존 |
+| `prototypes/opening-stage3/build.mjs` | 검토 결과 변경 불필요 | 검사에 공용 GLB의 직렬화와 정점 변형을 그대로 사용 |
 | `prototypes/opening-stage3/rig.mjs` | 수정 | 공용 관절 42개와 팔꿈치 굽힘 가중치, 시험 동작 및 보행 회전 |
 | `prototypes/opening-stage3/head.mjs` | 수정 | 공용 머리와 사진 두 방향에서 조정한 얼굴 각 부위·곱슬머리·피부색 |
-| `prototypes/opening-stage3/export.mjs` | 수정 | 스킨과 관절 회전·선택적 루트 이동의 GLB 2.0 직렬화 |
-| `prototypes/opening-stage3/player.mjs` | 수정 | 자체 GLB의 정적 형상 및 선택 동작 판독과 관절 보간·스키닝 |
+| `prototypes/opening-stage3/export.mjs` | 검토 결과 변경 불필요 | 검사에 공용 GLB의 직렬화와 정점 변형을 그대로 사용 |
+| `prototypes/opening-stage3/player.mjs` | 검토 결과 변경 불필요 | 검사에 공용 GLB의 직렬화와 정점 변형을 그대로 사용 |
 | `prototypes/opening-stage3/render.mjs` | 수정 | 공용 선수와 카드 초상 렌더링, 무대별 배경과 가장자리 조명 |
 | `prototypes/opening-stage3/viewer.html` | 수정 | 두 GLB 내장·동시 재생, 관절 검사와 A/B 시계 분리 |
 | `tests/opening-stage3-viewer.test.mjs` | 수정 | 내장 바이트·시간·재생 제어·화면 크기별 확대 대상 검사 |
@@ -4403,7 +4414,7 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `services/efsimulator-app/tests/simulator-result-order.test.mjs` | 검토 결과 변경 불필요 | 정렬과 원래 획득 순서 보존 검사 유지 |
 | `scripts/project-check.mjs` | 검토 결과 변경 불필요 | 기존 경로 검토 및 상태 포인터 검사 사용 |
 | `package.json` | 검토 결과 변경 불필요 | Node 기본 테스트로 검증 가능, 의존성 변경 없음 |
-| `prototypes/opening-sequence/card-face.mjs` | 수정 | 운영 카드 글꼴·이미지와 교체를 관리하고 화면비별 공개 구도에 맞춰 배치 |
+| `prototypes/opening-sequence/card-face.mjs` | 검토 결과 변경 불필요 | 불꽃 이후와 일반 장면의 투영, 재생 시계, 카드와 결과 일치 |
 | `tests/opening-sequence-card-face.test.mjs` | 수정 | 79개 이미지 연결과 교체, 운영 WOFF 바이트·CSS·SVG·글꼴 지연과 이름 맞춤을 검증 |
 | `services/efsimulator-app/app/components/catalog-ui.tsx` | 검토 결과 변경 불필요 | 운영 카드의 글꼴과 규칙을 원본 그대로 읽어 독립 시안에서 대조 |
 | `services/efsimulator-app/app/globals.css` | 검토 결과 변경 불필요 | 운영 카드의 글꼴과 규칙을 원본 그대로 읽어 독립 시안에서 대조 |
@@ -4413,12 +4424,13 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `services/efsimulator-app/public/fonts/eFootballSans-Bold.woff` | 검토 결과 변경 불필요 | 운영 카드의 글꼴과 규칙을 원본 그대로 읽어 독립 시안에서 대조 |
 | `services/efsimulator-app/public/fonts/eFootballStencil-Regular.woff` | 검토 결과 변경 불필요 | 운영 카드의 글꼴과 규칙을 원본 그대로 읽어 독립 시안에서 대조 |
 | `prototypes/opening-sequence/review-batches.mjs` | 수정 | 보관 명단과 ID를 대조해 획득 순서가 고정된 네 가지 10장 예시를 구성 |
-| `prototypes/opening-sequence/batch-results.mjs` | 수정 | 확정 10장과 다시 보기, 재시도 및 일반 카드 교체·화면비별 크기를 관리 |
-| `prototypes/opening-sequence/empty-stage.mjs` | 수정 | 전원 일반의 경기장 조명과 별도 렌즈를 같은 4.2초 시계로 갱신 |
+| `prototypes/opening-sequence/batch-results.mjs` | 검토 결과 변경 불필요 | 불꽃 이후와 일반 장면의 투영, 재생 시계, 카드와 결과 일치 |
+| `prototypes/opening-sequence/empty-stage.mjs` | 검토 결과 변경 불필요 | 불꽃 이후와 일반 장면의 투영, 재생 시계, 카드와 결과 일치 |
 | `tests/opening-sequence-batch.test.mjs` | 수정 | 고정 10장의 표시 사본과 Big Time 우선순위, 미확인·중복·전원 일반 및 종료 중복 방지를 검증 |
 | `tests/opening-sequence-review-batches.test.mjs` | 수정 | 예시별 원래 팩과 10개 항목, 대표와 획득 순서 및 잘못된 예시 배제를 확인 |
 | `services/efsimulator-app/app/components/standard-card.tsx` | 검토 결과 변경 불필요 | 운영 일반 카드는 유지하고 독립 뷰어에서만 공용 그림을 표시 |
-| `prototypes/opening-sequence/composition.mjs` | 수정 | 16:9·4:3·9:16에서 카메라 초점거리·광학 중심 및 12:17 카드 배치를 함께 계산 |
-| `tests/opening-sequence-camera-path.test.mjs` | 수정 | 두 시계의 렌즈 경로와 컷, 방향·속도 및 전원 일반 감속을 검증 |
-| `tests/opening-sequence-contact.test.mjs` | 수정 | 30·60Hz의 공용 GLB 지지 스터드·공 위의 발과 순간 접촉, 전신 관절·포즈를 검증 |
-| `tests/opening-sequence-composition.test.mjs` | 수정 | 세 구도의 공·축구화 여백과 카드·얼굴·손·팔 간격, 기존 와이드와 일반 중심을 검증 |
+| `prototypes/opening-sequence/composition.mjs` | 수정 | 입장 첫 구도의 세로 추적과 가로 여백, 불꽃 이후 초점거리·광학 중심 및 12:17 카드 배치 |
+| `tests/opening-sequence-camera-path.test.mjs` | 수정 | 입장 2.40초 경계와 네 컷, 30·60Hz 카메라 회전·이동과 전원 일반 감속 검증 |
+| `tests/opening-sequence-contact.test.mjs` | 검토 결과 변경 불필요 | 접지·시계·조작 검사가 최신 구현에서 통과 |
+| `tests/opening-sequence-composition.test.mjs` | 수정 | 입장 상의·머리 비노출과 두 축구화 여백, 불꽃 시작 구도와 공·카드·얼굴·팔·손 위치 검증 |
+| `tests/opening-sequence-volley-sampling.test.mjs` | 수정 | 발리킥부터 정지까지 30·60Hz와 50·100ms의 회전·공 이동, 공의 화면 여백과 선수 가림을 검증 |

@@ -43,12 +43,12 @@ function partCentre(parts,name,project){
   return [(l+r)/2,(t+b)/2];
 }
 
-test('T059 · opening move keeps both boots visible and descends to turf level before the insert',()=>{
+test('T059 · low tracking shot withholds the shirt and keeps the feet in frame before the insert',()=>{
   assert.deepEqual([START,END],[3,22]);
   const first=shot(START),last=shot(6.88);
-  assert.ok(first.cam.eye[1]>.35&&last.cam.eye[1]<.1);
+  assert.ok(first.cam.eye[1]<.2&&last.cam.eye[1]<.1);
   const head=first.project(...first.frame.points[5]);
-  assert.ok(head[1]>0&&head[1]<H*.25);
+  assert.ok(head[1]<0);
   for(let i=0;i<3.89*60;i++){
     const t=START+i/60;
     const {cam,frame,project}=shot(t);

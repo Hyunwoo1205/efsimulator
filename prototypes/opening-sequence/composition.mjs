@@ -1,6 +1,7 @@
 // Aperture coordinates use 398 units of film height at every aspect ratio.
-// Change only focal length and principal point, never the world pose or clock.
-import { W, H, ease, mix, sample, cardAt, VOLLEY_AT } from './camera.mjs';
+// The opening side shot has a separate portrait track. No framing option
+// changes the pose or the playback clock.
+import { W, H, ease, mix, sample, cardAt, VOLLEY_AT, FIREWORKS_AT, entrance } from './camera.mjs';
 export const original=W/H;
 
 // Reframe the narrow insert around the two contacts. Horizontal offsets are
@@ -19,7 +20,16 @@ export function compose(base,s,aspect=original,view='film'){
   if(view==='board')k=Math.min(1,w/W);
   else if(view==='standard')k=upright ? .58:1;
   else if(view!=='film')k=upright ? .78:1;
-  else if(s<6.89){
+  else if(s<FIREWORKS_AT){
+    if(upright){
+      const shot=entrance(s,base.target[2],true);
+      return {...shot,x:mid+11};
+    }
+    const compact=aspect<1.5;
+    x+=compact?-12:(base.x-W/2)*.80;
+    k=compact ? .91:1;
+    y=base.y*k;
+  }else if(s<6.89){
     // The trailing studs cross the original lower edge just before the cut.
     const down=ease(4.35,6.45,s);
     k=upright?1-.50*down:1-.18*down;

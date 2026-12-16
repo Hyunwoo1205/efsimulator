@@ -7452,7 +7452,7 @@
     },
     {
       "path": "prototypes/opening-sequence/camera.mjs",
-      "role": "원본 와이드의 카메라와 카드 이동, 공 확대·발리 컷 및 전원 일반용 시간과 렌즈를 계산",
+      "role": "입장 측면·세로 하체와 불꽃 전환, 공 확대·발리·카드 이동 및 일반 시간과 렌즈 계산",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7478,7 +7478,8 @@
         "prototypes/opening-sequence/composition.mjs",
         "prototypes/opening-sequence/empty-stage.mjs",
         "tests/opening-sequence-camera-path.test.mjs",
-        "tests/opening-sequence-composition.test.mjs"
+        "tests/opening-sequence-composition.test.mjs",
+        "tests/opening-sequence-volley-sampling.test.mjs"
       ],
       "update_when": [
         "표본의 시각·좌표·보간·구도·카드 움직임 변경 시",
@@ -7487,7 +7488,8 @@
         "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
         "공용 선수·카드별 유니폼 선택·인쇄·포지션 표시 또는 해당 검증 조건 변경 시",
         "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시",
-        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
+        "입장 2.40초 전환·하체 구도 또는 발리 구간의 회전·가림·프레임 간격 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7681,7 +7683,7 @@
     },
     {
       "path": "tests/opening-sequence.test.mjs",
-      "role": "리프팅 추적, 측면에서 후면으로 도는 연속 궤도·후면 전광판과 발리 컷·공·카드 여백 검증",
+      "role": "낮은 입장 시선과 보행, 리프팅 추적·전광판·발리 컷 및 공·카드 여백 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7694,12 +7696,14 @@
         "prototypes/opening-stage3/export.mjs",
         "prototypes/opening-stage3/build.mjs",
         "prototypes/opening-sequence/profile.mjs",
-        "prototypes/opening-sequence/scene.mjs"
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/composition.mjs"
       ],
       "update_when": [
         "표식·허용 간격·카드 기울기·표시 시점 변경 시",
         "원경 이동 경계·크레스트 표식·선수별 손과 카드의 여백 변경 시",
-        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시"
+        "리프팅 후방 원경 이동·분사·가림·발리 전환이나 관련 검증 기준 변경 시",
+        "입장 2.40초 전환·하체 구도 또는 발리 구간의 회전·가림·프레임 간격 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8563,7 +8567,7 @@
     },
     {
       "path": "prototypes/opening-sequence/composition.mjs",
-      "role": "16:9·4:3·9:16에서 카메라 초점거리·광학 중심 및 12:17 카드 배치를 함께 계산",
+      "role": "입장 첫 구도의 세로 추적과 가로 여백, 불꽃 이후 초점거리·광학 중심 및 12:17 카드 배치",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8571,16 +8575,18 @@
         "prototypes/opening-sequence/scene.mjs",
         "prototypes/opening-sequence/card-face.mjs",
         "prototypes/opening-sequence/viewer.html",
-        "tests/opening-sequence-composition.test.mjs"
+        "tests/opening-sequence-composition.test.mjs",
+        "tests/opening-sequence-volley-sampling.test.mjs"
       ],
       "update_when": [
-        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
+        "입장 2.40초 전환·하체 구도 또는 발리 구간의 회전·가림·프레임 간격 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "tests/opening-sequence-camera-path.test.mjs",
-      "role": "두 시계의 렌즈 경로와 컷, 방향·속도 및 전원 일반 감속을 검증",
+      "role": "입장 2.40초 경계와 네 컷, 30·60Hz 카메라 회전·이동과 전원 일반 감속 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8592,7 +8598,8 @@
         "prototypes/opening-stage3/player.mjs"
       ],
       "update_when": [
-        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
+        "입장 2.40초 전환·하체 구도 또는 발리 구간의 회전·가림·프레임 간격 검증 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8616,7 +8623,7 @@
     },
     {
       "path": "tests/opening-sequence-composition.test.mjs",
-      "role": "세 구도의 공·축구화 여백과 카드·얼굴·손·팔 간격, 기존 와이드와 일반 중심을 검증",
+      "role": "입장 상의·머리 비노출과 두 축구화 여백, 불꽃 시작 구도와 공·카드·얼굴·팔·손 위치 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8630,7 +8637,29 @@
         "prototypes/opening-stage3/player.mjs"
       ],
       "update_when": [
-        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
+        "입장 2.40초 전환·하체 구도 또는 발리 구간의 회전·가림·프레임 간격 검증 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-volley-sampling.test.mjs",
+      "role": "발리킥부터 정지까지 30·60Hz와 50·100ms의 회전·공 이동, 공의 화면 여백과 선수 가림을 검증",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/camera.mjs",
+        "prototypes/opening-sequence/composition.mjs",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-sequence/juggle.mjs",
+        "tests/opening-sequence-composition.test.mjs",
+        "tests/opening-sequence-camera-path.test.mjs",
+        "prototypes/opening-stage3/build.mjs",
+        "prototypes/opening-stage3/export.mjs",
+        "prototypes/opening-stage3/player.mjs"
+      ],
+      "update_when": [
+        "입장 2.40초 전환·하체 구도 또는 발리 구간의 회전·가림·프레임 간격 검증 변경 시"
       ],
       "reviewed_in": "T059"
     }

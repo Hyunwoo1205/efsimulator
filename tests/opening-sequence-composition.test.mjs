@@ -68,8 +68,13 @@ test('T059 new compositions protect the walk, ball insert, lifts and reveal on a
     for(const {aspect,counts,gap} of rows){
       const save=(key,value)=>{gap[key]=Math.min(gap[key]??Infinity,value);};
       const w=H*aspect,c=compose(camera,s,aspect);
-      assert.deepEqual(c.eye,camera.eye);
-      assert.deepEqual(c.target,camera.target);
+      if(aspect<1&&s<START+2.40){
+        assert.deepEqual(c.target[2],camera.target[2]);
+        assert.ok(c.eye[2]<c.target[2]-1.5,'portrait follows the heels');
+      }else{
+        assert.deepEqual(c.eye,camera.eye);
+        assert.deepEqual(c.target,camera.target);
+      }
       assert.ok(c.f>0&&Number.isFinite(c.x)&&Number.isFinite(c.y));
       if(!(i%2)){
         assert.deepEqual(c,compose(camera,START+(i/2)/30,aspect));
@@ -130,5 +135,37 @@ test('T059 preserve original framing and share the centre of the anonymous stage
   for(let i=0;i<=260;i++){
     const t=END-i/60;
     assert.deepEqual(composedCard(t,original),cardAt(t));
+  }
+});
+
+test('T059 hide the shirt until 2.40 s and cut directly to the existing fireworks framing',ctx=>{
+  const subject=subset(/^(?:boot\.|kit$|head$|sleeve\.)/),cache=[];
+  assert.deepEqual(subject.parts.map(p=>p.name).sort(),['boot.L','boot.R','head','kit','sleeve.L','sleeve.R']);
+  const rows=[original,...ratios].map(aspect=>({aspect,boot:Infinity,shirt:Infinity}));
+  // Include the last instant before the edit even if the frame rate changes.
+  for(let i=0;i<=576;i++){
+    const s=START+(i===576?2.40-1e-6:i/240),{frame,ball}=perform(model,s);
+    const camera=lens(s,ball,frame.points[5],frame.points[0][2]);
+    const parts=deform(subject,frame,cache);
+    for(const row of rows){
+      const c=compose(camera,s,row.aspect);
+      for(const {name,positions} of parts){
+        const box=bounds(c,positions);
+        if(name.startsWith('boot.'))row.boot=Math.min(row.boot,margin(box,row.aspect*H));
+        else row.shirt=Math.min(row.shirt,-box[3]);
+      }
+    }
+  }
+  const s=START+2.40,base=lens(s,[0,0,0],[0,0,0],0);
+  // Reference measurements at the first fireworks frame, with root Z zero.
+  const reference=[[598.6685,321.5557,207.2665],[544.7883,259.6945,197.5225],
+    [544.7883,212.6467,197.5225],[449.0014,117.9375,221.1999]];
+  for(const [i,row] of rows.entries()){
+    ctx.diagnostic(JSON.stringify(row));
+    assert.ok(row.shirt>8&&row.boot>14);
+    const c=compose(base,s,row.aspect);
+    const expected=[-.564385,.130381,-1.585444,0,.397651,0,-3.732094,...reference[i]];
+    const values=[...c.eye,...c.target,c.roll,c.f,c.x,c.y];
+    assert.ok(values.every((v,k)=>Math.abs(v-expected[k])<1e-4));
   }
 });
