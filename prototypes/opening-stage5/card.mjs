@@ -18,7 +18,7 @@ function gradient(g,end,stops){
 
 // Print the portrait once from the actual bind pose. Cache the last palette
 // per model, so switching studies doesn't accumulate a texture per choice.
-function print(makeCanvas,model,{accent,warm,ink,name}){
+function print(makeCanvas,model,{accent,warm,ink,name},portrait){
   const canvas=makeCanvas(720,1020),g=canvas.getContext('2d');
   const foil=gradient(g,[0,0,580,1020],[[0,'#fffde6'],[.19,accent],[.38,ink],[.54,'#fffdeb'],[.76,warm],[1,accent]]);
   path(g,0);g.fillStyle=foil;g.fill();
@@ -38,13 +38,17 @@ function print(makeCanvas,model,{accent,warm,ink,name}){
   }
   g.restore();
   g.fillStyle='#06101d97';g.beginPath();g.moveTo(0,0);g.lineTo(322,0);g.lineTo(132,701);g.lineTo(0,701);g.fill();
-  const camera=orbit(720,1020,-.34,3.8,1.54),project=camera.project;
-  camera.project=(...v)=>{
-    const [x,y,d]=project(...v);
-    return [x+84,y+99,d];
-  };
-  camera.rimLight=[1,3,5].map(i=>parseInt(accent.slice(i,i+2),16));
-  raster(g,camera,deform(model,pose(model)),{layer:makeCanvas(1,1)});
+  if(portrait){
+    g.drawImage(portrait,0,0,720,1020);
+  }else{
+    const camera=orbit(720,1020,-.34,3.8,1.54),project=camera.project;
+    camera.project=(...v)=>{
+      const [x,y,d]=project(...v);
+      return [x+84,y+99,d];
+    };
+    camera.rimLight=[1,3,5].map(i=>parseInt(accent.slice(i,i+2),16));
+    raster(g,camera,deform(model,pose(model)),{layer:makeCanvas(1,1)});
+  }
   g.fillStyle=gradient(g,[0,530,0,807],[[0,'#04091a00'],[.62,'#060d20e8'],[1,'#040a18']]);
   g.fillRect(0,530,720,500);
   g.fillStyle=accent;g.font='bold 42px Arial,sans-serif';g.fillText('OVR',57,96);
@@ -64,12 +68,12 @@ function print(makeCanvas,model,{accent,warm,ink,name}){
   return canvas;
 }
 
-export function createCard(makeCanvas){
+export function createCard(makeCanvas,portrait=null){
   const cache=new WeakMap();
   return (g,model,palette,{x,y,w,h,alpha})=>{
     if(alpha<=0)return;
     if(cache.get(model)?.palette!==palette){
-      cache.set(model,{palette,art:print(makeCanvas,model,palette)});
+      cache.set(model,{palette,art:print(makeCanvas,model,palette,portrait)});
     }
     g.save();g.globalAlpha=alpha;
     g.shadowColor='#000614e0';g.shadowBlur=.055*h;g.shadowOffsetY=.016*h;

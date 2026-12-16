@@ -147,13 +147,13 @@ function solve(upper,lower,axis,pole){
 
 function lowerBody(t,rest,ball,breath,joints,gait){
   const x=gait?.x??curve(t,[[8.1,0],[8.88,.076],[9.7,-.085],[10.33,.084],[11.19,-.05],
-    [11.84,.071],[13.61,.076],[14.55,.046],[15.42,.03],[16.29,.097],[17.33,.057]]);
+    [11.84,.071],[13.61,.076],[14.55,.046],[15.42,.03],[16.29,.097],[17.33,.057],[18.64,.068],[20.24,.056],[21.6,.063]]);
   const z=gait?.z??curve(t,[[8.13,-.74],[8.96,-.682,.177],[9.65,-.445,.45],
     [10.38,-.223,.27],[11.28,-.044,.17],[11.68,.019],[13.68,.026],
-    [14.58,.081],[15.32,.028],[16.19,.049],[17.29,.03]]);
+    [14.58,.081],[15.32,.028],[16.19,.049],[17.29,.03],[18.61,.04],[20.42,.023],[21.48,.032]]);
   const turn=pulse(t,13.78,14.58,14.89,15.8);
   const hips=joints.hips=gait?.hips??rotation(0,curve(t,[[8.15,-6],[8.89,9],[9.93,-7],
-    [10.95,10],[11.6,4],[12.5,6],[13.84,-7],[14.58,-27],[15.58,2],[17.25,8]]),x*32+7*turn);
+    [10.95,10],[11.6,4],[12.5,6],[13.84,-7],[14.58,-27],[15.58,2],[17.25,8],[18.76,10],[20.31,6],[21.74,8]]),x*32+7*turn);
   const legs=(gait?.targets??feet(t,ball)).map((foot,i)=>{
     const side=i?'.R':'.L';
     const base=add(rest.hips,rotate(hips,sub(rest['thigh'+side],rest.hips)));
@@ -188,41 +188,63 @@ function upperBody(t,rest,breath,joints){
   const gather=pulse(t,12.77,13.73,13.85,14.35);
   const kick=pulse(t,13.84,14.56,14.76,15.71);
   const catchBall=pulse(t,15.81,16.43,16.63,17.29);
-  const balance=pulse(t,15.3,15.89,16.065,16.31);
+  const balance=pulse(t,15.32,15.886,16.074,16.435);
   const poseWeight=ease(16.35,17.26,t);
-  const tracking=curve(t,[[6.81,0],[8.68,24],[11.62,17],[12.48,2],[13.86,21],
-    [14.43,10],[14.67,13],[15.32,-27],[15.58,-20],[16.54,30],[16.72,26],[17.6,-3],[18.75,3],[19.56,-1]]);
-  const look=curve(t,[[6.9,1],[8.82,-13],[11.76,-3],[12.52,8],[13.86,-8],[14.7,-21],
-    [15.5,-9],[16.52,-18],[17.67,-7],[19,3],[20.47,-3]]);
-  joints.spine=rotation(8*dribble+14*gather-15*kick+9*catchBall-2*poseWeight-breath,
-    -7*swing+14*kick-3*poseWeight,-5*dribble-12*kick-6*catchBall-3*poseWeight);
-  joints.chest=rotation(-1.4*breath+5*gather-9*kick,-5*swing+12*kick-4*poseWeight,-2*kick);
+  const ready=pulse(t,13.84,14.53,14.72,15.20);
+  const recoil=pulse(t,15.267,15.443,15.494,15.81);
+  const exhale=pulse(t,17.02,17.58,17.81,18.49);
+  const shift=curve(t,[[17.32,0],[18.63,1],[20.38,-.75],[21.56,.14]]);
+  // Keep the chin down through the sole trap, then settle into the pose
+  // with a short upward look and a second, smaller refocus on the lens.
+  const tracking=curve(t,[[6.81,0],[8.68,34],[11.62,19],[12.48,32],[13.86,26],
+    [14.40,2],[14.67,8],[15.12,-23,-18],[15.31,-20],[15.58,-28],
+    [15.84,-12,107],[16.46,36],[16.72,33],[17.61,-5],[18.2,6],[18.49,5],
+    [19.42,-1],[20.25,3],[21.53,-2],[22,1]]);
+  const look=curve(t,[[6.9,1],[8.82,-18],[11.76,-3],[12.52,-26],[13.86,-17],[14.53,-30],
+    [14.81,-28],[15.22,-20],[15.54,-16],[16.52,-24],[17.69,-11],[18.64,5],
+    [19.34,4],[20.19,-8],[21.26,-2],[22,7]]);
+  joints.spine=rotation(8*dribble+14*gather-15*kick+9*catchBall-2*poseWeight-breath+1.8*recoil+1.3*exhale,
+    -7*swing+14*kick-3*poseWeight-2.8*shift,-5*dribble-12*kick-6*catchBall-3*poseWeight+.82*shift);
+  joints.chest=rotation(-1.4*breath+5*gather-9*kick+2.7*recoil,-5*swing+12*kick-4*poseWeight-3*ready+2*recoil,
+    -2*kick-2*recoil-.75*exhale);
   joints.neck=rotation(.35*tracking+8*kick,.35*look);
-  joints.head=rotation(.65*tracking+10*kick,.65*look,1.7*breath-3*kick);
+  joints.head=rotation(.65*tracking+10*kick,.65*look,1.7*breath-3*kick+2*shift+3*recoil);
   for(const s of [1,-1]){
     const side=s>0?'.L':'.R';
     // Fold the counterbalancing arm in as the striking leg starts to fall.
-    const recover=s>0?pulse(t,14.8,15.07,15.09,15.27):0;
+    const recover=s>0?pulse(t,14.758,15.064,15.098,15.304):0;
     const spread=(s>0?78:10)*kick+11*dribble+21*gather+39*catchBall+balance*(s>0?9:18)-22*recover;
     const shoulder=rotation(0,3*swing,s*(7*kick+(s<0?12*pulse(t,15.09,15.267,15.32,15.56):0)));
     joints['clavicle'+side]=shoulder;
-    const arm=rotation(-16*s*swing-13*gather+(s>0?14:43)*kick-11*catchBall-(s>0?24:21)*balance,0,s*(spread+1.5*breath));
-    const follow=s>0?pulse(t,14.8,15.16,15.32,15.60):0;
-    const elbow=rotation(-12-14*dribble-8*catchBall-14*kick-(s>0?64:45)*balance-55*follow,
+    const load=s>0?2.8:4;
+    const arm=rotation(-16*s*swing-13*gather+(s>0?14:43)*kick-11*catchBall-(s>0?24:21)*balance+load*ready,
+      -4*ready,s*(spread+1.5*breath+3*recoil));
+    const follow=s>0?pulse(t,14.761,15.16,15.30,15.66):0;
+    const elbow=rotation(-12-14*dribble-8*catchBall-14*kick-(s>0?68:48)*balance-55*follow-(s>0?9:0)*ready,
       -28*balance-40*follow,s*4*kick);
-    const wrist=rotation(-3,0,s*4*kick);
+    const wrist=rotation(-3-8*ready+6*balance,7*ready-5*balance,s*(4*kick+7*recoil));
+    // The two arms do not arrive on the hip at precisely the same instant.
+    const restWeight=s>0?ease(16.42,17.224,t):ease(16.44,17.29,t);
     const upper=sub(rest['forearm'+side],rest['upperArm'+side]);
     const lower=sub(rest['hand'+side],rest['forearm'+side]);
-    const target=sub([s*.213,1.105,.063],rest['upperArm'+side]);
+    // Clear the raised shorts on approach. Match the two wrist targets
+    // separately to the turned waist and follow its lateral drift.
+    const arc=s<0?pulse(t,16.6,16.95,17.02,17.29):0;
+    const target=sub([s*((s>0?.199:.202)-.003*shift+.052*arc),
+      1.095+s*.006+.002*breath,(s>0?.056:.061)-.003*shift+.026*arc],rest['upperArm'+side]);
     const [a,b]=solve(upper,lower,target,[s,0,-.43]);
-    const blend=(from,to)=>unit(add(scale(from,1-poseWeight),scale(to,poseWeight*(dot(from,to)<0?-1:1))));
+    const blend=(from,to)=>unit(add(scale(from,1-restWeight),scale(to,restWeight*(dot(from,to)<0?-1:1))));
     joints['upperArm'+side]=blend(arm,a);
     joints['forearm'+side]=blend(elbow,mul(inverse(a),b));
-    joints['hand'+side]=blend(wrist,mul(inverse(b),rotation(-25,0,-s*21)));
-    for(const digit of ['thumb','index','middle','ring','pinky']){
-      const bend=(digit==='thumb'?4:12)*(1-.6*kick-.77*poseWeight);
-      joints[digit+side]=rotation(0,0,-s*bend);
-      joints[digit+'Tip'+side]=rotation(0,0,-s*bend);
+    joints['hand'+side]=blend(wrist,mul(inverse(b),rotation(-28,-4*s,-s*(21+shift))));
+    // Fingers uncurl progressively as the wrist opens. The ulnar side
+    // retains more flex than the index finger, even at the final hold.
+    for(const [i,digit] of ['thumb','index','middle','ring','pinky'].entries()){
+      const tension=.5+.5*Math.cos((t-.028*i+.24*s)*4.46);
+      const bend=[5,9,13,17,21][i]*(1+.34*tension-.58*kick-.77*restWeight);
+      const fan=[9,4.5,1.5,-1.5,-5][i]*restWeight;
+      joints[digit+side]=rotation(-fan,0,-s*bend);
+      joints[digit+'Tip'+side]=rotation(0,0,-s*bend*.68);
     }
   }
 }

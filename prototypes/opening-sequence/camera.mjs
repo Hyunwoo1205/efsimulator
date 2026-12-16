@@ -96,6 +96,16 @@ export function entrance(s,z){
   return orbit([0,aim,z],az,Math.asin((h-aim)/d)/rad,d,scale,x,y,bank);
 }
 
+// Inspection follows translation only. Keep the full limb motion visible
+// while the main camera cuts away for the isolated ball and card.
+export function inspectionLens(view,frame){
+  const [x,y,z]=frame.points[5];
+  if(view==='face')return orbit([x,y+.014,z+.05],-14,1.5,1.56,785,W/2,H/2);
+  const az={front:0,side:-90,back:180}[view];
+  if(az===undefined)return null;
+  return orbit([0,.955,frame.points[0][2]+.12],az,1.4,5.8,168,W/2,H/2);
+}
+
 export function lens(s,ball,head,front=s>=14.08,rootZ){
   if(s<6.89)return entrance(s,rootZ??(-5.087+(s-3)*.6/.62));
   if(s<8.66){

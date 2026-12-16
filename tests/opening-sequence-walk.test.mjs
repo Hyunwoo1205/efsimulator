@@ -1,11 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildGLB } from '../prototypes/opening-stage3/build.mjs';
+import { buildGLB, assemble } from '../prototypes/opening-stage3/build.mjs';
 import { decode, deform } from '../prototypes/opening-stage3/player.mjs';
+import { encodeGLB } from '../prototypes/opening-stage3/export.mjs';
 import { perform } from '../prototypes/opening-sequence/motion.mjs';
 import { steps } from '../prototypes/opening-sequence/walk.mjs';
 
-const models=[false,true].map(lite=>decode(buildGLB(lite)));
+const models=[false,true].map(low=>decode(buildGLB(low)));
+models.push(decode(encodeGLB(assemble(false,true))));
 const frame=t=>perform(models[0],t).frame;
 const index=name=>models[0].bones.findIndex(b=>b.name===name);
 const joint=(f,name)=>f.points[index(name)];
@@ -61,9 +63,9 @@ function contactPatches({positions:p,name}){
   return patches.map(([from,to,ids])=>({from,to,ids}));
 }
 
-test('T059 planted studs hold and one shoe stays on the pitch on both meshes at 240 Hz',ctx=>{
+test('T059 planted studs hold and one shoe stays on the pitch on all three meshes at 240 Hz',ctx=>{
   const feet=models.map(m=>({parts:m.parts.filter(p=>p.name.startsWith('boot.'))}));
-  const patches=feet.map(m=>m.parts.map(contactPatches)),cache=[[],[]];
+  const patches=feet.map(m=>m.parts.map(contactPatches)),cache=models.map(()=>[]);
   const stats=feet.map(()=>({slip:0,minY:Infinity,contact:0,peak:0}));
   for(let i=0;i<=1224;i++){
     const t=3+i/240,f=frame(t);
@@ -93,4 +95,34 @@ test('T059 planted studs hold and one shoe stays on the pitch on both meshes at 
     assert.ok(r.peak>.07&&r.peak<.09);
   }
   ctx.diagnostic(JSON.stringify(stats));
+});
+
+test('T059 changing cadence keeps the pelvis smooth and limits knee snap through the stop',ctx=>{
+  const intervals=steps.slice(1,6).map(({heel},i)=>heel-steps[i].heel);
+  assert.ok(Math.max(...intervals)-Math.min(...intervals)>.015);
+  assert.ok(intervals.every(t=>t>.59&&t<.65));
+  // Finite differences on the skinned hierarchy. Keep a fixed sampling
+  // frequency so the jerk limit is comparable across animation revisions.
+  const hz=240,names=['hips','shin.L','shin.R'];
+  const delta=(u,v)=>u.map((x,i)=>x.map((p,j)=>(p-v[i][j])*hz));
+  let position,velocity,acceleration,hipAcceleration=0,kneeJerk=0;
+  for(let i=0;i<=1224;i++){
+    const f=frame(3+i/hz),p=names.map(name=>joint(f,name));
+    if(position){
+      const v=delta(p,position);
+      if(velocity){
+        const a=delta(v,velocity);
+        hipAcceleration=Math.max(hipAcceleration,Math.hypot(...a[0]));
+        if(acceleration){
+          const [,left,right]=delta(a,acceleration);
+          kneeJerk=Math.max(kneeJerk,Math.hypot(...left),Math.hypot(...right));
+        }
+        acceleration=a;
+      }
+      velocity=v;
+    }
+    position=p;
+  }
+  assert.ok(hipAcceleration<6 && kneeJerk<3200);
+  ctx.diagnostic(JSON.stringify({intervals,hipAcceleration,kneeJerk}));
 });

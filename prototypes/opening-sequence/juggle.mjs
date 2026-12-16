@@ -88,30 +88,40 @@ export function juggle(t,breath,curve){
     [10.86,.108],[11.49,-.105],[12.36,.104],[12.81,.081],[13.23,.07540758,.002858]]);
   const z=curve(t,[[9.05,-.66350366,.23301],[9.44,-.605,.18],[10.1,-.405,.33],
     [10.87,-.204,.247],[11.54,-.066,.12],[12.38,.023],[13.23,.02509634,.003662]]);
-  const yaw=curve(t,[[9.05,7.980428,-12.01639],[9.48,11],[10.13,-12],
+  const twist=u=>curve(u,[[9.05,7.980428,-12.01639],[9.48,11],[10.13,-12],
     [10.93,13],[11.56,-12],[12.4,11],[13.23,-1.3708,-14.43554]]);
+  const yaw=twist(t);
   const weight=pulse(t,9.05,9.41,13.01,13.23);
   const contact=arcs.slice(0,-1).reduce((v,[u])=>v+Math.exp(-(((t-u+.093)/.125)**2)),0);
   // Cushion the two longer support transfers before the IK reach limit.
   const settle=.046*pulse(t,9.53,9.79,9.82,10.07)+.014*pulse(t,10.92,11.11,11.18,11.42);
   const y=-.018+.003*breath-.047*(1-ease(9.19,9.81,t))-weight*(.012+.037*contact)-settle;
   const hips=rotation(0,yaw,x*32);
-  const swing=yaw/12,lag=flight(Math.max(9.05,t-.064),curve).ball;
-  const track=30-18*lag[1];
-  const look=51*(lag[0]-x);
+  // Lead the hip transfer with the upper body. The elbow and hand then
+  // overtake the shoulder at different phases, with less reach on low taps.
+  const swing=twist(t+.063)/12,elbow=twist(t-.036)/12,trail=twist(t-.132)/12;
+  // Spread the tracking over 160 ms. The neck should not reverse direction
+  // instantly just because the velocity of the ball changes on contact.
+  const focus=[-.088,-.008,.072].map(k=>flight(Math.max(9.05,t+k),curve).ball);
+  const mean=i=>(focus[0][i]+2*focus[1][i]+focus[2][i])*.25;
+  const height=mean(1),look=60*(mean(0)-x);
+  const track=38-23*height+7*ease(12.34,12.87,t);
+  const balance=swing*(.70+.29*height)+.11*breath;
   const joints={
-    spine:rotation(6.1+contact*3-breath,-.68*yaw,-3.5*swing),
-    chest:rotation(1-1.4*breath,-.51*yaw,1.5*swing),
-    neck:rotation(.35*track,.35*look),head:rotation(.65*track,.65*look,1.7*breath)
+    spine:rotation(8.3+contact*3.4-breath,-.58*yaw,-5.5*balance),
+    chest:rotation(1.5-1.4*breath,-8.7*swing,1.8*elbow),
+    neck:rotation(.38*track,.35*look),head:rotation(.62*track,.65*look,1.3*breath-3.6*balance)
   };
   for(const sign of [1,-1]){
     const side=sign>0?'.L':'.R';
-    joints['clavicle'+side]=rotation(0,2*swing,sign*2);
+    const lift=sign*balance;
+    joints['clavicle'+side]=rotation(-1.5*lift,3.6*swing,sign*(2.2+2*lift));
     // Clear the raised thigh as the right boot circles back over the ball.
-    const clearance=sign<0?18*pulse(t,12.72,12.93,13.04,13.23):0;
-    joints['upperArm'+side]=rotation(-sign*21*swing-4,0,sign*(22+sign*10*swing+contact*4+clearance));
-    joints['forearm'+side]=rotation(-27-9*sign*swing-5*contact);
-    joints['hand'+side]=rotation(-4,0,sign*(3+3*contact));
+    const clearance=sign<0?19*pulse(t,12.68,12.91,13.04,13.23):0;
+    joints['upperArm'+side]=rotation(-sign*19*swing-3.6,-5*elbow,
+      sign*(20+9*lift+6*contact+clearance+2.5*height));
+    joints['forearm'+side]=rotation(-28-14*sign*elbow-7*contact,sign*6+7*trail,sign*(1+3*lift));
+    joints['hand'+side]=rotation(-5+6*sign*trail,8*trail,sign*(4+4*contact)-5*elbow);
   }
   return {...state,x,y,z,hips,targets:[target(t,left,curve),target(t,right,curve)],weight,joints};
 }

@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildGLB } from '../prototypes/opening-stage3/build.mjs';
+import { buildGLB, assemble } from '../prototypes/opening-stage3/build.mjs';
 import { decode, deform, pose } from '../prototypes/opening-stage3/player.mjs';
+import { encodeGLB } from '../prototypes/opening-stage3/export.mjs';
 import { perform } from '../prototypes/opening-sequence/motion.mjs';
 
 const models=[false,true].map(low=>decode(buildGLB(low)));
+models.push(decode(encodeGLB(assemble(false,true))));
 const [model]=models;
 const id=name=>model.bones.findIndex(b=>b.name===name);
 const joint=(frame,name)=>frame.points[id(name)];
@@ -35,7 +37,7 @@ test('T059 ball control, high volley, eye line and hands-on-hips hold follow the
   assert.notDeepEqual(at(18).skin[id('head')],at(19).skin[id('head')]);
 });
 
-test('T059 two resolutions can seek out of order without overwriting GLB tracks',()=>{
+test('T059 three resolutions can seek out of order without overwriting GLB tracks',()=>{
   const before=pose(model,0,2.1);
   const times=[14.64,9.23,21.46,5.4,11.62,16.63,15.45];
   const samples=times.map(t=>perform(model,t));
@@ -54,7 +56,7 @@ test('T059 planted feet stay locked, the ball rolls and the right boot meets bot
   const times=new Set(contacts);
   for(let i=486;i<=1320;i++)times.add(i/60);
   const boots=models.map(m=>({parts:m.parts.filter(p=>p.name.startsWith('boot.'))}));
-  const caches=[[],[]];
+  const caches=models.map(()=>[]);
   let last,peak=0,drift=0,maxGap=0;
   for(const t of [...times].sort((a,b)=>a-b)){
     const {frame,ball,spin,sideSpin}=perform(model,t);

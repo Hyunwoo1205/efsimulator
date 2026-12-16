@@ -48,7 +48,7 @@ function viewer({ reduced = false, deferred = false } = {}) {
       },
     },
   });
-  const ready = () => mount((s, w, h) => { draws.push({ s, w, h }); return elements.scene; });
+  const ready = () => mount((s, w, h, view) => { draws.push({ s, w, h, view }); return elements.scene; });
   if (!deferred) ready();
   return {
     ...elements, document, window, chapters: marks, motion, errors, ready, mount, fail, queue, draws,
@@ -61,7 +61,7 @@ function viewer({ reduced = false, deferred = false } = {}) {
 
 test('opening sequence: 19 s playback opens paused on the first step and restarts there', () => {
   const v = viewer();
-  assert.deepEqual(v.frame(), { s: 3, w: 1788, h: 796 });
+  assert.deepEqual(v.frame(), { s: 3, w: 1788, h: 796, view: 'film' });
   assert.equal(v.queue.size, 0);
   assert.equal(v.chapter.textContent, '선수 입장');
   assert.equal(v.chapters[0]['aria-current'], 'true');
@@ -233,4 +233,21 @@ test('opening sequence: setup and render failures keep the accessible result and
     assert.equal(v.result.hidden, false);
     assert.equal(v.queue.size, 0);
   }
+});
+
+test('opening sequence: player inspection retains the action clock and skip restores the film',()=>{
+  const v=viewer();
+  v.chapters[4].onclick();
+  for(const view of ['front','side','back','face','film']){
+    v.view.value=view;
+    v.view.onchange();
+    v.at(9.44);
+    assert.equal(v.frame().view,view);
+  }
+  v.view.value='face';
+  v.view.onchange();
+  v.skip.onclick();
+  v.at(22);
+  assert.equal(v.frame().view,'film');
+  assert.equal(viewer({reduced:true}).view.hidden,true);
 });

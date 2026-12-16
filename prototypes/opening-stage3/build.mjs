@@ -1,5 +1,5 @@
 import { makeBody } from './body.mjs';
-import { makeHead } from './head.mjs';
+import { makeHead, finishPortrait } from './head.mjs';
 import { skeleton, weightField, motion } from './rig.mjs';
 import { encodeGLB } from './export.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -9,10 +9,16 @@ import { fileURLToPath } from 'node:url';
 
 const linear = v => v<=.04045 ? v/12.92 : ((v+.055)/1.055)**2.4;
 
-export function assemble(low=false) {
+export function assemble(low=false, detailed=false) {
   const bones=skeleton(), weights=weightField(bones);
   const groups=new Map();
+  // The same base dye travels with the close-up GLB, on-field shirt and card.
+  const kit={ '#163149':'#0d796c', '#0a1b30':'#043f4a', '#102840':'#075856', '#21435d':'#148d82' };
+  const sock={ '#163149':'#0b615c', '#0a1b30':'#042e3b', '#102840':'#064449', '#21435d':'#10746c' };
   function emit(name,a,b,c,hex) {
+    if(detailed&&!low&&/^(kit|sleeve|collar|sock)/.test(name)){
+      hex=(name.startsWith('sock.')?sock:kit)[hex]??hex;
+    }
     if(!/^#[0-9a-f]{6}$/i.test(hex))throw Error('Invalid colour '+hex);
     const [u,v,w]=b.map((x,i)=>x-a[i]),[x,y,z]=c.map((x,i)=>x-a[i]);
     const n=[v*z-w*y,w*x-u*z,u*y-v*x],len=Math.hypot(...n);
@@ -40,14 +46,16 @@ export function assemble(low=false) {
       g.indices.push(g.vertices.get(id));
     }
   }
-  makeBody(emit,low);
-  makeHead(emit,low);
+  // Only the close-up study opts into denser geometry and facial colour.
+  makeBody(emit,low,detailed&&!low);
+  makeHead(emit,low,detailed&&!low);
   const parts=[];
   for(const {vertices,smooth,refs,...part} of groups.values()){
     for(const normal of refs){
       const n=Math.hypot(...normal);
       part.normals.push(...(n<1e-8?[0,1,0]:normal.map(v=>v/n)));
     }
+    if(detailed&&!low)finishPortrait(part.name,part.positions,part.colors);
     parts.push(part);
   }
   return {bones,parts,clips:motion(bones),low};

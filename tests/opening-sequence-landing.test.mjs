@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildGLB} from '../prototypes/opening-stage3/build.mjs';
+import {buildGLB,assemble} from '../prototypes/opening-stage3/build.mjs';
 import {decode,deform} from '../prototypes/opening-stage3/player.mjs';
+import {encodeGLB} from '../prototypes/opening-stage3/export.mjs';
 import {perform} from '../prototypes/opening-sequence/motion.mjs';
 
 const sub=(a,b)=>a.map((x,i)=>x-b[i]);
@@ -29,8 +30,8 @@ function bootGap({positions:p,indices},ball){
   return Math.sqrt(low)-.11;
 }
 
-for(const lite of [false,true])test('T059 · '+(lite?'lite':'full')+' rebound, sole trap and heel settlement at 13.35–13.70 s',ctx=>{
-  const model=decode(buildGLB(lite)),cache=[];
+for(const level of ['full','lite','detailed'])test('T059 · '+level+' rebound, sole trap and heel settlement at 13.35–13.70 s',ctx=>{
+  const model=decode(level==='detailed'?encodeGLB(assemble(false,true)):buildGLB(level==='lite')),cache=[];
   const mesh={parts:model.parts.filter(p=>p.name==='boot.R')};
   const id=name=>model.bones.findIndex(b=>b.name===name);
   const support=id('foot.L'),right=[id('foot.R'),id('shin.R')];

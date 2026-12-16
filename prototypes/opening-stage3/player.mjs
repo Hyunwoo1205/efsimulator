@@ -29,7 +29,7 @@ export function decode(bytes) {
     return {name:p.extras.part,positions,indices:table[p.indices],rgb,normals:table[a.NORMAL],
       joints:table[a.JOINTS_0],weights:table[a.WEIGHTS_0]};
   });
-  const clips=doc.animations.map(a=>{
+  const clips=(doc.animations??[]).map(a=>{
     const times=table[a.samplers[0].input];
     const tracks=a.channels.map(c=>{
       const {node:id,path}=c.target, sampler=a.samplers[c.sampler];

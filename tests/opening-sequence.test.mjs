@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {buildGLB} from '../prototypes/opening-stage3/build.mjs';
+import {encodeGLB} from '../prototypes/opening-stage3/export.mjs';
+import {buildGLB,assemble} from '../prototypes/opening-stage3/build.mjs';
 import {decode,deform} from '../prototypes/opening-stage3/player.mjs';
 import {lens,R,W,H,START,END,cardAt} from '../prototypes/opening-sequence/camera.mjs';
 import {perform} from '../prototypes/opening-sequence/motion.mjs';
@@ -160,8 +161,8 @@ test('T059 · E/Q card enters from the left and stays put through the final refr
   }
 });
 
-for(const lite of [false,true])test('T059 · '+(lite?'lite':'full')+' skinned elbows, hands and fingers clear the tilted card at 60 Hz',ctx=>{
-  const model=lite?decode(buildGLB(true)):full,cache=[];
+for(const level of ['full','lite','detailed'])test('T059 · '+level+' skinned elbows, hands and fingers clear the tilted card at 60 Hz',ctx=>{
+  const model=level==='detailed'?decode(encodeGLB(assemble(false,true))):level==='lite'?decode(buildGLB(true)):full,cache=[];
   let arm=Infinity,hand=Infinity;
   // Use the entire projected mesh of each arm. A horizontal separating
   // axis against the outermost rotated corner also excludes edge crossings.
@@ -195,5 +196,5 @@ for(const lite of [false,true])test('T059 · '+(lite?'lite':'full')+' skinned el
       assert.ok(distance(centre,point)<tolerance,name+' at '+t+' projected to '+centre);
     }
   }
-  ctx.diagnostic(JSON.stringify({lite,arm,hand}));
+  ctx.diagnostic(JSON.stringify({level,arm,hand}));
 });

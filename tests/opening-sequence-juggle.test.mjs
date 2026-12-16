@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildGLB } from '../prototypes/opening-stage3/build.mjs';
+import { buildGLB, assemble } from '../prototypes/opening-stage3/build.mjs';
 import { decode, deform } from '../prototypes/opening-stage3/player.mjs';
+import { encodeGLB } from '../prototypes/opening-stage3/export.mjs';
 import { perform } from '../prototypes/opening-sequence/motion.mjs';
 
-const models=[false,true].map(lite=>decode(buildGLB(lite)));
+const models=[false,true].map(low=>decode(buildGLB(low)));
+models.push(decode(encodeGLB(assemble(false,true))));
 const touches=[9.44,10.12,10.88,11.52,12.36];
 const landing=12.94,radius=.11;
 const sub=(a,b)=>a.map((x,i)=>x-b[i]);
@@ -89,7 +91,7 @@ function nearestSurface({positions:p,indices},point,clearance=radius){
   return nearest-clearance;
 }
 
-test('T059 both deformed players contact each tap with the intended boot and clear the ball between taps',ctx=>{
+test('T059 all three deformed players contact each tap with the intended boot and clear the ball between taps',ctx=>{
   const contacts=new Map(touches.map((t,i)=>[t,i%2?'boot.L':'boot.R']));
   contacts.set(13.16,'boot.R');
   const times=new Set(contacts.keys());
