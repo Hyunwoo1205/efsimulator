@@ -1,3 +1,5 @@
+> T058·T060 표시 기준이 아래 T041·T043의 정렬과 미리보기 규칙에 우선한다. Big Time(7)이 최우선이다. Big Time과 Epic이 함께 있으면 미리보기 가운데에 Big Time 한 장, 양옆에 Epic 최대 두 장을 표시한다. 누락된 Epic의 연결 조건은 [T062](#t062-누락된-epic-카드-자동-연결)를 따른다.
+
 > T043 최신 표시 정책: Epic5→Show Time8→Trend3→Highlight6 우선은 유지한다. 팩 안 같은 등급 선수·대표 미리보기는 OVR 내림차순, 전체 선수 목록/검색은 같은 등급 안 최초 유효 연결팩 날짜 최신순→OVR 내림차순이다. 재수록은 새 출시로 승격하지 않고 날짜 미상은 뒤, 마지막 동률은 문자열 ID로 고정한다. 가공9필드·API publication/규칙·팩 구성은 바꾸지 않는 소비자 정렬이다. 펼친 명단은 사용 가능한 콘텐츠 폭의 반응형 열을 사용한다.
 
 > T042 최신 가격 계약: 시뮬레이터는 사용자 확정에 따라 1회100코인·10회900코인으로 고정한다. 신규 `drawOptions`는 single.coinCost100/ten.coinCost900와 사용자확인 provenance referenceT042를 전달한다. 지원 수량·최소잔여는 그대로이며 과거 T040 null가격 불변 세대는 읽기 호환성을 유지한다. 현재 가격에 별도 할인/팩별 조사 게이트를 두지 않는다.
@@ -33,6 +35,14 @@
 팩은 원본 이름·slug·date 외에 `saleId`, `officialTitle`, `playerCount`, `sourceReportedPlayerCount`, `totalPlayerCount`, `standardPlayerCount`, `endsAt`, `members:[{id,name}]`, `countCorrection`, `provenance`, `drawOptions`를 포함한다. `date`는 EFHub의 원본 날짜이며 판매 시작일로 해석하지 않는다. `saleId`는 검증한 상품 회차의 내부 식별자다. 같은 제목의 재판매는 자동으로 같은 회차로 합치지 않는다.
 
 `playerCount`는 검증한 특수 인원, `sourceReportedPlayerCount`는 원본 표시값이다. 2026-10-26 Italian League Attackers는 원본 8과 사용자 확인 11을 모두 보존한다. 원본 파일을 11로 고치거나 카드 세 장을 버리지 않는다. 공식 전체 N과 검증한 전체 특수 S가 같은 회차에서 확인되어야 `standardPlayerCount=N−S`를 계산한다. 특수 명단 부족·중복·음수이면 새 상품 발행을 보류한다. 일반 선수의 실명/ID가 확보되지 않았다면 가짜 선수 레코드를 만들지 않는다. 중첩 `players`는 확인된 특수 카드 전체이며 N명 전원의 실명 명단이라는 뜻이 아니다.
+
+### T062 누락된 Epic 카드 자동 연결
+
+공식 `Epic:` 또는 `Big Time & Epic:` 회차의 특수 명단을 검토할 때 EFHub에 Epic이 빠져 있으면 같은 회차의 PESDB 팩 상세 HTML을 보존한다. 승인 전에 `parseEpicRosterHtml`로 이 자료를 오프라인에서 읽어 상품명·날짜·공식 공지의 특수 인원을 대조하고 EFHub 명단의 문자열 ID가 모두 포함됐는지 확인한다. 차집합의 ID는 원본을 확인할 대상이다. 공식 확률표의 총원과 종료 UTC, 공지의 등급별 인원, EFHub 원본 카드의 타입을 대조하고 출처와 명단을 검토 매핑의 해시에 묶는다. 정기 수집기의 허용 URL과 가공 선수의 EFHub 원본은 유지한다.
+
+수집기는 검토된 회차의 제목·총원·종료 UTC와 팩 slug를 대조한다. 정상 파싱한 EFHub 명단이 승인된 전체 ID의 부분집합이면 차집합에 속한 카드를 같은 ID의 기존 raw 또는 EFHub 선수 상세에서 확인한다. 누락분이 모두 `playerType=5`이고 복원한 명단이 중복 없이 승인된 특수 인원과 ID 전체에 일치할 때만 자동 연결한다. 신규 선수 목록에 해당 섹션이 없으면 T028의 팩 상세 확인 경로를 사용한다. 응답 자체의 잘림, 예상 밖 ID, 회차·타입 충돌은 보정 대상에서 제외한다.
+
+최초 수입 시 검증한 전체 특수 인원을 `playerCount`로 저장한다. 상세 표시 인원이 더 작으면 그 수를 `sourceReportedPlayerCount`에 남기고 출처 대조에 따른 보정은 `countCorrection.status=verified_source_correction`으로 구분한다. 기존 사용자의 확인 기록과 이전 raw는 유지한다. T051의 개별 승인과 T055의 수동 종료 회차는 각각 기존 적용 조건을 따른다.
 
 ### T041 카드 타입과 표시 순서
 

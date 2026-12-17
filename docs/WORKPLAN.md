@@ -12,6 +12,7 @@
 - 다음 작업: 없음 — 이후 단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
+- 데이터 유지보수: T062 — T061의 맨체스터 유나이티드 회차를 재검토하고 검토된 명단에서 누락된 Epic의 자동 연결을 검증한다.
 - 미리보기 유지보수: T060 — Big Time과 Epic이 함께 있는 팩은 가운데에 Big Time 1장과 양옆에 Epic 최대 2장을 표시한다. 전체 명단의 첫 등급은 Big Time이다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
@@ -138,7 +139,8 @@ C114는 11월5일 세 공식 상품과 EFHub 팩의 identity 확인 및 반영 �
 
 | 조건 ID | 최신 결정 | 영향 단계 / 선행 조건 / 처리 순서 | 상태 |
 | --- | --- | --- | --- |
-| C144 | 실제 판매 회차의 팩 이름과 선수 구성을 대조해 연결 | T061/R6. 공식 종료·명단 검토 → 해당 회차 매핑 검증 → 고정 수집과 발행 | 두 POTW 회차 검토 완료, 맨유 후보는 전체 명단 확인 필요 |
+| C145 | 팩 목록에 빠진 Epic도 자동 연결 | T062/R6. 동일 회차 전체 ID·원본 타입 대조 → 수집기 회귀 검사 → 잠금 채택과 발행 | 맨유 회차의 누락 3장 확인. 검증 범위는 T062에 기록 |
+| C144 | 실제 판매 회차의 팩 이름과 선수 구성을 대조해 연결 | T061/R6. 공식 종료·명단 검토 → 해당 회차 매핑 검증 → 고정 수집과 발행 | 두 POTW 회차 검토 완료, 맨유 후보의 후속 확인은 T062 |
 | C143 | 4 MiB 상한 없이 그래픽 원본을 보존하고 사전 로딩과 캐시 사용 | T059/R6. 원본 일치 확인과 웹용 자료의 저장·복구 검증 | [31절](OPENING_3D.md) 구현. 3D 뷰어 빌드 이름 C142는 별도 T060 조건 번호와 구분한다. |
 | C142 | Big Time과 Epic 혼합 팩의 중앙에 Big Time, 양옆에 Epic 표시 | T060/R6. 카드 등급과 OVR 확인 → 미리보기 선택 및 명단 순서 검사 → 두 앱 배포와 확인 | [T060](#t060--big-time과-epic-혼합-팩-미리보기)에 검증 범위 기록 |
 | C115 | Arsenal FC 팩의 티에리 앙리 사례에 따라 Big Time을 모든 표시 정렬에서 첫 등급으로 지정 | T058/R6. 정확한 선수 ID의 API 타입 확인 → 팩·선수·시뮬레이터 표시와 회귀 검사 → 실제 사이트 배포 및 확인 | 두 사이트 배포 성공. 운영 화면과 원격 CI 확인 진행 |
@@ -4558,7 +4560,7 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 - 단계: R6
 - 상태: 진행 중
 - 이전: T060
-- 다음: 없음
+- 다음: T062
 
 C144에서 사용자는 이름이 다른 팩도 선수 구성과 이름을 대조해 이번 판매 회차에 연결하도록 요청했다. 이 요청에 대한 일회성 검토와 정기 수집기를 분리한다. 정기 수집기는 등록된 해시와 동일한 명단만 허용한다. 새 회차를 예전 동명 상품과 합치지 않는다.
 
@@ -4566,7 +4568,7 @@ C144에서 사용자는 이름이 다른 팩도 선수 구성과 이름을 대�
 | --- | --- | --- |
 | POTW: Worldwide 17 Dec '26 | `potw-17-dec-26` | 신규 목록과 상세의 문자열 ID 11개 전량 일치. 11명 모두 Trend |
 | POTW: European Club Championship | `potw-european-club-championship-17-dec-26` | 이전 회차와 별도인 12월 17일자. 상세와 목록 11개 ID 전량 일치. 11명 모두 Trend |
-| Epic: Manchester United | `european-clubs-selection-17-dec-26` | 날짜와 전 소속 선수 구성을 근거로 후보를 연결했다. 상세 8명이 모두 Highlight이며 신규 목록에는 대응 명단이 없다. Epic 카드 ID를 포함한 특수 선수 전체가 확인될 때까지 발행 대상에서 제외한다. |
+| Epic: Manchester United | `european-clubs-selection-17-dec-26` | 날짜와 전 소속 선수 구성을 근거로 후보를 연결했다. 상세 8명이 모두 Highlight이며 신규 목록에는 대응 명단이 없다. 당시 발행 대상에서 제외했으며 후속 확인은 T062에 기록한다. |
 
 세 상품의 공식 종료는 2026-12-24 01:59:59 UTC다. 공식 전체 인원은 각각 11명, 11명, 150명이다. T061의 근거는 비공개 묶음의 reviewed-evidence와 수집 영수증에 보존한다. 팩 이름으로 등급을 바꾸거나 선수 ID와 누락 인원을 추정하지 않았다. Alex 상세 3명과 T057의 확정 4명은 기존 보정대로 유지했다.
 
@@ -4585,3 +4587,44 @@ C144에서 사용자는 이름이 다른 팩도 선수 구성과 이름을 대�
 | `data/updates/catalog-latest.json` | 수정 | 데이터 변경에 대한 별도 고정 영수증 |
 | `services/catalog-api/scripts/lifecycle/run-cycle.mjs` | 검토 결과 변경 불필요 | 기존 브라우저 DOM 수집과 재실행 검증 유지 |
 | `docs/CATALOG_DATA_CONTRACT.md` | 검토 결과 변경 불필요 | 회차 검토와 수집을 구분하고 기존 카드 타입과 가격 계약 유지 |
+
+## T062 — 누락된 Epic 카드 자동 연결
+
+- 단계: R6
+- 상태: 진행 중
+- 이전: T061
+- 다음: 없음
+
+C145에서 사용자는 현재 누락된 Epic 반영과 이후 팩에서의 자동 연결을 요청했다. T061에서 후보로 기록한 `european-clubs-selection-17-dec-26`을 [공식 공지](https://www.konami.com/efootball/ko/topic/promotion/agent/1469/)와 [같은 회차의 PESDB 팩](https://pesdb.net/efootball/packs/manchester-united-2026-12-17)에 대조했다. 공식 상품은 Epic: Manchester United이며 총 150명, 종료 시각은 2026-12-24 01:59:59 UTC다. PESDB의 특수 카드 11장에는 EFHub 팩 상세의 Highlight 8장과 아래 3장이 포함된다. 각 선수 상세의 ID와 타입을 대조했다. 공식 공지의 일반 선수 139명은 인원으로만 보존한다.
+
+| EFHub 선수 | 카드 ID | 원본 playerType |
+| --- | --- | --- |
+| Wayne Rooney | `88047634878520` | 5 |
+| Rio Ferdinand | `88047634875188` | 5 |
+| Carlos Tevez | `88047634878080` | 5 |
+
+검토된 회차의 누락분을 연결하는 조건은 [데이터 계약](CATALOG_DATA_CONTRACT.md#t062-누락된-epic-카드-자동-연결)을 따른다. 상세 표시 수 8과 유효 특수 인원 11을 구분한다. 이 회차의 근거와 매핑은 별도 개발 검토에서 등록하며 정기 실행의 승인 범위를 임의로 넓히지 않는다. T059와 T018은 기존 상태를 유지한다.
+
+전체 테스트 786개와 API 단독 검사 180개가 통과했다. 규칙 검사 후 기존 CURRENT를 지정해 `catalog-rules-1.11.0`을 채택했다. 동일 UTC에서 수집 영수증과 가공 세대, 발행본과 SQL을 바이트 단위로 대조했다. 공식 판매 중인 8개 회차와 live의 총원과 기한이 일치한다. 묶음 저장·API 발행·세 사이트 전량 대조와 GitHub 영수증·CI 결과는 모니터에서 단계별로 확인한다.
+
+### 파일 최신화 검토
+
+| 파일 | 결과 | 근거 |
+| --- | --- | --- |
+| `AGENTS.md` | 수정 | 승인된 명단의 Epic 연결 조건과 미등록 회차 구분 |
+| `docs/ROADMAP.md` | 수정 | 데이터 유지보수와 3D 작업의 범위 구분 |
+| `docs/WORKPLAN.md` | 수정 | C145의 회차 근거와 검증 절차 기록 |
+| `docs/FILE_SYNC.json` | 수정 | 관련 파일의 검토 기록 갱신 |
+| `docs/AUTOMATION.md` | 수정 | 정기 수집의 자동 연결 조건과 보류 범위 |
+| `docs/CATALOG_DATA_CONTRACT.md` | 수정 | 전체 ID·타입 검증과 표시 인원 보존 기준 |
+| `data/research/catalog-sale-mappings.json` | 수정 | 판매 회차와 전체 문자열 ID 및 근거 등록 |
+| `services/catalog-api/policy/approved-mappings.json` | 수정 | 새 회차 검토 근거와 정확한 매핑 해시 연결 |
+| `services/catalog-api/policy/rules.lock.json` | 수정 | 수집기·파서·검토 레지스트리의 해시 및 규칙 버전 갱신 |
+| `services/catalog-api/scripts/lifecycle/html-sources.mjs` | 수정 | 검토 전 PESDB 팩 상세 HTML을 오프라인에서 대조하고 누락 ID 식별 |
+| `services/catalog-api/tests/html-sources.test.mjs` | 수정 | 독립 명단의 상품·날짜·인원·부분집합 검사 |
+| `services/catalog-api/scripts/lifecycle/collect-cycle.mjs` | 수정 | 승인 ID 차집합에서 원본 타입 5만 연결하고 과거 승인 보존 |
+| `services/catalog-api/tests/collect-cycle.test.mjs` | 수정 | 누락·혼합 팩·재수집·충돌·기존 사용자 확인 회귀 |
+| `data/updates/catalog-latest.json` | 수정 | 실제 변경의 별도 고정 영수증 |
+| `services/catalog-api/scripts/lifecycle/run-cycle.mjs` | 검토 결과 변경 불필요 | 기존 매핑 검증과 단일 진입점 유지 |
+| `services/catalog-api/lib/catalog-lifecycle.mjs` | 검토 결과 변경 불필요 | 기존 출처 검증 보정과 원본·유효 인원 분리 지원 |
+| `services/catalog-api/scripts/lifecycle/rules.mjs` | 검토 결과 변경 불필요 | 기존 검토 해시와 승인된 전체 문자열 ID 조건 유지 |

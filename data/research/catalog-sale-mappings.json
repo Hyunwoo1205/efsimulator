@@ -2062,6 +2062,112 @@
         "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T061/source-observations.json",
         "sourceEvidenceSha256": "f11801df3234081d1f575edfb38634eb941ee49d62828e2ee34143c1ac1bc24d"
       }
+    },
+    {
+      "saleId": "european-clubs-selection-17-dec-26::2026-12",
+      "packSlug": "european-clubs-selection-17-dec-26",
+      "officialTitle": "Epic: Manchester United",
+      "newPlayersSection": "European Clubs Selection 17 Dec '26",
+      "expectedEndsAt": "2026-12-24T01:59:59Z",
+      "expectedTotalPlayerCount": 150,
+      "expectedSpecialCount": 11,
+      "memberIds": [
+        "105902082398093",
+        "105902082399536",
+        "105902082399553",
+        "105902082466438",
+        "105902082469851",
+        "105902082476859",
+        "105902082485595",
+        "105902082500517",
+        "88047634875188",
+        "88047634878080",
+        "88047634878520"
+      ],
+      "matchEvidence": {
+        "status": "user_authorized_source_roster_review",
+        "sourceKind": "browser_dom",
+        "httpStatus": null,
+        "official": {
+          "url": "https://efootball-web.konami.net/probability_kr.php",
+          "observedAt": "2026-12-17T07:59:54.541Z",
+          "sha256": "6fae6ed23b90704bb1becbc9adbdc8ab9e877353cc23a0192dd9bdf374fa78c5",
+          "bytes": 10373,
+          "totalPlayerCount": 150,
+          "endsAt": "2026-12-24T01:59:59Z"
+        },
+        "announcement": {
+          "url": "https://www.konami.com/efootball/ko/topic/promotion/agent/1469/",
+          "observedAt": "2026-12-17T07:59:42.688Z",
+          "sha256": "6bc8c186f9a1384a5b25e8e4c49bfde91ace4c00ed65d6cbce9737a8274cff7b",
+          "bytes": 203655,
+          "date": "2026-12-17",
+          "epic": 3,
+          "highlight": 8,
+          "standard": 139
+        },
+        "newPlayers": {
+          "url": "https://efhub.com/new-players",
+          "observedAt": "2026-12-17T08:00:09.229Z",
+          "sha256": "9b918a0d5b964bed28d6c84cf210b580336bf95ff1db32c1545b8e3235212b27",
+          "bytes": 424215,
+          "matchingSection": false
+        },
+        "pack": {
+          "url": "https://efhub.com/packs/european-clubs-selection-17-dec-26",
+          "observedAt": "2026-12-17T08:00:21.533Z",
+          "sha256": "dd829b32baa01adcb844a9c146fbd1bde93079cf48f54e1c63233bcda26488f6",
+          "bytes": 219028,
+          "name": "European Clubs Selection 17 Dec '26",
+          "rawDate": "2026-12-17",
+          "originalPlayerCount": 8,
+          "reportedMemberIds": [
+            "105902082398093",
+            "105902082399536",
+            "105902082399553",
+            "105902082466438",
+            "105902082469851",
+            "105902082476859",
+            "105902082485595",
+            "105902082500517"
+          ]
+        },
+        "independentRoster": {
+          "url": "https://pesdb.net/efootball/packs/manchester-united-2026-12-17",
+          "observedAt": "2026-12-17T08:00:27.157Z",
+          "sha256": "f7fff3e57511ef4689b0525e31f055789f44fed0d70fcf134a10cdb78edbc3d7",
+          "bytes": 56179,
+          "date": "2026-12-17",
+          "verifiedCardIds": 11,
+          "missingIds": [
+            "88047634875188",
+            "88047634878080",
+            "88047634878520"
+          ]
+        },
+        "supplementalPlayerDetails": [
+          {
+            "url": "https://efhub.com/players/88047634875188",
+            "observedAt": "2026-12-17T08:00:32.239Z",
+            "sha256": "2af79609a96ebda89a5bfaeab0d35b8326af83040840d132cfc9db8ca13a611e",
+            "bytes": 309600
+          },
+          {
+            "url": "https://efhub.com/players/88047634878080",
+            "observedAt": "2026-12-17T08:00:38.045Z",
+            "sha256": "76fd12c18c36f022a3c56ba04aa89ac338aa1eaab4e66ee2fd52d58257ab63a9",
+            "bytes": 311695
+          },
+          {
+            "url": "https://efhub.com/players/88047634878520",
+            "observedAt": "2026-12-17T08:00:27.667Z",
+            "sha256": "66150ea6b245e89d9f5c9447970a1ba8416aac3d72f6bbe41efcf12df37fad50",
+            "bytes": 308111
+          }
+        ],
+        "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T062/source-observations.json",
+        "sourceEvidenceSha256": "340f09b86d7686954805a8cc7f03551cca82f0c0b1ae83e8a8d326201ff80724"
+      }
     }
   ],
   "pendingOfficialTitles": [],

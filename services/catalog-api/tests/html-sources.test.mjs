@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkHtmlSources, fetchHtmlSnapshot, parseNewPlayersHtml, parseOfficialHtml, parsePackHtml, parsePlayerHtml, validateHtmlSourceUrl } from '../scripts/lifecycle/html-sources.mjs';
+import { checkHtmlSources, fetchHtmlSnapshot, parseEpicRosterHtml, parseNewPlayersHtml, parseOfficialHtml, parsePackHtml, parsePlayerHtml, validateHtmlSourceUrl } from '../scripts/lifecycle/html-sources.mjs';
 
 // These fixtures reproduce the observed HTML/Flight boundaries, not a claimed live capture.
 const document = body => `<html><head></head><body>${body}</body></html>`;
@@ -23,6 +23,56 @@ test('official HTML fails closed for truncated, missing, invalid, duplicate or e
   for (const html of [official(officialRow()).replace('</body>', ''), official(officialRow()).replace('주의 사항', ''), official(officialRow()).replace('처음 영입할 때의 선수 수：150', ''), official(officialRow('A', '2026-02-30 01:59:59')), official(officialRow() + officialRow()), official('')]) {
     assert.throws(() => parseOfficialHtml(html));
   }
+});
+
+const rosterOptions = { sourceUrl: 'https://pesdb.net/efootball/packs/test-club-2026-10-26',
+  observedAt: '2026-10-26T12:00:00.000Z', officialTitle: 'Epic: Test Club', date: '2026-10-26',
+  expectedSpecialCount: 3, reportedIds: ['001'] };
+const rosterCard = id => `<article class="home-player-card"><a href="/efootball/players/test-name-${id}"><img src="/assets/img/card/f${id}.png"></a></article>`;
+const rosterHtml = `<html><head><title>Epic: Test Club — Player packs | pesdb.net</title>
+  <link rel="canonical" href="${rosterOptions.sourceUrl}"></head><body><main class="pack-detail-main">
+  <header class="pack-detail-header"><p class="pack-detail-type">Epic</p><h1>Test Club</h1>
+  <div class="pack-detail-meta"><span>3 Players</span><time datetime="2026-10-26">2026-10-26</time></div></header>
+  <section aria-label="Players — Test Club"><div class="pack-player-grid">
+  ${rosterCard('90071992547409921')}${rosterCard('001')}<aside>Advertisement</aside>${rosterCard('90071992547409920')}
+  </div></section></main></body></html>`;
+
+test('independent Epic evidence joins exact string IDs offline without changing the fetch allowlist', () => {
+  assert.throws(() => validateHtmlSourceUrl(rosterOptions.sourceUrl), { code: 'invalid_source_url' });
+  for (const type of ['Epic', 'Big Time & Epic']) {
+    const html = rosterHtml.replaceAll('Epic', type.replace('&', '&amp;'));
+    const parsed = parseEpicRosterHtml(html, { ...rosterOptions, officialTitle: type + ': Test Club' });
+    assert.equal(parsed.source_url, rosterOptions.sourceUrl);
+    assert.equal(parsed.observed_at, rosterOptions.observedAt);
+    assert.match(parsed.sha256, /^[a-f\d]{64}$/);
+    assert.deepEqual(parsed.playerIds, ['001', '90071992547409920', '90071992547409921']);
+    assert.deepEqual(parsed.missingIds, ['90071992547409920', '90071992547409921']);
+  }
+});
+
+test('independent roster rejects the wrong round, type, count, URL, redirect or reported IDs', () => {
+  for (const options of [
+    { sourceUrl: rosterOptions.sourceUrl + '?page=2' }, { finalUrl: rosterOptions.sourceUrl + '/' },
+    { sourceUrl: rosterOptions.sourceUrl.replace('pesdb.net', 'pesdb.net.example') },
+    { sourceUrl: rosterOptions.sourceUrl.replace('test-club', 'different-club') },
+    { date: '2026-10-27' }, { observedAt: 'invalid' }, { officialTitle: 'Epic: Another Club' },
+    { officialTitle: 'Big Time & Epic: Test Club' }, { officialTitle: 'Show Time: Test Club' },
+    { expectedSpecialCount: 2 }, { reportedIds: [] }, { reportedIds: ['001', '001'] },
+    { reportedIds: [1] }, { reportedIds: ['001', '999'] },
+  ]) assert.throws(() => parseEpicRosterHtml(rosterHtml, { ...rosterOptions, ...options }), JSON.stringify(options));
+});
+
+test('independent roster rejects truncated or ambiguous HTML, external links, duplicate IDs and inconsistent metadata', () => {
+  for (const html of [
+    rosterHtml.replace('</body>', ''), rosterHtml.replace('<body>', '<body>Checking your browser'),
+    rosterHtml.replace('</head>', '<meta http-equiv="refresh" content="0;url=/"></head>'),
+    rosterHtml.replace('</main>', '<section></section></main>'), rosterHtml.replace('</main>', rosterCard('999') + '</main>'),
+    rosterHtml.replace('</h1>', '</h1><h1>Other</h1>'), rosterHtml.replace('>Epic</p>', '>Highlight</p>'),
+    rosterHtml.replace('>2026-10-26</time>', '>2026-10-25</time>'), rosterHtml.replace('3 Players', '2 Players'),
+    rosterHtml.replace(rosterCard('001'), ''), rosterHtml.replaceAll('90071992547409921', '90071992547409920'),
+    rosterHtml.replace('/efootball/players/', 'https://example.org/efootball/players/'),
+    rosterHtml.replace('name-001"', 'name-001?other"'), rosterHtml.replace('f001.png', 'f002.png'),
+  ]) assert.throws(() => parseEpicRosterHtml(html, rosterOptions));
 });
 
 test('New Players uses section-scoped exact string IDs and does not invent a pack slug', () => {

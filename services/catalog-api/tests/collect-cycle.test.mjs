@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { collectCycle } from '../scripts/lifecycle/collect-cycle.mjs';
+import { replayCollectionReceipt } from '../scripts/lifecycle/collection-receipt.mjs';
+import { activeRules } from '../scripts/lifecycle/rules.mjs';
+import { fixtureApproval } from './helpers/source-fixture.mjs';
 
 const RULES = { version: 'synthetic-collector-test', sha256: 'a'.repeat(64) };
 const NOW = new Date('2026-10-27T00:00:00Z');
@@ -97,6 +100,100 @@ test('reported special-count corrections require explicit user confirmation and 
   const rejected = await collectCycle({ rulesIdentity: RULES, mappings: [mapping({ countCorrection: { effectiveCount: 2 } })], rawPlayers: [player('001'), player('002')], rawPacks: [pack()], fetchHtml: f2.fetchHtml, now: () => NOW });
   assert.equal(rejected.candidates.length, 0);
   assert.equal(rejected.pending.at(-1).reason, 'unconfirmed_count_correction');
+});
+
+// The two missing IDs would collapse to the same value if coerced to Number.
+const reviewedIds = ['001', '90071992547409920', '90071992547409921'];
+const epicRoster = [{ ...player('001'), playerType: 6 }, ...reviewedIds.slice(1).map(player)];
+async function epicFixture({ title = 'Epic: A', listed = null, reported = ['001'], roster = epicRoster,
+  rawPlayers = [], rawPacks = [], rulesIdentity = RULES, overrides = {} } = {}) {
+  const reviewed = mapping({ officialTitle: title, memberIds: reviewedIds, expectedSpecialCount: reviewedIds.length,
+    matchEvidence: { reviewed: 'Synthetic same-round roster', pack: { originalPlayerCount: 1 } }, ...overrides });
+  const sections = listed ? [['Section A', listed]] : [['Other Section', ['999']]];
+  const f = fetcher({
+    ...pages(newPlayers(sections), [title]),
+    'https://efhub.com/packs/pack-a': document(`<section><h1>Pack A</h1><p>26 October 2026 · 1 player</p><div class="grid">${reported.map(anchor).join('')}</div></section>`),
+    ...Object.fromEntries(roster.map(card => [`https://efhub.com/players/${card.id}`,
+      document(`<h1>${card.name}</h1>${flight({ player: card })}`)])),
+  });
+  const source = await collectCycle({ rulesIdentity, mappings: [reviewed], rawPlayers, rawPacks, fetchHtml: f.fetchHtml, now: () => NOW });
+  return { source, reviewed, calls: f.calls };
+}
+
+test('missing Epic cards join by exact reviewed ID and the automatic correction replays from the HTML receipt', async () => {
+  const rulesIdentity = await activeRules();
+  const { source, reviewed, calls } = await epicFixture({ rulesIdentity });
+  assert.deepEqual(source.pending, []);
+  assert.equal(source.candidates.length, 1);
+  const [candidate] = source.candidates;
+  assert.deepEqual(candidate.memberIds, reviewedIds);
+  assert.deepEqual(candidate.rawPlayers, epicRoster);
+  assert.equal(candidate.sourceReportedSpecialCount, 1);
+  assert.equal(candidate.specialCount, 3);
+  assert.equal(candidate.totalPlayerCount, 150);
+  assert.deepEqual(candidate.rawPack, pack('pack-a', 3));
+  assert.equal(candidate.countCorrection.status, 'verified_source_correction');
+  assert.ok(candidate.countCorrection.reason);
+  assert.deepEqual(calls.filter(url => url.includes('/players/')), reviewedIds.map(id => `https://efhub.com/players/${id}`));
+  const args = { receipt: source.receipt, rawPlayers: [], rawPacks: [], now: NOW.toISOString(), rulesIdentity };
+  assert.deepEqual(await replayCollectionReceipt({ ...args, approval: fixtureApproval([reviewed]) }), source);
+  await assert.rejects(replayCollectionReceipt({ ...args, approval: fixtureApproval([]) }), /Unreviewed or changed mapping/);
+});
+
+test('a partial or full release listing can complete an Epic or mixed pack with a shorter detail roster', async () => {
+  for (const listed of [['001'], reviewedIds]) {
+    const { source } = await epicFixture({ title: 'Big Time & Epic: A', listed,
+      roster: [{ ...epicRoster[0], playerType: 7 }, ...epicRoster.slice(1)] });
+    assert.deepEqual(source.pending, []);
+    const [candidate] = source.candidates;
+    assert.deepEqual(candidate.memberIds, reviewedIds);
+    assert.deepEqual(candidate.rawPlayers.map(card => card.playerType), [7, 5, 5]);
+    assert.equal(candidate.sourceReportedSpecialCount, 1);
+    assert.equal(candidate.countCorrection.status, 'verified_source_correction');
+  }
+});
+
+test('a corrected retained pack still validates the original smaller detail without reimport or repeat player requests', async () => {
+  const rawPacks = [pack('pack-a', 3)];
+  const { source, calls } = await epicFixture({ rawPlayers: epicRoster, rawPacks });
+  assert.deepEqual(source.pending, []);
+  const [candidate] = source.candidates;
+  assert.deepEqual(candidate.memberIds, reviewedIds);
+  assert.deepEqual(candidate.rawPlayers, []);
+  assert.deepEqual(candidate.rawPack, rawPacks[0]);
+  assert.equal(candidate.sourceReportedSpecialCount, 1);
+  assert.equal(candidate.countCorrection.status, 'verified_source_correction');
+  assert.equal(calls.length, 3);
+});
+
+test('a retained Epic correction keeps its prior user confirmation when the section leaves the listing', async () => {
+  const countCorrection = { status: 'user_confirmed', reason: 'Synthetic prior approval', effectiveCount: 3 };
+  const { source } = await epicFixture({ rawPlayers: epicRoster, rawPacks: [pack('pack-a', 3)], overrides: { countCorrection } });
+  assert.deepEqual(source.pending, []);
+  const [candidate] = source.candidates;
+  assert.deepEqual(candidate.countCorrection, countCorrection);
+  assert.equal(candidate.sourceReportedSpecialCount, 1);
+  assert.equal(candidate.rawPack.playerCount, 3);
+  assert.deepEqual(candidate.rawPlayers, []);
+});
+
+test('missing non-Epic cards, conflicting IDs, incomplete evidence and non-Epic packs cannot be auto-corrected', async () => {
+  const nonEpic = { ...epicRoster[2], playerType: 6 };
+  for (const options of [
+    { roster: [...epicRoster.slice(0, 2), nonEpic] }, { rawPlayers: [nonEpic] },
+    { listed: reviewedIds, rawPlayers: [...epicRoster.slice(0, 2), nonEpic], rawPacks: [pack('pack-a', 3)] },
+    { listed: ['001', '999'] }, { reported: ['999'] }, { reported: ['001', '001'] },
+    { roster: epicRoster.slice(0, 2) }, { overrides: { memberIds: ['001', reviewedIds[1]] } },
+    { overrides: { matchEvidence: { pack: { originalPlayerCount: 1, rawDate: '2025-10-26' } } } },
+    { overrides: { matchEvidence: { pack: { originalPlayerCount: 1, reportedMemberIds: [reviewedIds[1]] } } } },
+    { rawPacks: [{ ...pack('pack-a', 3), name: 'Other pack' }] },
+    { rawPacks: [pack('pack-a', 1)] },
+    { title: 'Show Time: A' }, { overrides: { expectedTotalPlayerCount: 151 } },
+  ]) {
+    const { source } = await epicFixture(options);
+    assert.deepEqual(source.candidates, [], JSON.stringify(options));
+    assert.ok(source.pending.length > 0, JSON.stringify(options));
+  }
 });
 
 test('unmapped official products and changed rounds stay pending rather than fuzzy matching', async () => {

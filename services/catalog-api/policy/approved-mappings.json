@@ -416,6 +416,23 @@
         "https://efhub.com/new-players DOM SHA256 9b918a0d5b964bed28d6c84cf210b580336bf95ff1db32c1545b8e3235212b27",
         "https://efhub.com/packs/potw-european-club-championship-17-dec-26 DOM SHA256 02497efede2c4af92ebc84e4a5e17b72a318e0c16382e1dca0ff0c67f3e3fd4b"
       ]
+    },
+    {
+      "saleId": "european-clubs-selection-17-dec-26::2026-12",
+      "reviewId": "T062-Epic-roster-supplement",
+      "authority": "user_authorized_mapping_with_complete_source_review",
+      "mappingSha256": "33f65c4d9bae717c807a96105b92f30f213baf76bbb958ba9ac5eecae419aa04",
+      "evidenceRefs": [
+        "private catalog-runtime/reviewed-evidence/T062/source-observations.json SHA256 340f09b86d7686954805a8cc7f03551cca82f0c0b1ae83e8a8d326201ff80724",
+        "https://efootball-web.konami.net/probability_kr.php DOM SHA256 6fae6ed23b90704bb1becbc9adbdc8ab9e877353cc23a0192dd9bdf374fa78c5",
+        "https://efhub.com/new-players DOM SHA256 9b918a0d5b964bed28d6c84cf210b580336bf95ff1db32c1545b8e3235212b27",
+        "https://efhub.com/packs/european-clubs-selection-17-dec-26 DOM SHA256 dd829b32baa01adcb844a9c146fbd1bde93079cf48f54e1c63233bcda26488f6",
+        "https://www.konami.com/efootball/ko/topic/promotion/agent/1469/ DOM SHA256 6bc8c186f9a1384a5b25e8e4c49bfde91ace4c00ed65d6cbce9737a8274cff7b",
+        "https://pesdb.net/efootball/packs/manchester-united-2026-12-17 DOM SHA256 f7fff3e57511ef4689b0525e31f055789f44fed0d70fcf134a10cdb78edbc3d7",
+        "https://efhub.com/players/88047634875188 DOM SHA256 2af79609a96ebda89a5bfaeab0d35b8326af83040840d132cfc9db8ca13a611e",
+        "https://efhub.com/players/88047634878080 DOM SHA256 76fd12c18c36f022a3c56ba04aa89ac338aa1eaab4e66ee2fd52d58257ab63a9",
+        "https://efhub.com/players/88047634878520 DOM SHA256 66150ea6b245e89d9f5c9447970a1ba8416aac3d72f6bbe41efcf12df37fad50"
+      ]
     }
   ]
 }
