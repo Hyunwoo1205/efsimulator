@@ -14,6 +14,8 @@
 /.next/
 /.vinext/
 /out/
+# Private 3D review module and binary assets are supplied only to a local copy.
+/public/opening-3d/
 next-env.d.ts
 *.tsbuildinfo
 

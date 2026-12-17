@@ -12,6 +12,7 @@ import { prepareSimulatorPack } from "../../lib/simulator/prepare.mjs";
 import { poolFingerprint } from "../../lib/simulator/session.mjs";
 import { secureRandomInt } from "../../lib/simulator/random.mjs";
 import { orderSimulatorResults } from "../../lib/simulator/result-order.mjs";
+import { warmOpening } from "../../lib/simulator/opening-source.mjs";
 import { createSimulatorStore } from "../../lib/simulator/storage.mjs";
 
 type Round = { id: string; number: number; remainingSpecialIds: string[]; remainingStandardCount: number; drawCount: number; coinCost: number };
@@ -135,6 +136,9 @@ function SimulatorSelection({ chosenId }: { chosenId: string }) {
   let changed = false;
   if (session && pack && preparation.ready) { try { changed = session.poolFingerprint !== poolFingerprint(pack); } catch { changed = true; } }
   const ready = Boolean(preparation.ready && session && !restoring && !storageError && !changed && !busy && !pending && !replayId && !resetOpen);
+  useEffect(() => {
+    if (ready) void warmOpening();
+  }, [ready]);
   const options = session?.snapshot.drawOptions ?? pack?.drawOptions;
   const title = pack ? packTitle(pack) : session?.snapshot.packTitle ?? "선수팩";
   const initial = session?.initial ?? (pack ? { totalPlayerCount: pack.totalPlayerCount, specialPlayerCount: pack.playerCount, standardPlayerCount: pack.standardPlayerCount } : null);

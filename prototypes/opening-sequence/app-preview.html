@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>STUDIO XI · 선수팩 개봉 미리보기 · C144</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#eff9f6;--mute:#a3bbb4;--accent:#a0fbc7;--border:#284039;--panel:#0f1d19}
+body{margin:0;background:radial-gradient(ellipse at 15% -35%,#143d31,transparent 62%),#08120f;color:var(--ink);min-height:100vh;font:15px/1.5 system-ui,"Malgun Gothic",sans-serif;letter-spacing:-.02em;word-break:keep-all}
+main{width:min(calc(100% - 64px),1320px);margin:auto;padding-bottom:36px}
+header,.bar,.meta,.actions,.route,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px;font:900 17px Arial,sans-serif;letter-spacing:.105em}
+.brand svg{width:35px;height:26px;fill:var(--accent)}
+.code,.tag{font:700 11px/1.5 ui-monospace,monospace;letter-spacing:.08em;color:var(--accent)}
+.code{display:flex;gap:12px;align-items:center}
+.code span{font:500 13px/1.4 system-ui,sans-serif;letter-spacing:0;color:var(--mute)}
+.heading{margin:clamp(18px,4vh,38px) 0 20px;align-items:baseline}
+h1,p,figure{margin:0}
+h1{font-size:clamp(26px,3vw,39px);line-height:1.25;letter-spacing:-.065em}
+.heading p{color:var(--mute);font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.screen,aside{min-width:0;border-radius:18px;border:1px solid var(--border);overflow:hidden;background:var(--panel)}
+.bar{padding:14px 20px;font-size:14px}
+.bar strong{font-size:15px}
+.tag{display:inline-flex;align-items:center;gap:8px}
+.tag::before{content:"";display:block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.stage{--duration:1800ms;background:#030c0b;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;container-type:inline-size}
+.stage::before{content:"";display:block;aspect-ratio:16/9;width:100%;grid-area:1/1}
+#surface,#cover,.film,canvas{position:absolute;inset:0;width:100%;height:100%}
+#surface{visibility:hidden;overflow:hidden;background:#010706}
+#layer{position:absolute;left:50%;top:50%;width:240px;height:340px;margin-left:-120px;margin-top:-170px;visibility:hidden;transform-origin:center;overflow:hidden;border-radius:14px}
+#layer[data-standard=true]::after{content:"";position:absolute;inset:0;transform:translateX(var(--glint,-130%));background:linear-gradient(110deg,transparent 30%,#ebfff878 49%,transparent 65%)}
+#cover{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#267759 0,#0c3e35 26%,#062220 51%,#031110 88%)}
+.film{opacity:.46}
+.seal{display:grid;position:relative;place-items:center;aspect-ratio:12/17;height:70%;filter:drop-shadow(0 22px 21px #030e09bc);transform:perspective(1050px) rotateY(-13deg) rotateZ(7deg)}
+.seal>svg{width:100%;height:100%;position:absolute;inset:0}
+#cover::after{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse,#fff,#c4ffdc 28%,transparent 66%)}
+[data-state="2d"] .seal{animation:reveal var(--duration) ease-in both}
+[data-state="2d"] #cover::after{animation:beam var(--duration) ease-in both}
+@keyframes reveal{50%{transform:perspective(1050px) rotateY(0) scale(.96)}85%{opacity:1;filter:brightness(1.7)}100%{opacity:0;transform:scale(1.25);filter:brightness(2)}}
+@keyframes beam{0%,66%{opacity:0}91%{opacity:.95}100%{opacity:0}}
+[data-state="3d"] #surface{visibility:visible}
+[data-state="3d"] #cover,[data-state="results"] #cover{display:none}
+#grid{grid-area:1/1;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4cqw;padding:3cqw;position:relative}
+#grid.single{width:min(39%,330px);grid-template-columns:1fr}
+.card{display:block;width:100%;height:auto;aspect-ratio:12/17}
+#layer .card{height:100%}
+.actions{padding:18px 20px}
+#message{font-size:14px;color:#c9dcd5}
+button,select{font:inherit;color:inherit;cursor:pointer;min-height:46px;border-radius:10px;border:1px solid var(--border)}
+button{padding:10px 20px;transition:background-color .15s}
+button:focus-visible,select:focus-visible{outline:3px solid #f1ff9e;outline-offset:3px}
+button:disabled,select:disabled{cursor:default}
+#play,#skip{display:flex;gap:18px;align-items:center;justify-content:center;flex:none;background:var(--accent);font-weight:750;color:#062919;border:0}
+#play:hover{background:#d0ffe3}
+#skip{background:#293e37;color:var(--ink)}
+#skip:hover{background:#35534a}
+#skip small{font:12px ui-monospace,monospace;color:#cee0dc}
+[hidden]{display:none!important}
+aside{padding:21px}
+fieldset{border:none;margin:0;padding:0;min-width:0}
+legend,label{display:block;padding:0;font-size:14px;font-weight:700;margin-bottom:12px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.options button,select{background:#0a1613;text-align:left}
+.options button{padding:12px 10px;font-size:13px;color:#aac5bb}
+.options b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.options [aria-pressed=true]{background:#153c2c;color:#a7e5c0;border-color:#84deb3}
+.options button:hover:enabled,select:hover:enabled{border-color:var(--accent)}
+select{width:100%;padding:0 9px}
+.route{margin-top:18px;border-top:1px solid var(--border);padding-top:17px}
+.route .tag{font-size:10px}
+aside p,footer{color:var(--mute);font-size:13px;line-height:1.7}
+#hint{min-height:3.4em;margin-top:12px}
+.meta{padding:14px 0 0;font-size:13px}
+.meta strong{color:var(--accent);font-weight:650;text-align:right}
+footer{padding-top:16px;display:flex;gap:12px;align-items:baseline}
+footer span{flex:none;color:#c5e1d5;font-weight:600}
+@media(max-width:900px){
+ main{width:calc(100% - 36px)}
+ .layout{grid-template-columns:1fr;gap:14px}
+ aside{display:grid;gap:20px;grid-template-columns:1fr 1fr}
+ .route{margin-top:0;padding-top:0;border:0}
+ .meta{grid-column:1/-1;border-top:1px solid var(--border)}
+}
+@media(max-width:600px){
+ main{width:calc(100% - 24px)}
+ header{padding:15px 0}
+ .code span{display:none}
+ .heading{display:block;margin:18px 0 14px}
+ .heading p{font-size:13px;margin-top:6px}
+ .stage::before{aspect-ratio:4/3}
+ .bar,.actions{padding:13px}
+ .actions{gap:10px;align-items:stretch;flex-direction:column}
+ #message{font-size:13px}
+ #skip small{display:none}
+ aside{display:block;padding:15px}
+ .options button{padding:9px 11px}
+ .route{margin-top:16px}
+ .meta{margin-top:12px}
+ #grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2cqw;padding:2cqw}
+ #grid.single{width:47%}
+ #hint{min-height:0;font-size:12px}
+ footer{display:block}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 42 30" aria-hidden="true"><path d="M0 0h10l5 8 5-8h10L20 15l10 15H20l-5-8-5 8H0l10-15zM34 0h8v30h-8z"/></svg>STUDIO XI</div>
+ <div class="code"><span>비공개 연동 미리보기</span>C144</div>
+</header>
+<div class="heading">
+ <h1>선수팩 개봉</h1>
+ <p>정해진 카드 구성을 선택하고 개봉부터 결과까지 확인하세요.</p>
+</div>
+<div class="layout">
+<section class="screen" aria-label="개봉 연출과 카드 결과">
+ <div class="bar"><strong id="title">특수 3장 · 일반 7장</strong><span class="tag" id="status">준비</span></div>
+ <div class="stage" id="stage" data-state="idle">
+  <div id="surface" aria-hidden="true">
+   <canvas id="canvas"></canvas>
+   <div id="layer"></div>
+  </div>
+  <div id="cover" aria-hidden="true">
+   <svg class="film" preserveAspectRatio="xMidYMid slice" viewBox="0 0 960 540" fill="none">
+    <defs><pattern id="dots" patternUnits="userSpaceOnUse" width="8" height="8"><circle cx="3" cy="3" r=".9" fill="#c6ffe3" opacity=".27"/></pattern></defs>
+    <rect width="960" height="540" fill="url(#dots)"/>
+    <g stroke="#a3ffe5" stroke-width="1" opacity=".38">
+     <path d="M0 270h960M480 0v540M0 215h960M0 325h960"/>
+     <circle cx="480" cy="270" r="214"/><circle cx="480" cy="270" r="222" stroke-dasharray="1 9"/>
+     <path d="M480 0 20 540M480 0 940 540M0 428h960M0 96h960"/>
+     <path d="M0 22h22V0M938 0v22h22M0 518h22v22M938 540v-22h22" stroke-width="4"/>
+    </g>
+    <g stroke="#baffd7" stroke-width="3"><path d="M144 270h18m-9-9v18M798 270h18m-9-9v18M278 96h18m-9-9v18M664 428h18m-9-9v18"/></g>
+   </svg>
+   <div class="seal">
+    <svg viewBox="0 0 240 340" fill="none">
+     <defs>
+      <linearGradient id="foil" x1="0" y1="0" x2=".89" y2="1"><stop stop-color="#d6ffe9"/><stop offset=".33" stop-color="#52d7ac"/><stop offset=".57" stop-color="#ddffc2"/><stop offset=".87" stop-color="#44dca8"/><stop offset="1" stop-color="#bafdef"/></linearGradient>
+      <linearGradient id="base" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#125840"/><stop offset=".57" stop-color="#0c2f2e"/><stop offset="1" stop-color="#0a201a"/></linearGradient>
+      <pattern id="wire" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(25)"><path d="M0 0v6" stroke="#dbffcb" opacity=".17"/></pattern>
+     </defs>
+     <rect x="2" y="2" width="236" height="336" rx="14" fill="url(#base)" stroke="url(#foil)" stroke-width="3"/>
+     <rect x="10" y="10" width="220" height="320" rx="8" stroke="#9edfb0" stroke-opacity=".6"/>
+     <path d="M10 269 154 10h76v54L85 330H10z" fill="url(#wire)"/>
+     <g stroke="url(#foil)" opacity=".9"><path d="M25 55h190M25 285h190"/><circle cx="120" cy="170" r="88"/><circle cx="120" cy="170" r="80" stroke-dasharray="1 4"/></g>
+     <path fill="url(#foil)" d="M56 127h29l15 23 15-23h28l-28 43 28 43h-28l-15-23-15 23H56l29-43zM155 127h24v86h-24z"/>
+     <g fill="#c1fcdc" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="10" letter-spacing="3"><text x="120" y="39">STUDIO XI</text><text x="120" y="310">PLAYER SERIES</text></g>
+    </svg>
+   </div>
+  </div>
+  <div id="grid" role="list" aria-label="표시 순서에 따른 개봉 결과" hidden></div>
+ </div>
+ <div class="actions">
+  <p id="message" role="status">빅타임 카드가 대표로 등장합니다.</p>
+  <button id="play" type="button"><span id="action">개봉 시작</span><span aria-hidden="true">→</span></button>
+  <button id="skip" type="button" hidden>건너뛰기 <small>Esc</small></button>
+ </div>
+</section>
+<aside aria-label="검토 설정">
+ <fieldset>
+  <legend>카드 구성</legend>
+  <div id="choices" class="options">
+   <button type="button" aria-pressed="true"><b>혼합 10장</b>특수 3 · 일반 7</button>
+   <button type="button" aria-pressed="false"><b>특수 1장</b>에픽</button>
+   <button type="button" aria-pressed="false"><b>일반 1장</b>공용 카드</button>
+   <button type="button" aria-pressed="false"><b>일반 10장</b>전원 일반</button>
+  </div>
+ </fieldset>
+ <div>
+  <div class="route"><label for="mode">재생 방식</label><span class="tag">TEST</span></div>
+  <select id="mode">
+   <option value="auto">3D 우선</option>
+   <option value="flat">기존 2D</option>
+   <option value="late">3D 준비 지연</option>
+   <option value="error">3D 준비 실패</option>
+  </select>
+  <p id="hint"></p>
+ </div>
+ <div class="meta"><span>재생 경로</span><strong id="path">시작 전</strong></div>
+</aside>
+</div>
+<footer><span>고정 예시</span><p>가상 선수만 사용합니다. 추첨과 코인 차감, 획득 기록 저장은 실행하지 않습니다. 기기에서 동작 줄이기를 켜면 바로 결과가 열립니다.</p></footer>
+</main>
+<!-- NOTICES -->
+<script>/* MODULES */</script>
+<script>
+'use strict';
+const data=/* DATA */;
+const $=id=>document.getElementById(id);
+const runtime=venueApp.createRuntime({data,env:window,start:venueApp.start,preload:venueApp.preload});
+const players=Object.freeze([
+  {id:'9007199254751005',name:'PLAYER 05',overallRating:97,position:'CMF',playerType:5},
+  {id:'9007199254751007',name:'PLAYER 07',overallRating:94,position:'CF',playerType:7},
+  {id:'9007199254751008',name:'PLAYER 08',overallRating:96,position:'RWF',playerType:8}
+].map(row=>Object.freeze(row)));
+function fixture(id,slots,title,note){
+  const results=slots.map(index=>Object.freeze(index===null?{kind:'standard'}:{kind:'special',cardId:players[index].id}));
+  const batch=Object.freeze({id,results:Object.freeze(results),count:results.length});
+  return Object.freeze({batch,title,note});
+}
+const cases=Object.freeze([
+  fixture('mixed',[0,null,2,null,null,null,1,null,null,null],'특수 3장 · 일반 7장','빅타임 카드가 대표로 등장합니다.'),
+  fixture('one',[0],'특수 1장','에픽 카드 한 장이 공개됩니다.'),
+  fixture('standard',[null],'일반 1장','선수 정보가 없는 공용 카드 한 장이 공개됩니다.'),
+  fixture('all',Array(10).fill(null),'일반 10장','빈 무대에서 일반 카드가 공개됩니다.')
+]);
+const mode=$('mode'),play=$('play'),skip=$('skip'),grid=$('grid'),stage=$('stage');
+const choices=[...$('choices').querySelectorAll('button')];
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const guide={
+  auto:'3D 장면이 1.5초 안에 준비되지 않으면 2D로 이어집니다.',
+  flat:'3D를 시작하지 않고 1.8초 동안 봉인 카드 연출을 재생합니다.',
+  late:'3D 응답을 2초 늦춥니다. 2D가 시작된 뒤에는 3D가 끼어들지 않습니다.',
+  error:'3D 준비 오류를 모의합니다. 2D를 거쳐 같은 결과를 엽니다.'
+};
+let selection=0,handle=null,playing=false;
+const grades={
+  7:['BIG TIME','#fff0a7','#bf812c','#392414'],
+  5:['EPIC','#bdffc3','#2bc79f','#083831'],
+  8:['SHOW TIME','#ffd7fc','#b175ed','#2a1e4e']
+};
+// Only the local fixed examples below provide artwork text.
+function card(player){
+  const [type,ink,edge,deep]=grades[player?.playerType]??['STANDARD','#d6e6e5','#819699','#283941'];
+  const figure=document.createElement('div');
+  const title=player?[player.name,type,player.position,'오버롤 '+player.overallRating].join(' · '):'일반 선수';
+  figure.setAttribute('role','listitem');
+  figure.setAttribute('aria-label',title);
+  figure.innerHTML='<svg class="card" aria-hidden="true" viewBox="0 0 240 340" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" fill="'+ink+'">'+
+    '<rect x="3" y="3" width="234" height="334" rx="14" stroke="'+ink+'" stroke-width="4" fill="'+deep+'"/>'+
+    '<path fill="'+edge+'" d="M5 226 149 5h63L5 319zM235 42 46 335h73L235 150z"/>'+
+    '<path stroke="'+ink+'" d="M7 180 120 6M235 207 154 334" fill="none"/>'+
+    '<circle cx="120" cy="167" r="85" fill="'+deep+'" stroke="'+ink+'" stroke-width="2"/>'+
+    '<circle cx="120" cy="167" r="73" stroke="'+ink+'" stroke-dasharray="1 6" fill="none" stroke-width="3"/>'+
+    '<g text-anchor="middle" font-weight="900"><text x="120" y="196" font-size="91" letter-spacing="-5">XI</text>'+
+    '<rect x="5" y="267" width="230" height="56" fill="'+deep+'"/>'+
+    '<text x="120" y="289" font-size="15" letter-spacing="2">'+type+'</text>'+
+    '<text x="120" y="316" font-size="23">'+(player?player.name:'STUDIO XI')+'</text></g>'+
+    (player?'<text x="16" y="45" font-size="40" font-weight="900">'+player.overallRating+'</text><text x="18" y="69" font-size="18" font-weight="700">'+player.position+'</text>':'')+'</svg>';
+  return figure;
+}
+function options(){
+  $('hint').textContent=guide[mode.value];
+  if(mode.value==='auto'&&!motion.matches)runtime.preload().catch(()=>{});
+}
+function reset(i){
+  if(playing)return;
+  selection=i;
+  choices.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===i)));
+  $('title').textContent=cases[i].title;
+  $('message').textContent=cases[i].note;
+  $('status').textContent='준비';
+  stage.dataset.state='idle';
+  $('path').textContent='시작 전';
+  $('action').textContent='개봉 시작';
+  grid.hidden=true;
+}
+choices.forEach((button,i)=>button.onclick=()=>reset(i));
+mode.onchange=()=>{if(!playing){reset(selection);options();}};
+function busy(active){
+  playing=active;
+  play.hidden=active;skip.hidden=!active;
+  mode.disabled=active;
+  for(const button of choices)button.disabled=active;
+}
+let generation=0;
+play.onclick=()=>{
+  if(playing)return;
+  const run=++generation;
+  handle?.dispose();
+  handle=null;
+  const {batch}=cases[selection],test=mode.value;
+  const ordered=appHost.orderSimulatorResults(batch.results,players);
+  const input=appHost.createOpeningInput(batch,players);
+  // A fresh output surface prevents abandoned preparations from touching replays.
+  const canvas=document.createElement('canvas'),layer=document.createElement('div');
+  canvas.id='canvas';layer.id='layer';
+  layer.dataset.standard=String(!ordered[0].player);
+  layer.append(card(ordered[0].player));
+  $('surface').replaceChildren(canvas,layer);
+  grid.hidden=true;
+  busy(true);
+  stage.dataset.state='loading';
+  skip.focus({preventScroll:true});
+  const path=[];
+  function onPhase(phase){
+    if(run!==generation||!playing)return;
+    stage.dataset.state=phase;
+    const label=phase==='3d'?'3D':phase==='2d'?'2D':'준비 중';
+    $('status').textContent=label;
+    if(phase!=='loading')path.push(label);
+    $('path').textContent=path.join(' → ')||label;
+    $('message').textContent=phase==='loading'?'3D 장면을 준비하고 있습니다.':
+      phase==='3d'?'개봉 연출을 재생하고 있습니다.':
+      test==='flat'?'봉인 카드를 공개합니다.':'3D 준비를 마치지 못해 2D로 이어집니다.';
+  }
+  function onResults(){
+    if(run!==generation||!playing)return;
+    busy(false);
+    layer.style.visibility='hidden';
+    grid.replaceChildren(...ordered.map(row=>card(row.player)));
+    grid.className=batch.count===1?'single':'';
+    grid.hidden=false;
+    stage.dataset.state='results';
+    $('status').textContent='결과';
+    $('path').textContent=[...path,'결과'].join(' → ');
+    $('message').textContent='고정 결과 '+batch.count+'장 · 같은 카드로 다시 볼 수 있습니다.';
+    $('action').textContent='다시 보기';
+    play.focus({preventScroll:true});
+  }
+  const load=test==='flat'?null:async()=>{
+    if(test==='error')throw Error('Simulated setup failure');
+    if(test==='late')await new Promise(resolve=>setTimeout(resolve,2000));
+    return runtime;
+  };
+  handle=appHost.playOpening({input,canvas,layer,load,onPhase,onResults,env:window});
+};
+skip.onclick=()=>handle?.skip();
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&playing){event.preventDefault();handle?.skip();}
+});
+window.addEventListener('pagehide',event=>{
+  if(!event.persisted){generation++;handle?.dispose();}
+});
+options();
+</script>
+</body>
+</html>

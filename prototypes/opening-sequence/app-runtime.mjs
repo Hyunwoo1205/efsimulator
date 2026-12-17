@@ -1,0 +1,100 @@
+import { playerGrade } from '../../services/efsimulator-app/lib/catalog-order.mjs';
+import { orderSimulatorResults } from '../../services/efsimulator-app/lib/simulator/result-order.mjs';
+import { START, END, H, ease } from './camera.mjs';
+import { composedCard } from './composition.mjs';
+import { snapshotUniform } from './uniforms.mjs';
+import { createAdaptiveQuality, drawingSize } from './playback-quality.mjs';
+import { createMeter } from './playback-metrics.mjs';
+
+// Use the same leader as the app's visible result. The app owns the picture
+// and the entire transaction; the scene only needs the selected shirt.
+function profileFor({count,results,players,leaderId},data){
+  if((count!==1&&count!==10)||results.length!==count)throw Error('Invalid draw count');
+  if(leaderId===null&&results.every(r=>r.kind==='standard'))return {standard:true};
+  const {result,player}=orderSimulatorResults(results,players)[0];
+  if(result.kind!=='special'||!player||player.id!==leaderId)throw Error('Opening leader mismatch');
+  const metadata={[leaderId]:{...data.teams?.[leaderId],...data.prints?.[leaderId]}};
+  const shirt=snapshotUniform({players},result,{metadata});
+  if(!shirt)throw Error('Unavailable opening uniform');
+  return {...shirt,cardId:leaderId,playerType:player.playerType,grade:playerGrade(player).label};
+}
+
+// The host centres its own 240 × 340 DOM card above the canvas. CSS pixels
+// are independent of the 3D backing resolution and external image availability.
+function place(style,standard,s,width,height){
+  if(s<(standard?4.05:17.711)){
+    style.visibility='hidden';
+    return;
+  }
+  if(standard){
+    const u=ease(4.05,4.99,s);
+    const scale=Math.min(height*.68,width*.95)/340*(.76+.24*u);
+    style.opacity=String(ease(4.05,4.47,s));
+    style.transform='perspective(950px) translateY('+((1-u)*.09-.02)*height+
+      'px) rotateY('+(-66*(1-u))+'deg) scale('+scale+')';
+    style.setProperty('--glint',(-130+260*ease(4.58,5.88,s))+'%');
+  }else{
+    const c=composedCard(s,width/height),scale=height/H;
+    style.opacity=String(c.opacity);
+    style.transform='translate('+(c.x*scale-width/2)+'px,'+(c.y*scale-height/2)+
+      'px) rotate('+c.roll+'deg) scale('+(c.w*scale/240)+')';
+  }
+  style.visibility='visible';
+}
+
+// One private module per tab; only quality decisions survive between plays.
+// The host supplies a monotonic visible-time clock and owns skip and completion.
+export function createRuntime({data,env,start,preload}){
+  const adaptive=createAdaptiveQuality();
+  async function prepare({input,canvas,layer,signal}){
+    signal.throwIfAborted();
+    const profile=profileFor(input,data),standard=!!profile.standard;
+    const durationMs=standard?4200:(END-START)*1000;
+    const doc=canvas.ownerDocument,win=doc.defaultView;
+    const render=await start(canvas,data,{signal,env});
+    if(signal.aborted){
+      render.dispose();
+      signal.throwIfAborted();
+    }
+    const meter=createMeter();
+    let key=null,level='high',interrupted=doc.hidden,disposed=false,last=-1;
+    const interrupt=()=>{interrupted=true;};
+    function dispose(){
+      if(disposed)return;
+      disposed=true;
+      signal.removeEventListener('abort',dispose);
+      doc.removeEventListener('visibilitychange',interrupt);
+      win.removeEventListener('pagehide',interrupt);
+      layer.style.visibility='hidden';
+      render.dispose();
+    }
+    function draw(ms){
+      if(disposed||last===durationMs)return;
+      if(!Number.isFinite(ms)||ms<last||ms<0)throw Error('Invalid opening time');
+      const width=canvas.clientWidth,height=canvas.clientHeight,dpr=win.devicePixelRatio||1;
+      if(!width||!height)throw Error('Unavailable opening surface');
+      const aspect=width/height;
+      const next=adaptive.key(standard?'standard':'player',aspect,width,dpr);
+      if(next!==key){
+        if(key!==null||ms!==0)interrupt();
+        key=next;
+        level=adaptive.levelFor(key);
+      }
+      const {w,h}=drawingSize(width,aspect,dpr,true,false,level);
+      const elapsed=Math.min(durationMs,ms),s=START+elapsed/1000;
+      render(s,w,h,'film',profile,true,'auto',aspect);
+      if(disposed)return;
+      place(layer.style,standard,s,width,height);
+      last=elapsed;
+      if(!interrupted){
+        meter.sample(elapsed,elapsed/1000);
+        if(elapsed===durationMs)adaptive.finish(key,level,meter.report().overall);
+      }
+    }
+    signal.addEventListener('abort',dispose,{once:true});
+    doc.addEventListener('visibilitychange',interrupt);
+    win.addEventListener('pagehide',interrupt);
+    return {durationMs,draw,dispose};
+  }
+  return {preload:()=>preload(data,env),prepare};
+}

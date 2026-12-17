@@ -1,0 +1,176 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRuntime } from '../prototypes/opening-sequence/app-runtime.mjs';
+import { composedCard } from '../prototypes/opening-sequence/composition.mjs';
+import { createOpeningInput, playOpening } from '../services/efsimulator-app/lib/simulator/opening.mjs';
+
+const id='9007199254740993',other='9007199254740992';
+const players=[
+  {id:other,name:'Player A',playerType:5,position:'GK',overallRating:99},
+  {id,name:'Player B',playerType:7,position:'CF',overallRating:81},
+];
+const standards=n=>Array.from({length:n},()=>({kind:'standard'}));
+const mixed={
+  count:10,leaderId:id,players,
+  results:[{kind:'special',cardId:other},...standards(8),{kind:'special',cardId:id}]
+};
+const single={count:1,leaderId:id,players:[players[1]],results:[mixed.results.at(-1)]};
+const empty=count=>({count,leaderId:null,players:[],results:standards(count)});
+
+function fixture(){
+  const win=Object.assign(new EventTarget(),{devicePixelRatio:3});
+  const doc=Object.assign(new EventTarget(),{defaultView:win,hidden:false});
+  const canvas=Object.assign(new EventTarget(),{ownerDocument:doc,clientWidth:360,clientHeight:640});
+  const layer={style:{setProperty(k,v){this[k]=v;}}};
+  const data={teams:{[id]:{team:'Arsenal FC'}},prints:{[id]:{number:10},[other]:{number:3}}};
+  const env={};
+  const frames=[],disposals=[],starts=[];
+  const runtime=createRuntime({
+    data,env,preload:(input,source)=>{assert.equal(input,data);assert.equal(source,env);return 123;},
+    start:async(surface,input,options)=>{
+      assert.equal(surface,canvas);assert.equal(input,data);assert.equal(options.env,env);
+      starts.push(options.signal);
+      const render=(s,w,h,view,profile,linked,preview,aspect)=>{
+        frames.push({s,w,h,view,profile,linked,preview,aspect});
+      };
+      render.dispose=()=>disposals.push(options.signal);
+      return render;
+    }
+  });
+  const prepare=(input=mixed,signal=new AbortController().signal)=>runtime.prepare({input,canvas,layer,signal});
+  return {runtime,prepare,win,doc,canvas,layer,style:layer.style,frames,disposals,starts};
+}
+
+test('T059 private runtime uses the stored Big Time leader and only its exact shirt metadata',async()=>{
+  const {runtime,prepare,frames,style,canvas}=fixture();
+  assert.equal(runtime.preload(),123);
+  const before=structuredClone(mixed);
+  const run=await prepare();
+  assert.equal(run.durationMs,19000);
+  run.draw(0);
+  assert.equal(style.visibility,'hidden');
+  const {profile,s,linked,view,preview}=frames[0];
+  assert.equal(s,3);assert.equal(linked,true);assert.equal(view,'film');assert.equal(preview,'auto');
+  assert.equal(profile.cardId,id);
+  assert.equal(profile.name,'Player B');assert.equal(profile.grade,'Big Time');
+  assert.equal(profile.number,10);assert.equal(profile.source,'club');
+  assert.deepEqual(mixed,before);
+  run.draw(14710);assert.equal(style.visibility,'hidden');
+  run.draw(14800);assert.equal(style.visibility,'visible');
+  const card=composedCard(17.8,canvas.clientWidth/canvas.clientHeight);
+  assert.equal(Number(style.opacity),card.opacity);
+  assert.ok(Number(style.opacity)>0&&Number(style.opacity)<1);
+  assert.match(style.transform,/rotate\(.*deg\) scale\(/);
+  run.draw(19040);run.draw(19500);
+  assert.equal(frames.at(-1).s,22);
+  assert.equal(frames.length,4);
+  run.dispose();assert.equal(style.visibility,'hidden');
+});
+
+test('T059 single and ten anonymous cards share a neutral stage and finite reveal',async()=>{
+  for(const n of [1,10]){
+    const {prepare,frames,style}=fixture();
+    const run=await prepare(empty(n));
+    assert.equal(run.durationMs,4200);
+    run.draw(0);run.draw(1049);
+    assert.equal(style.visibility,'hidden');
+    run.draw(1150);assert.equal(style.visibility,'visible');
+    assert.match(style.transform,/perspective/);
+    assert.ok(Number(style.opacity)>0&&Number(style.opacity)<1);
+    run.draw(4200);
+    assert.equal(style.opacity,'1');
+    assert.equal(style['--glint'],'130%');
+    for(const frame of frames)assert.deepEqual(frame.profile,{standard:true});
+    run.dispose();assert.equal(style.visibility,'hidden');
+  }
+});
+
+test('T059 unavailable or inconsistent leaders fail before starting, unknown types stay neutral',async()=>{
+  const {prepare,frames,starts}=fixture();
+  for(const invalid of [{...mixed,leaderId:other},{...single,players:[]},
+    {...single,players:[...single.players,...single.players]},{...single,count:2},
+    {...single,leaderId:null}]){
+    await assert.rejects(prepare(invalid));assert.equal(starts.length,0);
+  }
+  const run=await prepare({...single,players:[{...players[1],playerType:999}]});
+  run.draw(0);assert.equal(frames[0].profile.grade,'등급 미확인');
+  assert.equal(frames[0].profile.playerType,999);
+  run.dispose();
+});
+
+test('T059 early and late aborts release only their own renderer without hiding a later reveal',async()=>{
+  const {prepare,starts,frames,style,disposals}=fixture();
+  const ac=new AbortController();
+  ac.abort();
+  await assert.rejects(prepare(single,ac.signal),{name:'AbortError'});
+  assert.equal(starts.length,0);
+  const late=new AbortController(),pending=prepare(single,late.signal);
+  late.abort();
+  await assert.rejects(pending,{name:'AbortError'});
+  assert.deepEqual(disposals,[late.signal]);
+  const live=new AbortController(),first=await prepare(single,live.signal);
+  first.draw(0);first.draw(17000);live.abort();
+  assert.equal(style.visibility,'hidden');
+  const second=await prepare(single);
+  second.draw(0);second.draw(17000);
+  first.dispose();first.draw(18000);
+  assert.equal(style.visibility,'visible');
+  assert.equal(frames.length,4);
+  assert.deepEqual(disposals,[late.signal,live.signal]);
+  second.dispose();second.dispose();assert.equal(disposals.length,3);
+});
+
+test('T059 adaptive size applies only to later, comparable complete plays',async()=>{
+  const {prepare,frames,canvas,doc,win}=fixture();
+  const round=async({gap=40,input=single,interrupt,limit}={})=>{
+    const run=await prepare(input);
+    run.draw(0);
+    const height=frames.at(-1).h;
+    if(interrupt)interrupt();
+    const end=limit??run.durationMs;
+    for(let ms=gap;ms<end;ms+=gap)run.draw(ms);
+    run.draw(end);
+    run.dispose();return height;
+  };
+  assert.equal(await round({limit:18000}),900);
+  assert.equal(await round({interrupt:()=>doc.dispatchEvent(new Event('visibilitychange'))}),900);
+  assert.equal(await round({interrupt:()=>win.dispatchEvent(new Event('pagehide'))}),900);
+  assert.equal(await round({interrupt:()=>{canvas.clientWidth=400;}}),900);
+  canvas.clientWidth=360;
+  assert.equal(await round({gap:1000}),900);
+  assert.equal(await round(),900);
+  assert.equal(await round({input:empty(1),gap:20}),900);
+  assert.equal(await round({gap:20}),720);
+  assert.equal(await round({gap:20}),720);
+  assert.equal(await round({gap:20}),900);
+});
+
+test('T059 app controller and private runtime complete one saved result despite late skip',async()=>{
+  for(const batch of [single,mixed,empty(1),empty(10)]){
+    const {runtime,win,doc,canvas,layer,frames,disposals}=fixture();
+    const input=createOpeningInput(batch,batch.players);
+    const phases=[],reduced=new EventTarget();
+    let reveals=0,frame=null,timer=null;
+    Object.assign(win,{
+      document:doc,matchMedia:()=>reduced,performance:{now:()=>0},
+      requestAnimationFrame(fn){frame=fn;return 1;},cancelAnimationFrame(){frame=null;},
+      setTimeout(fn){timer=fn;return 2;},clearTimeout(){timer=null;}
+    });
+    const session=playOpening({input,canvas,layer,env:win,load:async()=>runtime,
+      onPhase:phase=>phases.push(phase),onResults:()=>{reveals++;}});
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.deepEqual(phases,['loading','3d']);
+    assert.equal(timer,null);
+    assert.equal(frames[0].profile.cardId??null,batch.leaderId);
+    frame(0);
+    frame(batch.leaderId?15000:1500);
+    assert.equal(layer.style.visibility,'visible');
+    assert.equal(reveals,0);
+    frame(batch.leaderId?19000:4200);
+    session.skip();session.dispose();
+    assert.equal(layer.style.visibility,'hidden');
+    assert.equal(reveals,1);
+    assert.equal(disposals.length,1);
+    assert.equal(disposals[0].aborted,true);
+  }
+});

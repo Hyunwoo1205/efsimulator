@@ -5,8 +5,10 @@ import { Portrait } from "./catalog-ui";
 import { StandardCard } from "./standard-card";
 import type { Player } from "./catalog-data";
 import { orderSimulatorResults } from "../../lib/simulator/result-order.mjs";
+import { createOpeningInput, OPENING_DURATION_MS, playOpening } from "../../lib/simulator/opening.mjs";
+import { loadOpening } from "../../lib/simulator/opening-source.mjs";
 
-const OPENING_DURATION_MS = 1800;
+type Visual = "loading" | "2d" | "3d";
 
 export type DrawBatch = {
   id: string; commandId: string; roundId: string; roundNumber: number;
@@ -19,6 +21,14 @@ export function SimulatorResults({ batch, players, packTitle, animate, busy, onC
   batch: DrawBatch; players: Player[]; packTitle: string; animate: boolean; busy: boolean; onContinue: () => void;
 }) {
   const [phase, setPhase] = useState<"opening" | "results">(animate ? "opening" : "results");
+  // The parent keys this dialog by saved batch ID. A focus/storage refresh
+  // may clone the same session while an animation is already playing.
+  const [input] = useState(() => loadOpening ? createOpeningInput(batch, players) : null);
+  const initial = input ? "loading" : "2d";
+  const [visual, setVisual] = useState<Visual>(initial);
+  const run = useRef<ReturnType<typeof playOpening> | null>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const layer = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const next = useRef<HTMLButtonElement>(null);
   const topNext = useRef<HTMLButtonElement>(null);
@@ -38,20 +48,38 @@ export function SimulatorResults({ batch, players, packTitle, animate, busy, onC
       return;
     }
     skip.current?.focus();
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches) { setPhase("results"); return; }
-    // An original 2D transition; no claim about unobserved game/3D timing.
-    const timer = window.setTimeout(() => setPhase("results"), OPENING_DURATION_MS);
-    const reduce = () => { if (reduced.matches) setPhase("results"); };
-    reduced.addEventListener("change", reduce);
-    return () => { window.clearTimeout(timer); reduced.removeEventListener("change", reduce); };
-  }, [phase, batch.count]);
+    const current = playOpening({
+      input, load: loadOpening, canvas: canvas.current, layer: layer.current, env: window,
+      onPhase: setVisual, onResults: () => setPhase("results"),
+    });
+    run.current = current;
+    return () => { run.current = null; current.dispose(); };
+  }, [phase, batch.count, input]);
+  function reveal() {
+    if (run.current) run.current.skip();
+    else setPhase("results");
+  }
+  function replay() {
+    setVisual(initial);
+    setPhase("opening");
+  }
   const orderedResults = orderSimulatorResults(batch.results, players);
+  const leader = orderedResults[0]?.player;
   return <dialog ref={dialog} className="sim-result-dialog" aria-labelledby="sim-result-heading" onCancel={event => {
-    event.preventDefault(); if (phase === "opening") setPhase("results"); else if (!busy) onContinue();
+    event.preventDefault(); if (phase === "opening") reveal(); else if (!busy) onContinue();
   }}>
     <div className="sim-result-header"><div><p className="eyebrow">{batch.roundNumber}회차 · {batch.count}회 뽑기</p><h2 id="sim-result-heading">{phase === "opening" ? "카드를 공개합니다." : "획득한 선수"}</h2><p>{packTitle}</p></div>{phase === "results" && batch.count === 10 ? <div className="sim-result-header-controls"><span className="sim-result-cost">{batch.coinCost.toLocaleString("ko-KR")} 코인</span><button ref={topNext} type="button" className="primary-button sim-result-top-continue" disabled={busy} onClick={onContinue}>{busy ? "확인 중" : "계속하기"} →</button></div> : <span className="sim-result-cost">{batch.coinCost.toLocaleString("ko-KR")} 코인</span>}</div>
-    {phase === "opening" ? <div className="sim-opening"><div className="sim-opening-visual" aria-hidden="true" style={{ "--sim-opening-duration": `${OPENING_DURATION_MS}ms` } as CSSProperties}><div className="sim-sealed-card"><span>ef.</span><small>PLAYER COLLECTION</small></div></div><p role="status">저장된 추첨 결과를 공개하고 있습니다.</p><button ref={skip} className="text-button" type="button" onClick={() => setPhase("results")}>건너뛰기 ↗</button></div> : <>
+    {phase === "opening" ? <div className="sim-opening" data-visual={visual}>
+      {visual === "2d" ? <div className="sim-opening-visual" aria-hidden="true" style={{ "--sim-opening-duration": `${OPENING_DURATION_MS}ms` } as CSSProperties}><div className="sim-sealed-card"><span>ef.</span><small>PLAYER COLLECTION</small></div></div> :
+        <div className="sim-scene" aria-hidden="true">
+          <canvas ref={canvas} />
+          <div ref={layer} className="sim-scene-card sim-result-card" data-standard={input?.leaderId === null}>
+            {leader ? <Portrait player={leader} featured /> : input?.leaderId === null ? <StandardCard /> : null}
+          </div>
+        </div>}
+      <p role="status">{visual === "loading" ? "개봉 장면을 준비하고 있습니다." : "저장된 추첨 결과를 공개하고 있습니다."}</p>
+      <button ref={skip} className="text-button" type="button" onClick={reveal}>건너뛰기 ↗</button>
+    </div> : <>
       <div className={`sim-results-grid ${batch.count === 1 ? "single" : "multiple"}`} aria-label={`획득한 선수 ${batch.count}명`}>
         {orderedResults.map(({ result, player, acquisitionIndex }) => {
           return <div className="sim-result-card" key={`${batch.id}-${acquisitionIndex}`}>
@@ -59,7 +87,7 @@ export function SimulatorResults({ batch, players, packTitle, animate, busy, onC
           </div>;
         })}
       </div>
-      <div className="sim-result-actions"><button type="button" className="text-button" disabled={busy} onClick={() => setPhase("opening")}>연출 다시 보기</button><button ref={next} type="button" className="primary-button" disabled={busy} onClick={onContinue}>{busy ? "확인 중" : "계속하기"} →</button></div>
+      <div className="sim-result-actions"><button type="button" className="text-button" disabled={busy} onClick={replay}>연출 다시 보기</button><button ref={next} type="button" className="primary-button" disabled={busy} onClick={onContinue}>{busy ? "확인 중" : "계속하기"} →</button></div>
     </>}
   </dialog>;
 }

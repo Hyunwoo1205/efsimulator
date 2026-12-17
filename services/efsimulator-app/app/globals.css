@@ -57,6 +57,22 @@
 
 /* The final part of the committed-result reveal charges to white, then releases light. */
 .sim-opening{padding:24px 0}
+/* Keep the 3D surface measurable while preparing the first frame. */
+.sim-opening:not([data-visual="2d"]){position:relative;min-height:0;padding:0;gap:8px}
+.sim-scene{position:relative;isolation:isolate;overflow:hidden;background:#020712;width:min(100%,max(240px,calc((100dvh - 260px)*16/9)));aspect-ratio:16/9}
+.sim-scene canvas{display:block;width:100%;height:100%}
+.sim-scene .sim-scene-card{position:absolute;top:50%;left:50%;width:240px;height:340px;margin:-170px 0 0 -120px;transform-origin:center;visibility:hidden;pointer-events:none}
+.sim-scene-card[data-standard=true]{overflow:hidden}
+.sim-scene-card[data-standard=true]::after{content:"";position:absolute;inset:0;transform:translateX(var(--glint,-130%));background:linear-gradient(110deg,transparent 30%,#ebfff841 49%,transparent 65%)}
+.sim-opening[data-visual=loading] .sim-scene>*{opacity:0}
+.sim-opening:not([data-visual="2d"])>button{position:absolute;z-index:1;right:10px;top:10px;min-height:44px;padding:8px 16px;background:#061816ed;color:#fff;border:1px solid #ffffff73;border-radius:22px}
+.sim-opening:not([data-visual="2d"])>button:focus-visible{outline:3px solid #98ffcb;outline-offset:2px}
+@media(max-aspect-ratio:4/3){
+  .sim-scene{width:min(100%,max(200px,calc((100dvh - 248px)*4/3)));aspect-ratio:4/3}
+}
+@media(max-aspect-ratio:3/4){
+  .sim-scene{width:min(100%,max(165px,calc((100dvh - 216px)*9/16)));aspect-ratio:9/16}
+}
 .sim-opening-visual{position:relative;isolation:isolate;width:174px;aspect-ratio:240/340;flex:none}
 .sim-opening-visual::before,.sim-opening-visual::after{content:"";position:absolute;pointer-events:none;z-index:-1;opacity:0;border-radius:50%}
 .sim-opening-visual::before{

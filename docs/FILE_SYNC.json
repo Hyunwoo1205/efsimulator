@@ -282,7 +282,7 @@
         "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때",
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때"
       ],
-      "reviewed_in": "T062"
+      "reviewed_in": "T059"
     },
     {
       "path": "README.md",
@@ -1089,7 +1089,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T062"
+      "reviewed_in": "T059"
     },
     {
       "path": "docs/FILE_SYNC_AUDIT.md",
@@ -1205,7 +1205,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T062"
+      "reviewed_in": "T059"
     },
     {
       "path": "docs/SIMULATOR_PLAN.md",
@@ -1399,7 +1399,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T062"
+      "reviewed_in": "T059"
     },
     {
       "path": "docs/reference/ARCHITECTURE_BEFORE_PROBABILITY_SCOPE.md",
@@ -4945,17 +4945,20 @@
     },
     {
       "path": "services/efsimulator-app/.gitignore",
-      "role": "실제 앱 의존성·빌드·로컬 환경/인증 설정의 비추적 경계",
+      "role": "앱 의존성·비공개 3D 모듈·빌드·로컬 인증 설정 추적 제외",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/README.md",
         "services/efsimulator-app/package.json",
-        "docs/DEPLOYMENT.md"
+        "docs/DEPLOYMENT.md",
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/build-app.mjs"
       ],
       "update_when": [
-        "실제 앱 페이지/데이터/API 연동·보안 경계·표시 metadata 또는 공식 Sites 빌드/배포 계약 변경"
+        "실제 앱 페이지/데이터/API 연동·보안 경계·표시 metadata 또는 공식 Sites 빌드/배포 계약 변경",
+        "비공개 장면 모듈·빌드 스위치·캐시 위치·검토 및 복귀 절차 변경 시"
       ],
-      "reviewed_in": "T032"
+      "reviewed_in": "T059"
     },
     {
       "path": "services/efsimulator-app/.npmrc",
@@ -4987,7 +4990,7 @@
     },
     {
       "path": "services/efsimulator-app/README.md",
-      "role": "실제앱조회·2D추첨/IndexedDB·리셋/기록·공통일반표시와검증권위/배포범위안내",
+      "role": "실제 앱 조회·추첨·저장, 2D 유지와 비공개 3D 검토 및 복귀 안내",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/package.json",
@@ -5010,12 +5013,18 @@
         "services/efsimulator-app/app/components/simulator-results.tsx",
         "services/efsimulator-app/lib/simulator/result-order.mjs",
         "services/efsimulator-app/tests/simulator-result-order.test.mjs",
-        "services/efsimulator-app/lib/pack-preview.mjs"
+        "services/efsimulator-app/lib/pack-preview.mjs",
+        "docs/OPENING_3D.md",
+        "services/efsimulator-app/lib/simulator/opening-source.mjs",
+        "services/efsimulator-app/lib/simulator/opening.mjs",
+        "services/efsimulator-app/.gitignore",
+        "prototypes/opening-sequence/build-app.mjs"
       ],
       "update_when": [
-        "실제 앱 페이지/데이터/API 연동·보안 경계·표시 metadata 또는 공식 Sites 빌드/배포 계약 변경"
+        "실제 앱 페이지/데이터/API 연동·보안 경계·표시 metadata 또는 공식 Sites 빌드/배포 계약 변경",
+        "비공개 장면 모듈·빌드 스위치·캐시 위치·검토 및 복귀 절차 변경 시"
       ],
-      "reviewed_in": "T060"
+      "reviewed_in": "T059"
     },
     {
       "path": "services/efsimulator-app/app/api/v1/[[...path]]/route.ts",
@@ -5100,7 +5109,7 @@
     },
     {
       "path": "services/efsimulator-app/app/components/simulator-page.tsx",
-      "role": "팩이미지선택창·세션/원자명령·리셋/기록·획득표시·결과연결",
+      "role": "팩 선택·저장 세션·추첨·리셋·획득 내역과 결과 연결, 선택적 장면 사전 로딩",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/app/components/catalog-pages.tsx",
@@ -5111,16 +5120,19 @@
         "services/efsimulator-app/lib/simulator/storage.mjs",
         "services/efsimulator-app/app/globals.css",
         "services/efsimulator-app/app/components/pack-picker.tsx",
-        "services/efsimulator-app/app/components/pack-picker.css"
+        "services/efsimulator-app/app/components/pack-picker.css",
+        "docs/OPENING_3D.md",
+        "services/efsimulator-app/lib/simulator/opening-source.mjs"
       ],
       "update_when": [
-        "팩/세션상태·명령/복구·UI/접근성·잔여/획득표시흐름변경"
+        "팩/세션상태·명령/복구·UI/접근성·잔여/획득표시흐름변경",
+        "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시"
       ],
-      "reviewed_in": "T058"
+      "reviewed_in": "T059"
     },
     {
       "path": "services/efsimulator-app/app/components/simulator-results.tsx",
-      "role": "저장batch의정렬/2D·10명결과위쪽초점/스크롤·같은확인handler의상하단계속하기·단일보존",
+      "role": "저장된 결과의 2D 및 비공개 3D 표시·건너뛰기·재생·결과 초점과 확인 처리",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/app/components/simulator-page.tsx",
@@ -5129,12 +5141,18 @@
         "services/efsimulator-app/app/globals.css",
         "data/research/simulator-ui-reference-T017.json",
         "services/efsimulator-app/lib/simulator/result-order.mjs",
-        "services/efsimulator-app/tests/simulator-result-order.test.mjs"
+        "services/efsimulator-app/tests/simulator-result-order.test.mjs",
+        "docs/OPENING_3D.md",
+        "services/efsimulator-app/lib/simulator/opening.mjs",
+        "services/efsimulator-app/lib/simulator/opening-source.mjs",
+        "prototypes/opening-sequence/app-runtime.mjs",
+        "services/efsimulator-app/tests/simulator-opening.test.mjs"
       ],
       "update_when": [
-        "확정결과/2D모션/skip/계속·반응형/접근성·특수/일반표시변경"
+        "확정결과/2D모션/skip/계속·반응형/접근성·특수/일반표시변경",
+        "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시"
       ],
-      "reviewed_in": "T046"
+      "reviewed_in": "T059"
     },
     {
       "path": "services/efsimulator-app/app/components/standard-card.tsx",
@@ -5155,7 +5173,7 @@
     },
     {
       "path": "services/efsimulator-app/app/globals.css",
-      "role": "실제앱중앙메뉴/영문큰제목·두링크·카드/명단/2D결과반응형표시",
+      "role": "실제 앱 메뉴·팩·명단·결과 카드와 2D·선택적 3D 장면, 반응형 배치",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/README.md",
@@ -5168,12 +5186,14 @@
         "services/efsimulator-app/app/components/catalog-pages.tsx",
         "services/efsimulator-app/app/components/standard-card.tsx",
         "services/efsimulator-app/app/components/simulator-page.tsx",
-        "services/efsimulator-app/app/components/simulator-results.tsx"
+        "services/efsimulator-app/app/components/simulator-results.tsx",
+        "docs/OPENING_3D.md"
       ],
       "update_when": [
-        "실제 앱 페이지/데이터/API 연동·보안 경계·표시 metadata 또는 공식 Sites 빌드/배포 계약 변경"
+        "실제 앱 페이지/데이터/API 연동·보안 경계·표시 metadata 또는 공식 Sites 빌드/배포 계약 변경",
+        "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시"
       ],
-      "reviewed_in": "T047"
+      "reviewed_in": "T059"
     },
     {
       "path": "services/efsimulator-app/app/layout.tsx",
@@ -7604,7 +7624,7 @@
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "경기장·선수·표식의 병렬 준비와 로딩 작업 해제, 공 재질 준비와 개봉 장면 렌더링",
+      "role": "장면 병렬 준비·공 재질과 개봉 렌더링, 취소 신호 및 WebGL 자원 수명 연결",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7642,7 +7662,10 @@
         "tests/opening-sequence-composition.test.mjs",
         "prototypes/opening-sequence/playback-panel.mjs",
         "prototypes/opening-sequence/render-cost.mjs",
-        "prototypes/opening-sequence/asset-loader.mjs"
+        "prototypes/opening-sequence/asset-loader.mjs",
+        "prototypes/opening-sequence/scene-dispose.mjs",
+        "prototypes/opening-sequence/app-runtime.mjs",
+        "tests/opening-sequence-dispose.test.mjs"
       ],
       "update_when": [
         "장면 순서·시계·선수 표시·효과 합성·전환 변경 시",
@@ -7658,7 +7681,8 @@
         "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시",
         "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시",
         "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시",
-        "개봉 원본 로딩 수명·동시 사용·실패 복구 방식 변경 시"
+        "개봉 원본 로딩 수명·동시 사용·실패 복구 방식 변경 시",
+        "장면 생성과 취소, 문맥 유실 및 GPU 자원 해제 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8954,6 +8978,167 @@
       ],
       "update_when": [
         "관절 회전 정규화·보간·골격 합성 또는 절대 시각 동작 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/app-entry.mjs",
+      "role": "비공개 연동용 장면 생성과 원본 사전 로딩 내보내기",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/app-runtime.mjs",
+        "prototypes/opening-sequence/build-app.mjs"
+      ],
+      "update_when": [
+        "비공개 장면 모듈·빌드 스위치·캐시 위치·검토 및 복귀 절차 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/app-preview.html",
+      "role": "가상 1장·10장과 정상·2D·지연·실패의 비공개 연동 검토 화면",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "services/efsimulator-app/lib/simulator/opening.mjs",
+        "prototypes/opening-sequence/app-runtime.mjs",
+        "prototypes/opening-sequence/build-app.mjs"
+      ],
+      "update_when": [
+        "비공개 장면 모듈·빌드 스위치·캐시 위치·검토 및 복귀 절차 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/build-app.mjs",
+      "role": "개인 단일 페이지와 해시 원본·앱 모듈 및 검토용 웹 페이지 생성",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/app-entry.mjs",
+        "prototypes/opening-sequence/app-preview.html",
+        "prototypes/opening-sequence/web-assets.mjs",
+        "prototypes/opening-stage4/build-venue.mjs",
+        "services/efsimulator-app/lib/simulator/opening.mjs",
+        "services/efsimulator-app/lib/simulator/opening-source.mjs"
+      ],
+      "update_when": [
+        "비공개 장면 모듈·빌드 스위치·캐시 위치·검토 및 복귀 절차 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/scene-dispose.mjs",
+      "role": "장면 초기화 실패·취소·문맥 유실·종료 때 그래픽 자원과 이벤트 정리",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "tests/opening-sequence-dispose.test.mjs"
+      ],
+      "update_when": [
+        "장면 생성과 취소, 문맥 유실 및 GPU 자원 해제 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/app-runtime.mjs",
+      "role": "확정 결과로 특수·일반 장면과 앱 카드 위치를 동기화하고 재생 환경별 화질 조절",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "tests/opening-sequence-runtime.test.mjs",
+        "services/efsimulator-app/lib/simulator/opening.mjs",
+        "prototypes/opening-sequence/playback-quality.mjs",
+        "prototypes/opening-sequence/playback-metrics.mjs",
+        "prototypes/opening-sequence/composition.mjs",
+        "prototypes/opening-sequence/uniforms.mjs",
+        "services/efsimulator-app/lib/simulator/result-order.mjs"
+      ],
+      "update_when": [
+        "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "services/efsimulator-app/lib/simulator/opening-source.mjs",
+      "role": "기본 비활성 3D 스위치와 동일 출처 고정 모듈 로딩",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "services/efsimulator-app/lib/simulator/opening.mjs",
+        "services/efsimulator-app/README.md",
+        "services/efsimulator-app/app/components/simulator-page.tsx",
+        "services/efsimulator-app/app/components/simulator-results.tsx",
+        "prototypes/opening-sequence/build-app.mjs",
+        "services/efsimulator-app/tests/simulator-opening.test.mjs"
+      ],
+      "update_when": [
+        "비공개 장면 모듈·빌드 스위치·캐시 위치·검토 및 복귀 절차 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "services/efsimulator-app/lib/simulator/opening.mjs",
+      "role": "표시용 입력 사본·3D 준비 기한·2D 전환·중단·결과 단일 완료 처리",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "services/efsimulator-app/lib/simulator/opening-source.mjs",
+        "services/efsimulator-app/app/components/simulator-results.tsx",
+        "services/efsimulator-app/lib/simulator/result-order.mjs",
+        "services/efsimulator-app/tests/simulator-opening.test.mjs",
+        "prototypes/opening-sequence/app-runtime.mjs"
+      ],
+      "update_when": [
+        "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "services/efsimulator-app/tests/simulator-opening.test.mjs",
+      "role": "두 저장 연결에서 결과·비용 불변과 재생·지연·오류·취소·복귀 검증",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "services/efsimulator-app/lib/simulator/session.mjs",
+        "services/efsimulator-app/lib/simulator/storage.mjs",
+        "services/efsimulator-app/lib/simulator/opening-source.mjs",
+        "services/efsimulator-app/lib/simulator/opening.mjs"
+      ],
+      "update_when": [
+        "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-dispose.test.mjs",
+      "role": "장면 실패·해제·늦은 로딩·WebGL 유실 후 자원 정리 회귀 검사",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/scene-dispose.mjs"
+      ],
+      "update_when": [
+        "장면 생성과 취소, 문맥 유실 및 GPU 자원 해제 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-runtime.test.mjs",
+      "role": "확정 결과와 장면 어댑터 간 선택·시계·위치·적응 화질과 해제 검증",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/app-runtime.mjs",
+        "services/efsimulator-app/lib/simulator/opening.mjs"
+      ],
+      "update_when": [
+        "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시"
       ],
       "reviewed_in": "T059"
     }

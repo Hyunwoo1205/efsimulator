@@ -1,0 +1,144 @@
+import { orderSimulatorResults } from './result-order.mjs';
+
+export const OPENING_DURATION_MS = 1800;
+export const PREPARE_LIMIT_MS = 1500;
+
+// Copy only the fields a scene may see. Never pass prices, URLs, storage,
+// random sources, callbacks, or the rest of the pack to the renderer.
+export function createOpeningInput(batch, players) {
+  const { count, results } = batch ?? {};
+  if ((count !== 1 && count !== 10) || !Array.isArray(results) ||
+      results.length !== count || !Array.isArray(players)) return null;
+
+  const ids = new Set(), display = [], rows = [];
+  for (const result of results) {
+    if (!result || typeof result !== 'object' || Array.isArray(result) || !Object.hasOwn(result, 'kind')) return null;
+    if (result.kind === 'standard' && !Object.hasOwn(result, 'cardId') && Object.keys(result).length === 1) {
+      display.push(Object.freeze({ kind: 'standard' }));
+      continue;
+    }
+    const id = result.cardId;
+    if (result.kind !== 'special' || !Object.hasOwn(result, 'cardId') || Object.keys(result).length !== 2 ||
+        typeof id !== 'string' || !/^\d+$/.test(id) || ids.has(id)) return null;
+    ids.add(id);
+    display.push(Object.freeze({ kind: 'special', cardId: id }));
+  }
+  const seen = new Set();
+  for (const player of players) {
+    if (!ids.has(player?.id)) continue;
+    const { id, name, position, playerType, overallRating } = player;
+    if (seen.has(id) || typeof name !== 'string' || !name.trim() ||
+        (position != null && typeof position !== 'string') ||
+        (playerType != null && !Number.isSafeInteger(playerType)) ||
+        (overallRating != null && !Number.isFinite(overallRating))) return null;
+    seen.add(id);
+    rows.push(Object.freeze({ id, name, position, playerType, overallRating }));
+  }
+  if (seen.size !== ids.size) return null;
+  const leaderId = orderSimulatorResults(display, rows)[0].player?.id ?? null;
+  return Object.freeze({ count, leaderId, results: Object.freeze(display), players: Object.freeze(rows) });
+}
+
+// Each mount (including a replay) owns its timers, abort signal and callbacks.
+// No result acknowledgement is reachable from this controller.
+export function playOpening({ input, load, canvas, layer, onPhase, onResults, env }) {
+  const doc = env.document, motion = env.matchMedia('(prefers-reduced-motion: reduce)');
+  const controller = new AbortController();
+  let state = 'loading', scene = null, timer = null, frame = null;
+  let hidden = doc.hidden, elapsed = 0, last = null;
+  const now = () => env.performance.now();
+  const deadline = now() + PREPARE_LIMIT_MS;
+
+  function release(candidate) {
+    try { candidate?.dispose?.(); } catch { /* A failed teardown must never block the results. */ }
+  }
+  function pause() {
+    if (frame !== null) env.cancelAnimationFrame(frame);
+    frame = last = null;
+  }
+  function clear() {
+    if (timer !== null) env.clearTimeout(timer);
+    timer = null;
+    pause();
+    doc.removeEventListener('visibilitychange', visibility);
+    env.removeEventListener('pagehide', hide);
+    env.removeEventListener('pageshow', show);
+    canvas?.removeEventListener('contextlost', lost);
+    const current = scene;
+    scene = null;
+    controller.abort();
+    release(current);
+  }
+  function finish(notify) {
+    if (state === 'closed') return;
+    state = 'closed';
+    motion.removeEventListener('change', reduce);
+    clear();
+    if (notify) onResults();
+  }
+  const skip = () => finish(true);
+  const handle = { skip, dispose: () => finish(false) };
+  function reduce() { if (motion.matches) skip(); }
+  function fallback() {
+    if (state !== 'loading') return;
+    state = '2d';
+    clear();
+    if (state !== '2d') return;
+    timer = env.setTimeout(skip, OPENING_DURATION_MS);
+    onPhase('2d');
+  }
+  function lost() {
+    if (state === 'loading') fallback();
+    else if (state === '3d') skip();
+  }
+  function schedule() {
+    if (state === '3d' && !hidden && frame === null) frame = env.requestAnimationFrame(tick);
+  }
+  function hide() { hidden = true; pause(); }
+  function show() { hidden = doc.hidden; schedule(); }
+  function visibility() { if (doc.hidden) hide(); else show(); }
+  function tick(timestamp) {
+    frame = null;
+    if (state !== '3d' || hidden || doc.hidden) { last = null; return; }
+    if (last !== null) elapsed = Math.min(scene.durationMs, elapsed + Math.max(0, timestamp - last));
+    last = timestamp;
+    try {
+      if (elapsed > 0) scene.draw(elapsed);
+      if (state !== '3d') return;
+      if (elapsed >= scene.durationMs) skip();
+      else schedule();
+    } catch { skip(); }
+  }
+  async function prepare() {
+    try {
+      const module = await load();
+      if (state !== 'loading' || now() >= deadline) return fallback();
+      const candidate = await module.prepare({ input, canvas, layer, signal: controller.signal });
+      if (state !== 'loading') { release(candidate); return; }
+      scene = candidate;
+      if (now() >= deadline || !Number.isFinite(scene?.durationMs) || scene.durationMs <= 0) return fallback();
+      scene.draw(0);
+      // Synchronous shader work may run past the deadline before the timer can fire.
+      if (state !== 'loading' || now() >= deadline) return fallback();
+      env.clearTimeout(timer);
+      timer = null;
+      state = '3d';
+      onPhase('3d');
+      schedule();
+    } catch { lost(); }
+  }
+
+  motion.addEventListener('change', reduce);
+  if (motion.matches) skip();
+  else if (!input || !load || !canvas || !layer) fallback();
+  else {
+    canvas.addEventListener('contextlost', lost);
+    doc.addEventListener('visibilitychange', visibility);
+    env.addEventListener('pagehide', hide);
+    env.addEventListener('pageshow', show);
+    timer = env.setTimeout(fallback, PREPARE_LIMIT_MS);
+    onPhase('loading');
+    void prepare();
+  }
+  return handle;
+}

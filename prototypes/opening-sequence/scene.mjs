@@ -1,5 +1,6 @@
 export { createPlaybackPanel } from './playback-panel.mjs';
 import { preload, withPreload } from './asset-loader.mjs';
+import { managedScene } from './scene-dispose.mjs';
 export { preload };
 export { createReview } from './review.mjs';
 export { createBatchOpening, createSingleOpening } from './single-result.mjs';
@@ -76,34 +77,36 @@ function portrait(renderer,model,player,update,cost){
   return still;
 }
 
-export async function start(canvas,data){
+export async function start(canvas,data,options={}){
   const now=()=>performance.now(),started=now();
-  return withPreload(data,assets=>buildScene(canvas,data,assets,now,started));
+  const {signal,env}=options;
+  if(signal?.aborted)throw new DOMException('Opening cancelled','AbortError');
+  return withPreload(data,assets=>managedScene(canvas,signal,
+    ()=>new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'}),
+    life=>buildScene(canvas,data,assets,now,started,life,signal)),env);
 }
 
-async function buildScene(canvas,data,assets,now,started){
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
-  let lost=false;
-  renderer.domElement.addEventListener('webglcontextlost',()=>{
-    lost=true;
-    canvas.dispatchEvent(new Event('contextlost'));
-  });
-  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,W/H,.02,315);
+async function buildScene(canvas,data,assets,now,started,life,signal){
+  const {renderer,own,check}=life;
+  const scene=own(new THREE.Scene()),cam=new THREE.PerspectiveCamera(35,W/H,.02,315);
   const g=canvas.getContext('2d',{alpha:false}),mini=sheet(224,100),m=mini.getContext('2d');
   const glow=sheet(224,100),b=glow.getContext('2d');b.filter='contrast(215%) brightness(138%) blur(2.3px)';
   const loading=now();
   const {data:source,stats}=await assets;
+  check();
   // Keep the GLTF worker and atlas decoder busy while parsing the player.
   const [venue,marks,model]=await Promise.all([
-    readVenue(source),loadMarks(source.marks),
+    readVenue(source).then(value=>{own(value.scene);return value;}),loadMarks(source.marks),
     Promise.resolve().then(()=>decode(source.model instanceof Uint8Array?source.model:unpackBase64(source.model)))
   ]);
+  check();
   const building=now();
   const stadium=createStadium(scene,venue);
   // One skeleton, one animation clock and one physical body. Changing
   // appearances leaves the camera, contact solver and pitch coordinates alone.
   const {player,update,select}=createActor(model);
-  const examples=samples.map(p=>resolveUniform(p)),ball=createBall();
+  own(player); // The portrait pass temporarily detaches this from the cast.
+  const examples=samples.map(p=>resolveUniform(p)),ball=own(createBall());
   // A single visibility switch also excludes the pitch shadow, jets and
   // all other special-card effects from an anonymous batch.
   const cast=new THREE.Group();
@@ -127,7 +130,8 @@ async function buildScene(canvas,data,assets,now,started){
     cost.copied();
   }
   function render(s,w,h,view='film',selection=0,linkedFace=false,preview='auto',aspect=original){
-    if(lost||renderer.getContext().isContextLost())throw Error('WebGL context lost');
+    check();
+    if(renderer.getContext().isContextLost())throw Error('WebGL context lost');
     const profile=typeof selection==='number'?examples[selection]:selection;
     if(!profile)return null; // Missing or cancelled result.
     if(sameImage(previous,s,w,h,view,profile,linkedFace,preview,aspect)){
@@ -228,15 +232,21 @@ async function buildScene(canvas,data,assets,now,started){
   // texture objects of this context without drawing a hidden animation.
   let warmup;
   render.prime=()=>{
+    if(life.closed)return null;
     if(warmup)return warmup;
-    if(lost||!cast.visible||renderer.getContext().isContextLost())return null;
+    if(!cast.visible||renderer.getContext().isContextLost())return null;
     const textures=new Set();
     ball.traverse(o=>{
       if(o.material?.map)textures.add(o.material.map);
       if(o.material?.normalMap)textures.add(o.material.normalMap);
     });
     for(const texture of textures)renderer.initTexture(texture);
-    warmup=renderer.compileAsync(ball,cam,scene).then(()=>textures.size);
+    // Three's async compiler polls material state even after disposal.
+    // A cancellable host may remove this scene in the middle of that poll.
+    if(signal){
+      renderer.compile(ball,cam,scene);
+      warmup=Promise.resolve(textures.size);
+    }else warmup=renderer.compileAsync(ball,cam,scene).then(()=>life.closed?0:textures.size);
     return warmup;
   };
   render.describe=kit=>{
