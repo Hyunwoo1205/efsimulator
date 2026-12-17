@@ -24,11 +24,11 @@ import { createStadium } from './stadium.mjs';
 import { createBeams, finishLight } from './lights.mjs';
 import { createPitch } from './pitch.mjs';
 import { createFrameCost, sameImage } from './render-cost.mjs';
-import { W,H,WIDE_AT,VOLLEY_AT,lens,inspectionLens,ease,ballInsert,shirtLens } from './camera.mjs';
+import { W,H,WIDE_AT,VOLLEY_AT,lens,inspectionLens,ease,ballInsert } from './camera.mjs';
 import { compose, composedCard, original } from './composition.mjs';
 
 const sheet=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
-function setLens(cam,{eye,target,x,y,f,roll},aspect){
+function setLens(cam,{eye,target,x,y,f,roll},aspect,screenFrame){
   cam.aspect=aspect;
   cam.position.fromArray(eye);cam.lookAt(...target);cam.rotateZ(roll*Math.PI/180);
   cam.fov=360/Math.PI*Math.atan(H/(2*f));
@@ -36,6 +36,12 @@ function setLens(cam,{eye,target,x,y,f,roll},aspect){
   // A shifted optical centre keeps the action on the measured pixel at any resolution.
   const p=cam.projectionMatrix.elements;
   p[8]=1-2*x/(H*aspect);p[9]=2*y/H-1;
+  // Map the unchanged film onto the canvas. Scale the off-axis terms too,
+  // so the extra area beyond the original frame is shared by both sides.
+  if(screenFrame){
+    p[0]*=screenFrame.sx;p[8]*=screenFrame.sx;
+    p[5]*=screenFrame.sy;p[9]*=screenFrame.sy;
+  }
   cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
   cam.updateMatrixWorld(true);
 }
@@ -129,7 +135,7 @@ async function buildScene(canvas,data,assets,now,started,life,signal){
     g.drawImage(renderer.domElement,0,0);
     cost.copied();
   }
-  function render(s,w,h,view='film',selection=0,linkedFace=false,preview='auto',aspect=original){
+  function render(s,w,h,view='film',selection=0,linkedFace=false,preview='auto',aspect=original,screenFrame){
     ensureActive();
     if(renderer.getContext().isContextLost())throw Error('WebGL context lost');
     const profile=typeof selection==='number'?examples[selection]:selection;
@@ -146,12 +152,13 @@ async function buildScene(canvas,data,assets,now,started,life,signal){
       render.lastCost=cost.frame;
       return canvas;
     }
+    const filmAspect=screenFrame?.aspect??aspect;
     if(profile.standard===true){
       empty??=createEmptyStage(scene,stadium);
       cast.visible=false;
       empty.group.visible=true;
       resize(w,h);
-      setLens(cam,compose(empty.update(s),s,aspect,'standard'),aspect);
+      setLens(cam,compose(empty.update(s),s,filmAspect,'standard'),filmAspect,screenFrame);
       renderer.setClearColor(0x020712);
       draw(cost);
       return done();
@@ -178,7 +185,6 @@ async function buildScene(canvas,data,assets,now,started,life,signal){
     const insert=view==='film'&&ballInsert(s);
     const {frame,ball:xyz,spin,sideSpin}=insert?{}:perform(model,s);
     const check=view==='film'?null:inspectionLens(view,frame);
-    const shirt=view==='film'&&profile.showShirt?shirtLens(s,frame,aspect):null;
     const camera=check??(insert?lens(s):lens(s,xyz,frame.points[5],frame.points[0][2]));
     const macro=!!camera.studio;
     renderer.setClearColor(macro?0x010205:0x020712);
@@ -191,8 +197,7 @@ async function buildScene(canvas,data,assets,now,started,life,signal){
     fountains(check?8:s,stage);light(check?16.4:s,macro);
     beams(check?8:s,stage);field(check?16.4:s,frame?.points,xyz,macro,stage);
     player.visible=!macro;ball.visible=!!check||s>=6.89;
-    // Reuse the soft rear light and the skinned texture, without an overlay.
-    if(!macro)update(frame,s,xyz,!!(check||shirt));
+    if(!macro)update(frame,s,xyz,!!check);
     if(macro){
       const k=1-ease(6.8,7.64,s);
       ball.position.set(0,0,0);
@@ -200,7 +205,7 @@ async function buildScene(canvas,data,assets,now,started,life,signal){
     }else{
       ball.position.fromArray(xyz);ball.rotation.set(spin,.28,.13+sideSpin,'ZXY');
     }
-    setLens(cam,shirt??compose(camera,s,aspect,view),aspect);
+    setLens(cam,compose(camera,s,filmAspect,view),filmAspect,screenFrame);
     draw(cost);
     if(check)return done();
     // Small, softened copy for bloom, leaving the foreground type razor sharp.

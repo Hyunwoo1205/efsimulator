@@ -16,16 +16,22 @@ function profileFor({count,results,players,leaderId},data){
   const metadata={[leaderId]:{...data.teams?.[leaderId],...data.prints?.[leaderId]}};
   const shirt=snapshotUniform({players},result,{metadata});
   if(!shirt)throw Error('Unavailable opening uniform');
-  // A display name may fall back to the player's full name. Only request a
-  // close-up for a shirt label supplied for this exact card.
-  const print=metadata[leaderId].shirtName;
-  const showShirt=typeof print==='string'&&!!print.trim();
-  return {...shirt,showShirt,cardId:leaderId,playerType:player.playerType,grade:playerGrade(player).label};
+  return {...shirt,cardId:leaderId,playerType:player.playerType,grade:playerGrade(player).label};
+}
+
+// The former dialog selected one of three films with CSS aspect queries.
+// Fit that entire film, centred and at one uniform scale. The stadium can
+// extend past the original edges without a new shot or a change of timing.
+export function openingFrame(width,height){
+  const screen=width/height;
+  const aspect=screen<=3/4?9/16:screen<=4/3?4/3:16/9;
+  const sx=Math.min(1,aspect/screen),sy=Math.min(1,screen/aspect);
+  return {aspect,sx,sy,width:width*sx,height:height*sy};
 }
 
 // The host centres its own 240 × 340 DOM card above the canvas. CSS pixels
 // are independent of the 3D backing resolution and external image availability.
-function place(style,standard,s,width,height){
+function place(style,standard,s,{width,height,aspect}){
   if(s<(standard?4.05:17.711)){
     style.visibility='hidden';
     return;
@@ -38,7 +44,7 @@ function place(style,standard,s,width,height){
       'px) rotateY('+(-66*(1-u))+'deg) scale('+scale+')';
     style.setProperty('--glint',(-130+260*ease(4.58,5.88,s))+'%');
   }else{
-    const c=composedCard(s,width/height),scale=height/H;
+    const c=composedCard(s,aspect),scale=height/H;
     style.opacity=String(c.opacity);
     style.transform='translate('+(c.x*scale-width/2)+'px,'+(c.y*scale-height/2)+
       'px) rotate('+c.roll+'deg) scale('+(c.w*scale/240)+')';
@@ -86,9 +92,10 @@ export function createRuntime({data,env,start,preload}){
       }
       const {w,h}=drawingSize(width,aspect,dpr,true,false,level);
       const elapsed=Math.min(durationMs,ms),s=START+elapsed/1000;
-      render(s,w,h,'film',profile,true,'auto',aspect);
+      const frame=openingFrame(width,height);
+      render(s,w,h,'film',profile,true,'auto',aspect,frame);
       if(disposed)return;
-      place(layer.style,standard,s,width,height);
+      place(layer.style,standard,s,frame);
       last=elapsed;
       if(!interrupted){
         meter.sample(elapsed,elapsed/1000);

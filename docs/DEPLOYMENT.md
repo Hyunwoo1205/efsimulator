@@ -1,5 +1,12 @@
 # Sites 배포·DB API 운영 계획
 
+## T059 · C149 · 2026-12-17 KST · 운영 앱 v25
+
+[공개 시뮬레이터](https://efsimulator.hyunw09.chatgpt.site/simulator) v25에서 scene-c149.js를 사용한다. 소스 15aba67291277fb2e0ba76b6116c4ecb9e5d1d35, 버전 appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_0d42180014948191a6902b13994dfac2, 배포 appgdep_6b23b21581008191bffe5bf2a79d8a10의 공개 성공을 확인했다.
+
+사용자 요청에 따라 별도 등판 확대와 해당 조명을 제거하고 첫 공개본 v21의 구도와 전환 시점을 복원했다. 유니폼 이름과 등번호는 원래 동작에서 보일 때만 표시한다. 전체 화면, 첫 준비 최대 5초, 고화질 시작, 기존 441장 마킹과 결과 창을 유지한다. 선수 표기에 따라 카메라를 변경하지 않는다. 운영 자료 7개의 구성은 [36절](OPENING_3D.md)을 따른다.
+
+
 ## T059 · C147–148 · 2026-12-17 KST · 운영 앱 v24
 
 [공개 시뮬레이터](https://efsimulator.hyunw09.chatgpt.site/simulator)의 v24 배포가 2026-12-17 18시 47분 KST에 성공했다. 소스 659b0153edbbcc4e9e7a9a63d52793339033cb78, 버전 appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_bdbca76f0e7c8191bb536a87a22a30c8, 배포 appgdep_6b23afab8050819191d6ab968537e23f를 사용했다. v23에서 도입한 등판 연출은 그대로 쓰고, v24에서 개봉 중에만 배경 페이지의 스크롤바를 숨겼다.

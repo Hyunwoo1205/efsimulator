@@ -68,8 +68,8 @@ function fixture(){
     start:async(surface,input,options)=>{
       assert.equal(surface,canvas);assert.equal(input,data);assert.equal(options.env,env);
       starts.push(options.signal);
-      const render=(s,w,h,view,profile,linked,preview,aspect)=>{
-        frames.push({s,w,h,view,profile,linked,preview,aspect});
+      const render=(s,w,h,view,profile,linked,preview,aspect,film)=>{
+        frames.push({s,w,h,view,profile,linked,preview,aspect,film});
       };
       render.dispose=()=>disposals.push(options.signal);
       return render;
@@ -92,7 +92,7 @@ test('T059 private runtime uses the stored Big Time leader and only its exact sh
   assert.equal(profile.cardId,id);
   assert.equal(profile.name,'Player B');assert.equal(profile.grade,'Big Time');
   assert.equal(profile.number,10);assert.equal(profile.source,'club');
-  assert.equal(profile.shirtName,'B. XI');assert.equal(profile.showShirt,true);
+  assert.equal(profile.shirtName,'B. XI');
   assert.deepEqual(mixed,before);
   run.draw(14710);assert.equal(style.visibility,'hidden');
   run.draw(14800);assert.equal(style.visibility,'visible');
@@ -106,15 +106,25 @@ test('T059 private runtime uses the stored Big Time leader and only its exact sh
   run.dispose();assert.equal(style.visibility,'hidden');
 });
 
-test('T059 rear insert needs a supplied shirt name for the actual leader',async()=>{
-  const {prepare,frames}=fixture();
-  const run=await prepare({count:1,leaderId:other,players:[players[0]],results:[mixed.results[0]]});
-  run.draw(0);run.draw(10000);
-  const {profile}=frames[1];
-  assert.equal(profile.number,3);
-  assert.equal(profile.shirtName,'PLAYER A');
-  assert.equal(profile.showShirt,false);
-  run.dispose();
+test('T059 printing changes only the shirt, including during the original pullback',async()=>{
+  const {prepare,frames,canvas}=fixture();
+  canvas.clientWidth=390;canvas.clientHeight=844;
+  for(const player of players){
+    const run=await prepare({count:1,leaderId:player.id,players:[player],
+      results:[{kind:'special',cardId:player.id}]});
+    for(const ms of [0,9359,9360,10000,10559,10560,19000])run.draw(ms);
+    run.dispose();
+  }
+  assert.equal(frames[3].profile.shirtName,'PLAYER A');
+  assert.equal(frames[3].profile.number,3);
+  assert.equal(frames[10].profile.shirtName,'B. XI');
+  assert.equal(frames[10].profile.number,10);
+  for(let i=0;i<7;i++){
+    const {profile:a,...before}=frames[i],{profile:b,...after}=frames[i+7];
+    assert.deepEqual(before,after);
+    assert.equal(before.film.aspect,9/16);
+    assert.ok(!('showShirt' in a)&&!('showShirt' in b));
+  }
 });
 
 test('T059 single and ten anonymous cards share a neutral stage and finite reveal',async()=>{

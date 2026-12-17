@@ -1,11 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { assemble, applyLook, packLooks, uniformBody } from '../prototypes/opening-stage3/build.mjs';
-import { encodeGLB } from '../prototypes/opening-stage3/export.mjs';
-import { decode, deform } from '../prototypes/opening-stage3/player.mjs';
+import { assemble, applyLook, packLooks } from '../prototypes/opening-stage3/build.mjs';
+import { decode } from '../prototypes/opening-stage3/player.mjs';
 import { isOverlay, unpackLooks } from '../prototypes/opening-stage3/physique.mjs';
 import { featured } from '../prototypes/opening-sequence/profile.mjs';
-import { inspectionLens, shirtLens, H } from '../prototypes/opening-sequence/camera.mjs';
+import { inspectionLens } from '../prototypes/opening-sequence/camera.mjs';
 import { perform } from '../prototypes/opening-sequence/motion.mjs';
 
 const {model,looks}=packLooks([featured,null]);
@@ -56,43 +55,6 @@ test('T059 portrait and profile cameras stay orthogonal throughout the same perf
     const back=inspectionLens('shirt',frame);
     assert.ok(back.eye[2]<frame.points[0][2]&&back.target[2]===frame.points[0][2]);
   }
-});
-
-test('T059 rear close-up fits the actual moving name and number area below the skip button',ctx=>{
-  const model=decode(encodeGLB(uniformBody()));
-  const shirt=model.parts.find(p=>p.name==='kit'),p=shirt.positions,points=[],cache=[];
-  assert.equal(model.bones[3].name,'chest');
-  // Same rest-pose space as actor.mjs. Include the edges of the longest
-  // label and the full numeral, even when only one digit is printed.
-  for(let i=0;i<p.length;i+=3){
-    if(Math.abs(p[i])<.16&&p[i+1]>=1.12&&p[i+1]<=1.49&&p[i+2]<-.019)points.push(i);
-  }
-  assert.ok(points.length>24);
-  const ratios=[.4,390/844,9/16,708/1184,3/4,1,4/3,16/9,21/9,3];
-  let minEdge=1,minY=1,minSpan=1;
-  for(const s of [3,5.4,7,12.36-1e-6,13.56,14.08,22])assert.equal(shirtLens(s,null,1),null);
-  for(let i=0;i<=72;i++){
-    const s=i===72?13.56-1e-6:12.36+i/60,{frame}=perform(model,s);
-    const [{positions:v}]=deform({parts:[shirt]},frame,cache);
-    for(const ratio of ratios){
-      const c=shirtLens(s,frame,ratio);
-      const ray=c.target.map((n,j)=>n-c.eye[j]),distance=Math.hypot(...ray);
-      const [x,y,z]=ray.map(n=>n/distance),h=Math.hypot(x,z);
-      const roll=c.roll*Math.PI/180,cos=Math.cos(roll),sin=Math.sin(roll);
-      let low=1,high=0;
-      assert.ok(z>.97);
-      for(const k of points){
-        const X=v[k]-c.eye[0],Y=v[k+1]-c.eye[1],Z=v[k+2]-c.eye[2];
-        const u=(x*Z-z*X)/h,w=h*Y-y*(x*X+z*Z)/h,scale=c.f/(x*X+y*Y+z*Z);
-        const a=(c.x+scale*(cos*u+sin*w))/(H*ratio),b=(c.y+scale*(sin*u-cos*w))/H;
-        minEdge=Math.min(minEdge,a,1-a,1-b);minY=Math.min(minY,b);
-        low=Math.min(low,b);high=Math.max(high,b);
-      }
-      minSpan=Math.min(minSpan,high-low);
-    }
-  }
-  ctx.diagnostic(JSON.stringify({samples:73*ratios.length,vertices:points.length,minEdge,minY,minSpan}));
-  assert.ok(minEdge>.10&&minY>.20&&minSpan>.24);
 });
 
 test('T059 close rear views keep the scalp underneath the short curls',()=>{

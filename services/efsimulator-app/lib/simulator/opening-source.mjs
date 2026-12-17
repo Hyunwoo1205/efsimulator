@@ -1,7 +1,7 @@
 // Ship the scene and this switch in the same Site version. The previous
 // 2D path remains available without changing a saved session.
 export const OPENING_3D = true;
-export const SCENE_PATH = '/studio-xi/scene-c148.js';
+export const SCENE_PATH = '/studio-xi/scene-c149.js';
 
 async function loadScene() {
   if (typeof window === 'undefined' || !window.isSecureContext ||

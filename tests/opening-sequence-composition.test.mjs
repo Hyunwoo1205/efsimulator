@@ -6,14 +6,35 @@ import {decode,deform} from '../prototypes/opening-stage3/player.mjs';
 import {perform} from '../prototypes/opening-sequence/motion.mjs';
 import {START,END,W,H,R,lens,cardAt,standardLens} from '../prototypes/opening-sequence/camera.mjs';
 import {compose,composedCard,original} from '../prototypes/opening-sequence/composition.mjs';
+import {openingFrame} from '../prototypes/opening-sequence/app-runtime.mjs';
 
 const model=decode(encodeGLB(uniformBody()));
 const subset=pattern=>({parts:model.parts.filter(p=>pattern.test(p.name))});
 const feet=subset(/^boot\./);
 const top=subset(/^(?:head|hair|ear|arm|sleeve|hand|pinky|ring|middle|index|thumb|tape)/);
 const ratios=[16/9,4/3,9/16];
-const viewportRatios=[...ratios,390/844,708/1184,2/5,3/4,.995,1,1.2,1.5,16/10,1.625,1.7,1.7777,844/390,21/9,3];
 const rad=Math.PI/180;
+
+test('T059 fullscreen keeps the entire v21 film centred and undistorted',()=>{
+  const displays=[
+    [9/16,[9/16,390/844,708/1184,2/5,3/4]],
+    [4/3,[.751,.995,1,1.2,4/3]],
+    [16/9,[1.334,1.5,1.625,1.7,16/9,844/390,21/9,3]]
+  ];
+  for(const [ref,screens] of displays)for(const ratio of screens){
+    const width=ratio*900,height=900;
+    const frame=openingFrame(width,height);
+    assert.equal(frame.aspect,ref);
+    assert.ok(frame.width<=width&&frame.height<=height);
+    assert.ok(frame.width===width||frame.height===height);
+    assert.ok(Math.abs(frame.width/frame.height-ref)<1e-10);
+    for(const ndc of [-1,-.62,0,.55,1]){
+      const x=width*(1+frame.sx*ndc)/2,y=height*(1-frame.sy*ndc)/2;
+      assert.ok(Math.abs(x-(width+frame.width*ndc)/2)<1e-9);
+      assert.ok(Math.abs(y-(height-frame.height*ndc)/2)<1e-9);
+    }
+  }
+});
 
 // Independent pinhole projection of the actual skinned GLB. Include hidden
 // vertices, the tips of the fingers, and the outside of the tilted card.
@@ -55,8 +76,8 @@ function corners({x,y,w,h,roll}){
 }
 function margin([l,t,r,b],width){return Math.min(l,t,width-r,H-b);}
 
-test('T059 viewport compositions protect the walk, ball insert, lifts and reveal',ctx=>{
-  const rows=viewportRatios.map(aspect=>({aspect,counts:[0,0],gap:{}}));
+test('T059 new compositions protect the walk, ball insert, lifts and reveal on all three apertures',ctx=>{
+  const rows=ratios.map(aspect=>({aspect,counts:[0,0],gap:{}}));
   const bootCache=[],topCache=[];
   // The two grids share the even samples. Evaluate the 60 Hz grid once,
   // compare repeated lens samples explicitly and account for both endpoints.
@@ -126,7 +147,7 @@ test('T059 preserve original framing and share the centre of the anonymous stage
   for(let i=0;i<=252;i++){
     const time=START+i/60,c=standardLens(time);
     assert.deepEqual(compose(c,time,original,'standard'),c);
-    for(const ratio of viewportRatios){
+    for(const ratio of ratios){
       const shot=compose(c,time,ratio,'standard');
       assert.equal(shot.x,H*ratio/2);
       assert.equal(shot.y,H/2);

@@ -4990,7 +4990,7 @@
     },
     {
       "path": "services/efsimulator-app/README.md",
-      "role": "3D 설치, 전체 화면·초기 준비와 인쇄 자료 갱신 안내",
+      "role": "카메라 구도 유지와 독립적인 유니폼 인쇄 안내",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/package.json",
@@ -7501,7 +7501,7 @@
     },
     {
       "path": "prototypes/opening-sequence/camera.mjs",
-      "role": "입장·공·발리 및 가슴 관절을 추적하는 등판 근접 카메라",
+      "role": "입장·공·발리 등 기존 카메라의 위치와 시점별 전환",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7629,7 +7629,7 @@
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "경기장과 공용 선수 렌더링 및 유니폼 근접 시점의 조명·렌즈 선택",
+      "role": "유니폼에 독립적인 기존 장면·조명과 원본 프레임 바깥 경기장 표시",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8150,7 +8150,7 @@
     },
     {
       "path": "tests/opening-sequence-wardrobe.test.mjs",
-      "role": "유니폼 형태 및 카메라별 등판 가시성·시간 경계 검사",
+      "role": "기존 의상과 확인용 렌즈 검사, 삭제한 등판 확대 검사 제외",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8657,7 +8657,7 @@
     },
     {
       "path": "prototypes/opening-sequence/composition.mjs",
-      "role": "세로·정사각·가로 전체 화면에서 공·선수와 공개 카드 구도 보정",
+      "role": "최초 공개본의 화면비별 구도와 공개 카드 위치 계산",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8713,7 +8713,7 @@
     },
     {
       "path": "tests/opening-sequence-composition.test.mjs",
-      "role": "18개 화면비 전체 구간의 소품·선수·카드 여백 검사",
+      "role": "기존 세 구도와 18가지 전체 화면 배치의 중앙 정렬 및 등비 확대 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9056,7 +9056,7 @@
     },
     {
       "path": "prototypes/opening-sequence/app-runtime.mjs",
-      "role": "확정 대표 카드 기준 의상·인쇄와 카메라, 카드·환경별 해상도 동기화",
+      "role": "기존 창의 화면비 분기와 전체 화면 배치, 확정 대표 카드 및 환경별 화질 동기화",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9077,7 +9077,7 @@
     },
     {
       "path": "services/efsimulator-app/lib/simulator/opening-source.mjs",
-      "role": "현재 운영 장면 경로 및 사전 로딩",
+      "role": "운영 장면 버전 경로와 사전 로딩",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9146,7 +9146,7 @@
     },
     {
       "path": "tests/opening-sequence-runtime.test.mjs",
-      "role": "클럽과 독립된 등판 ID 검증·저장 결과의 대표 선수·재생 회귀",
+      "role": "이름·번호가 카메라와 재생 시점에 영향을 주지 않는지 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
