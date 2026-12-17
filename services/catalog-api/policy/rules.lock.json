@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "catalog-rules-1.10.2",
-  "reviewId": "T057-Dec14-Munich-Alex-approved-counts",
+  "version": "catalog-rules-1.10.3",
+  "reviewId": "T061-Dec17-POTW-round-roster-review",
   "files": [
     {
       "path": "lib/catalog-contract.mjs",
@@ -49,7 +49,7 @@
     },
     {
       "path": "policy/approved-mappings.json",
-      "sha256": "ac7cd0dad58eaf73b724c7a040041bb21f9d37a7caa559f76089c422cbff6ec8"
+      "sha256": "d57eb9eaedb008b4982b6bad2790d94d68f627f05d41986a15d90ba99bb0a56b"
     }
   ]
 }

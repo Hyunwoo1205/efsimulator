@@ -392,6 +392,30 @@
         "https://efhub.com/packs/trendyol-s-per-lig-selection-10-dec-26 DOM SHA256 d75e7e4f6dd7d4134c369a10d90292dfb112260d9f26f9da27f0c63968712d4d",
         "https://pesdb.net/efootball/packs/alex-2026-12-10"
       ]
+    },
+    {
+      "saleId": "potw-17-dec-26::2026-12",
+      "reviewId": "T061-Dec17-POTW-round-roster-review",
+      "authority": "user_authorized_mapping_with_complete_source_review",
+      "mappingSha256": "394dbf366dec837bd1eb8a6061446b7607208da60569fa854788a3ce2f29db9f",
+      "evidenceRefs": [
+        "private catalog-runtime/reviewed-evidence/T061/source-observations.json SHA256 f11801df3234081d1f575edfb38634eb941ee49d62828e2ee34143c1ac1bc24d",
+        "https://efootball-web.konami.net/probability_kr.php DOM SHA256 6fae6ed23b90704bb1becbc9adbdc8ab9e877353cc23a0192dd9bdf374fa78c5",
+        "https://efhub.com/new-players DOM SHA256 9b918a0d5b964bed28d6c84cf210b580336bf95ff1db32c1545b8e3235212b27",
+        "https://efhub.com/packs/potw-17-dec-26 DOM SHA256 e632eb2f1f652d80810740331d6799b7b869870bb13434036cb58eb6f26ac0a7"
+      ]
+    },
+    {
+      "saleId": "potw-european-club-championship-17-dec-26::2026-12",
+      "reviewId": "T061-Dec17-POTW-round-roster-review",
+      "authority": "user_authorized_mapping_with_complete_source_review",
+      "mappingSha256": "67321ed0aa6e9af0d8c87f04fb90d6d54ac74c0469467600c990c3d564752916",
+      "evidenceRefs": [
+        "private catalog-runtime/reviewed-evidence/T061/source-observations.json SHA256 f11801df3234081d1f575edfb38634eb941ee49d62828e2ee34143c1ac1bc24d",
+        "https://efootball-web.konami.net/probability_kr.php DOM SHA256 6fae6ed23b90704bb1becbc9adbdc8ab9e877353cc23a0192dd9bdf374fa78c5",
+        "https://efhub.com/new-players DOM SHA256 9b918a0d5b964bed28d6c84cf210b580336bf95ff1db32c1545b8e3235212b27",
+        "https://efhub.com/packs/potw-european-club-championship-17-dec-26 DOM SHA256 02497efede2c4af92ebc84e4a5e17b72a318e0c16382e1dca0ff0c67f3e3fd4b"
+      ]
     }
   ]
 }

@@ -1952,6 +1952,116 @@
         "effectiveCount": 4,
         "reason": "Pack detail is an exact subset of the independently corroborated full listing; the user explicitly confirmed the effective count."
       }
+    },
+    {
+      "saleId": "potw-17-dec-26::2026-12",
+      "packSlug": "potw-17-dec-26",
+      "officialTitle": "POTW: Worldwide 17 Dec '26",
+      "newPlayersSection": "POTW 17 Dec '26",
+      "expectedEndsAt": "2026-12-24T01:59:59Z",
+      "expectedTotalPlayerCount": 11,
+      "expectedSpecialCount": 11,
+      "memberIds": [
+        "52906480997356",
+        "52906481003215",
+        "52906481007974",
+        "52906481008529",
+        "52906481009970",
+        "52906481010999",
+        "52906481020252",
+        "52906481034822",
+        "52906481038390",
+        "52906481059801",
+        "52906481062419"
+      ],
+      "matchEvidence": {
+        "status": "user_authorized_source_roster_review",
+        "sourceKind": "browser_dom",
+        "httpStatus": null,
+        "official": {
+          "url": "https://efootball-web.konami.net/probability_kr.php",
+          "observedAt": "2026-12-17T07:36:11.902Z",
+          "sha256": "6fae6ed23b90704bb1becbc9adbdc8ab9e877353cc23a0192dd9bdf374fa78c5",
+          "bytes": 10373,
+          "totalPlayerCount": 11,
+          "endsAt": "2026-12-24T01:59:59Z"
+        },
+        "newPlayers": {
+          "url": "https://efhub.com/new-players",
+          "observedAt": "2026-12-17T07:36:33.677Z",
+          "sha256": "9b918a0d5b964bed28d6c84cf210b580336bf95ff1db32c1545b8e3235212b27",
+          "bytes": 424215,
+          "section": "POTW 17 Dec '26",
+          "completeCount": 11
+        },
+        "pack": {
+          "url": "https://efhub.com/packs/potw-17-dec-26",
+          "observedAt": "2026-12-17T07:40:26.063Z",
+          "sha256": "e632eb2f1f652d80810740331d6799b7b869870bb13434036cb58eb6f26ac0a7",
+          "bytes": 174889,
+          "name": "POTW 17 Dec '26",
+          "rawDate": "2026-12-17",
+          "originalPlayerCount": 11,
+          "verifiedCardIds": 11
+        },
+        "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T061/source-observations.json",
+        "sourceEvidenceSha256": "f11801df3234081d1f575edfb38634eb941ee49d62828e2ee34143c1ac1bc24d"
+      }
+    },
+    {
+      "saleId": "potw-european-club-championship-17-dec-26::2026-12",
+      "packSlug": "potw-european-club-championship-17-dec-26",
+      "officialTitle": "POTW: European Club Championship",
+      "newPlayersSection": "POTW European Club Championship 17 Dec '26",
+      "expectedEndsAt": "2026-12-24T01:59:59Z",
+      "expectedTotalPlayerCount": 11,
+      "expectedSpecialCount": 11,
+      "memberIds": [
+        "52913728697751",
+        "52913728711644",
+        "52913728761982",
+        "52913728762166",
+        "52913728767955",
+        "52913728769360",
+        "52913728769504",
+        "52913728771586",
+        "52913728784238",
+        "52913728803722",
+        "52913728804363"
+      ],
+      "matchEvidence": {
+        "status": "user_authorized_source_roster_review",
+        "sourceKind": "browser_dom",
+        "httpStatus": null,
+        "official": {
+          "url": "https://efootball-web.konami.net/probability_kr.php",
+          "observedAt": "2026-12-17T07:36:11.902Z",
+          "sha256": "6fae6ed23b90704bb1becbc9adbdc8ab9e877353cc23a0192dd9bdf374fa78c5",
+          "bytes": 10373,
+          "totalPlayerCount": 11,
+          "endsAt": "2026-12-24T01:59:59Z"
+        },
+        "newPlayers": {
+          "url": "https://efhub.com/new-players",
+          "observedAt": "2026-12-17T07:36:33.677Z",
+          "sha256": "9b918a0d5b964bed28d6c84cf210b580336bf95ff1db32c1545b8e3235212b27",
+          "bytes": 424215,
+          "section": "POTW European Club Championship 17 Dec '26",
+          "completeCount": 11
+        },
+        "pack": {
+          "url": "https://efhub.com/packs/potw-european-club-championship-17-dec-26",
+          "observedAt": "2026-12-17T07:40:32.441Z",
+          "sha256": "02497efede2c4af92ebc84e4a5e17b72a318e0c16382e1dca0ff0c67f3e3fd4b",
+          "bytes": 188660,
+          "name": "POTW European Club Championship 17 Dec '26",
+          "rawDate": "2026-12-17",
+          "originalPlayerCount": 11,
+          "verifiedCardIds": 11
+        },
+        "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T061/source-observations.json",
+        "sourceEvidenceSha256": "f11801df3234081d1f575edfb38634eb941ee49d62828e2ee34143c1ac1bc24d"
+      }
     }
   ],
   "pendingOfficialTitles": [],
