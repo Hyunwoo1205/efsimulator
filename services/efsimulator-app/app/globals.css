@@ -72,7 +72,21 @@ html:has(.sim-result-dialog[open][data-phase="opening"]){
   position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#020712;isolation:isolate
 }
 .sim-scene{position:absolute;inset:0;width:100%;height:100%;isolation:isolate;overflow:hidden;background:#020712}
-.sim-scene canvas{display:block;width:100%;height:100%}
+.sim-scene>canvas{display:block;width:100%;height:100%}
+.sim-scene-card>.sim-trend-fields{background:transparent;z-index:2}
+.sim-trend-fields .card-overall{--step:var(--trend-rating,0)}
+.sim-trend-fields .card-position{--step:var(--trend-position,0)}
+.sim-scene-card [data-trend-crest]{
+  --step:var(--trend-team,0);
+  position:absolute;z-index:2;left:25px;top:87px;width:36px;height:36px;
+  filter:drop-shadow(0 1px 2px #000a)
+}
+.sim-trend-fields text,.sim-scene-card [data-trend-crest]{
+  opacity:var(--step);transform-origin:center;transform-box:fill-box;
+  transform:scale(calc(.74 + .26 * var(--step)))
+}
+.sim-scene-card[data-trend=true]{filter:drop-shadow(0 0 12px #369bff85)}
+.sim-scene-card[data-standard=true][data-trend=true]::after{background:linear-gradient(110deg,transparent 27%,#8be9ff55 49%,transparent 69%)}
 .sim-scene .sim-scene-card{position:absolute;top:50%;left:50%;width:240px;height:340px;margin:-170px 0 0 -120px;transform-origin:center;visibility:hidden;pointer-events:none}
 .sim-scene-card[data-standard=true]{overflow:hidden}
 .sim-scene-card[data-standard=true]::after{content:"";position:absolute;inset:0;transform:translateX(var(--glint,-130%));background:linear-gradient(110deg,transparent 30%,#ebfff841 49%,transparent 65%)}

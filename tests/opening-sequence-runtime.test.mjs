@@ -55,11 +55,13 @@ const mixed={
 const single={count:1,leaderId:id,players:[players[1]],results:[mixed.results.at(-1)]};
 const empty=count=>({count,leaderId:null,players:[],results:standards(count)});
 
-function fixture(){
+function fixture(paint=()=>true){
   const win=Object.assign(new EventTarget(),{devicePixelRatio:3});
   const doc=Object.assign(new EventTarget(),{defaultView:win,hidden:false});
   const canvas=Object.assign(new EventTarget(),{ownerDocument:doc,clientWidth:360,clientHeight:640});
-  const layer={style:{setProperty(k,v){this[k]=v;}}};
+  const badges=[],target={};
+  const layer={style:{setProperty(k,v){this[k]=v;}},
+    querySelector:k=>k==='[data-trend-crest]'?target:null};
   const data={teams:{[id]:{team:'Arsenal FC'}},prints:{[id]:{number:10,shirtName:'B. XI'},[other]:{number:3}}};
   const env={};
   const frames=[],disposals=[],starts=[];
@@ -71,13 +73,59 @@ function fixture(){
       const render=(s,w,h,view,profile,linked,preview,aspect,film)=>{
         frames.push({s,w,h,view,profile,linked,preview,aspect,film});
       };
+      render.paintCrest=(club,element)=>{
+        badges.push([club,element===target]);return paint();
+      };
       render.dispose=()=>disposals.push(options.signal);
       return render;
     }
   });
   const prepare=(input=mixed,signal=new AbortController().signal)=>runtime.prepare({input,canvas,layer,signal});
-  return {runtime,prepare,win,doc,canvas,layer,style:layer.style,frames,disposals,starts};
+  return {runtime,prepare,win,doc,canvas,layer,style:layer.style,frames,disposals,starts,badges};
 }
+
+test('T059 only Big Time, Epic and Show Time keep the volley after the same pullback',async()=>{
+  for(const playerType of [7,5,8,6,999,undefined]){
+    const {prepare,frames,style,badges}=fixture();
+    const run=await prepare({...single,players:[{...players[1],playerType}]});
+    const kick=[7,5,8].includes(playerType);
+    assert.equal(run.durationMs,kick?19000:16910);
+    for(const ms of [0,9360,10560,11079]){
+      run.draw(ms);assert.equal(frames.at(-1).s,3+ms/1000);
+    }
+    run.draw(11080);assert.ok(Math.abs(frames.at(-1).s-(kick?14.08:16.17))<1e-9);
+    const cue=kick?14711:12621;
+    run.draw(cue-1);assert.equal(style.visibility,'hidden');
+    run.draw(cue+1);assert.equal(style.visibility,'visible');
+    run.draw(run.durationMs);assert.equal(frames.at(-1).s,22);
+    assert.deepEqual(badges,[]);run.dispose();
+  }
+});
+
+test('T059 Trend builds the three clues on one Standard card, skipping unavailable crests',async()=>{
+  for(const [leaderId,paint,linked] of [[id,()=>true,true],[other,()=>true,false],
+    [id,()=>false,false],[id,()=>{throw Error('missing bitmap')},false]]){
+    const {prepare,frames,style,badges}=fixture(paint);
+    const count=linked?10:1;
+    const input={count,leaderId,players:[{...players[1],id:leaderId,playerType:3}],
+      results:[...standards(count-1),{kind:'special',cardId:leaderId}]};
+    const run=await prepare(input);
+    assert.equal(run.durationMs,linked?4200:3380);
+    assert.deepEqual(badges,leaderId===id?[['ARS',true]]:[]);
+    const check=(t,...expected)=>{
+      run.draw(t);
+      assert.equal(style.visibility,'visible');
+      assert.deepEqual(['rating','position','team'].map(k=>Number(style['--trend-'+k])),expected);
+    };
+    run.draw(1000);assert.equal(style.visibility,'hidden');
+    check(1700,0,0,0);check(2150,1,0,0);check(2650,1,0,0);
+    check(2880,1,1,0);check(3380,1,1,0);
+    if(linked){check(3610,1,1,1);check(4200,1,1,1);}
+    for(const {profile} of frames)assert.deepEqual(profile,
+      {cardId:leaderId,trend:true,playerType:3,teamId:leaderId===id?'ARS':null});
+    run.dispose();
+  }
+});
 
 test('T059 private runtime uses the stored Big Time leader and only its exact shirt metadata',async()=>{
   const {runtime,prepare,frames,style,canvas}=fixture();

@@ -4990,7 +4990,7 @@
     },
     {
       "path": "services/efsimulator-app/README.md",
-      "role": "카메라 구도 유지와 독립적인 유니폼 인쇄 안내",
+      "role": "등급별 연출과 공통 카드 위 정보 표시 안내",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/package.json",
@@ -5134,7 +5134,7 @@
     },
     {
       "path": "services/efsimulator-app/app/components/simulator-results.tsx",
-      "role": "개봉 전용 전체 화면, 대기·건너뛰기와 기존 결과 창·초점 전환",
+      "role": "확정 결과와 재생 제어 및 트렌드 정보의 카드 내 배치",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/app/components/simulator-page.tsx",
@@ -5177,7 +5177,7 @@
     },
     {
       "path": "services/efsimulator-app/app/globals.css",
-      "role": "전체 화면 개봉과 결과 창 분리, 동적 높이·안전 영역·카드 배치",
+      "role": "운영 화면 공통 스타일과 트렌드 카드의 순차 표시 및 조명",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/README.md",
@@ -7629,7 +7629,7 @@
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "유니폼에 독립적인 기존 장면·조명과 원본 프레임 바깥 경기장 표시",
+      "role": "트렌드와 일반은 공용 무대를 사용하고 트렌드의 구단 엠블럼은 기존 도안에서 표시",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7695,7 +7695,7 @@
     },
     {
       "path": "prototypes/opening-sequence/stadium.mjs",
-      "role": "객석 점광원과 경기장 지붕 조명, 녹색 전광판 폭과 밝기 조절",
+      "role": "트렌드 경기장 전광판과 관중석 조명 색상 분리",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7944,7 +7944,7 @@
     },
     {
       "path": "tests/opening-sequence-landing.test.mjs",
-      "role": "세 모델의 13.35~13.70초 신발 면과 공·뒤꿈치 안착을 1ms마다 확인",
+      "role": "후퇴 시점 보존과 공 높이, 바운드·발바닥 접촉 검사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8539,7 +8539,7 @@
     },
     {
       "path": "prototypes/opening-sequence/stage.mjs",
-      "role": "원본 등급과 분리된 무대 비교값·버튼 순서와 자동 복귀를 관리",
+      "role": "카드 분류별 색상 및 스탠다드·트렌드 조명 선택",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8558,7 +8558,7 @@
     },
     {
       "path": "tests/opening-sequence-stage.test.mjs",
-      "role": "자동 등급의 원본 숫자 타입과 미분류 처리, 여섯 무대의 분리와 비교 후 원복을 검증",
+      "role": "트렌드 조명과 스탠다드 색상 보존 검사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8608,7 +8608,7 @@
     },
     {
       "path": "prototypes/opening-sequence/empty-stage.mjs",
-      "role": "전원 일반의 경기장 조명과 별도 렌즈를 같은 4.2초 시계로 갱신",
+      "role": "선수 없는 일반·트렌드 장면의 바닥 조명과 광선",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9056,7 +9056,7 @@
     },
     {
       "path": "prototypes/opening-sequence/app-runtime.mjs",
-      "role": "기존 창의 화면비 분기와 전체 화면 배치, 확정 대표 카드 및 환경별 화질 동기화",
+      "role": "확정된 대표 카드별 재생 시간과 착지 연결, 트렌드 순차 표시와 환경별 화질",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9146,7 +9146,7 @@
     },
     {
       "path": "tests/opening-sequence-runtime.test.mjs",
-      "role": "이름·번호가 카메라와 재생 시점에 영향을 주지 않는지 검증",
+      "role": "등급별 동작 분기 및 팀 유무에 따른 순차 표시와 재생 시간 검사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9180,7 +9180,7 @@
     },
     {
       "path": "prototypes/opening-sequence/verify-app.mjs",
-      "role": "일반과 특수의 모델·카메라·등판 표시 및 준비 회귀 검사",
+      "role": "일반·특수·하이라이트·트렌드 시점별 공개 검사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9195,7 +9195,7 @@
     },
     {
       "path": "services/efsimulator-app/tests/simulator-reveal.test.mjs",
-      "role": "전체 화면과 기존 결과 분리, 표준 그림·대표 선수 회귀",
+      "role": "공통 카드와 카탈로그 글자 좌표, 엠블럼 위치 및 결과 분리 검사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",

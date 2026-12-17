@@ -153,12 +153,12 @@ async function buildScene(canvas,data,assets,now,started,life,signal){
       return canvas;
     }
     const filmAspect=screenFrame?.aspect??aspect;
-    if(profile.standard===true){
+    if(profile.standard===true||profile.trend===true){
       empty??=createEmptyStage(scene,stadium);
       cast.visible=false;
       empty.group.visible=true;
       resize(w,h);
-      setLens(cam,compose(empty.update(s),s,filmAspect,'standard'),filmAspect,screenFrame);
+      setLens(cam,compose(empty.update(s,profile.trend===true),s,filmAspect,'standard'),filmAspect,screenFrame);
       renderer.setClearColor(0x020712);
       draw(cost);
       return done();
@@ -235,6 +235,18 @@ async function buildScene(canvas,data,assets,now,started,life,signal){
   }
   render.setup={contextMs:loading-started,assetsMs:building-loading,sceneMs:now()-building};
   render.assets=stats;
+  // Reuse the decoded club crest rather than loading another image.
+  render.paintCrest=(id,target)=>{
+    const art=marks.get(id);
+    if(!art?.crest)return false;
+    const ctx=target.getContext('2d');
+    if(!ctx)return false;
+    const {width,height}=target;
+    ctx.clearRect(0,0,width,height);
+    ctx.imageSmoothingQuality='high';
+    drawMark(ctx,art,'crest',width/2,height/2,width,height);
+    return true;
+  };
   // The ball is hidden on the first frame. Use the actual lighting and
   // texture objects of this context without drawing a hidden animation.
   let warmup;

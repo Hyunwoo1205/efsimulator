@@ -23,6 +23,21 @@ function resultArtwork({ player, result }: { player: Player | undefined; result:
   return result.kind === "standard" ? <StandardCard /> : <div className="standard-card-fallback">특수 선수</div>;
 }
 
+// The clues move with the Standard card. The actual player's photo and
+// name are mounted only in the saved results, never under the clues.
+function TrendCard({ player }: { player: Player }) {
+  return <>
+    <StandardCard />
+    <div className="portrait sim-trend-fields">
+      <svg className="card-labels" viewBox="0 0 240 340" aria-hidden="true" focusable="false">
+        <text className="card-overall" x="43" y="50" textAnchor="middle">{player.overallRating}</text>
+        <text className="card-position" x="43" y="76" textAnchor="middle">{player.position}</text>
+      </svg>
+      <canvas data-trend-crest="" width="144" height="144" />
+    </div>
+  </>;
+}
+
 /** Only replays a committed batch. Skipping and replaying never call the engine. */
 export function SimulatorResults({ batch, players, packTitle, animate, busy, onContinue }: {
   batch: DrawBatch; players: Player[]; packTitle: string; animate: boolean; busy: boolean; onContinue: () => void;
@@ -72,6 +87,7 @@ export function SimulatorResults({ batch, players, packTitle, animate, busy, onC
   }
   const orderedResults = orderSimulatorResults(batch.results, players);
   const leader = orderedResults[0];
+  const trend = leader?.player?.playerType === 3 ? leader.player : null;
   return <dialog ref={dialog} className="sim-result-dialog" data-phase={phase}
     aria-label={phase === "opening" ? "카드 개봉" : undefined}
     aria-labelledby={phase === "results" ? "sim-result-heading" : undefined} onCancel={event => {
@@ -85,8 +101,8 @@ export function SimulatorResults({ batch, players, packTitle, animate, busy, onC
       </div> :
         <div className="sim-scene" aria-hidden="true">
           <canvas ref={canvas} />
-          <div ref={layer} className="sim-scene-card sim-result-card" data-standard={leader?.result.kind === "standard"}>
-            {leader && resultArtwork(leader)}
+          <div ref={layer} className="sim-scene-card sim-result-card" data-standard={!!trend || leader?.result.kind === "standard"} data-trend={!!trend}>
+            {trend ? <TrendCard player={trend} /> : leader && resultArtwork(leader)}
           </div>
         </div>}
       <p role="status" className={visual === "loading" ? "sim-preparing" : "visually-hidden"}>

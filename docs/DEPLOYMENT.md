@@ -1,5 +1,12 @@
 # Sites 배포·DB API 운영 계획
 
+## T059 · C150 · 2026-12-17 KST · 운영 앱 v26
+
+[공개 시뮬레이터](https://efsimulator.hyunw09.chatgpt.site/simulator) v26에서 scene-c150.js를 사용한다. 소스 5120fc62da547a72bf02ebbc487960033238627c, 버전 appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_29d083cfc4b88191a993ffe7279d1a01, 배포 appgdep_6b23b60393f881918d12db633393e196의 공개 성공을 확인했다.
+
+기존 결과 창의 첫 카드가 Big Time·Epic·Show Time일 때만 트래핑 뒤 발리슛을 재생한다. 하이라이트 등 다른 선수 장면은 카메라가 뒤로 빠진 다음 공 착지로 이어진다. 트렌드는 선수 입장 없이 푸른 조명의 스탠다드 장면을 사용한다. 카메라 구도, 전체 화면, 첫 준비 최대 5초, 그래픽 5개, 추첨·저장과 기존 결과 창은 유지한다. v25와 자산 및 선수 설정은 동일하며 로딩 시 캐시 재사용 5건, 파일 1개 손상 시 그 파일만 다시 읽는 것을 확인했다. [37절](OPENING_3D.md)을 따른다.
+
+
 ## T059 · C149 · 2026-12-17 KST · 운영 앱 v25
 
 [공개 시뮬레이터](https://efsimulator.hyunw09.chatgpt.site/simulator) v25에서 scene-c149.js를 사용한다. 소스 15aba67291277fb2e0ba76b6116c4ecb9e5d1d35, 버전 appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_0d42180014948191a6902b13994dfac2, 배포 appgdep_6b23b21581008191bffe5bf2a79d8a10의 공개 성공을 확인했다.

@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import {ease,sample} from './camera.mjs';
+import {stageTints} from './stage.mjs';
+import {grades} from '../opening-stage5/timeline.mjs';
 
 // Draw the interior of the 1:1 venue. Keep the original roof, fascia,
 // luminaires and goal frames. The turf is supplied by the sequence.
@@ -10,11 +12,14 @@ export function createStadium(scene,gltf){
   const trim=solid(0x152934),panel=solid(0x07141f),shadow=solid(0x050a11);
   const rim=solid(0x5c9da6),lamp=solid(0xc2ebff);
   const clock={value:0},gain={value:0},high={value:0};
+  const lights=stageTints('ledBase','ledGlow','stars','halos');
+  const {ledBase,ledGlow}=lights.uniforms;
+  const trendLamp=new THREE.Color(grades[3].accent),trendRim=new THREE.Color(grades[3].warm);
   // Moving patches of light pass around the stands in world space. The
   // lights remain attached to the actual LED fascia as the camera tracks.
   const led=new THREE.ShaderMaterial({
     side:THREE.DoubleSide,
-    uniforms:{clock,gain,high},
+    uniforms:{clock,gain,high,ledBase,ledGlow},
     vertexShader:`
       varying vec3 point;
       void main(){
@@ -25,11 +30,12 @@ export function createStadium(scene,gltf){
     fragmentShader:`
       varying vec3 point;
       uniform float clock,gain,high;
+      uniform vec3 ledBase,ledGlow;
       void main(){
         float az=atan(point.x,point.z);
         float w=.5+.5*cos(az*8.+clock*2.8-point.y*.16);
         float strip=.7+.3*smoothstep(.08,.25,abs(sin(az*146.)));
-        vec3 tint=mix(vec3(.012,.092,.115),vec3(.13,.77,.49),w*w*w);
+        vec3 tint=mix(ledBase,ledGlow,w*w*w);
         tint+=vec3(.022,.31,.13)*high;
         gl_FragColor=vec4(tint*strip*gain,1.);
       }`
@@ -71,14 +77,15 @@ export function createStadium(scene,gltf){
     if(colors)g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
     const m=new THREE.ShaderMaterial({
       vertexColors:!!colors,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-      uniforms:{clock,strength:{value:1}},
+      uniforms:{clock,strength:{value:1},glintTint:colors?lights.uniforms.stars:lights.uniforms.halos},
       vertexShader:`
         varying vec3 tint;
         uniform float clock;
+        uniform vec3 glintTint;
         void main(){
           vec4 p=modelViewMatrix*vec4(position,1.);
           gl_Position=projectionMatrix*p;
-          tint=${colors?'color':'vec3(.66,.88,1.)'};
+          tint=${colors?'color*glintTint':'glintTint'};
           float wave=.5+.5*cos(clock*1.75+position.x*.25-position.z*.16);
           tint*=.71+.29*wave;
           // Emphasise banks of light without rapidly blinking individual dots.
@@ -130,7 +137,8 @@ export function createStadium(scene,gltf){
   world.add(ring);
   scene.add(world);
   const peaks=[[14.4,.09],[14.78,.20],[14.86,.24],[15.09,.34],[15.267,.47],[15.489,.26],[15.71,.20],[15.83,.10],[16.1,.03]];
-  return s=>{
+  return (s,trend=false)=>{
+    lights.select(trend);
     world.visible=s<6.89||s>=8.66;
     if(!world.visible)return;
     const flare=ease(14.49,14.78,s)*(1-ease(15.81,16.05,s));
@@ -146,8 +154,13 @@ export function createStadium(scene,gltf){
     clock.value=s;
     gain.value=rise*(.44+.18*flare+.42*accent+.30*ease(8.70,10.52,s)*(1-ease(12.54,12.72,s)));
     high.value=flare;
-    lamp.color.setRGB(.52,.81,1.).multiplyScalar(rise);
-    rim.color.setRGB(.026,.132+.24*flare,.18+.11*flare).multiplyScalar(rise);
+    if(trend===true){
+      lamp.color.copy(trendLamp).multiplyScalar(rise);
+      rim.color.copy(trendRim).multiplyScalar(.29*rise);
+    }else{
+      lamp.color.setRGB(.52,.81,1.).multiplyScalar(rise);
+      rim.color.setRGB(.026,.132+.24*flare,.18+.11*flare).multiplyScalar(rise);
+    }
     const pulledBack=ease(12.08,12.72,s)*(1-ease(13.87,14.18,s));
     halos.uniforms.strength.value=rise*(.63-.16*flare+.24*pulledBack);
     stars.uniforms.strength.value=rise*(.87-.32*flare+.12*accent+.37*pulledBack);

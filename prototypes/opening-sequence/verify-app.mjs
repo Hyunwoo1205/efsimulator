@@ -38,14 +38,17 @@ let draws=0;globalThis.TestRenderer=class{
  const model=new Uint8Array(encodeGLB(uniformBody()));
  const prints={'9007199254740993':{shirtName:'TEST XI',number:17}};
  const runtime=createRuntime({start,preload,data:{model,prints}});
- for(const [count,special] of [[10,false],[1,true],[10,true]]){
- const players=[{id:'9007199254740993',name:'PLAYER 07',position:'CF',playerType:7,overallRating:94}];
+ for(const [count,type] of [[10,null],[1,7],[10,7],[1,6],[10,3]]){
+ const special=type!==null,playerScene=special&&type!==3;
+ const players=[{id:'9007199254740993',name:'PLAYER 07',position:'CF',playerType:type,overallRating:94}];
  const input={count,leaderId:special?players[0].id:null,players,results:Array.from({length:count},(_,i)=>special&&i===count-1?{kind:'special',cardId:players[0].id}:{kind:'standard'})};
  const layer={style:{setProperty(){}}};
  const handle=await runtime.prepare({input,canvas:canvas(),layer,signal:new AbortController().signal});
- const times=special?[0,10,1000,2400,3800,3900,5000,5800,7000,9600,11000,12000,13000,14000,14750,15000,18000,19000]:[0,100,1040,1060,1500,3000,4200];
+ const reveal=playerScene?(type===6?12621:14711):1050;
+ const times=playerScene?[0,10,1000,2400,3800,3900,5000,5800,7000,9600,11000,11080,12000,13000,14000,14750,15000]:[0,100,1040,1060,1500,2150,3000];
  if(process.argv.includes('--dense'))times.splice(0,times.length,...Array.from({length:handle.durationMs*60/1000+1},(_,i)=>1000*i/60));
- for(const t of times){handle.draw(t);assert.equal(layer.style.visibility,t<(special?14711:1050)?'hidden':'visible')}
- handle.dispose();console.log({count,special,draws});
+ times.push(handle.durationMs);
+ for(const t of times){handle.draw(t);assert.equal(layer.style.visibility,t<reveal?'hidden':'visible')}
+ handle.dispose();console.log({count,type,draws});
  }
 })().catch(err=>{console.error(err.stack.slice(0,900));process.exitCode=1});

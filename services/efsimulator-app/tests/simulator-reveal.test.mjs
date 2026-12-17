@@ -45,6 +45,26 @@ test('the scene and the results grid share the app’s original Standard artwork
   assert.ok(component('standard-card').includes('src="/images/simulator/standard-card-170588-cdf8117dae82.png"'));
 });
 
+test('Trend clues use the catalogue coordinates within a single Standard face until results', () => {
+  const read = path => readFileSync(new URL('../app/' + path, import.meta.url), 'utf8');
+  const dialog = read('components/simulator-results.tsx');
+  const catalog = read('components/catalog-ui.tsx');
+  const trend = dialog.split('function TrendCard(')[1].split('export function SimulatorResults')[0];
+  assert.ok(dialog.includes('leader?.player?.playerType === 3'));
+  assert.ok(dialog.includes('trend ? <TrendCard player={trend} />'));
+  assert.ok(trend.includes('<StandardCard />'));
+  assert.ok(trend.includes('viewBox="0 0 240 340"'));
+  for (const [label, y, field] of [['overall',50,'overallRating'],['position',76,'position']]) {
+    const tag = '<text className="card-' + label + '" x="43" y="' + y + '" textAnchor="middle">';
+    assert.ok(catalog.includes(tag) && trend.includes(tag + '{player.' + field + '}'));
+  }
+  assert.ok(trend.includes('<canvas data-trend-crest='));
+  assert.doesNotMatch(trend, /player\.name|Portrait|resultArtwork/);
+  const css = read('globals.css');
+  assert.match(css, /\[data-trend-crest\]\{[^}]*left:25px;top:87px;width:36px;height:36px/);
+  for (const clue of ['rating','position','team']) assert.ok(css.includes('var(--trend-' + clue + ',0)'));
+});
+
 test('only the opening takes over the viewport and results keep their own header', () => {
   const dialog = readFileSync(new URL('../app/components/simulator-results.tsx', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');

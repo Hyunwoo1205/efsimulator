@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildGLB,assemble} from '../prototypes/opening-stage3/build.mjs';
+import {buildGLB,assemble,uniformBody} from '../prototypes/opening-stage3/build.mjs';
 import {decode,deform} from '../prototypes/opening-stage3/player.mjs';
 import {encodeGLB} from '../prototypes/opening-stage3/export.mjs';
 import {perform} from '../prototypes/opening-sequence/motion.mjs';
+import {START,END,VOLLEY_AT,R} from '../prototypes/opening-sequence/camera.mjs';
+import {playerFilmTime} from '../prototypes/opening-sequence/app-runtime.mjs';
 
 const sub=(a,b)=>a.map((x,i)=>x-b[i]);
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -29,6 +31,40 @@ function bootGap({positions:p,indices},ball){
   }
   return Math.sqrt(low)-.11;
 }
+
+test('T059 Highlight keeps the pullback and cuts to matched-height descent, bounce and sole trap',()=>{
+  const model=decode(encodeGLB(uniformBody()));
+  const cut=Math.round((VOLLEY_AT-START)*1000);
+  const time=ms=>playerFilmTime(6,ms);
+  const ball=ms=>perform(model,time(ms)).ball;
+  for(const hz of [30,60]){
+    for(let i=0;i*1000/hz<cut;i++){
+      const ms=i*1000/hz;
+      assert.ok(Math.abs(time(ms)-(START+ms/1000))<1e-10);
+    }
+  }
+  assert.ok(Math.abs(time(cut-1)-(VOLLEY_AT-.001))<1e-10);
+  assert.ok(Math.abs(time(cut)-16.17)<1e-10);
+  // The original camera cuts here. Keep the centre within 3 mm vertically
+  // and within one ball radius in 3D, then follow the uninterrupted fall.
+  const before=perform(model,VOLLEY_AT).ball,after=ball(cut);
+  assert.ok(Math.abs(before[1]-after[1])<.003);
+  assert.ok(Math.hypot(...sub(before,after))<R);
+  let last=after[1];
+  for(let ms=cut+10;ms<=cut+290;ms+=10){
+    const height=ball(ms)[1];
+    assert.ok(height<last&&height>=R-1e-8);
+    last=height;
+  }
+  assert.ok(Math.abs(last-R)<1e-8);
+  assert.ok(ball(cut+355)[1]>R+.02);
+  const held=perform(model,time(cut+460));
+  const mesh={parts:model.parts.filter(p=>p.name==='boot.R')};
+  const gap=bootGap(deform(mesh,held.frame,[])[0],held.ball);
+  assert.ok(gap>=0&&gap<.0005);
+  assert.ok(Math.abs(time(16910)-END)<1e-10);
+  assert.deepEqual(ball(16910),held.ball);
+});
 
 for(const level of ['full','lite','detailed'])test('T059 · '+level+' rebound, sole trap and heel settlement at 13.35–13.70 s',ctx=>{
   const model=decode(level==='detailed'?encodeGLB(assemble(false,true)):buildGLB(level==='lite')),cache=[];
