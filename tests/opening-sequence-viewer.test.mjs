@@ -44,7 +44,7 @@ function node() {
 }
 
 // Run the shipped controls; substitute only the rendering context, DOM and clock.
-function viewer({ reduced = false, deferred = false, batch, single = !!batch } = {}) {
+function viewer({ reduced = false, deferred = false, batch, single = !!batch, data = archive, readImage } = {}) {
   const elements = Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(([, id]) => [id, node()]));
   const marks = [...html.matchAll(/<button data-at="([\d.]+)"><span>.*?<\/span>([^<]+)<\/button>/g)]
     .map(([, at, textContent]) => ({ ...node(), dataset: { at }, lastChild: { textContent } }));
@@ -61,25 +61,26 @@ function viewer({ reduced = false, deferred = false, batch, single = !!batch } =
   const queue = new Map(), draws = [], errors = [];
   let nextId = 1, mount, fail;
   runInNewContext(script, {
-    document, window, fixtures:single?{...archive,initialBatch:batch}:{}, console: { error: error => errors.push(error) },
+    document, window, fixtures:single?{...data,initialBatch:batch}:{}, console: { error: error => errors.push(error) },
     requestAnimationFrame(fn) { const id = nextId++; queue.set(id, fn); return id; },
     cancelAnimationFrame(id) { queue.delete(id); },
     venueApp: {
       createPlaybackPanel,
-      createReview:data=>createReview(data,document),
+      createReview:data=>createReview(data,document,{readImage}),
       start(canvas) {
         assert.equal(canvas, elements.scene);
         return { then(fn) { mount = fn; return { catch(reject) { fail = reject; } }; } };
       },
     },
   });
-  const ready = () => {
+  const ready = (features={}) => {
     function render(s,w,h,view,player,linked,preview){
       const frame={s,w,h,view,player};
       if(single)frame.preview=preview;
       draws.push(frame);return elements.scene;
     }
     render.configure=changed=>createFitting(changed,document);
+    Object.assign(render,features);
     mount(render);
   };
   if (!deferred) ready();
@@ -91,6 +92,35 @@ function viewer({ reduced = false, deferred = false, batch, single = !!batch } =
     tick(ms) { const calls = [...queue.values()]; queue.clear(); for (const fn of calls) fn(ms); },
   };
 }
+
+test('T059 idle warm-up respects visibility, playback, reduced motion and preserves the first frame',async()=>{
+  for(const reduced of [false,true]){
+    const v=viewer({deferred:true,reduced});
+    let pending=null,starts=0;
+    v.window.requestIdleCallback=fn=>{pending=fn;return 1;};
+    v.window.cancelIdleCallback=()=>{pending=null;};
+    v.ready({prime:async()=>{starts++;return 3;},assets:{mode:'inline'}});
+    assert.match(v.assetState.textContent,/내장 원본/);
+    if(reduced){assert.equal(pending,null);continue;}
+    const first=pending;
+    assert.equal(typeof first,'function');
+    v.document.hidden=true;
+    v.document.emit('visibilitychange');
+    assert.equal(pending,null);
+    await first();
+    assert.equal(starts,0);
+    v.document.hidden=false;
+    v.document.emit('visibilitychange');
+    v.scene.onclick();
+    assert.equal(pending,null);
+    v.scene.onclick();
+    const count=v.draws.length;
+    await pending();
+    assert.equal(starts,1);
+    assert.equal(v.draws.length,count);
+    assert.match(v.warmState.textContent,/3개와 재질 준비 완료/);
+  }
+});
 
 test('opening sequence: 19 s playback opens paused on the first step and restarts there', () => {
   const v = viewer();
@@ -407,6 +437,57 @@ test('T059 the single opening selector keeps kit, player and final card tied to 
   assert.deepEqual([seen.size,printed,club],[79,38,79]);
   await Promise.resolve();
   v.at(12.72);
+});
+
+test('T059 replay reuses a sampled kit without a second read, repaint or interrupted measurement',async()=>{
+  // The archived clubs all have presets. Exercise the image fallback with
+  // two unrecognised clubs and a synthetic swatch, without making requests.
+  const first='106800804376628',other='52904333543847';
+  const teams={...archive.teams,[first]:{team:'Studio A'},[other]:{team:'Studio B'}};
+  const swatch={width:16,height:16,data:new Uint8ClampedArray(16*16*4).fill(255)};
+  const settle=()=>new Promise(resolve=>setImmediate(resolve));
+  const reads=[];
+  let release;
+  function readImage(url,signal){
+    reads.push({url,signal});
+    if(reads.length===1)return null;
+    if(reads.length===3)return new Promise(resolve=>{release=resolve;});
+    return swatch;
+  }
+  const v=viewer({single:true,data:{...archive,teams},readImage});
+  await settle();
+  assert.equal(v.frame().player.source,'default');
+  v.reviewCard.onchange();await settle();
+  const sampled=v.frame().player;
+  assert.equal(sampled.source,'card');
+  assert.equal(sampled.sampled,'#ffffff');
+  assert.equal(reads.length,2);
+  assert.equal(reads[0].url,reads[1].url);
+
+  v.restart.click();v.tick(0);
+  const count=v.draws.length;
+  await settle();
+  assert.equal(reads.length,2);
+  assert.equal(v.draws.length,count);
+  assert.equal(v.frame().player,sampled);
+  assert.match(v.reviewKit.textContent,/카드 색상/);
+  v.tick(19000);
+  assert.equal(v.measurementCount.textContent,'1회 완료');
+  assert.equal(v.result.dataset.reason,'complete');
+
+  v.chapters[0].onclick();
+  v.reviewCard.value=other;v.reviewCard.onchange();await settle();
+  assert.equal(reads.length,3);
+  assert.notEqual(reads[2].url,reads[1].url);
+  v.reviewSize.value='10';v.reviewBatch.value='mixed';v.reviewSize.onchange();
+  assert.equal(reads[2].signal.aborted,true);
+  release(swatch);await settle();
+  assert.equal(reads.length,3);
+  assert.equal(v.frame().player,sampled);
+  v.skip.click();
+  assert.equal(v.result.dataset.card,first);
+  assert.equal(v.result.dataset.reason,'skip');
+  assert.equal(v.batchDialog.opens,1);
 });
 
 test('T059 preparation, context loss, late errors and reduced motion keep the selected result',()=>{

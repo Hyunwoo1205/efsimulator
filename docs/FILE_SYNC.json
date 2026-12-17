@@ -282,7 +282,7 @@
         "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때",
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때"
       ],
-      "reviewed_in": "T060"
+      "reviewed_in": "T059"
     },
     {
       "path": "README.md",
@@ -1089,7 +1089,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T060"
+      "reviewed_in": "T059"
     },
     {
       "path": "docs/FILE_SYNC_AUDIT.md",
@@ -1205,7 +1205,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T060"
+      "reviewed_in": "T059"
     },
     {
       "path": "docs/SIMULATOR_PLAN.md",
@@ -1399,7 +1399,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T060"
+      "reviewed_in": "T059"
     },
     {
       "path": "docs/reference/ARCHITECTURE_BEFORE_PROBABILITY_SCOPE.md",
@@ -7100,7 +7100,7 @@
     },
     {
       "path": "prototypes/opening-stage4/venue.mjs",
-      "role": "실척 경기장·디코더의 공용 바이트 복원, GLB 표시와 간소화 무대 복귀",
+      "role": "내장 또는 검증한 바이너리 경기장과 Draco 해독기 판독 및 무대 구성",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7115,13 +7115,15 @@
         "prototypes/opening-stage5/show.mjs",
         "prototypes/opening-stage5/timeline.mjs",
         "prototypes/opening-sequence/build.mjs",
-        "prototypes/opening-sequence/scene.mjs"
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/asset-loader.mjs"
       ],
       "update_when": [
         "경기장 파일 구조·피치 규격·광원·지면·렌더링과 대체 경로 변경 시",
         "발광 재질·조명·로딩 오류 처리·장면 전달 변경 시",
         "공 공개 시안의 장면 구성·개인 경기장 로딩·검증 기준 변경 시",
-        "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시"
+        "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시",
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7425,7 +7427,7 @@
     },
     {
       "path": "prototypes/opening-sequence/build.mjs",
-      "role": "보관 명단, 운영 카드 스타일과 글꼴, 공용 모델 및 표식, 고정 10장과 빈 무대를 독립 뷰어로 결합",
+      "role": "보관 명단, 카드 스타일·글꼴, 공용 모델·표식과 무대를 단일 HTML 및 선택한 웹용 파일로 결합",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7452,7 +7454,8 @@
         "services/efsimulator-app/public/fonts/eFootballStencil-Regular.woff",
         "prototypes/opening-sequence/review-batches.mjs",
         "prototypes/opening-sequence/batch-results.mjs",
-        "prototypes/opening-sequence/empty-stage.mjs"
+        "prototypes/opening-sequence/empty-stage.mjs",
+        "prototypes/opening-sequence/web-assets.mjs"
       ],
       "update_when": [
         "독립 빌드 입력·텍스트 대체·라이선스·출력 변경 시",
@@ -7462,7 +7465,8 @@
         "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
         "운영 카드의 글꼴·벡터 표기·이미지 아래 대기 문구 또는 폭 조정 방식 변경 시",
-        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시"
+        "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7594,7 +7598,7 @@
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "첫 준비와 모델·WebGL·복사·후처리 측정, 동일 화면 재사용과 공 확대 구간 계산 절약",
+      "role": "경기장·선수와 표식을 병렬 준비하고 카메라·조명·공과 카드 장면을 그리며 공 재질을 미리 준비",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7631,7 +7635,8 @@
         "prototypes/opening-sequence/composition.mjs",
         "tests/opening-sequence-composition.test.mjs",
         "prototypes/opening-sequence/playback-panel.mjs",
-        "prototypes/opening-sequence/render-cost.mjs"
+        "prototypes/opening-sequence/render-cost.mjs",
+        "prototypes/opening-sequence/asset-loader.mjs"
       ],
       "update_when": [
         "장면 순서·시계·선수 표시·효과 합성·전환 변경 시",
@@ -7645,7 +7650,8 @@
         "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
         "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
         "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시",
-        "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시"
+        "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시",
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7667,7 +7673,7 @@
     },
     {
       "path": "prototypes/opening-sequence/viewer.html",
-      "role": "재생과 조작, 앱 전환·복구와 렌더링 실패 처리, 반복 측정 및 성능 표시",
+      "role": "사전 로딩·캐시와 재질 준비 표시, 재생·중단·복구와 성능 측정 제어",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7690,7 +7696,8 @@
         "prototypes/opening-sequence/composition.mjs",
         "prototypes/opening-sequence/playback-panel.mjs",
         "prototypes/opening-sequence/render-cost.mjs",
-        "prototypes/opening-sequence/playback-series.mjs"
+        "prototypes/opening-sequence/playback-series.mjs",
+        "prototypes/opening-sequence/asset-loader.mjs"
       ],
       "update_when": [
         "마커·탐색·재생·접근성·예외 처리 변경 시",
@@ -7708,7 +7715,8 @@
         "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시",
         "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시",
         "자동 화질의 초기값·화면 조건·완주 판정·하향·회복 기준이나 수동 설정 처리 변경 시",
-        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시"
+        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시",
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7758,7 +7766,7 @@
     },
     {
       "path": "tests/opening-sequence-viewer.test.mjs",
-      "role": "재생·건너뛰기·화질·화면비·백그라운드·오류 복귀와 21회 자동 반복 통합 검증",
+      "role": "재생·그래픽·무대·반복·복귀·오류 처리, 유휴 시간 준비와 유니폼 표본 재사용 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7794,7 +7802,8 @@
         "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
         "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
         "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시",
-        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시"
+        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시",
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8396,7 +8405,7 @@
     },
     {
       "path": "prototypes/opening-sequence/review.mjs",
-      "role": "단일·10장 무대 비교와 확정 결과 관리, 반복 중간 회차의 결과 창 생략",
+      "role": "단일·10장 무대 비교와 확정 결과, 유니폼 표본 재사용과 반복 중간 회차 결과 창 생략",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8418,7 +8427,8 @@
         "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
         "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
         "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
-        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시"
+        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시",
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8870,6 +8880,51 @@
       ],
       "update_when": [
         "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/asset-loader.mjs",
+      "role": "사전 요청 공유와 장면별 원본 검증, 브라우저 캐시 저장·재사용·복구",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/web-assets.mjs",
+        "prototypes/opening-sequence/scene.mjs",
+        "prototypes/opening-sequence/viewer.html",
+        "tests/opening-sequence-assets.test.mjs"
+      ],
+      "update_when": [
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/web-assets.mjs",
+      "role": "내장 원본을 해시 파일과 웹용 목록으로 분리하고 개인용 페이지 출력",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/build.mjs",
+        "prototypes/opening-sequence/asset-loader.mjs",
+        "tests/opening-sequence-assets.test.mjs"
+      ],
+      "update_when": [
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-assets.test.mjs",
+      "role": "개인 웹용 원본 분리와 요청 중복 제거, 무결성·저장 실패·갱신·재시도 검사",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/asset-loader.mjs",
+        "prototypes/opening-sequence/web-assets.mjs"
+      ],
+      "update_when": [
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
       ],
       "reviewed_in": "T059"
     }

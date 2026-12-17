@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { uniformBody } from '../opening-stage3/build.mjs';
 import { bundleVenue } from '../opening-stage4/build-venue.mjs';
+import { writeWebBuild } from './web-assets.mjs';
 
 const site=new URL('../../services/efsimulator-app/',import.meta.url);
 
@@ -37,7 +38,7 @@ export async function portraitCSS(){
 }
 
 // Local, self-contained study. Stadium and decoder are supplied only at build time.
-export async function buildSequence(source,tools,license='/usr/share/common-licenses/Apache-2.0',marksFile){
+export async function buildSequence(source,tools,license='/usr/share/common-licenses/Apache-2.0',marksFile,webDirectory){
   const {config,code,notices}=await bundleVenue(source,tools,license,new URL('scene.mjs',import.meta.url));
   // The viewer computes its pose at the requested time. Keep offline
   // animation tracks in the portable export only.
@@ -53,18 +54,22 @@ export async function buildSequence(source,tools,license='/usr/share/common-lice
   }
   const css=await portraitCSS();
   const fonts=await readFile(new URL('public/fonts/README.md',site),'utf8');
-  return page.replace('/* PORTRAIT */',()=>css).replace('/* MODULES */',()=>code)
-    .replace('/* DATA */',()=>JSON.stringify(config).replaceAll('<','\\u003c'))
+  const renderPage=payload=>page.replace('/* PORTRAIT */',()=>css).replace('/* MODULES */',()=>code)
+    .replace('/* DATA */',()=>JSON.stringify(payload).replaceAll('<','\\u003c'))
     .replace('<!-- NOTICES -->',()=>'<script type="text/plain" id="licenses">'+(notices+'\n'+fonts).replaceAll('<','&lt;')+'</script>');
+  if(webDirectory)await writeWebBuild(webDirectory,config,renderPage);
+  return renderPage(config);
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1])){
   const [, , stadium,tools,...args]=process.argv;
+  const split=args.indexOf('--web');
+  if(split>=0)args.splice(split,1);
   const index=args.indexOf('--marks');
   const marks=index<0?undefined:args.splice(index,2)[1];
   if((index>=0&&!marks)||args.length>1)throw Error('Expected --marks <kit-sheet.json>');
-  if(!stadium||!tools)throw Error('Usage: node build.mjs <r0006 GLB> <tool directory> [Apache-2.0 text] [--marks <kit-sheet.json>]');
-  const html=await buildSequence(stadium,tools,args[0],marks);
+  if(!stadium||!tools)throw Error('Usage: node build.mjs <r0006 GLB> <tool directory> [Apache-2.0 text] [--marks <kit-sheet.json>] [--web]');
   const dir=new URL('../../artifacts/sequence/',import.meta.url);
+  const html=await buildSequence(stadium,tools,args[0],marks,split>=0?fileURLToPath(new URL('web/',dir)):undefined);
   await mkdir(dir,{recursive:true});
   const file=new URL('eFsimulator_Sequence.html',dir);
   await writeFile(file,html);

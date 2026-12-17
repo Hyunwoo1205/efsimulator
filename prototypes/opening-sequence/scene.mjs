@@ -1,4 +1,6 @@
 export { createPlaybackPanel } from './playback-panel.mjs';
+import { preload } from './asset-loader.mjs';
+export { preload };
 export { createReview } from './review.mjs';
 export { createBatchOpening, createSingleOpening } from './single-result.mjs';
 import { loadMarks, drawMark } from './marks.mjs';
@@ -76,6 +78,7 @@ function portrait(renderer,model,player,update,cost){
 
 export async function start(canvas,data){
   const now=()=>performance.now(),started=now();
+  const assets=preload(data);
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
   let lost=false;
   renderer.domElement.addEventListener('webglcontextlost',()=>{
@@ -86,12 +89,16 @@ export async function start(canvas,data){
   const g=canvas.getContext('2d',{alpha:false}),mini=sheet(224,100),m=mini.getContext('2d');
   const glow=sheet(224,100),b=glow.getContext('2d');b.filter='contrast(215%) brightness(138%) blur(2.3px)';
   const loading=now();
-  const [venue,marks]=await Promise.all([readVenue(data),loadMarks(data.marks)]);
+  const {data:source,stats}=await assets;
+  // Keep the GLTF worker and atlas decoder busy while parsing the player.
+  const [venue,marks,model]=await Promise.all([
+    readVenue(source),loadMarks(source.marks),
+    Promise.resolve().then(()=>decode(source.model instanceof Uint8Array?source.model:unpackBase64(source.model)))
+  ]);
   const building=now();
   const stadium=createStadium(scene,venue);
   // One skeleton, one animation clock and one physical body. Changing
   // appearances leaves the camera, contact solver and pitch coordinates alone.
-  const model=decode(unpackBase64(data.model));
   const {player,update,select}=createActor(model);
   const examples=samples.map(p=>resolveUniform(p)),ball=createBall();
   // A single visibility switch also excludes the pitch shadow, jets and
@@ -213,6 +220,22 @@ export async function start(canvas,data){
     return done();
   }
   render.setup={contextMs:loading-started,assetsMs:building-loading,sceneMs:now()-building};
+  render.assets=stats;
+  // The ball is hidden on the first frame. Use the actual lighting and
+  // texture objects of this context without drawing a hidden animation.
+  let warmup;
+  render.prime=()=>{
+    if(warmup)return warmup;
+    if(lost||!cast.visible||renderer.getContext().isContextLost())return null;
+    const textures=new Set();
+    ball.traverse(o=>{
+      if(o.material?.map)textures.add(o.material.map);
+      if(o.material?.normalMap)textures.add(o.material.normalMap);
+    });
+    for(const texture of textures)renderer.initTexture(texture);
+    warmup=renderer.compileAsync(ball,cam,scene).then(()=>textures.size);
+    return warmup;
+  };
   render.describe=kit=>{
     const art=marks.get(kit.id);
     return art?[art.maker,art.partner].join('  ·  '):'';

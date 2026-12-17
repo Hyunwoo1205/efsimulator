@@ -12,9 +12,11 @@ import { ease } from '../opening-stage2/camera.mjs';
 const sheet=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 
 export async function readVenue({decoder,stadium}){
+  // A private web build already has verified binary response bodies.
+  const bytes=value=>value instanceof Uint8Array?value:unpack(value);
   const manager=new THREE.LoadingManager(),files=new Map();
   for(const [name,data] of Object.entries(decoder)){
-    files.set(name,URL.createObjectURL(new Blob([unpack(data)])));
+    files.set(name,URL.createObjectURL(new Blob([bytes(data)])));
   }
   manager.setURLModifier(url=>{
     if(files.has(url))return files.get(url);
@@ -24,7 +26,9 @@ export async function readVenue({decoder,stadium}){
   const draco=new DRACOLoader(manager).setWorkerLimit(2);
   try{
     const gltf=new GLTFLoader(manager).setDRACOLoader(draco);
-    return await gltf.parseAsync(unpack(stadium).buffer,'');
+    const source=bytes(stadium);
+    const buffer=source.byteOffset||source.byteLength!==source.buffer.byteLength?source.slice().buffer:source.buffer;
+    return await gltf.parseAsync(buffer,'');
   }finally{
     draco.dispose();
     for(const url of files.values())URL.revokeObjectURL(url);

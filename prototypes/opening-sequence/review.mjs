@@ -30,7 +30,7 @@ export function reviewCases({packs,teams,prints,observedAt}){
   return cases;
 }
 
-export function createReview(data,dom=document){
+export function createReview(data,dom=document,{readImage}={}){
   const $=id=>dom.getElementById(id);
   const cases=reviewCases(data),select=$('reviewCard');
   for(const pack of data.packs){
@@ -54,7 +54,9 @@ export function createReview(data,dom=document){
   }
   size.value=batches.has(data.initialBatch)?'10':'1';
   group.value=batches.has(data.initialBatch)?data.initialBatch:batches.keys().next().value;
-  const colours=new Map();
+  // Only successful samples belong to an immutable archive row. Never retain
+  // image bytes, a pending reader or an opening session across replays.
+  const colours=new WeakMap();
   let active=null,profile=null,changed,repaint,stage;
   const face=createCardFace(dom,()=>repaint?.());
   const gallery=createBatchResults(dom,face);
@@ -86,10 +88,13 @@ export function createReview(data,dom=document){
     active?.finish('cancel');
     const ten=multi();
     const {snapshot,batch}=ten?batches.get(group.value):cases.get(select.value);
-    const metadata=Object.fromEntries(snapshot.players.map(p=>[p.id,cases.get(p.id).metadata[p.id]]));
+    const metadata=Object.fromEntries(snapshot.players.map(p=>{
+      const info=cases.get(p.id).metadata[p.id],cached=colours.get(p);
+      return [p.id,cached?{...info,color:cached.sampled}:info];
+    }));
     const start=ten?createBatchOpening:createSingleOpening;
     const result=$('result');
-    const run=start(snapshot,batch,{metadata,onFinish:event=>{
+    const run=start(snapshot,batch,{metadata,readImage,onFinish:event=>{
       // An intermediate diagnostic replay finishes its fixed result silently.
       if(event.reason==='cancel'||event.reason==='repeat'||active!==run)return;
       result.dataset.card=event.cardId??'';
@@ -101,18 +106,24 @@ export function createReview(data,dom=document){
     }});
     active=run;
     const {cardId,player}=run.entry;
-    const prepared=colours.get(cardId)??cases.get(cardId)?.fallback??{standard:true};
+    const cached=colours.get(player);
+    const prepared=cached??cases.get(cardId)?.fallback??{standard:true};
     result.hidden=true;
     result.dataset.card=result.dataset.reason='';
     face.select(player??null);
     gallery.select(ten?run.entry:null);
     show(prepared,reset);
-    run.prepare().then(value=>{
+    // A fresh run still prepares and finishes independently. Its metadata
+    // already contains the sample, so keep the displayed card attribution
+    // and avoid a second repaint that would interrupt playback measurement.
+    const pending=run.prepare();
+    if(cached)return;
+    pending.then(value=>{
       if(!value||run!==active||run.phase!=='playing')return;
       if(value.source==='card'){
-        colours.set(value.cardId,value);
+        colours.set(player,value);
         show(value);
-      }else if(!colours.has(cardId)){
+      }else{
         profile=value;
       }
     });
