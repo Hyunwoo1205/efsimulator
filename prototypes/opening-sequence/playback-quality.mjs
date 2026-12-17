@@ -16,3 +16,30 @@ export function nextLevel(level,{count,p95}){
   if(count<30||p95<=35)return level;
   return level==='high'?'balanced':'low';
 }
+
+// A tab starts with no evidence of a slow device. Key decisions by the
+// unscaled playback buffer so reducing quality never changes the key.
+// A different aperture, raster or empty stage starts with its own history.
+export function createAdaptiveQuality(){
+  const decisions=new Map();
+  function key(mode,ratio,width,dpr){
+    const {w,h}=drawingSize(width,ratio,dpr,true,false,'high');
+    return (mode==='standard'?'standard':'player')+'@'+ratio+'/'+w+'x'+h;
+  }
+  const levelFor=id=>decisions.get(id)?.level??'high';
+  function finish(id,level,stats){
+    if(!id||stats.count<30||!Number.isFinite(stats.p95))return level;
+    let next=nextLevel(level,stats);
+    let fast=level!=='high'&&stats.p95<=25?(decisions.get(id)?.fast??0)+1:0;
+    // Two clean runs leave headroom for a trial one step higher.
+    if(fast>=2){
+      next=level==='low'?'balanced':'high';
+      fast=0;
+    }
+    decisions.delete(id);
+    if(next!=='high')decisions.set(id,{level:next,fast});
+    if(decisions.size>16)decisions.delete(decisions.keys().next().value);
+    return next;
+  }
+  return {key,levelFor,finish,clear:()=>decisions.clear()};
+}

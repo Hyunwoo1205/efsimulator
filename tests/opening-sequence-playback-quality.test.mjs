@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {drawingSize,nextLevel} from '../prototypes/opening-sequence/playback-quality.mjs';
+import {drawingSize,nextLevel,createAdaptiveQuality} from '../prototypes/opening-sequence/playback-quality.mjs';
 import {createPlaybackPanel} from '../prototypes/opening-sequence/playback-panel.mjs';
 
 test('T059 high retains the original three resolution bounds at every aperture',()=>{
@@ -53,7 +53,7 @@ function fixture(coarse=true){
 test('T059 desktop and touch share one adaptive policy; fixed choices persist through slow runs',()=>{
   for(const touch of [false,true]){
     const {panel,nodes,run}=fixture(touch);
-    const initial=touch?'balanced':'high';
+    const initial='high';
     run(40);
     const first=panel.report().first;
     assert.equal(first.level,initial);
@@ -62,7 +62,7 @@ test('T059 desktop and touch share one adaptive policy; fixed choices persist th
     assert.equal(first.overall.p95,40);
     assert.equal(nodes.measurementCount.textContent,'1회 완료');
     run(40);
-    assert.equal(panel.report().recent[1].level,touch?'low':'balanced');
+    assert.equal(panel.report().recent[1].level,'balanced');
     run(20);
     assert.equal(panel.report().recent[2].level,'low');
     for(const fixed of ['high','low','balanced']){
@@ -95,5 +95,33 @@ test('T059 first run and last twenty valid completions are distinct and stay in 
   assert.equal(panel.report().recent.length,0);
   assert.equal(panel.report().first,null);
   assert.ok(nodes.saveStats.disabled);
-  assert.equal(run(50).h,720);
+  assert.equal(run(50).h,900);
+});
+
+test('T059 slow playback is scoped to the tab, empty/player stage and full resolution',()=>{
+  const {panel,run}=fixture(true);
+  assert.equal(run(50).h,900);
+  assert.equal(fixture(true).run(50).h,900);
+  assert.equal(run(20,{mode:'standard'}).h,900);
+  assert.equal(run(40).h,720);
+  assert.equal(panel.size(390,9/16,3,false,false,'mixed').h,drawingSize(390,9/16,3,false,false,'high').h);
+  assert.equal(run(20,{mode:'standard'}).h,900);
+  const auto=createAdaptiveQuality();
+  const mixed=auto.key('mixed',9/16,390,3);
+  auto.finish(mixed,'high',{count:100,p95:36});
+  assert.equal(auto.levelFor(auto.key('single',9/16,390,3)),'balanced');
+  assert.equal(auto.levelFor(auto.key('mixed',16/9,390,3)),'high');
+  assert.equal(auto.levelFor(auto.key('mixed',9/16,390,1)),'high');
+  assert.equal(auto.levelFor(auto.key('standard',9/16,390,3)),'high');
+});
+
+test('T059 recovery needs two fast full runs per step, and a single late frame stays high',()=>{
+  const {panel,run}=fixture();
+  panel.begin({start:0,speed:1,view:'film',mode:'mixed',aspect:'9:16'});
+  panel.size(390,9/16,3,true,false);
+  for(let i=0;i<=100;i++)panel.sample(20*i+(i>=50?150:0),i*.19);
+  panel.complete();
+  assert.equal(panel.report().first.overall.p95,20);
+  const heights=[40,40,20,30,25,25,20,20,20].map(gap=>run(gap).h);
+  assert.deepEqual(heights,[900,720,540,540,540,540,720,720,900]);
 });
