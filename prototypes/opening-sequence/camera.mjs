@@ -144,6 +144,16 @@ export function inspectionLens(view,frame){
 
 export const ballInsert=s=>s>=6.89&&s<8.66;
 
+// A 1.2 s reverse angle during the pullback. Track the chest joint rather
+// than the root so the print stays legible as the player leans forward.
+// The entrance still conceals the shirt. Return to the gate before the kick.
+export function shirtLens(s,frame,aspect){
+  if(s<12.36||s>=13.56)return null;
+  const [x,y,z]=frame.points[3],u=ease(12.36,13.56,s);
+  const scale=Math.min(525,H*aspect/.515)*(1+.105*u);
+  return orbit([x,y+.076,z-.121],167+14*u,3+4*u,1.68-.16*u,scale,H*aspect/2,H*.514,-1.6+1.6*u);
+}
+
 export function lens(s,ball,head,rootZ){
   if(s<6.89)return entrance(s,rootZ??(-5.087+(s-3)*.6/.62));
   if(ballInsert(s)){

@@ -36,7 +36,8 @@ let draws=0;globalThis.TestRenderer=class{
  const mod={exports:{}};new Function('module','exports',out.outputFiles[0].text)(mod,mod.exports);
  const {start,preload,createRuntime}=mod.exports;
  const model=new Uint8Array(encodeGLB(uniformBody()));
- const runtime=createRuntime({start,preload,data:{model}});
+ const prints={'9007199254740993':{shirtName:'TEST XI',number:17}};
+ const runtime=createRuntime({start,preload,data:{model,prints}});
  for(const [count,special] of [[10,false],[1,true],[10,true]]){
  const players=[{id:'9007199254740993',name:'PLAYER 07',position:'CF',playerType:7,overallRating:94}];
  const input={count,leaderId:special?players[0].id:null,players,results:Array.from({length:count},(_,i)=>special&&i===count-1?{kind:'special',cardId:players[0].id}:{kind:'standard'})};

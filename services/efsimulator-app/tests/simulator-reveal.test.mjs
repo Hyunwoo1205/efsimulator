@@ -44,3 +44,21 @@ test('the scene and the results grid share the app’s original Standard artwork
   assert.match(dialog, /result\.kind === "standard" \? <StandardCard \/>/);
   assert.ok(component('standard-card').includes('src="/images/simulator/standard-card-170588-cdf8117dae82.png"'));
 });
+
+test('only the opening takes over the viewport and results keep their own header', () => {
+  const dialog = readFileSync(new URL('../app/components/simulator-results.tsx', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
+  const [beforeResults, results] = dialog.split('</div> : <>');
+  assert.match(beforeResults, /data-phase=\{phase\}/);
+  assert.doesNotMatch(beforeResults, /className="sim-result-header"|coinCost\.toLocaleString/);
+  assert.match(beforeResults, /"sim-preparing" : "visually-hidden"/);
+  assert.match(beforeResults, /onClick=\{reveal\}>건너뛰기/);
+  assert.match(results, /className="sim-result-header"[^]*획득한 선수[^]*coinCost\.toLocaleString/);
+  const opening = css.match(/\.sim-result-dialog\[data-phase="opening"\]\s*\{([^}]+)\}/)?.[1] ?? '';
+  for (const rule of ['inset:0', 'height:100dvh', 'max-width:none', 'max-height:none', 'border:0', 'padding:0', 'margin:0']) {
+    assert.ok(opening.includes(rule), rule);
+  }
+  assert.match(css, /\.sim-scene\{[^}]*inset:0/);
+  assert.match(css, /html:has\(\.sim-result-dialog\[open\]\[data-phase="opening"\]\)\s*\{[^}]*overflow:hidden/);
+  assert.doesNotMatch(css, /\.sim-scene\{[^}]*aspect-ratio:/);
+});

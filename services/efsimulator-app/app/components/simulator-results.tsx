@@ -54,7 +54,7 @@ export function SimulatorResults({ batch, players, packTitle, animate, busy, onC
       } else next.current?.focus();
       return;
     }
-    skip.current?.focus();
+    skip.current?.focus({ preventScroll: true });
     const current = playOpening({
       input, load: loadOpening, canvas: canvas.current, layer: layer.current, env: window,
       onPhase: setVisual, onResults: () => setPhase("results"),
@@ -72,10 +72,11 @@ export function SimulatorResults({ batch, players, packTitle, animate, busy, onC
   }
   const orderedResults = orderSimulatorResults(batch.results, players);
   const leader = orderedResults[0];
-  return <dialog ref={dialog} className="sim-result-dialog" aria-labelledby="sim-result-heading" onCancel={event => {
+  return <dialog ref={dialog} className="sim-result-dialog" data-phase={phase}
+    aria-label={phase === "opening" ? "카드 개봉" : undefined}
+    aria-labelledby={phase === "results" ? "sim-result-heading" : undefined} onCancel={event => {
     event.preventDefault(); if (phase === "opening") reveal(); else if (!busy) onContinue();
   }}>
-    <div className="sim-result-header"><div><p className="eyebrow">{batch.roundNumber}회차 · {batch.count}회 뽑기</p><h2 id="sim-result-heading">{phase === "opening" ? "카드를 공개합니다." : "획득한 선수"}</h2><p>{packTitle}</p></div>{phase === "results" && batch.count === 10 ? <div className="sim-result-header-controls"><span className="sim-result-cost">{batch.coinCost.toLocaleString("ko-KR")} 코인</span><button ref={topNext} type="button" className="primary-button sim-result-top-continue" disabled={busy} onClick={onContinue}>{busy ? "확인 중" : "계속하기"} →</button></div> : <span className="sim-result-cost">{batch.coinCost.toLocaleString("ko-KR")} 코인</span>}</div>
     {phase === "opening" ? <div className="sim-opening" data-visual={visual}>
       {visual === "2d" ? <div className="sim-opening-visual" aria-hidden="true" style={{ "--sim-opening-duration": `${OPENING_DURATION_MS}ms` } as CSSProperties}>
         {batch.count === 10 && leader?.result.kind === "standard" ?
@@ -88,9 +89,22 @@ export function SimulatorResults({ batch, players, packTitle, animate, busy, onC
             {leader && resultArtwork(leader)}
           </div>
         </div>}
-      <p role="status">{visual === "loading" ? "개봉 장면을 준비하고 있습니다." : "저장된 추첨 결과를 공개하고 있습니다."}</p>
-      <button ref={skip} className="text-button" type="button" onClick={reveal}>건너뛰기 ↗</button>
+      <p role="status" className={visual === "loading" ? "sim-preparing" : "visually-hidden"}>
+        {visual === "loading" ? "개봉 장면을 준비하고 있습니다." : "저장된 추첨 결과를 공개하고 있습니다."}
+      </p>
+      <button ref={skip} className="text-button" type="button" onClick={reveal}>건너뛰기</button>
     </div> : <>
+      <div className="sim-result-header">
+        <div>
+          <p className="eyebrow">{batch.roundNumber}회차 · {batch.count}회 뽑기</p>
+          <h2 id="sim-result-heading">획득한 선수</h2>
+          <p>{packTitle}</p>
+        </div>
+        {batch.count === 10 ? <div className="sim-result-header-controls">
+          <span className="sim-result-cost">{batch.coinCost.toLocaleString("ko-KR")} 코인</span>
+          <button ref={topNext} type="button" className="primary-button sim-result-top-continue" disabled={busy} onClick={onContinue}>{busy ? "확인 중" : "계속하기"} →</button>
+        </div> : <span className="sim-result-cost">{batch.coinCost.toLocaleString("ko-KR")} 코인</span>}
+      </div>
       <div className={`sim-results-grid ${batch.count === 1 ? "single" : "multiple"}`} aria-label={`획득한 선수 ${batch.count}명`}>
         {orderedResults.map(row => <div className="sim-result-card" key={`${batch.id}-${row.acquisitionIndex}`}>
           {resultArtwork(row)}

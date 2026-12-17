@@ -174,11 +174,12 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 const send = (target, type) => target.dispatchEvent(new Event(type));
 
 // Drive the controller manually. No real clocks, WebGL, requests or browser globals.
-function start({ reduced = false, load, input = createOpeningInput({ count: 1, results: [special(big)] }, team) } = {}) {
+function start({ env = new EventTarget(), reduced = false, load,
+  input = createOpeningInput({ count: 1, results: [special(big)] }, team) } = {}) {
   const timers = new Map(), frames = new Map(), phases = [], draws = [];
   const canvas = new EventTarget(), layer = {}, motion = Object.assign(new EventTarget(), { matches: reduced });
   let now = 0, serial = 0, results = 0, disposals = 0, loads = 0, preparation;
-  const env = Object.assign(new EventTarget(), {
+  Object.assign(env, {
     document: Object.assign(new EventTarget(), { hidden: false }),
     performance: { now: () => now }, matchMedia: () => motion,
     setTimeout(fn, ms) { timers.set(++serial, { fn, at: now + ms }); return serial; },
@@ -291,12 +292,80 @@ test('3D starts at zero, receives only its display input and pauses across backg
   run.idle();
 });
 
-test('the 1500 ms deadline selects 2D permanently and releases a late renderer', async () => {
+test('the first 3D frame can take 4999 ms and starts immediately once ready', async () => {
+  const module = Promise.withResolvers(), prepared = Promise.withResolvers();
+  const run = start({ load: () => module.promise });
+  run.advance(1500);
+  assert.deepEqual(run.phases, ['loading']);
+  module.resolve({ prepare: () => prepared.promise });
+  await flush();
+  run.advance(3499);
+  assert.deepEqual(run.phases, ['loading']);
+  prepared.resolve(run.scene);
+  await flush();
+  assert.deepEqual(run.phases, ['loading', '3d']);
+  assert.deepEqual(run.draws, [0]);
+  run.frame(1);
+  run.frame(1000);
+  assert.equal(run.results, 1);
+  run.idle();
+});
+
+test('only a window with a successful frame uses the shorter 1500 ms limit', async () => {
+  const first = start();
+  await flush();
+  assert.deepEqual(first.phases, ['loading', '3d']);
+  first.handle.skip();
+  first.idle();
+  const pending = Promise.withResolvers();
+  const replay = start({ env: first.env, load: () => pending.promise });
+  const other = start({ load: () => pending.promise });
+  replay.advance(1499);
+  assert.deepEqual(replay.phases, ['loading']);
+  replay.advance(1);
+  other.advance(1500);
+  assert.deepEqual(replay.phases, ['loading', '2d']);
+  assert.deepEqual(other.phases, ['loading']);
+  pending.resolve({ prepare: () => other.scene });
+  await flush();
+  assert.deepEqual(other.phases, ['loading', '3d']);
+  assert.deepEqual(replay.draws, []);
+  for (const run of [replay, other]) { run.handle.skip(); run.idle(); }
+});
+
+test('a cancelled, unsupported, failed or timed-out first attempt leaves 5 seconds on retry', async () => {
+  for (const action of ['skip', 'dispose', 'unsupported', 'reduced', 'error', 'timeout']) {
+    const pending = Promise.withResolvers();
+    const first = start({
+      reduced: action === 'reduced',
+      load: action === 'unsupported' ? null : () => ({ prepare: () => pending.promise }),
+    });
+    await flush();
+    if (action === 'skip' || action === 'dispose') first.handle[action]();
+    if (action === 'timeout') first.advance(5000);
+    if (action === 'error') pending.reject(Error('renderer unavailable'));
+    else pending.resolve(first.scene);
+    await flush();
+    first.handle.dispose();
+    first.idle();
+    const slow = Promise.withResolvers();
+    const retry = start({ env: first.env, load: () => slow.promise });
+    retry.advance(4999);
+    assert.deepEqual(retry.phases, ['loading'], action);
+    slow.resolve({ prepare: () => retry.scene });
+    await flush();
+    assert.deepEqual(retry.phases, ['loading', '3d'], action);
+    retry.handle.skip();
+    retry.idle();
+  }
+});
+
+test('the 5000 ms deadline selects 2D permanently and releases a late renderer', async () => {
   const pending = Promise.withResolvers();
   let signal;
   const run = start({ load: () => ({ prepare(args) { signal = args.signal; return pending.promise; } }) });
   await flush();
-  run.advance(1499);
+  run.advance(4999);
   assert.deepEqual(run.phases, ['loading']);
   run.advance(1);
   assert.deepEqual(run.phases, ['loading', '2d']);
@@ -313,7 +382,7 @@ test('the 1500 ms deadline selects 2D permanently and releases a late renderer',
 });
 
 test('a blocking first draw cannot start 3D at or beyond the deadline before its timer fires', async () => {
-  for (const elapsed of [1500, 1700]) {
+  for (const elapsed of [5000, 5200]) {
     const run = start();
     run.scene.draw = ms => {
       run.draws.push(ms);

@@ -12,6 +12,7 @@ const subset=pattern=>({parts:model.parts.filter(p=>pattern.test(p.name))});
 const feet=subset(/^boot\./);
 const top=subset(/^(?:head|hair|ear|arm|sleeve|hand|pinky|ring|middle|index|thumb|tape)/);
 const ratios=[16/9,4/3,9/16];
+const viewportRatios=[...ratios,390/844,708/1184,2/5,3/4,.995,1,1.2,1.5,16/10,1.625,1.7,1.7777,844/390,21/9,3];
 const rad=Math.PI/180;
 
 // Independent pinhole projection of the actual skinned GLB. Include hidden
@@ -54,8 +55,8 @@ function corners({x,y,w,h,roll}){
 }
 function margin([l,t,r,b],width){return Math.min(l,t,width-r,H-b);}
 
-test('T059 new compositions protect the walk, ball insert, lifts and reveal on all three apertures',ctx=>{
-  const rows=ratios.map(aspect=>({aspect,counts:[0,0],gap:{}}));
+test('T059 viewport compositions protect the walk, ball insert, lifts and reveal',ctx=>{
+  const rows=viewportRatios.map(aspect=>({aspect,counts:[0,0],gap:{}}));
   const bootCache=[],topCache=[];
   // The two grids share the even samples. Evaluate the 60 Hz grid once,
   // compare repeated lens samples explicitly and account for both endpoints.
@@ -125,7 +126,7 @@ test('T059 preserve original framing and share the centre of the anonymous stage
   for(let i=0;i<=252;i++){
     const time=START+i/60,c=standardLens(time);
     assert.deepEqual(compose(c,time,original,'standard'),c);
-    for(const ratio of ratios){
+    for(const ratio of viewportRatios){
       const shot=compose(c,time,ratio,'standard');
       assert.equal(shot.x,H*ratio/2);
       assert.equal(shot.y,H/2);

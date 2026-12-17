@@ -1,5 +1,12 @@
 # Sites 배포·DB API 운영 계획
 
+## T059 · C147–148 · 2026-12-17 KST · 운영 앱 v24
+
+[공개 시뮬레이터](https://efsimulator.hyunw09.chatgpt.site/simulator)의 v24 배포가 2026-12-17 18시 47분 KST에 성공했다. 소스 659b0153edbbcc4e9e7a9a63d52793339033cb78, 버전 appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_bdbca76f0e7c8191bb536a87a22a30c8, 배포 appgdep_6b23afab8050819191d6ab968537e23f를 사용했다. v23에서 도입한 등판 연출은 그대로 쓰고, v24에서 개봉 중에만 배경 페이지의 스크롤바를 숨겼다.
+
+v22로 전체 화면과 첫 재생 대기를 공개했다. v24에서는 버전이 고정된 scene-c148.js로 등판 자료와 카메라를 함께 적용했다. 이전 5개 해시 자산과 NOTICE를 그대로 쓴다. 새 팩을 추가할 때 등판 자료를 갱신하고 별도 버전으로 장면을 빌드한다. 앱의 public/studio-xi 파일 7개를 유지한다. 모바일 실기기 측정은 사용자 요청에 따라 보류했다. 개인 원자료·빌드 파일은 GitHub에 추가하지 않는다. [35절](OPENING_3D.md)에 재현 및 복귀 방법을 기록했다.
+
+
 ## T059 · C145–146 · 2026-12-17 KST · 기존 공개 앱 v21
 
 기존 public 앱 v21의 소스는 945ba6eedf01079f56f9f6f75eb229488b8493e3, 버전은 appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_413ca53440f88191b0de9be9ad654993, 배포는 appgdep_6b23a6ff7d088191811a62f9983ad12e다. 2026-12-17 18시 11분 KST에 succeeded와 환경 revision 1, public·active를 확인했다. [공개 시뮬레이터](https://efsimulator.hyunw09.chatgpt.site/simulator)

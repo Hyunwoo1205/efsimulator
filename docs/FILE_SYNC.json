@@ -4990,7 +4990,7 @@
     },
     {
       "path": "services/efsimulator-app/README.md",
-      "role": "운영 3D 자산 설치와 결과 연동 및 2D 복귀 안내",
+      "role": "3D 설치, 전체 화면·초기 준비와 인쇄 자료 갱신 안내",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/package.json",
@@ -5134,7 +5134,7 @@
     },
     {
       "path": "services/efsimulator-app/app/components/simulator-results.tsx",
-      "role": "저장된 결과의 3D·2D 표시, 공통 카드·재생·건너뛰기·확인 처리",
+      "role": "개봉 전용 전체 화면, 대기·건너뛰기와 기존 결과 창·초점 전환",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/app/components/simulator-page.tsx",
@@ -5177,7 +5177,7 @@
     },
     {
       "path": "services/efsimulator-app/app/globals.css",
-      "role": "앱 화면과 3D·2D, 일반 10장 동일 이미지 연출 및 반응형 결과 배치",
+      "role": "전체 화면 개봉과 결과 창 분리, 동적 높이·안전 영역·카드 배치",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/README.md",
@@ -7501,7 +7501,7 @@
     },
     {
       "path": "prototypes/opening-sequence/camera.mjs",
-      "role": "입장·발리·일반 무대의 렌즈와 자세 정보가 필요 없는 공 확대 구간 판정",
+      "role": "입장·공·발리 및 가슴 관절을 추적하는 등판 근접 카메라",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7629,7 +7629,7 @@
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "경기장·공용 선수와 카메라·조명 프레임 렌더링 및 수명 검사",
+      "role": "경기장과 공용 선수 렌더링 및 유니폼 근접 시점의 조명·렌즈 선택",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8150,7 +8150,7 @@
     },
     {
       "path": "tests/opening-sequence-wardrobe.test.mjs",
-      "role": "단일 GLB의 공용 메모리 참조·외형 교체 경계·얼굴 관찰 각도·두피 가림 회귀",
+      "role": "유니폼 형태 및 카메라별 등판 가시성·시간 경계 검사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8385,7 +8385,7 @@
     },
     {
       "path": "tests/opening-sequence-marks.test.mjs",
-      "role": "기존 36개와 확장 59개 표식 묶음의 무결성, 중앙 배치와 크기 검사",
+      "role": "구단·단색 상의별 인쇄명과 등번호·하의 번호 일치 검사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8657,7 +8657,7 @@
     },
     {
       "path": "prototypes/opening-sequence/composition.mjs",
-      "role": "입장 첫 구도의 세로 추적과 가로 여백, 불꽃 이후 초점거리·광학 중심 및 12:17 카드 배치",
+      "role": "세로·정사각·가로 전체 화면에서 공·선수와 공개 카드 구도 보정",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8713,7 +8713,7 @@
     },
     {
       "path": "tests/opening-sequence-composition.test.mjs",
-      "role": "입장 상의·머리 비노출과 두 축구화 여백, 불꽃 시작 구도와 공·카드·얼굴·팔·손 위치 검증",
+      "role": "18개 화면비 전체 구간의 소품·선수·카드 여백 검사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9020,7 +9020,7 @@
     },
     {
       "path": "prototypes/opening-sequence/build-app.mjs",
-      "role": "개별 검토본과 운영 모듈 분리 빌드, 카드 ID별 확인된 구단 정보 선별",
+      "role": "원래 소속과 카드 ID 대조, 팀 도안과 등판 인쇄 자료의 독립 투영",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9031,7 +9031,8 @@
         "services/efsimulator-app/lib/simulator/opening.mjs",
         "services/efsimulator-app/lib/simulator/opening-source.mjs",
         "prototypes/opening-sequence/release-app.mjs",
-        "tests/opening-sequence-runtime.test.mjs"
+        "tests/opening-sequence-runtime.test.mjs",
+        "prototypes/opening-sequence/shirt-prints.json"
       ],
       "update_when": [
         "비공개 장면 모듈·빌드 스위치·캐시 위치·검토 및 복귀 절차 변경 시",
@@ -9055,7 +9056,7 @@
     },
     {
       "path": "prototypes/opening-sequence/app-runtime.mjs",
-      "role": "확정 결과로 특수·일반 장면과 앱 카드 위치를 동기화하고 재생 환경별 화질 조절",
+      "role": "확정 대표 카드 기준 의상·인쇄와 카메라, 카드·환경별 해상도 동기화",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9066,7 +9067,8 @@
         "prototypes/opening-sequence/playback-metrics.mjs",
         "prototypes/opening-sequence/composition.mjs",
         "prototypes/opening-sequence/uniforms.mjs",
-        "services/efsimulator-app/lib/simulator/result-order.mjs"
+        "services/efsimulator-app/lib/simulator/result-order.mjs",
+        "prototypes/opening-sequence/shirt-prints.json"
       ],
       "update_when": [
         "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시"
@@ -9075,7 +9077,7 @@
     },
     {
       "path": "services/efsimulator-app/lib/simulator/opening-source.mjs",
-      "role": "운영 장면 활성화와 같은 출처 모듈 경로, 사전 로딩 분기",
+      "role": "현재 운영 장면 경로 및 사전 로딩",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9095,7 +9097,7 @@
     },
     {
       "path": "services/efsimulator-app/lib/simulator/opening.mjs",
-      "role": "표시용 입력 사본·3D 준비 기한·2D 전환·중단·결과 단일 완료 처리",
+      "role": "3D 첫 성공까지의 대기, 이후 시간 제한·건너뛰기·단일 결과 완료",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9112,7 +9114,7 @@
     },
     {
       "path": "services/efsimulator-app/tests/simulator-opening.test.mjs",
-      "role": "동작 줄이기·환경 제약·저장 상태·재생·시간 제한·복귀 회귀 검사",
+      "role": "첫 프레임 및 후속 대기 한계, 실패·취소·복귀와 재생 회귀",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9144,14 +9146,15 @@
     },
     {
       "path": "tests/opening-sequence-runtime.test.mjs",
-      "role": "저장 결과에 따른 장면 구성·시계·화질과 공개 유니폼 선별 검사",
+      "role": "클럽과 독립된 등판 ID 검증·저장 결과의 대표 선수·재생 회귀",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
         "prototypes/opening-sequence/app-runtime.mjs",
         "services/efsimulator-app/lib/simulator/opening.mjs",
         "prototypes/opening-sequence/build-app.mjs",
-        "prototypes/opening-sequence/verify-app.mjs"
+        "prototypes/opening-sequence/verify-app.mjs",
+        "prototypes/opening-sequence/shirt-prints.json"
       ],
       "update_when": [
         "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시",
@@ -9161,13 +9164,14 @@
     },
     {
       "path": "prototypes/opening-sequence/release-app.mjs",
-      "role": "허용한 웹 자산 5개와 앱 전용 모듈·라이선스의 버전별 배포 준비 및 해시 검증",
+      "role": "원본 해시, 장면 버전과 등판·번호 수 검증 및 웹 릴리스",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
         "prototypes/opening-sequence/build-app.mjs",
         "services/efsimulator-app/lib/simulator/opening-source.mjs",
-        "services/efsimulator-app/README.md"
+        "services/efsimulator-app/README.md",
+        "prototypes/opening-sequence/shirt-prints.json"
       ],
       "update_when": [
         "운영 3D 장면·동일 카드 표시·사전 로딩·대체 동작 또는 배포 자료 변경 시"
@@ -9176,7 +9180,7 @@
     },
     {
       "path": "prototypes/opening-sequence/verify-app.mjs",
-      "role": "공용 선수와 실제 장면을 이용한 첫 프레임·일반·특수·혼합 재생 회귀 검사",
+      "role": "일반과 특수의 모델·카메라·등판 표시 및 준비 회귀 검사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9191,7 +9195,7 @@
     },
     {
       "path": "services/efsimulator-app/tests/simulator-reveal.test.mjs",
-      "role": "대표 카드·일반 10장·대체 장면의 같은 이미지와 기존 결과 재사용 검사",
+      "role": "전체 화면과 기존 결과 분리, 표준 그림·대표 선수 회귀",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -9203,6 +9207,22 @@
         "운영 3D 장면·동일 카드 표시·사전 로딩·대체 동작 또는 배포 자료 변경 시"
       ],
       "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/shirt-prints.json",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/build-app.mjs",
+        "prototypes/opening-sequence/app-runtime.mjs",
+        "tests/opening-sequence-runtime.test.mjs",
+        "data/research/catalog-sale-mappings.json"
+      ],
+      "update_when": [
+        "팩 구성, 카드별 구단이나 실제 유니폼 근거 변경 시"
+      ],
+      "reviewed_in": "T059",
+      "role": "카드 원 소속·등판 표기·등번호와 근거 구분 및 출처 색인"
     }
   ]
 }

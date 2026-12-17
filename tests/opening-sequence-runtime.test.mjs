@@ -1,11 +1,41 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRuntime } from '../prototypes/opening-sequence/app-runtime.mjs';
-import { releaseTeams } from '../prototypes/opening-sequence/build-app.mjs';
+import { releaseTeams,releasePrints } from '../prototypes/opening-sequence/build-app.mjs';
+import { readFileSync } from 'node:fs';
 import { composedCard } from '../prototypes/opening-sequence/composition.mjs';
 import { createOpeningInput, playOpening } from '../services/efsimulator-app/lib/simulator/opening.mjs';
 
 const id='9007199254740993',other='9007199254740992';
+test('T059 names and numbers use the exact card and team, even without an atlas kit',()=>{
+  const rows=[{memberIds:[id,other,'123']}];
+  const teams={[id]:{team:'One'},[other]:{team:'Two'},'123':{team:'Two'}};
+  const book={sources:['https://example.org/kit'],cards:{
+    [id]:['One','A. XI',17,'shirt',0],[other]:['Two','XI',null,'unverified',null],
+    '999':['Two','UNUSED',9,'roster',0]
+  }};
+  assert.deepEqual(releasePrints(rows,teams,book),{
+    [id]:{shirtName:'A. XI',number:17},[other]:{shirtName:'XI',number:null}});
+  assert.throws(()=>releasePrints(rows,{...teams,[id]:{team:'Two'}},book),/team mismatch/);
+  assert.throws(()=>releasePrints([{memberIds:[Number(id)]}],teams,book),/string card ID/);
+  for(const entry of [['One','',1,'shirt',0],['One','XI',100,'roster',0],['One','XI',3,'unverified',null],
+    ['One','XI',3,'roster',8],['One','<XI>',3,'shirt',0]]){
+    assert.throws(()=>releasePrints(rows,teams,{...book,cards:{[id]:entry}}),/Invalid print/);
+  }
+});
+
+test('T059 published kit references remain valid and isolated from player data',()=>{
+  const book=JSON.parse(readFileSync(new URL('../prototypes/opening-sequence/shirt-prints.json',import.meta.url),'utf8'));
+  const teams=Object.fromEntries(Object.entries(book.cards).map(([id,[team]])=>[id,{team}]));
+  const memberIds=Object.keys(teams);
+  const prints=releasePrints([{memberIds}],teams,book);
+  assert.ok(memberIds.length>=441);
+  assert.equal(Object.keys(prints).length,memberIds.length);
+  assert.deepEqual(prints['105877654846760'],{shirtName:'HAKIMI',number:2});
+  assert.deepEqual(prints['105902082476859'],{shirtName:'ANGEL',number:7});
+  for(const print of Object.values(prints))assert.deepEqual(Object.keys(print),['shirtName','number']);
+});
+
 test('release projects known kits by exact card ID and discards all unrelated fields',()=>{
   const rows=[{memberIds:[id,other]}];
   const records={[id]:{team:'Barcelona',name:'unused'},[other]:{team:'Unknown'},'12':{team:'Arsenal FC'}};
@@ -30,7 +60,7 @@ function fixture(){
   const doc=Object.assign(new EventTarget(),{defaultView:win,hidden:false});
   const canvas=Object.assign(new EventTarget(),{ownerDocument:doc,clientWidth:360,clientHeight:640});
   const layer={style:{setProperty(k,v){this[k]=v;}}};
-  const data={teams:{[id]:{team:'Arsenal FC'}},prints:{[id]:{number:10},[other]:{number:3}}};
+  const data={teams:{[id]:{team:'Arsenal FC'}},prints:{[id]:{number:10,shirtName:'B. XI'},[other]:{number:3}}};
   const env={};
   const frames=[],disposals=[],starts=[];
   const runtime=createRuntime({
@@ -62,6 +92,7 @@ test('T059 private runtime uses the stored Big Time leader and only its exact sh
   assert.equal(profile.cardId,id);
   assert.equal(profile.name,'Player B');assert.equal(profile.grade,'Big Time');
   assert.equal(profile.number,10);assert.equal(profile.source,'club');
+  assert.equal(profile.shirtName,'B. XI');assert.equal(profile.showShirt,true);
   assert.deepEqual(mixed,before);
   run.draw(14710);assert.equal(style.visibility,'hidden');
   run.draw(14800);assert.equal(style.visibility,'visible');
@@ -73,6 +104,17 @@ test('T059 private runtime uses the stored Big Time leader and only its exact sh
   assert.equal(frames.at(-1).s,22);
   assert.equal(frames.length,4);
   run.dispose();assert.equal(style.visibility,'hidden');
+});
+
+test('T059 rear insert needs a supplied shirt name for the actual leader',async()=>{
+  const {prepare,frames}=fixture();
+  const run=await prepare({count:1,leaderId:other,players:[players[0]],results:[mixed.results[0]]});
+  run.draw(0);run.draw(10000);
+  const {profile}=frames[1];
+  assert.equal(profile.number,3);
+  assert.equal(profile.shirtName,'PLAYER A');
+  assert.equal(profile.showShirt,false);
+  run.dispose();
 });
 
 test('T059 single and ten anonymous cards share a neutral stage and finite reveal',async()=>{

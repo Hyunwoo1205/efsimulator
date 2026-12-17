@@ -12,8 +12,8 @@ const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 export async function stageRelease({module,notices,files:assets,config}){
   if(!/^\/studio-xi\/scene-c\d+\.js$/.test(SCENE_PATH))throw Error('Unexpected release path');
   const dest=fileURLToPath(new URL('../../artifacts/app-opening/release/studio-xi/',import.meta.url));
-  if(Object.keys(config.marks?.clubs??{}).length!==59||!Object.keys(config.teams).length)
-    throw Error('Missing club artwork or card mapping');
+  if(Object.keys(config.marks?.clubs??{}).length!==59||!Object.keys(config.teams).length||
+      !Object.keys(config.prints??{}).length)throw Error('Missing club artwork, card mapping or prints');
   const files=new Map();
   for(const kind of ['stadium','model','wrapper','wasm','image']){
     const {sha256,size}=config.assets[kind];
@@ -32,7 +32,8 @@ export async function stageRelease({module,notices,files:assets,config}){
     if(!item.isFile()||!files.has(name))throw Error('Unexpected release file: '+name);
   }
   for(const [name,bytes] of files)await writeFile(resolve(dest,name),bytes);
-  return {dest,cards:Object.keys(config.teams).length,sha256:digest(module),
+  return {dest,cards:Object.keys(config.teams).length,prints:Object.keys(config.prints).length,
+    numbers:Object.values(config.prints).filter(p=>p.number!==null).length,sha256:digest(module),
     bytes:[...files.values()].reduce((n,b)=>n+b.length,0)};
 }
 

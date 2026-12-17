@@ -3,6 +3,19 @@
 // changes the pose or the playback clock.
 import { W, H, ease, mix, sample, cardAt, VOLLEY_AT, FIREWORKS_AT, entrance } from './camera.mjs';
 export const original=W/H;
+const portrait=9/16,tablet=4/3,wide=16/9;
+
+// Fit the protected part of a shot inside the live viewport. Expanding
+// the camera's field beyond it still fills the canvas with the stadium.
+// Apply the same uniform scale and centre shift to the DOM reveal.
+function aperture(aspect){
+  const ref=aspect<1?portrait:Math.max(tablet,aspect);
+  return {ref,k:Math.min(1,aspect/ref)};
+}
+
+function reframe(c,aspect,ref,k){
+  return {...c,x:H*aspect/2+(c.x-H*ref/2)*k,y:H/2+(c.y-H/2)*k};
+}
 
 // Reframe the narrow insert around the two contacts. Horizontal offsets are
 // relative to the tracked ball until the lens starts following the face.
@@ -14,6 +27,20 @@ const verticalVolley=[
 
 export function compose(base,s,aspect=original,view='film'){
   if(aspect===original)return base;
+  if(view==='film'||view==='standard'){
+    const {ref,k}=aperture(aspect);
+    if(ref!==aspect){
+      const c=compose(base,s,ref,view);
+      return {...reframe(c,aspect,ref,k),f:c.f*k};
+    }
+    // Both landscape tracks use the same world-space eye and target.
+    // Interpolate their projection instead of snapping at 3:2.
+    if(view==='film'&&aspect>tablet&&aspect<wide){
+      const a=compose(base,s,tablet,view),b=compose(base,s,wide,view);
+      const u=(aspect-tablet)/(wide-tablet);
+      return {...a,x:mix(a.x,b.x,u),y:mix(a.y,b.y,u),f:mix(a.f,b.f,u)};
+    }
+  }
   const w=H*aspect,mid=w/2;
   const upright=aspect<1;
   let x=mid,y=H/2,k=1;
@@ -64,8 +91,13 @@ export function compose(base,s,aspect=original,view='film'){
 }
 
 export function composedCard(s,aspect=original){
+  if(aspect===original)return cardAt(s);
+  const {ref,k}=aperture(aspect);
+  if(ref!==aspect){
+    const card=composedCard(s,ref);
+    return {...reframe(card,aspect,ref,k),w:card.w*k,h:card.h*k};
+  }
   const c=cardAt(s);
-  if(aspect===original)return c;
   const vertical=aspect<1,span=H*aspect;
   const u=ease(17.711,17.92,s);
   const w=vertical?span*.515:Math.min(span*.34,194);

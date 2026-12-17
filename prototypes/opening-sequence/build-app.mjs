@@ -28,6 +28,28 @@ export function releaseTeams(mappings,teams){
   return table;
 }
 
+// Keep the print independent of the atlas. A country or an unlisted club
+// still gets its own nameplate. Compare the raw team before alias resolution.
+// Only the two display values, never the research sources, reach the browser.
+export function releasePrints(mappings,teams,{cards,sources}){
+  const prints={};
+  for(const {memberIds} of mappings)for(const id of memberIds){
+    if(typeof id!=='string'||!/^\d+$/.test(id))throw Error('Expected a string card ID');
+    if(!Object.hasOwn(cards,id))continue;
+    const [team,shirtName,number,basis,index]=cards[id];
+    if(!team||team!==teams[id]?.team)throw Error('Print team mismatch for '+id);
+    if(typeof shirtName!=='string'||!shirtName.trim()||shirtName.trim()!==shirtName||
+       /[<>\p{Cc}\p{Cf}\p{Cs}]/u.test(shirtName)||Array.from(shirtName).length>36||
+       !['shirt','roster','unverified'].includes(basis)||
+       (number!==null&&(!Number.isInteger(number)||number<1||number>99))||
+       (basis==='unverified'?number!==null:
+         !Number.isInteger(index)||!sources[index]?.startsWith('https://')))
+      throw Error('Invalid print for '+id);
+    prints[id]={shirtName,number};
+  }
+  return prints;
+}
+
 // Keep both review pages and the raw inputs outside of the served tree.
 export async function buildAppOpening(stadium,tools,license,marksFile,teamFile){
   const {config,code,notices}=await bundleVenue(stadium,tools,license,new URL('app-entry.mjs',import.meta.url));
@@ -39,7 +61,10 @@ export async function buildAppOpening(stadium,tools,license,marksFile,teamFile){
   if(teamFile){
     const packs=new URL('../../data/research/catalog-sale-mappings.json',import.meta.url);
     const {mappings}=JSON.parse(await readFile(packs,'utf8'));
-    config.teams=releaseTeams(mappings,JSON.parse(await readFile(teamFile,'utf8')));
+    const teams=JSON.parse(await readFile(teamFile,'utf8'));
+    const book=new URL('shirt-prints.json',import.meta.url);
+    config.teams=releaseTeams(mappings,teams);
+    config.prints=releasePrints(mappings,teams,JSON.parse(await readFile(book,'utf8')));
   }
   const {config:web,files}=splitAssets(config);
   const module=code+'\nconst env={location:{href:import.meta.url},crypto:globalThis.crypto,'+

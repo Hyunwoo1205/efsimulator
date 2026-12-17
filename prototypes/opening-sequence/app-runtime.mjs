@@ -16,7 +16,11 @@ function profileFor({count,results,players,leaderId},data){
   const metadata={[leaderId]:{...data.teams?.[leaderId],...data.prints?.[leaderId]}};
   const shirt=snapshotUniform({players},result,{metadata});
   if(!shirt)throw Error('Unavailable opening uniform');
-  return {...shirt,cardId:leaderId,playerType:player.playerType,grade:playerGrade(player).label};
+  // A display name may fall back to the player's full name. Only request a
+  // close-up for a shirt label supplied for this exact card.
+  const print=metadata[leaderId].shirtName;
+  const showShirt=typeof print==='string'&&!!print.trim();
+  return {...shirt,showShirt,cardId:leaderId,playerType:player.playerType,grade:playerGrade(player).label};
 }
 
 // The host centres its own 240 × 340 DOM card above the canvas. CSS pixels

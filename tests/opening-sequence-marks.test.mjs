@@ -154,3 +154,33 @@ test('T059 switching to plain kits clears previous chest, shorts, back and sleev
   assert.equal(g.clears.length,1+solidKits.length);
   for(const clear of g.clears)assert.deepEqual(clear,[0,0,sheetSize,sheetSize]);
 });
+
+test('T059 same card lettering and numbers reach the rear and shorts on all kit layouts',()=>{
+  const previous=globalThis.Path2D;
+  globalThis.Path2D=class{constructor(path){this.path=path;}};
+  try{
+    for(const kit of [...clubKits,...solidKits]){
+      const g=context(),canvas={getContext:()=>g},letters=[],digits=[];
+      let panel=null;
+      Object.assign(g,{
+        translate(x,y){if(x===768&&y===0)panel='rear';if(x===256&&y===640)panel='shorts';},
+        createLinearGradient:()=>({addColorStop(){}}),
+        measureText:()=>({width:32}),strokeText(){},stroke(){},
+        fillText(s){assert.equal(panel,'rear');letters.push(s);},
+        fill(path){if(path instanceof Path2D)digits.push([panel,path.path]);}
+      });
+      printUniform(canvas,{kit,shirtName:'Á. PARK',number:27});
+      assert.equal(letters.join(''),'Á. PARK',kit.id);
+      assert.deepEqual(digits.map(([where])=>where),['rear','rear','shorts','shorts']);
+      assert.notEqual(digits[0][1],digits[1][1]);
+      assert.deepEqual(digits.slice(0,2).map(d=>d[1]),digits.slice(2).map(d=>d[1]));
+      letters.length=digits.length=0;
+      printUniform(canvas,{kit,shirtName:'RÍOS',number:null});
+      assert.equal(letters.join(''),'RÍOS');
+      assert.equal(digits.length,0);
+    }
+  }finally{
+    if(previous===undefined)delete globalThis.Path2D;
+    else globalThis.Path2D=previous;
+  }
+});

@@ -24,7 +24,7 @@ import { createStadium } from './stadium.mjs';
 import { createBeams, finishLight } from './lights.mjs';
 import { createPitch } from './pitch.mjs';
 import { createFrameCost, sameImage } from './render-cost.mjs';
-import { W,H,WIDE_AT,VOLLEY_AT,lens,inspectionLens,ease,ballInsert } from './camera.mjs';
+import { W,H,WIDE_AT,VOLLEY_AT,lens,inspectionLens,ease,ballInsert,shirtLens } from './camera.mjs';
 import { compose, composedCard, original } from './composition.mjs';
 
 const sheet=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
@@ -178,6 +178,7 @@ async function buildScene(canvas,data,assets,now,started,life,signal){
     const insert=view==='film'&&ballInsert(s);
     const {frame,ball:xyz,spin,sideSpin}=insert?{}:perform(model,s);
     const check=view==='film'?null:inspectionLens(view,frame);
+    const shirt=view==='film'&&profile.showShirt?shirtLens(s,frame,aspect):null;
     const camera=check??(insert?lens(s):lens(s,xyz,frame.points[5],frame.points[0][2]));
     const macro=!!camera.studio;
     renderer.setClearColor(macro?0x010205:0x020712);
@@ -190,7 +191,8 @@ async function buildScene(canvas,data,assets,now,started,life,signal){
     fountains(check?8:s,stage);light(check?16.4:s,macro);
     beams(check?8:s,stage);field(check?16.4:s,frame?.points,xyz,macro,stage);
     player.visible=!macro;ball.visible=!!check||s>=6.89;
-    if(!macro)update(frame,s,xyz,!!check);
+    // Reuse the soft rear light and the skinned texture, without an overlay.
+    if(!macro)update(frame,s,xyz,!!(check||shirt));
     if(macro){
       const k=1-ease(6.8,7.64,s);
       ball.position.set(0,0,0);
@@ -198,7 +200,7 @@ async function buildScene(canvas,data,assets,now,started,life,signal){
     }else{
       ball.position.fromArray(xyz);ball.rotation.set(spin,.28,.13+sideSpin,'ZXY');
     }
-    setLens(cam,compose(camera,s,aspect,view),aspect);
+    setLens(cam,shirt??compose(camera,s,aspect,view),aspect);
     draw(cost);
     if(check)return done();
     // Small, softened copy for bloom, leaving the foreground type razor sharp.

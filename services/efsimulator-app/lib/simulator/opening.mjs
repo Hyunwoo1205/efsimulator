@@ -1,7 +1,12 @@
 import { orderSimulatorResults } from './result-order.mjs';
 
 export const OPENING_DURATION_MS = 1800;
+export const FIRST_PREPARE_LIMIT_MS = 5000;
 export const PREPARE_LIMIT_MS = 1500;
+
+// The first successful frame warms this window. A cancelled mount, failed
+// preload or 2D fallback must leave the full first-play budget available.
+const warmedWindows = new WeakSet();
 
 // Copy only the fields a scene may see. Never pass prices, URLs, storage,
 // random sources, callbacks, or the rest of the pack to the renderer.
@@ -47,7 +52,8 @@ export function playOpening({ input, load, canvas, layer, onPhase, onResults, en
   let state = 'loading', scene = null, timer = null, frame = null;
   let hidden = doc.hidden, elapsed = 0, last = null;
   const now = () => env.performance.now();
-  const deadline = now() + PREPARE_LIMIT_MS;
+  const limit = warmedWindows.has(env) ? PREPARE_LIMIT_MS : FIRST_PREPARE_LIMIT_MS;
+  const deadline = now() + limit;
 
   function release(candidate) {
     try { candidate?.dispose?.(); } catch { /* A failed teardown must never block the results. */ }
@@ -122,6 +128,7 @@ export function playOpening({ input, load, canvas, layer, onPhase, onResults, en
       if (state !== 'loading' || now() >= deadline) return fallback();
       env.clearTimeout(timer);
       timer = null;
+      warmedWindows.add(env);
       state = '3d';
       onPhase('3d');
       schedule();
@@ -136,7 +143,7 @@ export function playOpening({ input, load, canvas, layer, onPhase, onResults, en
     doc.addEventListener('visibilitychange', visibility);
     env.addEventListener('pagehide', hide);
     env.addEventListener('pageshow', show);
-    timer = env.setTimeout(fallback, PREPARE_LIMIT_MS);
+    timer = env.setTimeout(fallback, limit);
     onPhase('loading');
     void prepare();
   }
