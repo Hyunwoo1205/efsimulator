@@ -54,6 +54,20 @@ export function sortPacks(packs) {
   return [...packs].sort((a, b) => packGrade(a).rank - packGrade(b).rank || newestFirst(timestamp(a.date), timestamp(b.date)) || byId(a.saleId, b.saleId));
 }
 
+/** Only the archive tab on /packs groups Big Time, Epic and Show Time.
+ * The simulator reads the original grade-ordered array from the same provider.
+ * @template {{ saleId: string, date?: string | null }} T
+ * @param {T[]} packs
+ * @returns {T[]}
+ */
+export function sortArchivePagePacks(packs) {
+  const showTimeRank = GRADES.get(8).rank;
+  const group = pack => Math.max(packGrade(pack).rank, showTimeRank);
+  return [...packs].sort((a, b) => group(a) - group(b)
+    || newestFirst(timestamp(a.date), timestamp(b.date))
+    || byId(a.saleId, b.saleId));
+}
+
 /** First confirmed release of each exact card, across live and archived packs.
  * Reappearance in a later pack does not turn an existing card into a new release.
  * @param {{ date?: string | null, players: { id: string }[] }[]} packs

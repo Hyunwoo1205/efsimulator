@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { dateOnly, dateTime, normalize, packPath, packTitle, simulatorPath, useCatalog, type Pack } from "./catalog-data";
 import { Breadcrumb, DataBoundary, EmptyState, PackArtwork, PackCard, PlayerCard, Portrait, RefreshButton } from "./catalog-ui";
 import { drawCostLabel, readDrawOptions } from "../../lib/draw-options.mjs";
+import { sortArchivePagePacks } from "../../lib/catalog-order.mjs";
 
 function SearchField({ value, onChange, label, placeholder }: { value: string; onChange: (value: string) => void; label: string; placeholder: string }) {
   return <label className="search"><span className="visually-hidden">{label}</span><span aria-hidden="true">⌕</span><input type="search" value={value} maxLength={200} placeholder={placeholder} onChange={event => onChange(event.target.value)} /></label>;
@@ -51,7 +52,7 @@ export function PacksPage() {
   const { catalog, live, archive } = useCatalog();
   const [expanded, setExpanded] = useState<string | null>(null);
   const [filter, setFilter] = useState<"live" | "archive">("live"); const [query, setQuery] = useState("");
-  const packs = filter === "live" ? live : archive;
+  const packs = useMemo(() => filter === "live" ? live : sortArchivePagePacks(archive), [filter, live, archive]);
   const matched = useMemo(() => packs.filter(pack => normalize([packTitle(pack), pack.name, ...pack.players.map(player => player.name)].join(" ")).includes(normalize(query.trim()))), [packs, query]);
   return <>
     <section className="page-intro"><h1 className="display-title">PLAYER COLLECTIONS</h1></section>

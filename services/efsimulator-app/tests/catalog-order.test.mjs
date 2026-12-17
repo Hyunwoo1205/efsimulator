@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { orderCatalog, packGrade, playerGrade, playerDates, sortGlobalPlayers, sortPacks, sortPlayers } from '../lib/catalog-order.mjs';
+import { orderCatalog, packGrade, playerGrade, playerDates, sortArchivePagePacks, sortGlobalPlayers, sortPacks, sortPlayers } from '../lib/catalog-order.mjs';
 
 const player = (id, playerType, overallRating = 99) => ({ id, playerType, name: 'Same name', overallRating });
 const ids = values => values.map(value => value.id ?? value.saleId);
@@ -15,6 +15,40 @@ test('packs use Big Time > Epic > Show Time > Trend > Highlight and newest date 
   const before = structuredClone(packs);
   assert.deepEqual(ids(sortPacks(packs)), ['newer-big-time', 'older-big-time', 'new-epic', 'old-epic', 'bad-date-epic', 'new-show', 'trend', 'new-highlight', 'unknown']);
   assert.deepEqual(packs, before);
+});
+
+test('only the archive page interleaves the three top grades by release date', () => {
+  const packs = [
+    pack('arsenal', '2026-11-12', [player('bt', 7), player('e1', 5)]),
+    pack('munich', '2026-12-10', [player('e2', 5)]),
+    pack('speedsters', '2026-11-19', [player('s', 8)]),
+    pack('old-trend', '2026-11-19', [player('t1', 3)]),
+    pack('new-trend', '2026-12-17', [player('t2', 3)]),
+    pack('highlight', '2026-12-18', [player('h', 6)]),
+    pack('unknown', '2026-12-19', [player('u', 999)], 'Epic: Wrong title'),
+  ];
+  const catalog = orderCatalog({ live: packs, archive: packs, players: packs.flatMap(p => p.players) });
+  const before = structuredClone(catalog);
+  const tail = ['new-trend', 'old-trend', 'highlight', 'unknown'];
+  const displayed = sortArchivePagePacks(catalog.archive);
+  assert.deepEqual(ids(displayed), ['munich', 'speedsters', 'arsenal', ...tail]);
+  assert.deepEqual(ids(catalog.live), ['arsenal', 'munich', 'speedsters', ...tail]);
+  assert.deepEqual(ids(catalog.archive), ids(catalog.live));
+  assert.equal(displayed[2], catalog.archive[0]);
+  assert.deepEqual(catalog, before);
+});
+
+test('archive release ties use sale IDs across grades and invalid dates finish their group', () => {
+  const packs = [
+    pack('z', '2026-11-12', [player('bt', 7)]),
+    pack('b', '2026-11-12', [player('e', 5)]),
+    pack('a', '2026-11-12', [player('s', 8)]),
+    pack('invalid', '2026-02-30', [player('bad', 5)]),
+    pack('missing', null, [], 'Big Time: Legacy'),
+    pack('trend', '2026-12-17', [player('t', 3)]),
+  ];
+  assert.deepEqual(ids(sortArchivePagePacks(packs)), ['a', 'b', 'z', 'invalid', 'missing', 'trend']);
+  assert.deepEqual(sortArchivePagePacks([]), []);
 });
 
 test('pack players use exact API type, then OVR descending; parent titles cannot promote a Highlight', () => {

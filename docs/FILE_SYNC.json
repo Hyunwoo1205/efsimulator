@@ -1012,7 +1012,7 @@
       "update_when": [
         "빌드 명령·출력·라우팅·배포 설정·공개 검증 결과 변경"
       ],
-      "reviewed_in": "T063"
+      "reviewed_in": "T064"
     },
     {
       "path": "docs/FILE_SYNC.json",
@@ -1091,7 +1091,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T063"
+      "reviewed_in": "T064"
     },
     {
       "path": "docs/FILE_SYNC_AUDIT.md",
@@ -1207,7 +1207,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T063"
+      "reviewed_in": "T064"
     },
     {
       "path": "docs/SIMULATOR_PLAN.md",
@@ -1401,7 +1401,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T063"
+      "reviewed_in": "T064"
     },
     {
       "path": "docs/reference/ARCHITECTURE_BEFORE_PROBABILITY_SCOPE.md",
@@ -5072,7 +5072,7 @@
     },
     {
       "path": "services/efsimulator-app/app/components/catalog-pages.tsx",
-      "role": "기존선수/팩조회·범위별정렬/전체폭명단과전용SimulatorPage재export",
+      "role": "선수팩 목록의 판매 종료 탭에서만 상위 세 등급을 출시순으로 통합하고 기존 검색·명단·상세 화면 유지",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/README.md",
@@ -5090,7 +5090,7 @@
       "update_when": [
         "실제 앱 페이지/데이터/API 연동·보안 경계·표시 metadata 또는 공식 Sites 빌드/배포 계약 변경"
       ],
-      "reviewed_in": "T047"
+      "reviewed_in": "T064"
     },
     {
       "path": "services/efsimulator-app/app/components/catalog-ui.tsx",
@@ -5354,7 +5354,7 @@
     },
     {
       "path": "services/efsimulator-app/lib/catalog-order.mjs",
-      "role": "API 카드 타입의 Big Time 최우선 및 화면 범위별 날짜·OVR·문자열 ID 표시 정렬",
+      "role": "공통 팩·선수 등급 정렬과 판매 종료 탭 전용 출시일 정렬",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/app/components/catalog-data.tsx",
@@ -5366,7 +5366,7 @@
       "update_when": [
         "팩/선수 표시 정렬·타입/날짜 근거·누락/동률/재수록·원본 무변형 정책 변경"
       ],
-      "reviewed_in": "T058"
+      "reviewed_in": "T064"
     },
     {
       "path": "services/efsimulator-app/lib/catalog-refresh.mjs",
@@ -5889,7 +5889,7 @@
     },
     {
       "path": "services/efsimulator-app/tests/catalog-order.test.mjs",
-      "role": "전역날짜/OVR와 팩내OVR 구분·날짜누락/동률·재수록·타입/입력 무변형 정렬 회귀",
+      "role": "판매 종료 탭의 등급 통합·출시일 동률·누락·원본 보존과 선수 목록별 정렬 검사",
       "priority": "P1",
       "related_paths": [
         "services/efsimulator-app/app/components/catalog-data.tsx",
@@ -5902,7 +5902,7 @@
       "update_when": [
         "팩/선수 표시 정렬·타입/날짜 근거·누락/동률/재수록·원본 무변형 정책 변경"
       ],
-      "reviewed_in": "T058"
+      "reviewed_in": "T064"
     },
     {
       "path": "services/efsimulator-app/tests/catalog-refresh.test.mjs",

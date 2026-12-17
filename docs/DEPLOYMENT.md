@@ -1,5 +1,14 @@
 # Sites 배포·DB API 운영 계획
 
+## T064 · 2026-12-17 KST · 판매 종료 팩 정렬
+
+[선수팩](https://efsimulator.xyz.ci/packs)의 판매 종료 탭에서만 Big Time·Epic·Show Time 팩을 한 그룹으로 묶어 최신 출시일 순으로 표시한다. 출시일이 같으면 기존 판매 회차 ID 순서로 정렬하고 날짜가 없으면 그룹 끝에 배치한다. 이후에는 트렌드, 하이라이트, 등급 미확인 순서가 유지된다.
+
+공개 앱 v28 소스 6b24e8937f4f87200dd2f128fae7bc7962f4bdc9, 버전 appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_4905034809348191be352dbfc5e30edb, 배포 appgdep_6b23bd0d8a348191be569e10a4a279af.
+
+앱 검사 137건 통과. 공개 앱에서 배포 전후 목록을 대조했다. 종료 팩 30개 중 상위 17개가 최신 출시순이며 나머지 13개는 같은 순서다. Show Time 검색 결과 8개와 검색 해제 후 순서를 확인했다. 판매 중 8개와 시뮬레이터의 판매 중 8개·종료 30개 모두 원래 순서다.
+
+
 ## T063 · 2026-12-17 KST · 공개 도메인과 이전 주소 처리
 
 공식 주소는 [efsimulator.xyz.ci](https://efsimulator.xyz.ci)다. efsimulator.hyunw09.chatgpt.site의 첫 화면은 새 도메인의 /packs로 바로 이동한다. /packs, /players, /simulator와 하위 경로는 쿼리를 포함해 유지한다. GET 및 HEAD에 HTTP 308을 반환하고 이동 응답에는 no-store를 설정한다.

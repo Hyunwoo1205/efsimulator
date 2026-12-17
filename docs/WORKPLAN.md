@@ -17,6 +17,7 @@
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
 - 도메인 유지보수: T063 — 기존 공개 주소의 페이지를 efsimulator.xyz.ci로 연결했다.
+- 목록 유지보수: T064 — 선수팩 페이지의 판매 종료 탭에서만 상위 세 등급을 최신 출시순으로 통합했다.
 
 ### T059 재시작 · C150 운영 앱 v26
 
@@ -161,6 +162,7 @@ C114는 11월5일 세 공식 상품과 EFHub 팩의 identity 확인 및 반영 �
 
 | 조건 ID | 최신 결정 | 영향 단계 / 선행 조건 / 처리 순서 | 상태 |
 | --- | --- | --- | --- |
+| C153 | 판매 종료 탭에서만 Big Time·Epic·Show Time을 최신 출시순으로 통합 | T064/R6, 공용 목록 보존 | 나머지 등급과 판매 중·시뮬레이터 순서 대조 |
 | C152 | 기존 chatgpt.site 주소에서 새 도메인으로 자동 이동 | T063/R6, DNS·HTTPS 확인 후 공개 페이지 이동 | 경로·쿼리·화면 위치와 원래 API 동작 검증 |
 | C151 | 세 등급만 발리슛, 다른 선수는 후퇴 뒤 착지, 트렌드는 일반 카드의 제자리에 오버롤·포지션·연결 팀 순차 공개 | T059/R6, 기존 결과와 카메라 유지 | [37절](OPENING_3D.md) v26 공개 |
 | C150 | 카메라 구도를 변경하지 않음 | T059/R6, 별도 확대와 화면비 보간 해제 | [36절](OPENING_3D.md) v21 구도 복원·v25 공개 |
@@ -4745,3 +4747,34 @@ API·3D 파일과 다른 호스트는 기존 처리를 사용한다. 도메인�
 | `services/efsimulator-app/package.json` | 검토 결과 변경 불필요 | 기존 빌드와 테스트 실행 경로 유지 |
 | `services/efsimulator-app/vite.config.ts` | 검토 결과 변경 불필요 | 기존 Worker 진입점 사용 |
 | `services/efsimulator-app/.openai/hosting.json` | 검토 결과 변경 불필요 | 운영 앱과 연결된 도메인 유지 |
+
+## T064 — 판매 종료 탭의 상위 세 등급을 출시순으로 통합
+
+- 단계: R6
+- 상태: 완료
+- 이전: T063
+- 다음: 없음
+
+C153에 따라 [선수팩](https://efsimulator.xyz.ci/packs)의 판매 종료 탭에서만 Big Time·Epic·Show Time 팩을 한 그룹으로 묶어 최신 출시일 순으로 표시한다. 출시일이 같으면 기존 판매 회차 ID 순서로 정렬하고 날짜가 없으면 그룹 끝에 배치한다. 이후에는 트렌드, 하이라이트, 등급 미확인 순서가 유지된다.
+
+팩별 대표 등급은 기존과 같이 구성 선수 중 가장 높은 등급을 사용한다. 공용 배열을 복사해 해당 탭에서만 정렬하므로 판매 중 목록, 시뮬레이터의 팩 선택, 선수 정렬, 개봉 결과에는 영향을 주지 않는다.
+
+앱 검사 137건 통과. 공개 앱에서 배포 전후 목록을 대조했다. 종료 팩 30개 중 상위 17개가 최신 출시순이며 나머지 13개는 같은 순서다. Show Time 검색 결과 8개와 검색 해제 후 순서를 확인했다. 판매 중 8개와 시뮬레이터의 판매 중 8개·종료 30개 모두 원래 순서다.
+
+공개 앱 v28 소스 6b24e8937f4f87200dd2f128fae7bc7962f4bdc9, 버전 appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_4905034809348191be352dbfc5e30edb, 배포 appgdep_6b23bd0d8a348191be569e10a4a279af.
+
+### 파일 최신화 검토
+
+| 파일 | 결과 | 근거 |
+| --- | --- |
+| `services/efsimulator-app/app/components/catalog-pages.tsx` | 수정 | 선수팩 목록의 판매 종료 탭에서만 상위 세 등급을 출시순으로 통합하고 기존 검색·명단·상세 화면 유지 |
+| `services/efsimulator-app/lib/catalog-order.mjs` | 수정 | 공통 팩·선수 등급 정렬과 판매 종료 탭 전용 출시일 정렬 |
+| `services/efsimulator-app/tests/catalog-order.test.mjs` | 수정 | 판매 종료 탭의 등급 통합·출시일 동률·누락·원본 보존과 선수 목록별 정렬 검사 |
+| `docs/WORKPLAN.md` | 수정 | 조건 C153과 목록별 검증 기록 |
+| `docs/ROADMAP.md` | 수정 | 판매 종료 탭의 정렬 범위 |
+| `docs/FILE_SYNC.json` | 수정 | 변경된 파일의 역할과 검토 작업 갱신 |
+| `docs/DEPLOYMENT.md` | 수정 | 운영 앱 v28 반영과 대조 결과 |
+| `services/efsimulator-app/app/components/catalog-data.tsx` | 검토 결과 변경 불필요 | 판매가 끝난 팩의 이동과 공용 정렬 유지 |
+| `services/efsimulator-app/app/components/simulator-page.tsx` | 검토 결과 변경 불필요 | 시뮬레이터의 판매 중·종료 목록을 원본 그대로 전달 |
+| `services/efsimulator-app/app/components/pack-picker.tsx` | 검토 결과 변경 불필요 | 기존 등급별 순서와 검색 동작 유지 |
+| `services/efsimulator-app/lib/simulator/result-order.mjs` | 검토 결과 변경 불필요 | 개봉 결과의 등급·오버롤 순서 유지 |
