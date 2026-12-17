@@ -169,3 +169,7 @@ rules1.9.0 아래 고정 run-cycle로 raw47,553/1,710·가공215/18·live7/archi
 ## T058 — Big Time 카드 최우선 정렬
 
 Arsenal FC 팩에서 확인한 티에리 앙리의 원본 타입 7을 Big Time으로 표시하고 팩·선수 목록, 미리보기와 시뮬레이터 결과에서 최우선 정렬한다. 같은 등급 안의 날짜·OVR 기준은 T043을 따른다. 배포와 확인 범위는 [작업 기록](WORKPLAN.md#t058--big-time-카드-최우선-정렬)에 기록한다.
+
+## T060 — Big Time과 Epic 혼합 팩 미리보기
+
+혼합 팩의 미리보기에서 Big Time 한 장을 가운데에 배치하고 OVR이 높은 Epic 두 장을 양쪽에 표시한다. 전체 명단과 결과 화면은 T058의 Big Time 우선순위를 유지한다. [작업 기록](WORKPLAN.md#t060--big-time과-epic-혼합-팩-미리보기)에 화면별 검증 범위를 남긴다.

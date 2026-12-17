@@ -79,6 +79,16 @@ function entriesOf(product, kind) { return product.entries.filter(entry => entry
 function productCards(product) {
   return bigTimeFirst(entriesOf(product, 'card').map(entry => cards.get(entry.target_id)).filter(Boolean), isBigTimeCard);
 }
+function productPreview(product) {
+  const members = productCards(product);
+  const bigTimes = members.filter(isBigTimeCard);
+  const epics = members.filter(card => !isBigTimeCard(card) && card.types.some(type => /^epic$/i.test(type.label.trim())));
+  if (!bigTimes.length || !epics.length) return members.slice(0, 3);
+  const byRating = (a, b) => (b.overall.value ?? -1) - (a.overall.value ?? -1)
+    || (a.id === b.id ? 0 : a.id < b.id ? -1 : 1);
+  const [left, right] = epics.sort(byRating);
+  return [left, bigTimes.sort(byRating)[0], right].filter(Boolean);
+}
 function hasBigTimeCard(product) {
   return product.entries.some(entry => entry.kind === 'card' && isBigTimeCard(cards.get(entry.target_id)));
 }
@@ -116,7 +126,7 @@ function intro() {
 }
 
 function productTile(product) {
-  const thumbnails = productCards(product).slice(0, 3);
+  const thumbnails = productPreview(product);
   const target = `/${'products'}/${encodeURIComponent(product.id)}`;
   const priceSummary = product.price === null ? '가격 미확인' : product.price.amount !== undefined && product.price.amount !== null
     ? `${typeof product.price.amount === 'number' ? number.format(product.price.amount) : product.price.amount} ${product.price.currency ?? product.currency ?? '재화 미확인'}`

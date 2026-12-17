@@ -12,6 +12,7 @@
 - 다음 작업: 없음 — 이후 단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
+- 미리보기 유지보수: T060 — Big Time과 Epic이 함께 있는 팩은 가운데에 Big Time 1장과 양옆에 Epic 최대 2장을 표시한다. 전체 명단의 첫 등급은 Big Time이다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
 ### T059 재시작 · C141
@@ -129,6 +130,7 @@ C114는 11월5일 세 공식 상품과 EFHub 팩의 identity 확인 및 반영 �
 
 | 조건 ID | 최신 결정 | 영향 단계 / 선행 조건 / 처리 순서 | 상태 |
 | --- | --- | --- | --- |
+| C142 | Big Time과 Epic 혼합 팩의 중앙에 Big Time, 양옆에 Epic 표시 | T060/R6. 카드 등급과 OVR 확인 → 미리보기 선택 및 명단 순서 검사 → 두 앱 배포와 확인 | [T060](#t060--big-time과-epic-혼합-팩-미리보기)에 검증 범위 기록 |
 | C115 | Arsenal FC 팩의 티에리 앙리 사례에 따라 Big Time을 모든 표시 정렬에서 첫 등급으로 지정 | T058/R6. 정확한 선수 ID의 API 타입 확인 → 팩·선수·시뮬레이터 표시와 회귀 검사 → 실제 사이트 배포 및 확인 | 두 사이트 배포 성공. 운영 화면과 원격 CI 확인 진행 |
 | C114 | 11월5일 세 신규 공식 상품과 EFHub 팩의 대응을 각각 확인 | T050~T051/R6 별도 데이터 유지보수. identity3건·European 원본11/상세누락3 사용자 확인→전체33ID/원본/타입·공식N/종료 DOM검증→18승인/rules1.9.0 채택→고정수입/저장/API/세사이트→GitHub/CI. 정확 section11/상세8 부분집합·승인명단·N150 외에는 보정하지 않음 | 데이터 반영 완료: 세 팩33명, 저장v25/API/세사이트 verified. GitHub 고정영수증/ref/CI 최종 확인 중 |
 | C113 | Windows 미저장 자료의 재추출 가능 여부 확인·재추출 요청 | T018/R6; 검증된 원native/백업→새정적수집/읽기검토→실제checkpoint저장, 원IPA/선택raw복원→후기입력연결. C109/거부우회금지유지 | 기존 원native/동결 입력으로 Stage17 source 검증·nonempty264개 저장/원빈script8개 선언·별도 인계 보존. Windows 실제 작업/newLinux0·새 통합ZIP/복원 미확정 |
@@ -4486,3 +4488,39 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `tests/opening-sequence-render-cost.test.mjs` | 수정 | 프레임 비용·재사용·버퍼·점화·공 확대와 취소 시 기록 분리 검증 |
 | `prototypes/opening-sequence/playback-series.mjs` | 수정 | 21회 반복 측정의 시작·중단·조건별 재개·완료와 체감 발열 및 개별 기록 관리 |
 | `tests/opening-sequence-playback-series.test.mjs` | 수정 | 독립 반복 기록과 일반 회차 분리, 유효 표본·수동 중단 및 오류 시 보존 검증 |
+
+## T060 — Big Time과 Epic 혼합 팩 미리보기
+
+- 단계: R6
+- 상태: 완료
+- 이전: T058
+- 다음: 없음
+
+2026-12-17 KST에 사용자는 Big Time과 Epic이 함께 있는 팩의 미리보기에 세 장을 표시하도록 요청했다(C142). 공개 앱과 검토 앱 모두 카드별 `playerType`으로 등급을 확인한다. 왼쪽부터 Epic 1위, Big Time 1위, Epic 2위 순서다. 각 등급에서는 OVR 내림차순, 동률이면 문자열 ID 오름차순을 쓴다. Epic이 한 장이면 두 장만 보여 준다. 다른 팩은 최고 확인 등급의 상위 최대 3장을 유지한다. 전체 명단과 추첨 결과에서는 Big Time을 먼저 표시한다.
+
+저장본 v40의 판매 중·보관 35팩 모두에서 두 앱의 미리보기가 일치하고 입력 명단이 보존됐다. Arsenal FC 팩은 David Seaman(Epic 87) · Thierry Henry(Big Time 88) · Dennis Bergkamp(Epic 87) 순서로 나타났다. 전체 명단의 첫 선수는 Thierry Henry다. 관련 정렬·미리보기 테스트 34건과 검토 앱 테스트 39건을 통과했다. Pages 호환본은 혼합 팩 테스트 자료로 배치를 확인하고 빌드 결과와 공개 사본 7개를 대조했다.
+
+공개 앱 108건, 검토 앱 39건, 저장소 전체 760건과 두 앱 타입 검사 및 빌드가 통과했다. 앱 소스 `1111c24b9a48d4ee6164da44a3cd6c84c93f6cb3`, 검토 앱 소스 `3ec5b42af59bc784fa20af983f27b6185030dc4a`를 기존 접근 범위로 배포했다. 공개 화면에서는 세 카드의 이미지와 위치, 전체 명단 첫 선수를 확인했다.
+
+### 파일 최신화 검토
+
+| 파일 | 결과 | 근거 |
+| --- | --- | --- |
+| `AGENTS.md` | 수정 | 혼합 팩에만 적용하는 미리보기 예외와 기존 정렬 기준의 적용 범위 명시 |
+| `docs/WORKPLAN.md` | 수정 | C142의 요구와 실제 명단 대조 결과 기록 |
+| `docs/ROADMAP.md` | 수정 | T059 진행 단계를 유지하고 별도 표시 작업 T060 기록 |
+| `docs/FILE_SYNC.json` | 수정 | 미리보기 관련 파일의 역할과 검토 작업 연결 |
+| `services/catalog-view/README.md` | 수정 | 검토 화면의 혼합 팩 배치 기준 안내 |
+| `services/catalog-view/app/page.tsx` | 수정 | 등급 정렬 안내를 Big Time부터 표시 |
+| `services/catalog-view/lib/pack-preview.mjs` | 수정 | 판매 중 및 보관 팩의 중앙에 Big Time, 양옆에 Epic 배치 |
+| `services/catalog-view/tests/pack-preview.test.mjs` | 수정 | 혼합 팩의 표시 순서와 전체 명단 첫 카드 검증 |
+| `services/efsimulator-app/README.md` | 수정 | 공개 앱의 혼합 팩 예외와 일반 미리보기 기준 안내 |
+| `services/efsimulator-app/lib/pack-preview.mjs` | 수정 | 팩 목록·상세·선택창에서 사용하는 공통 대표 카드 선택 |
+| `services/efsimulator-app/tests/pack-preview.test.mjs` | 수정 | 동률, 여러 장의 Big Time, Epic 부족과 다른 등급 제외 검증 |
+| `web/app.js` | 수정 | Pages 호환본에서 명시된 등급으로 혼합 팩 대표 카드 선택 |
+| `app.js` | 수정 | Pages 내보내기로 원본 변경을 반영한 공개 사본 생성 |
+| `services/efsimulator-app/lib/catalog-order.mjs` | 검토 결과 변경 불필요 | 팩 명단의 등급·OVR·카드 ID 정렬을 그대로 사용 |
+| `services/catalog-view/lib/catalog-order.mjs` | 검토 결과 변경 불필요 | 공개 앱과 같은 등급과 동률 기준 유지 |
+| `services/efsimulator-app/app/components/catalog-ui.tsx` | 검토 결과 변경 불필요 | 공통 함수의 반환 순서로 대표 카드 표시 |
+| `services/efsimulator-app/app/components/pack-picker.tsx` | 검토 결과 변경 불필요 | 대표 카드 표시와 선택창 선수 이름의 순서에 같은 함수 사용 |
+| `docs/SIMULATOR_PLAN.md` | 검토 결과 변경 불필요 | T047의 당시 선택창 기록은 보존하고 혼합 팩 예외는 T060에 명시 |

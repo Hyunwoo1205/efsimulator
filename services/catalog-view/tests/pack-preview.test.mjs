@@ -38,12 +38,25 @@ test('a single Epic is never padded with higher-OVR Highlight cards', () => {
   assert.deepEqual(ids(selectPackPreview(pack)), ['epic']);
 });
 
-test('Arsenal FC previews Big Time Thierry Henry ahead of Epic teammates', () => {
+test('Arsenal FC centers Big Time Thierry Henry between the two Epic cards and keeps him first in the roster', () => {
   const pack = { officialTitle: 'Big Time & Epic: Arsenal FC', players: [
+    player('88046292831706', 5, 87, 'Dennis Bergkamp'),
     player('88046292697896', 5, 87, 'David Seaman'),
     player('89139361874801', 7, 88, 'Thierry Henry'),
   ] };
-  assert.deepEqual(ids(selectPackPreview(pack)), ['89139361874801']);
+  assert.deepEqual(ids(selectPackPreview(pack)), ['88046292697896', '89139361874801', '88046292831706']);
+  assert.deepEqual(ids(sortPlayers(pack.players)), ['89139361874801', '88046292697896', '88046292831706']);
+});
+
+test('mixed previews take only the best Big Time and up to two highest-rated Epics', () => {
+  const players = [player('b2', 7, 80), player('s', 8, 110), player('b1', 7, 81), player('h', 6, 109)];
+  assert.deepEqual(ids(selectPackPreview({ players })), ['b1', 'b2']);
+  players.push(player('e3', 5, 86));
+  assert.deepEqual(ids(selectPackPreview({ players })), ['e3', 'b1']);
+  players.push(player('e2', 5, 89), player('e1', 5, 90));
+  const before = structuredClone(players);
+  assert.deepEqual(ids(selectPackPreview({ players })), ['e1', 'b1', 'e2']);
+  assert.deepEqual(players, before);
 });
 
 test('source grade precedes rating and known cards precede missing or future taxonomy', () => {
