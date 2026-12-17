@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>STUDIO XI · 선수팩 개봉 · C142</title>
+<title>STUDIO XI · 선수팩 개봉 · C143</title>
 <style>
 :root{--tint:#92f8d0;--dim:#9caea9;--hair:#263632;--ink:#f3faf7;color-scheme:dark}
 *{box-sizing:border-box}
@@ -683,7 +683,7 @@ function mount(render) {
   let duration=review?.profile?.standard?4.2:19,marks=[];
   const timeOf=button=>Number(button.dataset.at??button.dataset.cue);
   let limited=motion.matches,t=limited||pending?duration:0;
-  let running=false,last=null,request=0,sizeRequest=0,scrubRequest=0;
+  let running=false,last=null,request=0,sizeRequest=0,scrubRequest=0,resetting=false;
   let suspended=!!document.hidden,series=null;
   let cancelIdle=null,primed=false;
   document.removeEventListener('keydown',earlyKey);
@@ -816,7 +816,7 @@ function mount(render) {
       if(current)chapter=marks[i].lastChild.textContent;
     }
     updateLabel('chapter',limited?'동작 줄이기':(series?.running?series.round+'/21 · ':'')+chapter);
-    if(!scrubbing&&t>=duration)review?.finish(limited?'reduced':series?.advance?'repeat':'complete');
+    if(!scrubbing&&t>=duration)review?.finish(limited?'reduced':'complete');
     $('result').hidden=t<duration;
     $('prev').disabled=limited||t===0;
     $('next').disabled=$('skip').disabled=limited||t===duration;
@@ -834,11 +834,17 @@ function mount(render) {
     paint(scrubbing);
     if(!scrubbing)primeWhenIdle();
   }
+  // Selecting the same confirmed opening synchronously updates the profile.
+  // The caller paints once, at its actual target size, after the reset.
+  function resetOpening(){
+    resetting=true;
+    try{review?.replay();}finally{resetting=false;}
+  }
   function jump(value,completed=false){
     if(ended)return;
     stop(completed);
     t=limited?duration:Math.max(0,Math.min(duration,value));
-    if(t<duration&&review?.finished)review.replay();
+    if(t<duration&&review?.finished)resetOpening();
     refresh();
   }
   function tick(ms){
@@ -850,10 +856,21 @@ function mount(render) {
     t=Math.max(t,Math.round((last.t+(ms-last.ms)*Number(speed.value)/1000)*1e9)/1e9);
     panel.sample(ms,Math.min(t,duration));
     if(t>=duration){
+      // The next round starts within this callback. Avoid switching both
+      // canvases to still resolution and back for an invisible last frame.
+      if(series?.advance){
+        stop(true);
+        t=duration;
+        if(series.finish(panel.complete())){
+          review.finish('repeat');
+          play(true);
+        }else refresh(); // An invalid measurement still has a final result.
+        return;
+      }
       jump(duration,true);
       if(!ended){
         const record=panel.complete();
-        if(series?.finish(record))play(true);
+        series?.finish(record);
       }
       return;
     }
@@ -865,7 +882,7 @@ function mount(render) {
     stop();
     if(restart||t===duration){
       t=0;
-      review?.replay();
+      resetOpening();
     }
     running=true;
     panel.begin({start:t,speed:Number(speed.value),view:view.value,mode:openingMode(),
@@ -922,7 +939,7 @@ function mount(render) {
       if(reset){stop();view.value='film';}
       applyProfile(value);
       if(reset)t=limited?duration:0;
-      refresh();
+      if(!resetting)refresh();
     };
     manual=render.configure(value=>{
       manual=value;
@@ -1005,7 +1022,7 @@ function mount(render) {
   });
   refresh();
   $('loading').hidden=true;
-  if(!ended)panel.ready(clock()-boot,render.setup,render.firstCost);
+  if(!ended)panel.ready(clock()-boot,render.setup,render.firstCost,assets);
 }
 venueApp.start($('scene'),data).then(mount).catch(failed);
 </script>

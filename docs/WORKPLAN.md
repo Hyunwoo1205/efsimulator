@@ -7,7 +7,7 @@
 ## 현재 작업과 매 작업 갱신
 
 - 이전 작업: T048 — 단일 ‘선수팩 선택’ 버튼으로 통합하고 판매중/종료 전환은 창 안에 유지했다.539회귀·관리/타입/공식빌드·v17 실제 단일버튼/탭/선택복귀/초점·원격 동일tree와 구현CI2건 성공을 확인했다.
-- 현재 작업: T059 — C142에서 4 MiB 상한을 폐기하고 그래픽 원본 사전 로딩과 캐시를 구현했다. 모바일 실기기에서 첫 방문과 재방문, 반복 재생을 확인한다.
+- 현재 작업: T059 — 뷰어 C143에서 반복 개봉의 중복 그리기와 임시 동작 생성을 제거했다. 첫 방문과 재방문, 연속 개봉·발열·메모리는 모바일 실기기에서 확인한다.
 - 별도 연구 이력: T018 — 진행 중. Stage17에서 binding helper의 등록·인자·필드·원초기화 source18함수/2,278word와 원근거134개를 검증했다. 기존16package의 Blueprint script129개/91,144B·opcode53종·호출1,004개와 framing 오류 입력49건 거부 검사, 개봉 selector4호출·인덱스를 쓰는 원대안3개를 연결했다. 실제 분기·binding 입력은 미선택이며 새 원자산 raw0, 원본 실행·새 pose/GLB/영상0/BLOCKED다. 동결268canonical+4manifest=272논리파일/16,226,553B 중 nonempty264개를 각각 비공개 저장하고 원길이0 script8개는 고정 manifest의 정확한 빈파일 선언으로 보존했다. 별도 인계 파일을 저장했으며 새 통합ZIP의 최종 build·archive·복원은 미확정·새ZIP 저장0이다. 개별보존·문서 검토 뒤 Windows 연결이 해제돼 현재 로컬 확인/Git 정렬은 미완료다. 다음 한 작업: 현재 개봉 Blueprint의 원호출 인덱스 생산자와 native 획득 대상 목록의 writer를 정적으로 연결해 scene/actor 선택 입력 경로를 검증한다. 자동승인 거부된 수집의 재실행과 분리하고, 탐색 probe는 정식 수집·독립 검토 전 확정 근거로 승격하지 않는다.
 - 다음 작업: 없음 — 이후 단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
@@ -15,7 +15,11 @@
 - 미리보기 유지보수: T060 — Big Time과 Epic이 함께 있는 팩은 가운데에 Big Time 1장과 양옆에 Epic 최대 2장을 표시한다. 전체 명단의 첫 등급은 Big Time이다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
-### T059 재시작 · C142
+### T059 재시작 · 뷰어 C143
+
+[32절](OPENING_3D.md)과 T059 뷰어 C143에서 이어 간다. 작업 브랜치 api-server-setup의 기준은 bfdc2d4이며 별도 판매 자료 갱신 T061까지 보존한다. 개인용 3D 뷰어의 자동 고화질 시작과 파일별 캐시를 유지했다. 모바일 실측과 운영 연동은 남아 있다.
+
+### C142 당시 재시작 기록
 
 [31절](OPENING_3D.md)과 아래 C142에서 이어 간다. 작업 브랜치 api-server-setup에서 C141 기준은 814278f다. 그래픽 원본을 우선하며 단일 HTML과 로컬·비공개 웹용 묶음을 나눈다. 모바일 실기기 검증과 운영 연동은 남아 있다. T018은 유지한다.
 
@@ -4352,6 +4356,13 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 - **개인 산출물** eFsimulator 폴더에 eFsimulator_C142.html(10,925,922바이트), eFsimulator_C142_Web.zip(5,516,428바이트), eFsimulator_C142_Check.html(6,136바이트)을 저장하고 연결 정보를 확인했다.
 - **다음** iOS·iPadOS·Android 실기기별 재방문과 반복 재생, 발열·메모리 및 앱 전환을 확인한다. 실제 속도와 운영 연동은 미검증이다.
 
+### 뷰어 C143 · 2026-12-17 KST · T059 8-3 반복 개봉 최적화
+
+- **구현** 재생 사이의 불필요한 정지 장면 그리기와 프레임별 임시 동작 생성을 없앴다. 장면 준비 후 사전 로딩 참조를 풀고 저장된 원본은 유지한다. 반복 측정에 캐시와 재생 크기 변경을 기록한다. 고화질 시작과 환경별 다음 회차 조절을 유지한다.
+- **검증** [32절](OPENING_3D.md)의 모의 6조건에서 21회 재생당 출력 크기 전환 42회 → 2회, 그리기 요청 41회 감소. 관절·공 움직임 1,155개 표본과 C142 원본 5개가 일치했다. 개봉 관련 로컬 검사 227건을 통과했다. 이전 자동 승인 검토에서 외부 진단 통신 위험으로 차단된 브라우저 속도 비교와 로컬 전체 테스트는 다시 실행하지 않았다.
+- **개인 산출물** eFsimulator 폴더에 eFsimulator_C143.html, eFsimulator_C143_Web.zip, eFsimulator_C143_Check.html을 저장하고 로컬 연결을 확인했다.
+- **다음** 실제 iOS·iPadOS·Android의 첫 방문·재방문과 중단·복귀, 반복 재생 속도·발열·메모리를 확인한다. 개인용 검증 범위에 한하며 운영 앱과 T018은 그대로다.
+
 ### 파일 최신화 검토
 
 | 파일 | 결과 | 근거 |
@@ -4389,13 +4400,13 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `prototypes/opening-sequence/camera.mjs` | 수정 | 입장·발리·일반 무대의 렌즈와 자세 정보가 필요 없는 공 확대 구간 판정 |
 | `prototypes/opening-sequence/fountains.mjs` | 수정 | 등급별 분사 궤적·빛과 실제 점화된 행까지의 인스턴스 제출 |
 | `prototypes/opening-sequence/lights.mjs` | 검토 결과 변경 불필요 | 모델과 광원, 분사 및 전원 일반의 물리 장면은 그대로 유지 |
-| `prototypes/opening-sequence/motion.mjs` | 검토 결과 변경 불필요 | C138 고화질·시간·카드 비교에서 기존 구도와 포즈가 일치 |
-| `prototypes/opening-sequence/scene.mjs` | 수정 | 경기장·선수와 표식을 병렬 준비하고 카메라·조명·공과 카드 장면을 그리며 공 재질을 미리 준비 |
+| `prototypes/opening-sequence/motion.mjs` | 수정 | 입장·공 접촉·정지·공개 자세와 시선, 해당 시각의 관절 회전을 골격에 직접 전달 |
+| `prototypes/opening-sequence/scene.mjs` | 수정 | 경기장·선수·표식의 병렬 준비와 로딩 작업 해제, 공 재질 준비와 개봉 장면 렌더링 |
 | `prototypes/opening-sequence/stadium.mjs` | 수정 | 객석 점광원과 경기장 지붕 조명, 녹색 전광판 폭과 밝기 조절 |
-| `prototypes/opening-sequence/viewer.html` | 수정 | 사전 로딩·캐시와 재질 준비 표시, 재생·중단·복구와 성능 측정 제어 |
+| `prototypes/opening-sequence/viewer.html` | 수정 | 사전 준비 표시와 재생·중단·복귀 제어, 반복 개봉 경계의 중복 그리기 방지 |
 | `tests/opening-sequence.test.mjs` | 수정 | 낮은 입장 시선과 보행, 리프팅 추적·전광판·발리 컷 및 공·카드 여백 검증 |
 | `tests/opening-sequence-motion.test.mjs` | 수정 | 세 모델의 지지발·신발·공 궤적·소매 접촉과 탐색 독립성 검사 |
-| `tests/opening-sequence-viewer.test.mjs` | 수정 | 재생·그래픽·무대·반복·복귀·오류 처리, 유휴 시간 준비와 유니폼 표본 재사용 검증 |
+| `tests/opening-sequence-viewer.test.mjs` | 수정 | 재생과 화질·단일 및 10장 결과, 앱 복귀·오류·반복 전환·최종 정지 화면 검증 |
 | `prototypes/opening-sequence/walk.mjs` | 검토 결과 변경 불필요 | 240Hz 입장과 발리 접촉에서 공용 동작과 시간 기준 유지 |
 | `prototypes/opening-sequence/pitch.mjs` | 검토 결과 변경 불필요 | 구도 변경 전후에 경기장과 불꽃의 위치·시각 유지 |
 | `tests/opening-sequence-walk.test.mjs` | 수정 | 발 디딤 간격, 세 모델의 스터드 접지와 골반 가속도·무릎 변화율 검사 |
@@ -4430,18 +4441,18 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `prototypes/opening-sequence/review-packs.mjs` | 수정 | 79장의 팀과 표시 정보를 분리하고 카드 ID와 구단이 일치하는 38장만 25/26 등번호를 적용 |
 | `prototypes/opening-sequence/review.mjs` | 수정 | 단일·10장 무대 비교와 확정 결과, 유니폼 표본 재사용과 반복 중간 회차 결과 창 생략 |
 | `tests/opening-sequence-single.test.mjs` | 수정 | 단일 획득 원본 참조·오류·중단·재진입·늦은 응답·익명 및 불명확한 결과의 분리 검증 |
-| `AGENTS.md` | 수정 | 그래픽 우선 지침과 C142 재개 위치 기록 |
-| `docs/ROADMAP.md` | 수정 | 8-3 원본 유지 및 재방문 실측 계획 반영 |
-| `docs/WORKPLAN.md` | 수정 | C142 원본 보존과 검증 범위 및 다음 작업 기록 |
-| `docs/FILE_SYNC.json` | 수정 | 웹용 자료 분리·로딩·검사와 관계 파일 등록 |
-| `docs/SIMULATOR_PLAN.md` | 수정 | 사전 준비와 운영 세션·추첨 분리 명시 |
-| `docs/OPENING_3D.md` | 수정 | 6절 전송 기준과 31절 사전 로딩·캐시 검증 반영 |
+| `AGENTS.md` | 수정 | T059 뷰어 C143 재개 위치와 실기기 검증 범위 명시 |
+| `docs/ROADMAP.md` | 수정 | 중복 그리기와 임시 동작 제거 기록 |
+| `docs/WORKPLAN.md` | 수정 | 뷰어 C143의 검증 결과와 모바일 실측 구분 |
+| `docs/FILE_SYNC.json` | 수정 | 직접 자세 계산 검사와 관련 파일의 역할·관계·검토 작업 갱신 |
+| `docs/SIMULATOR_PLAN.md` | 수정 | 연속 개봉과 마지막 결과의 구분 명시 |
+| `docs/OPENING_3D.md` | 수정 | 32절에 21회 모의 검사와 동일 동작 대조 범위 기록 |
 | `prototypes/opening-stage3/body.mjs` | 수정 | 기본 어깨·소매·팔꿈치 곡면과 팔·다리 중복 생성 없는 유니폼 추가 |
 | `prototypes/opening-stage3/build.mjs` | 검토 결과 변경 불필요 | 검사에 공용 GLB의 직렬화와 정점 변형을 그대로 사용 |
 | `prototypes/opening-stage3/rig.mjs` | 수정 | 공용 관절 42개와 팔꿈치 굽힘 가중치, 시험 동작 및 보행 회전 |
 | `prototypes/opening-stage3/head.mjs` | 수정 | 공용 머리와 사진 두 방향에서 조정한 얼굴 각 부위·곱슬머리·피부색 |
 | `prototypes/opening-stage3/export.mjs` | 검토 결과 변경 불필요 | 검사에 공용 GLB의 직렬화와 정점 변형을 그대로 사용 |
-| `prototypes/opening-stage3/player.mjs` | 수정 | GLB·동작 판독 및 관절 보간, Base64 바이트 복원과 정점 변형 대상 버퍼 연결 |
+| `prototypes/opening-stage3/player.mjs` | 수정 | GLB 판독과 동작 보간, 직접 지정한 관절 회전의 합성 및 정점 변형 |
 | `prototypes/opening-stage3/render.mjs` | 수정 | 공용 선수와 카드 초상 렌더링, 무대별 배경과 가장자리 조명 |
 | `prototypes/opening-stage3/viewer.html` | 수정 | 두 GLB 내장·동시 재생, 관절 검사와 A/B 시계 분리 |
 | `tests/opening-stage3-viewer.test.mjs` | 수정 | 내장 바이트·시간·재생 제어·화면 크기별 확대 대상 검사 |
@@ -4493,17 +4504,18 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `tests/opening-sequence-volley-sampling.test.mjs` | 검토 결과 변경 불필요 | 발리·카메라와 기존 카드 투영·글꼴 검증 통과 |
 | `prototypes/opening-sequence/playback-metrics.mjs` | 수정 | 연속 프레임 시각의 간격과 발리·카드 공개 구간의 p95·최대·전환 중간 횟수 계산 |
 | `prototypes/opening-sequence/playback-quality.mjs` | 수정 | 3D 해상도와 같은 탭·화면 조건별 완주 기록에 따른 하향·회복 판단 |
-| `prototypes/opening-sequence/playback-panel.mjs` | 수정 | 환경별 자동 화질·일반 측정과 별도 반복 기록의 연결, 완료·취소 및 JSON 저장 |
+| `prototypes/opening-sequence/playback-panel.mjs` | 수정 | 환경별 화질·완주·반복 측정과 캐시·출력 크기 변경 기록 및 JSON 저장 |
 | `tests/opening-sequence-playback-metrics.test.mjs` | 수정 | 30·60Hz 간격, 긴 지연과 구간 교차, 전환 표본, 중복과 범위 검증 |
 | `tests/opening-sequence-playback-quality.test.mjs` | 수정 | 기기별 고화질 시작, 화질 하향·회복·환경 분리, 수동 고정 및 최근 20회 기록 검증 |
 | `prototypes/opening-sequence/aisle.mjs` | 수정 | 통로 분사 위치·점화 시각과 입장 중 그리기에 포함할 행 수 계산 |
 | `prototypes/opening-sequence/render-cost.mjs` | 수정 | 첫 화면 및 완주별 단계 시간과 그리기 요청 집계 및 동일 화면 판정 |
 | `tests/opening-sequence-render-cost.test.mjs` | 수정 | 프레임 비용·재사용·버퍼·점화·공 확대와 취소 시 기록 분리 검증 |
 | `prototypes/opening-sequence/playback-series.mjs` | 수정 | 21회 반복 측정의 시작·중단·조건별 재개·완료와 체감 발열 및 개별 기록 관리 |
-| `tests/opening-sequence-playback-series.test.mjs` | 수정 | 독립 반복 기록과 일반 회차 분리, 유효 표본·수동 중단 및 오류 시 보존 검증 |
-| `prototypes/opening-sequence/asset-loader.mjs` | 수정 | 사전 요청 공유와 장면별 원본 검증, 브라우저 캐시 저장·재사용·복구 |
+| `tests/opening-sequence-playback-series.test.mjs` | 수정 | 반복 측정 조건과 중단·복귀, 표본 제외 및 익명 캐시·출력 크기 기록 검사 |
+| `prototypes/opening-sequence/asset-loader.mjs` | 수정 | 원본 사전 요청 공유·캐시 검증·복구, 마지막 소비 이후 로딩 작업 참조 해제 |
 | `prototypes/opening-sequence/web-assets.mjs` | 수정 | 내장 원본을 해시 파일과 웹용 목록으로 분리하고 개인용 페이지 출력 |
-| `tests/opening-sequence-assets.test.mjs` | 수정 | 개인 웹용 원본 분리와 요청 중복 제거, 무결성·저장 실패·갱신·재시도 검사 |
+| `tests/opening-sequence-assets.test.mjs` | 수정 | 웹용 원본 분리와 캐시 검증, 사전 로딩 참조 해제·동시 사용·오류 회복 검사 |
+| `tests/opening-sequence-direct-pose.test.mjs` | 수정 | 관절 회전 직접 계산과 기존 보간의 일치, 임의 시각 탐색과 기존 동작 보존 검사 |
 
 ## T060 — Big Time과 Epic 혼합 팩 미리보기
 

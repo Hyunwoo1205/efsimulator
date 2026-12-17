@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { splitAssets } from '../prototypes/opening-sequence/web-assets.mjs';
-import { preload } from '../prototypes/opening-sequence/asset-loader.mjs';
+import { preload, withPreload } from '../prototypes/opening-sequence/asset-loader.mjs';
 
 const b64=value=>Buffer.from(value).toString('base64');
 const source={
@@ -60,6 +60,78 @@ test('T059 share one preload, hydrate all bytes and reuse across documents',asyn
   const warm=await fresh();
   assert.equal(warm.stats.hits,5);
   assert.equal(warm.stats.bytes,0);
+  assert.equal(calls.length,5);
+});
+
+test('T059 release decoded source only after the last overlapping scene builder finishes',async()=>{
+  const {config,env,calls,entries}=fixture();
+  const prefetch=preload(config,env);
+  const gate=Promise.withResolvers();
+  const slow=withPreload(config,async pending=>{
+    assert.equal(pending,prefetch);
+    const {data}=await pending;
+    await gate.promise;
+    return b64(data.model);
+  },env);
+  const stats=await withPreload(config,async pending=>(await pending).stats,env);
+  assert.equal(stats.loaded,5);
+  assert.equal(preload(config,env),prefetch);
+  gate.resolve();
+  assert.equal(await slow,source.model);
+  const fresh=preload(config,env);
+  assert.notEqual(fresh,prefetch);
+  assert.equal((await fresh).stats.hits,5);
+  assert.equal(stats.hits,0);
+  assert.equal(entries.size,5);
+  assert.equal(calls.length,5);
+});
+
+test('T059 WebGL setup failure is immediate while the pending download stays shared',async()=>{
+  const {config,env,calls,cache}=fixture();
+  const gate=Promise.withResolvers();
+  env.caches.open=()=>gate.promise;
+  const prefetch=preload(config,env);
+  await assert.rejects(withPreload(config,()=>{
+    throw Error('WebGL unavailable');
+  },env),/WebGL unavailable/);
+  assert.equal(calls.length,0);
+  assert.equal(preload(config,env),prefetch);
+  gate.resolve(cache);
+  await prefetch;
+  const retry=preload(config,env);
+  assert.notEqual(retry,prefetch);
+  assert.equal((await retry).stats.hits,5);
+  assert.equal(calls.length,5);
+});
+
+test('T059 a decoding exception releases the original without evicting verified bytes',async()=>{
+  const {config,env,calls}=fixture();
+  const first=preload(config,env);
+  await assert.rejects(withPreload(config,async pending=>{
+    await pending;
+    throw Error('decode failed');
+  },env),/decode failed/);
+  const retry=preload(config,env);
+  assert.notEqual(retry,first);
+  assert.equal((await retry).stats.hits,5);
+  assert.equal(calls.length,5);
+});
+
+test('T059 delayed cleanup after a rejected preload cannot release a new retry',async()=>{
+  const {config,env,calls}=fixture();
+  const gate=Promise.withResolvers();
+  const invalid={...env,crypto:{}};
+  const first=preload(config,invalid);
+  const late=withPreload(config,async pending=>{
+    try{await pending;}finally{await gate.promise;}
+  },invalid);
+  await assert.rejects(first,/HTTPS/);
+  const retry=preload(config,env);
+  assert.notEqual(retry,first);
+  gate.resolve();
+  await assert.rejects(late,/HTTPS/);
+  assert.equal(preload(config,env),retry);
+  assert.equal((await retry).stats.loaded,5);
   assert.equal(calls.length,5);
 });
 

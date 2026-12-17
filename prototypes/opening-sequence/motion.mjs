@@ -2,7 +2,7 @@ import { walk } from './walk.mjs';
 import { juggle } from './juggle.mjs';
 // Original Studio XI choreography, sampled on the display timeline (seconds).
 // Coordinates in metres, +Y up, +Z towards the arch. Athlete's right is -X.
-import { pose } from '../opening-stage3/player.mjs';
+import { pose, poseFromJoints } from '../opening-stage3/player.mjs';
 import { rotation } from '../opening-stage3/rig.mjs';
 import { ease, mix } from '../opening-stage2/camera.mjs';
 
@@ -251,8 +251,7 @@ function upperBody(t,rest,breath,joints){
   }
 }
 
-// A pair of equal keys feeds the existing GLB skinning path, leaving the
-// model's authored clips untouched. No integration or previous frame needed.
+// Sample absolute time without creating a temporary clip or storing prior poses.
 export function perform(model,s){
   const rest=restPose(model);
   const breath=Math.sin((s-5.23)*2*Math.PI/3.25),joints={};
@@ -267,11 +266,6 @@ export function perform(model,s){
       joints[key]=unit(from.map((v,i)=>mix(v,q[i],gait.weight)));
     }
   }
-  const tracks=[{id:0,path:'translation',keys:[...travel,...travel]}];
-  model.bones.forEach(({name},id)=>{
-    const q=joints[name];
-    if(q)tracks.push({id,path:'rotation',keys:Float64Array.from([...q,...q])});
-  });
-  const frame=pose({...model,clips:[{times:[0,1],duration:1,tracks}]},0);
+  const frame=poseFromJoints(model,travel,joints);
   return {frame,ball,spin,sideSpin};
 }

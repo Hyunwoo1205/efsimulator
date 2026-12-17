@@ -1,5 +1,5 @@
 export { createPlaybackPanel } from './playback-panel.mjs';
-import { preload } from './asset-loader.mjs';
+import { preload, withPreload } from './asset-loader.mjs';
 export { preload };
 export { createReview } from './review.mjs';
 export { createBatchOpening, createSingleOpening } from './single-result.mjs';
@@ -78,7 +78,10 @@ function portrait(renderer,model,player,update,cost){
 
 export async function start(canvas,data){
   const now=()=>performance.now(),started=now();
-  const assets=preload(data);
+  return withPreload(data,assets=>buildScene(canvas,data,assets,now,started));
+}
+
+async function buildScene(canvas,data,assets,now,started){
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
   let lost=false;
   renderer.domElement.addEventListener('webglcontextlost',()=>{

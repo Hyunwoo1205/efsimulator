@@ -53,15 +53,18 @@ export function decode(bytes) {
   return {bones,parts,inverse,clips,triangles};
 }
 
+function normalizeRotation(q){
+  const norm=Math.hypot(q[0],q[1],q[2],q[3]);
+  return [q[0]/norm,q[1]/norm,q[2]/norm,q[3]/norm];
+}
+
 function interpolate(keys,j,k) {
   const a=keys.subarray(j*4,j*4+4),b=keys.subarray(j*4+4,j*4+8);
   const dot=a.reduce((sum,v,i)=>sum+v*b[i],0);
   const theta=Math.acos(Math.min(1,Math.abs(dot))), den=Math.sin(theta);
   const s=theta<1e-6?1-k:Math.sin((1-k)*theta)/den;
   const t=(dot<0?-1:1)*(theta<1e-6?k:Math.sin(k*theta)/den);
-  const q=Array.from(a,(v,i)=>s*v+t*b[i]);
-  const norm=Math.hypot(...q);
-  return q.map(v=>v/norm);
+  return normalizeRotation(Array.from(a,(v,i)=>s*v+t*b[i]));
 }
 
 function compose(parent,[x,y,z,w],offset) {
@@ -78,7 +81,7 @@ function compose(parent,[x,y,z,w],offset) {
   return m;
 }
 export function pose(model,index=-1,seconds=0) {
-  const {clips,bones,inverse}=model,clip=clips[index],rotations=[];
+  const {clips,bones}=model,clip=clips[index],rotations=[];
   let root=bones[0].local;
   if(clip) {
     const t=Math.max(0,Math.min(clip.duration,seconds));
@@ -91,6 +94,20 @@ export function pose(model,index=-1,seconds=0) {
       else rotations[id]=interpolate(keys,j,k);
     }
   }
+  return poseFromRotations(model,root,rotations);
+}
+
+// Procedural motion already supplies a single instant. At the first of two
+// identical keys interpolation only normalizes q. Keep that exact division.
+export function poseFromJoints(model,root,joints){
+  const rotations=model.bones.map(({name})=>{
+    const q=joints[name];
+    return q&&normalizeRotation(q);
+  });
+  return poseFromRotations(model,root,rotations);
+}
+
+function poseFromRotations({bones,inverse},root,rotations){
   const global=[],skin=[],points=[];
   bones.forEach((b,i)=>{
     const m=compose(global[b.parent],rotations[i]||[0,0,0,1],i===0?root:b.local);

@@ -83,13 +83,39 @@ async function load(data,env){
   return {data:hydrated,stats};
 }
 
-// The selection hook and the renderer may request the same build concurrently.
-// Keep a successful job for this document only. Failed requests can be retried.
+// Forget only the matching in-memory work. A late consumer of a failed load
+// must not evict its replacement or touch the verified browser cache.
+function release(data,job){
+  if(inflight.get(data)===job)inflight.delete(data);
+}
+
+function jobFor(data,env){
+  const current=inflight.get(data);
+  if(current)return current;
+  const promise=data.assets?load(data,env):Promise.resolve({data,stats:{mode:'inline'}});
+  const job={promise,users:0};
+  inflight.set(data,job);
+  promise.catch(()=>release(data,job));
+  return job;
+}
+
+// The selection hook can start a load before the renderer is created.
 export function preload(data,env=globalThis){
-  if(!inflight.has(data)){
-    const promise=data.assets?load(data,env):Promise.resolve({data,stats:{mode:'inline'}});
-    inflight.set(data,promise);
-    promise.catch(()=>inflight.delete(data));
+  return jobFor(data,env).promise;
+}
+
+export async function withPreload(data,consume,env=globalThis){
+  const job=jobFor(data,env);
+  job.users++;
+  try{
+    return await consume(job.promise);
+  }finally{
+    // A WebGL setup error can precede the download. Propagate that error
+    // immediately and keep sharing the pending load until it settles.
+    job.users--;
+    if(job.users===0){
+      const done=()=>{if(job.users===0)release(data,job);};
+      job.promise.then(done,done);
+    }
   }
-  return inflight.get(data);
 }

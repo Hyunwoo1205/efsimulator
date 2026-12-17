@@ -60,6 +60,7 @@ test('T059 a partial run or fewer than 30 gaps cannot count as a series completi
   assert.equal(starts(),1);
   el('repeatClear').onclick();assert.ok(series.running);
   round(1000,19);
+  assert.equal(engine.report().total,0);
   assert.equal(engine.report().series.heatStart,'unknown');
   assert.equal(engine.report().series.status,'paused');
   assert.equal(engine.report().series.records.length,0);
@@ -75,4 +76,22 @@ test('T059 a partial run or fewer than 30 gaps cannot count as a series completi
   assert.equal(engine.report().series.records.length,1);
   assert.equal(el('repeatSave').disabled,false);
   assert.equal(el('repeatStart').disabled,true);
+});
+
+test('T059 record output size transitions and only anonymous scene counters across repeats',()=>{
+  const {el,engine,round}=fixture();
+  const counts={mode:'web',total:5,hits:4,loaded:1,stored:1,repairs:1,bytes:58456};
+  engine.ready(510,null,null,{...counts,location:'private',cardId:'test'});
+  engine.size(390,9/16,3,false,false,'mixed');
+  el('repeatStart').onclick();
+  round(20);round(40);round(20);round(20);round(20);
+  const output=engine.report();
+  assert.deepEqual(output.assets,counts);
+  assert.deepEqual(output.series.records.map(r=>r.bufferChanges),[1,0,1,0,1]);
+  output.assets.hits=999;
+  assert.equal(engine.report().assets.hits,4);
+  assert.ok(!('assets' in fixture().engine.report()));
+  const inline=fixture().engine;
+  inline.ready(330,null,null,{mode:'inline',loaded:42});
+  assert.deepEqual(inline.report().assets,{mode:'inline'});
 });

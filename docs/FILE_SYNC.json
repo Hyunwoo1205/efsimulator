@@ -1089,7 +1089,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T061"
+      "reviewed_in": "T059"
     },
     {
       "path": "docs/FILE_SYNC_AUDIT.md",
@@ -1205,7 +1205,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T061"
+      "reviewed_in": "T059"
     },
     {
       "path": "docs/SIMULATOR_PLAN.md",
@@ -1399,7 +1399,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T061"
+      "reviewed_in": "T059"
     },
     {
       "path": "docs/reference/ARCHITECTURE_BEFORE_PROBABILITY_SCOPE.md",
@@ -6723,7 +6723,7 @@
     },
     {
       "path": "prototypes/opening-stage3/player.mjs",
-      "role": "GLB·동작 판독 및 관절 보간, Base64 바이트 복원과 정점 변형 대상 버퍼 연결",
+      "role": "GLB 판독과 동작 보간, 직접 지정한 관절 회전의 합성 및 정점 변형",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -6743,13 +6743,16 @@
         "tests/opening-sequence-detail.test.mjs",
         "tests/opening-sequence-export.test.mjs",
         "tests/opening-sequence-performance.test.mjs",
-        "tests/opening-sequence-render-cost.test.mjs"
+        "tests/opening-sequence-render-cost.test.mjs",
+        "prototypes/opening-sequence/motion.mjs",
+        "tests/opening-sequence-direct-pose.test.mjs"
       ],
       "update_when": [
         "출력 형식·관절 변형·보간 변경 시",
         "회전과 이동의 공통 시간표 변경 시",
         "동작이 없는 내장 GLB 판독 변경 시",
-        "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시"
+        "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시",
+        "관절 회전 정규화·보간·골격 합성 또는 절대 시각 동작 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7568,7 +7571,7 @@
     },
     {
       "path": "prototypes/opening-sequence/motion.mjs",
-      "role": "입장·공 접촉·정지·시선과 공용 공개 자세에서 양팔 각도와 손 위치 조정",
+      "role": "입장·공 접촉·정지·공개 자세와 시선, 해당 시각의 관절 회전을 골격에 직접 전달",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7588,17 +7591,19 @@
         "tests/opening-sequence-detail.test.mjs",
         "tests/opening-sequence-export.test.mjs",
         "tests/opening-sequence-performance.test.mjs",
-        "tests/opening-sequence-wardrobe.test.mjs"
+        "tests/opening-sequence-wardrobe.test.mjs",
+        "tests/opening-sequence-direct-pose.test.mjs"
       ],
       "update_when": [
         "공의 궤적·접지·포즈·보간과 시선 변경 시",
-        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시"
+        "공용 신체와 외형 구분·관절 접촉·얼굴·의상 또는 검토 카메라 변경 시",
+        "관절 회전 정규화·보간·골격 합성 또는 절대 시각 동작 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-sequence/scene.mjs",
-      "role": "경기장·선수와 표식을 병렬 준비하고 카메라·조명·공과 카드 장면을 그리며 공 재질을 미리 준비",
+      "role": "경기장·선수·표식의 병렬 준비와 로딩 작업 해제, 공 재질 준비와 개봉 장면 렌더링",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7651,7 +7656,8 @@
         "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
         "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시",
         "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시",
-        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시",
+        "개봉 원본 로딩 수명·동시 사용·실패 복구 방식 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7673,7 +7679,7 @@
     },
     {
       "path": "prototypes/opening-sequence/viewer.html",
-      "role": "사전 로딩·캐시와 재질 준비 표시, 재생·중단·복구와 성능 측정 제어",
+      "role": "사전 준비 표시와 재생·중단·복귀 제어, 반복 개봉 경계의 중복 그리기 방지",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7716,7 +7722,8 @@
         "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시",
         "자동 화질의 초기값·화면 조건·완주 판정·하향·회복 기준이나 수동 설정 처리 변경 시",
         "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시",
-        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시",
+        "연속 개봉의 크기 변경·회차 전환·측정 제외 또는 저장 형식 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7766,7 +7773,7 @@
     },
     {
       "path": "tests/opening-sequence-viewer.test.mjs",
-      "role": "재생·그래픽·무대·반복·복귀·오류 처리, 유휴 시간 준비와 유니폼 표본 재사용 검증",
+      "role": "재생과 화질·단일 및 10장 결과, 앱 복귀·오류·반복 전환·최종 정지 화면 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7803,7 +7810,8 @@
         "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
         "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시",
         "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시",
-        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시",
+        "연속 개봉의 크기 변경·회차 전환·측정 제외 또는 저장 형식 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8747,7 +8755,7 @@
     },
     {
       "path": "prototypes/opening-sequence/playback-panel.mjs",
-      "role": "환경별 자동 화질·일반 측정과 별도 반복 기록의 연결, 완료·취소 및 JSON 저장",
+      "role": "환경별 화질·완주·반복 측정과 캐시·출력 크기 변경 기록 및 JSON 저장",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8766,7 +8774,8 @@
         "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시",
         "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시",
         "자동 화질의 초기값·화면 조건·완주 판정·하향·회복 기준이나 수동 설정 처리 변경 시",
-        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시"
+        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시",
+        "연속 개봉의 크기 변경·회차 전환·측정 제외 또는 저장 형식 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8871,21 +8880,23 @@
     },
     {
       "path": "tests/opening-sequence-playback-series.test.mjs",
-      "role": "독립 반복 기록과 일반 회차 분리, 유효 표본·수동 중단 및 오류 시 보존 검증",
+      "role": "반복 측정 조건과 중단·복귀, 표본 제외 및 익명 캐시·출력 크기 기록 검사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
         "prototypes/opening-sequence/playback-panel.mjs",
-        "prototypes/opening-sequence/playback-series.mjs"
+        "prototypes/opening-sequence/playback-series.mjs",
+        "prototypes/opening-sequence/viewer.html"
       ],
       "update_when": [
-        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시"
+        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시",
+        "연속 개봉의 크기 변경·회차 전환·측정 제외 또는 저장 형식 변경 시"
       ],
       "reviewed_in": "T059"
     },
     {
       "path": "prototypes/opening-sequence/asset-loader.mjs",
-      "role": "사전 요청 공유와 장면별 원본 검증, 브라우저 캐시 저장·재사용·복구",
+      "role": "원본 사전 요청 공유·캐시 검증·복구, 마지막 소비 이후 로딩 작업 참조 해제",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8895,7 +8906,8 @@
         "tests/opening-sequence-assets.test.mjs"
       ],
       "update_when": [
-        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시",
+        "개봉 원본 로딩 수명·동시 사용·실패 복구 방식 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8916,15 +8928,31 @@
     },
     {
       "path": "tests/opening-sequence-assets.test.mjs",
-      "role": "개인 웹용 원본 분리와 요청 중복 제거, 무결성·저장 실패·갱신·재시도 검사",
+      "role": "웹용 원본 분리와 캐시 검증, 사전 로딩 참조 해제·동시 사용·오류 회복 검사",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
         "prototypes/opening-sequence/asset-loader.mjs",
-        "prototypes/opening-sequence/web-assets.mjs"
+        "prototypes/opening-sequence/web-assets.mjs",
+        "prototypes/opening-sequence/scene.mjs"
       ],
       "update_when": [
-        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시"
+        "개봉 자료의 사전 준비·저장·검증·복구 또는 웹용 파일 구성 변경 시",
+        "개봉 원본 로딩 수명·동시 사용·실패 복구 방식 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-direct-pose.test.mjs",
+      "role": "관절 회전 직접 계산과 기존 보간의 일치, 임의 시각 탐색과 기존 동작 보존 검사",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/motion.mjs",
+        "prototypes/opening-stage3/player.mjs"
+      ],
+      "update_when": [
+        "관절 회전 정규화·보간·골격 합성 또는 절대 시각 동작 변경 시"
       ],
       "reviewed_in": "T059"
     }

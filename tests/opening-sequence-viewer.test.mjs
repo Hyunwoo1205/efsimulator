@@ -831,7 +831,9 @@ function fullRun(v,n,gap=1000/30){
 test('T059 the 21-run series keeps one animation clock, one final result and normal replay',()=>{
   const v=viewer({batch:'mixed'});
   v.aspect.value='9:16';v.aspect.onchange();
+  const still=v.frame(),before=v.draws.length;
   v.heatStart.value='cool';v.repeatStart.click();
+  assert.equal(v.draws.length,before+1);
   assert.ok(v.repeatStart.disabled&&v.heatStart.disabled);
   for(let n=1;n<=21;n++){
     assert.equal(v.queue.size,1);
@@ -843,8 +845,13 @@ test('T059 the 21-run series keeps one animation clock, one final result and nor
       v.at(3);
       assert.equal(v.result.hidden,true);
       assert.equal(v.frame().h,900);
+      assert.equal(v.draws.at(-2).s,Number((22-1/30).toFixed(9)));
     }
   }
+  assert.ok(still.h>900);
+  assert.ok(v.draws.slice(before,-1).every(f=>f.h===900&&f.player===still.player));
+  assert.equal(v.frame().h,still.h);
+  v.at(22);
   assert.equal(v.result.dataset.reason,'complete');
   assert.equal(v.queue.size,0);
   assert.equal(v.repeatSave.disabled,false);
@@ -857,6 +864,48 @@ test('T059 the 21-run series keeps one animation clock, one final result and nor
   v.repeatClear.click();
   assert.equal(v.repeatProgress.value,0);
   assert.equal(v.measurementCount.textContent,'21회 완료');
+});
+
+test('T059 replay moves straight to the new size and only a real pause requests a still',()=>{
+  const v=viewer({batch:'mixed'});
+  v.aspect.value='9:16';v.aspect.onchange();
+  const paused=v.frame().h;
+  v.repeatStart.click();
+  fullRun(v,1,40);
+  assert.equal(v.frame().h,720);
+  assert.equal(v.draws.at(-2).h,900);
+  fullRun(v,2,20);
+  assert.equal(v.frame().h,720);
+  fullRun(v,3,20);
+  assert.equal(v.frame().h,900);
+  assert.equal(v.draws.at(-2).h,720);
+  v.tick(120000);v.tick(121000);
+  v.repeatPause.click();
+  assert.equal(v.frame().h,paused);v.at(4);
+  assert.equal(v.queue.size,0);
+  const count=v.draws.length;
+  v.repeatStart.click();
+  assert.equal(v.draws.length,count+1);v.at(3);
+  v.skip.click();
+  assert.equal(v.frame().h,paused);
+  assert.equal(v.batchDialog.opens,1);
+  assert.equal(v.result.dataset.reason,'skip');
+});
+
+test('T059 an undersampled round stops at the visible final still with all ten results',()=>{
+  const v=viewer({batch:'mixed'});
+  const paused=v.frame().w;
+  v.repeatStart.click();
+  fullRun(v,1,1000);
+  assert.equal(v.measurementCount.textContent,'0회 완료');
+  assert.equal(v.repeatProgress.value,0);
+  assert.equal(v.queue.size,0);
+  assert.equal(v.batchDialog.opens,1);
+  assert.equal(v.batchGrid.children.length,10);
+  assert.equal(v.result.dataset.reason,'complete');
+  assert.equal(v.frame().w,paused);v.at(22);
+  assert.equal(v.repeatStart.textContent,'이어서 측정');
+  assert.ok(v.repeatSave.disabled);
 });
 
 test('T059 interrupted trials retain only finished rounds and require a matching explicit restart',()=>{

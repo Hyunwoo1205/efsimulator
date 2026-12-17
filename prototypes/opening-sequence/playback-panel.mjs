@@ -15,7 +15,7 @@ export function createPlaybackPanel(doc,{now,resources,repaint}){
   let level='high',next='high',active=null,first=null,serial=0,readyMs=null;
   let playback=null;
   const history=[];
-  let startup=null,series=null;
+  let startup=null,series=null,assets=null,previousRaster=null;
   select.value='auto';
 
   function message(text){$('meterState').textContent=text;}
@@ -42,7 +42,8 @@ export function createPlaybackPanel(doc,{now,resources,repaint}){
     }
     $('workCounts').textContent=cost?
       '재생 중 요청 '+cost.requests+'회 · 다시 그린 화면 '+cost.drawn+'회 · 재사용 '+cost.reused+'회'+
-      ' · WebGL 그리기 명령 '+cost.totals.calls.toLocaleString('ko-KR')+'회 · 캔버스 복사 '+cost.totals.copies+'회':'';
+      ' · WebGL 그리기 명령 '+cost.totals.calls.toLocaleString('ko-KR')+'회 · 캔버스 복사 '+cost.totals.copies+'회'+
+      ' · 재생 화면 크기 변경 '+row.bufferChanges+'회':'';
     const firstRun=first?.overall.p95;
     $('firstP95').textContent=ms(firstRun);
     $('lastP95').textContent=ms(row?.overall.p95);
@@ -69,7 +70,7 @@ export function createPlaybackPanel(doc,{now,resources,repaint}){
     if(view==='film'&&speed===1&&mode)playback={mode,key:null};
     if(start===0&&speed===1&&view==='film'&&mode){
       const modeLabel=modes[mode]??'10장';
-      const data={mode,modeLabel,aspect,stage,setting:select.value,level};
+      const data={mode,modeLabel,aspect,stage,setting:select.value,level,bufferChanges:0};
       active={data,cost:createCostSummary(),meter:createMeter({wide:aspect==='wide'}),at:now()};
       message('측정 중 · 재생이 끝나면 기록합니다.');
     }else message('측정 제외 · 개봉 연출을 처음부터 1배속으로 재생하세요.');
@@ -100,6 +101,10 @@ export function createPlaybackPanel(doc,{now,resources,repaint}){
       }
     }
     const key=dimensions(size);
+    // Count output-size transitions, including the change from the prior
+    // still. This is not a count of GPU allocations or CSS layout changes.
+    if(active&&running&&previousRaster!==null&&previousRaster!==key)active.data.bufferChanges++;
+    previousRaster=key;
     if($('raster').textContent!==key)$('raster').textContent=key;
     return size;
   }
@@ -112,6 +117,12 @@ export function createPlaybackPanel(doc,{now,resources,repaint}){
     if(!active)return;
     const {meter,data,cost,key}=active;
     const summary=meter.report();
+    if(series?.running&&summary.overall.count<30){
+      active=null;playback=null;
+      message('측정 제외 · 프레임 간격이 30개 미만입니다.');
+      status();
+      return;
+    }
     if(!data.size||!summary.overall.count){cancel();return;}
     active=null;
     const record={number:++serial,...data,...summary,renderCost:cost.report(),resources:resources()};
@@ -131,6 +142,7 @@ export function createPlaybackPanel(doc,{now,resources,repaint}){
   }
   function report(){
     return {version:1,readyMs,startup,total:serial,first,recent:history.slice(),
+      ...(assets?{assets:{...assets}}:{}),
       ...(series?{series:series.report()}:{})};
   }
   clear.onclick=()=>{
@@ -161,7 +173,12 @@ export function createPlaybackPanel(doc,{now,resources,repaint}){
       return series;
     },
     record(frame){active?.cost.sample(frame);},
-    ready(elapsed,setup,firstDraw){
+    ready(elapsed,setup,firstDraw,source){
+      // Include only scene-file counters. Never export addresses or card data.
+      if(source?.mode==='web'){
+        const {total,hits,loaded,stored,repairs,bytes}=source;
+        assets={mode:'web',total,hits,loaded,stored,repairs,bytes};
+      }else assets=source?.mode==='inline'?{mode:'inline'}:null;
       startup=setup&&firstDraw?{...setup,firstDraw}:null;
       breakdown('init',firstDraw);
       $('setupTime').textContent=startup?
