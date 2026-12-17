@@ -90,7 +90,8 @@ export function createReview(data,dom=document){
     const start=ten?createBatchOpening:createSingleOpening;
     const result=$('result');
     const run=start(snapshot,batch,{metadata,onFinish:event=>{
-      if(event.reason==='cancel'||active!==run)return;
+      // An intermediate diagnostic replay finishes its fixed result silently.
+      if(event.reason==='cancel'||event.reason==='repeat'||active!==run)return;
       result.dataset.card=event.cardId??'';
       result.dataset.reason=event.reason;
       result.textContent=event.player?[profile.name,profile.position,'OVR '+profile.rating,profile.grade].join(' · '):

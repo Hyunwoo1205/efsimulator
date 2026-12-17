@@ -697,7 +697,7 @@ test('T059 count only uninterrupted full openings, including one missed fade bet
     ()=>v.play.onclick(),()=>v.skip.onclick(),()=>v.key('Escape'),
     ()=>v.chapters[2].onclick(),()=>v.speed.onchange(),()=>v.view.onchange(),
     ()=>v.quality.onchange(),()=>v.aspect.onchange(),()=>v.reviewCard.onchange(),
-    ()=>{v.document.hidden=true;v.document.emit('visibilitychange');v.document.hidden=false;},
+    ()=>{v.document.hidden=true;v.document.emit('visibilitychange');v.document.hidden=false;v.document.emit('visibilitychange');},
     ()=>{v.viewport.clientWidth=360;v.tick(2500);}
   ]){
     v.restart.onclick();v.tick(0);v.tick(500);cancel();v.tick(20000);
@@ -713,6 +713,132 @@ test('T059 count only uninterrupted full openings, including one missed fade bet
   assert.equal(v.queue.size,0);
   v.skip.onclick();
   assert.equal(v.measurementCount.textContent,'1회 완료');
+});
+
+test('T059 background drops every callback and restores the same still exactly once',()=>{
+  const v=viewer({batch:'mixed'});
+  v.aspect.value='auto';
+  v.restart.click();v.tick(200);v.tick(2860);
+  const n=v.draws.length;
+  v.document.hidden=true;
+  v.document.emit('visibilitychange');v.window.emit('pagehide');v.document.emit('freeze');
+  v.window.innerWidth=390;v.window.innerHeight=844;
+  v.window.emit('resize');v.window.emit('pageshow');v.document.emit('resume');
+  v.tick(19000);
+  assert.equal(v.draws.length,n);
+  assert.equal(v.queue.size,0);
+  assert.equal(v.measurementCount.textContent,'0회 완료');
+  v.document.hidden=false;
+  v.window.emit('pageshow');v.document.emit('visibilitychange');v.document.emit('resume');
+  assert.equal(v.draws.length,n+1);v.at(5.66);
+  assert.equal(v.format.textContent,'9:16');
+  assert.equal(v.play.title,'재생');
+  v.seek.value='11.4';v.seek.oninput();v.window.emit('resize');
+  assert.equal(v.queue.size,2);
+  v.window.emit('pagehide');v.tick(21000);
+  assert.equal(v.queue.size,0);assert.equal(v.draws.length,n+1);
+  v.window.emit('pageshow');v.at(14.4);
+  assert.equal(v.queue.size,0);
+  assert.equal(v.batchDialog.opens,undefined);
+});
+
+function fullRun(v,n,gap=1000/30){
+  const start=n*30000;
+  for(let i=0;i<=Math.ceil(19000/gap);i++)v.tick(start+gap*i);
+}
+
+test('T059 the 21-run series keeps one animation clock, one final result and normal replay',()=>{
+  const v=viewer({batch:'mixed'});
+  v.aspect.value='9:16';v.aspect.onchange();
+  v.heatStart.value='cool';v.repeatStart.click();
+  assert.ok(v.repeatStart.disabled&&v.heatStart.disabled);
+  for(let n=1;n<=21;n++){
+    assert.equal(v.queue.size,1);
+    fullRun(v,n);
+    assert.equal(v.repeatProgress.value,n);
+    assert.equal(v.measurementCount.textContent,n+'회 완료');
+    assert.equal(v.batchDialog.opens??0,n===21?1:0);
+    if(n<21){
+      v.at(3);
+      assert.equal(v.result.hidden,true);
+      assert.equal(v.frame().h,900);
+    }
+  }
+  assert.equal(v.result.dataset.reason,'complete');
+  assert.equal(v.queue.size,0);
+  assert.equal(v.repeatSave.disabled,false);
+  assert.equal(v.heatEnd.disabled,false);
+  assert.equal(v.repeatStart.disabled,true);
+  v.batchReplay.click();v.skip.click();
+  assert.equal(v.batchDialog.opens,2);
+  assert.equal(v.result.dataset.reason,'skip');
+  assert.equal(v.repeatProgress.value,21);
+  v.repeatClear.click();
+  assert.equal(v.repeatProgress.value,0);
+  assert.equal(v.measurementCount.textContent,'21회 완료');
+});
+
+test('T059 interrupted trials retain only finished rounds and require a matching explicit restart',()=>{
+  const v=viewer({batch:'mixed'});
+  v.aspect.value='9:16';v.aspect.onchange();
+  v.repeatStart.click();fullRun(v,1,40);
+  assert.equal(v.frame().h,720);
+  v.tick(60000);v.tick(60300);
+  v.document.hidden=true;v.document.emit('visibilitychange');
+  v.window.emit('pagehide');
+  assert.equal(v.repeatProgress.value,1);
+  assert.equal(v.queue.size,0);
+  v.document.hidden=false;v.document.emit('visibilitychange');
+  assert.equal(v.queue.size,0);v.at(3.3);
+  v.aspect.value='4:3';v.aspect.onchange();v.repeatStart.click();
+  assert.match(v.repeatState.textContent,/이전과 같게/);
+  assert.equal(v.queue.size,0);
+  v.aspect.value='9:16';v.aspect.onchange();v.repeatStart.click();
+  v.at(3);assert.equal(v.frame().h,720);
+  assert.match(v.repeatState.textContent,/중단 1회/);
+  fullRun(v,3,20);
+  v.repeatPause.click();
+  assert.equal(v.repeatProgress.value,2);
+  assert.equal(v.queue.size,0);
+  v.repeatStart.click();v.skip.click();
+  assert.equal(v.queue.size,0);
+  assert.equal(v.result.dataset.reason,'skip');
+  assert.equal(v.repeatProgress.value,2);
+  v.clearStats.click();assert.equal(v.repeatProgress.value,0);
+});
+
+test('T059 reduced motion, other modes and manual speed do not start a repeat test',()=>{
+  for(const settings of [{batch:'special'},{batch:'standard'},{single:true},{batch:'mixed',reduced:true}]){
+    const v=viewer(settings);
+    v.repeatStart.click();assert.equal(v.queue.size,0);
+    assert.equal(v.repeatProgress.value,0);
+  }
+  const v=viewer({batch:'mixed'});
+  v.speed.value='.5';v.repeatStart.click();
+  assert.equal(v.queue.size,0);
+  v.speed.value='1';v.repeatStart.click();
+  v.motion.emit('change',{matches:true});
+  assert.equal(v.queue.size,0);
+  assert.equal(v.batchDialog.opens,1);
+  assert.equal(v.result.dataset.reason,'reduced');
+});
+
+test('T059 context loss ends a trial once and leaves saved rounds accessible',async()=>{
+  const v=viewer({batch:'mixed'});
+  v.repeatStart.click();fullRun(v,1);
+  await v.fullscreen.click();
+  assert.ok(v.cinema.classList.contains('expanded'));
+  v.scene.emit('contextlost');v.scene.emit('contextlost');
+  v.window.emit('pagehide');v.window.emit('pageshow');v.window.emit('resize');
+  v.tick(100000);
+  assert.equal(v.batchDialog.opens,1);
+  assert.equal(v.result.dataset.reason,'error');
+  assert.ok(!v.cinema.classList.contains('expanded'));
+  assert.equal(v.repeatSave.disabled,false);
+  assert.ok(v.repeatStart.disabled);
+  assert.equal(v.repeatProgress.value,1);
+  assert.equal(v.errors.length,1);
+  assert.equal(v.queue.size,0);
 });
 
 test('T059 adaptive decision waits for replay and keeps standard results independent of a special opening',()=>{

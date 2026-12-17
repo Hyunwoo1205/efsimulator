@@ -7659,7 +7659,7 @@
     },
     {
       "path": "prototypes/opening-sequence/viewer.html",
-      "role": "장면 유형·화면 조건 전달과 자동 화질 안내, 첫 화면과 완주별 시간·그리기 횟수 표시",
+      "role": "재생과 조작, 앱 전환·복구와 렌더링 실패 처리, 반복 측정 및 성능 표시",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7681,7 +7681,8 @@
         "prototypes/opening-sequence/empty-stage.mjs",
         "prototypes/opening-sequence/composition.mjs",
         "prototypes/opening-sequence/playback-panel.mjs",
-        "prototypes/opening-sequence/render-cost.mjs"
+        "prototypes/opening-sequence/render-cost.mjs",
+        "prototypes/opening-sequence/playback-series.mjs"
       ],
       "update_when": [
         "마커·탐색·재생·접근성·예외 처리 변경 시",
@@ -7698,7 +7699,8 @@
         "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
         "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시",
         "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시",
-        "자동 화질의 초기값·화면 조건·완주 판정·하향·회복 기준이나 수동 설정 처리 변경 시"
+        "자동 화질의 초기값·화면 조건·완주 판정·하향·회복 기준이나 수동 설정 처리 변경 시",
+        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -7748,7 +7750,7 @@
     },
     {
       "path": "tests/opening-sequence-viewer.test.mjs",
-      "role": "재생·회차 결과와 예외 복귀 및 품질 전환·중단 표본 배제·재실행 하향의 통합 검증",
+      "role": "재생·건너뛰기·화질·화면비·백그라운드·오류 복귀와 21회 자동 반복 통합 검증",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -7770,7 +7772,8 @@
         "prototypes/opening-sequence/scene.mjs",
         "prototypes/opening-sequence/playback-panel.mjs",
         "tests/opening-sequence-playback-metrics.test.mjs",
-        "tests/opening-sequence-playback-quality.test.mjs"
+        "tests/opening-sequence-playback-quality.test.mjs",
+        "prototypes/opening-sequence/playback-series.mjs"
       ],
       "update_when": [
         "뷰어 조작·초기화·재생 예외 처리 변경 시",
@@ -7782,7 +7785,8 @@
         "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
         "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
         "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
-        "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시"
+        "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시",
+        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8384,7 +8388,7 @@
     },
     {
       "path": "prototypes/opening-sequence/review.mjs",
-      "role": "단일·10장과 무대 비교, 재시작 및 화면비를 실제 카드와 공용 카드에 전달",
+      "role": "단일·10장 무대 비교와 확정 결과 관리, 반복 중간 회차의 결과 창 생략",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8397,14 +8401,16 @@
         "prototypes/opening-sequence/stage.mjs",
         "prototypes/opening-sequence/batch-results.mjs",
         "prototypes/opening-sequence/review-batches.mjs",
-        "prototypes/opening-sequence/empty-stage.mjs"
+        "prototypes/opening-sequence/empty-stage.mjs",
+        "prototypes/opening-sequence/playback-series.mjs"
       ],
       "update_when": [
         "단일 개봉 결과·당회 명단·표시 정보·인쇄 또는 준비와 종료 처리 변경 시",
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시",
         "무대 비교·자동 등급·조명과 분사·전광판·반사 또는 대응 검증 변경 시",
         "고정 10장 예시·대표 선정·전원 일반·결과 표시와 재생 종료 또는 대응 검증 변경 시",
-        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시"
+        "화면비별 카메라·카드 위치, 재생 시계와 프레임 간격, 가림·접지 또는 해당 검증 변경 시",
+        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8723,7 +8729,7 @@
     },
     {
       "path": "prototypes/opening-sequence/playback-panel.mjs",
-      "role": "고화질 초기화, 유효 회차와 수동 설정 구분, 다음 화질과 단계별 기록 표시·저장",
+      "role": "환경별 자동 화질·일반 측정과 별도 반복 기록의 연결, 완료·취소 및 JSON 저장",
       "priority": "P1",
       "related_paths": [
         "docs/OPENING_3D.md",
@@ -8734,12 +8740,15 @@
         "tests/opening-sequence-playback-quality.test.mjs",
         "tests/opening-sequence-viewer.test.mjs",
         "prototypes/opening-sequence/render-cost.mjs",
-        "tests/opening-sequence-render-cost.test.mjs"
+        "tests/opening-sequence-render-cost.test.mjs",
+        "prototypes/opening-sequence/playback-series.mjs",
+        "tests/opening-sequence-playback-series.test.mjs"
       ],
       "update_when": [
         "모바일 그래픽 설정, 해상도 상한, 재생 성능의 표본·보관·표시·검증 변경 시",
         "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시",
-        "자동 화질의 초기값·화면 조건·완주 판정·하향·회복 기준이나 수동 설정 처리 변경 시"
+        "자동 화질의 초기값·화면 조건·완주 판정·하향·회복 기준이나 수동 설정 처리 변경 시",
+        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시"
       ],
       "reviewed_in": "T059"
     },
@@ -8822,6 +8831,37 @@
       ],
       "update_when": [
         "첫 화면·재생 비용의 측정 범위, 버퍼 공유, 점화 구간 또는 동일 화면 재사용 조건 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "prototypes/opening-sequence/playback-series.mjs",
+      "role": "21회 반복 측정의 시작·중단·조건별 재개·완료와 체감 발열 및 개별 기록 관리",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/playback-panel.mjs",
+        "prototypes/opening-sequence/viewer.html",
+        "prototypes/opening-sequence/review.mjs",
+        "tests/opening-sequence-viewer.test.mjs",
+        "tests/opening-sequence-playback-series.test.mjs"
+      ],
+      "update_when": [
+        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시"
+      ],
+      "reviewed_in": "T059"
+    },
+    {
+      "path": "tests/opening-sequence-playback-series.test.mjs",
+      "role": "독립 반복 기록과 일반 회차 분리, 유효 표본·수동 중단 및 오류 시 보존 검증",
+      "priority": "P1",
+      "related_paths": [
+        "docs/OPENING_3D.md",
+        "prototypes/opening-sequence/playback-panel.mjs",
+        "prototypes/opening-sequence/playback-series.mjs"
+      ],
+      "update_when": [
+        "모바일 반복 측정의 조건·중단과 복귀·결과 표시·기록 형식 변경 시"
       ],
       "reviewed_in": "T059"
     }

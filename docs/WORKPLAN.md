@@ -7,14 +7,18 @@
 ## 현재 작업과 매 작업 갱신
 
 - 이전 작업: T048 — 단일 ‘선수팩 선택’ 버튼으로 통합하고 판매중/종료 전환은 창 안에 유지했다.539회귀·관리/타입/공식빌드·v17 실제 단일버튼/탭/선택복귀/초점·원격 동일tree와 구현CI2건 성공을 확인했다.
-- 현재 작업: T059 — C140의 8-2 화면 비교와 환경별 자동 화질 실측을 마쳤다. 소프트웨어 WebGL에서는 목표 간격을 넘었다. 다음은 모바일 실기기 확인이다.
+- 현재 작업: T059 — C141에서 8-3 반복 측정과 앱 전환 처리를 구현했다. PC 모의 검사와 구분해 iOS·iPadOS·Android 실기기 기록을 확인한다.
 - 별도 연구 이력: T018 — 진행 중. Stage17에서 binding helper의 등록·인자·필드·원초기화 source18함수/2,278word와 원근거134개를 검증했다. 기존16package의 Blueprint script129개/91,144B·opcode53종·호출1,004개와 framing 오류 입력49건 거부 검사, 개봉 selector4호출·인덱스를 쓰는 원대안3개를 연결했다. 실제 분기·binding 입력은 미선택이며 새 원자산 raw0, 원본 실행·새 pose/GLB/영상0/BLOCKED다. 동결268canonical+4manifest=272논리파일/16,226,553B 중 nonempty264개를 각각 비공개 저장하고 원길이0 script8개는 고정 manifest의 정확한 빈파일 선언으로 보존했다. 별도 인계 파일을 저장했으며 새 통합ZIP의 최종 build·archive·복원은 미확정·새ZIP 저장0이다. 개별보존·문서 검토 뒤 Windows 연결이 해제돼 현재 로컬 확인/Git 정렬은 미완료다. 다음 한 작업: 현재 개봉 Blueprint의 원호출 인덱스 생산자와 native 획득 대상 목록의 writer를 정적으로 연결해 scene/actor 선택 입력 경로를 검증한다. 자동승인 거부된 수집의 재실행과 분리하고, 탐색 probe는 정식 수집·독립 검토 전 확정 근거로 승격하지 않는다.
 - 다음 작업: 없음 — 이후 단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
-### T059 재시작 · C140
+### T059 재시작 · C141
+
+[30절](OPENING_3D.md)과 아래 C141에서 재개한다. 작업 브랜치 api-server-setup의 C140 기준은 21e5a5d다. 개인용 내장 뷰어에서 모바일 반복 측정과 중단 후 이어서 측정을 구현했다. 모바일 실기기에서 발열과 메모리, 반복 재생 간격을 확인한다. 운영 앱과 T018은 유지한다.
+
+### C140 당시 재시작 기록
 
 [29절](OPENING_3D.md)과 아래 C140 보완에서 이어 간다. 개인용 뷰어를 재빌드해 C139와 대조했다. 자동은 고화질로 시작하고 해당 환경의 완주 기록만 사용한다. 데스크톱 GPU 및 소프트웨어 WebGL의 측정값과 모바일 실기기 목표를 구분한다.
 
@@ -4324,6 +4328,15 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 - **실측** 수동 절전 전체 p95 중앙값이 데스크톱 GPU에서 7.0 → 7.0ms, 소프트웨어 WebGL에서 166.6 → 173.6ms였다. 자동은 데스크톱 GPU에서 고화질 → 고화질 → 고화질, 소프트웨어에서는 고화질 → 균형 → 절전이었다.
 - **다음** iOS·iPadOS·Android 실기기 첫 실행과 반복, 발열·메모리와 앱 전환 검증이 남았다. 소프트웨어 WebGL에서 확인한 지연과 전송 용량 목표도 남아 있다. 운영 2D와 T018은 유지한다.
 
+### C141 · 2026-12-17 KST · T059 8-3 반복 측정과 앱 전환
+
+- **재개** GitHub C140과 로컬 소스, 개인 C140 내장 HTML의 해시를 대조했다. C140의 자동 해상도 기준과 수동 선택, 입장·발리·카드 시각과 효과를 유지했다.
+- **구현** 혼합 10장을 1배속으로 첫 회와 다시 보기 20회 측정한다. 배경에서 그리기를 중단하고 복귀 때 정지 시각을 보존한다. 반복 기록은 끝까지 본 회차만 담으며 같은 조건에서 다시 시작한다. 무대·카드 이미지를 제외한 성능 수치와 선택한 체감 발열은 JSON으로 내려받는다.
+- **환경** 연결된 모바일 실기기는 확인되지 않았다. 초기 브라우저 측정 세션은 외부 진단 서비스 전송 가능성으로 자동 승인 검토가 거부해 검증 근거에서 제외했다. 별도 오프라인 검사는 외부 연결을 차단하고 기기 식별값을 조회하지 않았다.
+- **검증** PC Chrome 터치 모의 환경에서 21회 모두 고화질, 전체 p95는 7.0~7.1ms였다. 첫 회 최장 간격은 166.6ms였다. C140과 432개 화면 및 모바일 8개 조합의 건너뛰기 결과가 일치했다. 개봉 검사 209건을 통과했다. Windows 전체 검사 724/757로 기존 실패 33건과 동일했다.
+- **개인 산출물** eFsimulator 폴더에 eFsimulator_C141.html(10,920,637바이트)과 eFsimulator_C141_Check.html(29,778바이트)을 저장했다. 두 파일의 버전 0과 로컬 연결 정보를 확인했다. C140 원본과 별개다.
+- **다음** [30절](OPENING_3D.md)의 모바일 실기기별 재생·발열·메모리와 전환을 확인한다. 4 MiB 목표와 운영 연동도 미완료다.
+
 ### 파일 최신화 검토
 
 | 파일 | 결과 | 근거 |
@@ -4364,10 +4377,10 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `prototypes/opening-sequence/motion.mjs` | 검토 결과 변경 불필요 | C138 고화질·시간·카드 비교에서 기존 구도와 포즈가 일치 |
 | `prototypes/opening-sequence/scene.mjs` | 수정 | 첫 준비와 모델·WebGL·복사·후처리 측정, 동일 화면 재사용과 공 확대 구간 계산 절약 |
 | `prototypes/opening-sequence/stadium.mjs` | 수정 | 객석 점광원과 경기장 지붕 조명, 녹색 전광판 폭과 밝기 조절 |
-| `prototypes/opening-sequence/viewer.html` | 수정 | 장면 유형·화면 조건 전달과 자동 화질 안내, 첫 화면과 완주별 시간·그리기 횟수 표시 |
+| `prototypes/opening-sequence/viewer.html` | 수정 | 재생과 조작, 앱 전환·복구와 렌더링 실패 처리, 반복 측정 및 성능 표시 |
 | `tests/opening-sequence.test.mjs` | 수정 | 낮은 입장 시선과 보행, 리프팅 추적·전광판·발리 컷 및 공·카드 여백 검증 |
 | `tests/opening-sequence-motion.test.mjs` | 수정 | 세 모델의 지지발·신발·공 궤적·소매 접촉과 탐색 독립성 검사 |
-| `tests/opening-sequence-viewer.test.mjs` | 수정 | 재생·회차 결과와 예외 복귀 및 품질 전환·중단 표본 배제·재실행 하향의 통합 검증 |
+| `tests/opening-sequence-viewer.test.mjs` | 수정 | 재생·건너뛰기·화질·화면비·백그라운드·오류 복귀와 21회 자동 반복 통합 검증 |
 | `prototypes/opening-sequence/walk.mjs` | 검토 결과 변경 불필요 | 240Hz 입장과 발리 접촉에서 공용 동작과 시간 기준 유지 |
 | `prototypes/opening-sequence/pitch.mjs` | 검토 결과 변경 불필요 | 구도 변경 전후에 경기장과 불꽃의 위치·시각 유지 |
 | `tests/opening-sequence-walk.test.mjs` | 수정 | 발 디딤 간격, 세 모델의 스터드 접지와 골반 가속도·무릎 변화율 검사 |
@@ -4400,14 +4413,14 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `tests/opening-sequence-marks.test.mjs` | 수정 | 기존 36개와 확장 59개 표식 묶음의 무결성, 중앙 배치와 크기 검사 |
 | `prototypes/opening-sequence/single-result.mjs` | 검토 결과 변경 불필요 | 확정 명단과 이미지·등급은 유지하고 결과와 반복 횟수 검증 |
 | `prototypes/opening-sequence/review-packs.mjs` | 수정 | 79장의 팀과 표시 정보를 분리하고 카드 ID와 구단이 일치하는 38장만 25/26 등번호를 적용 |
-| `prototypes/opening-sequence/review.mjs` | 검토 결과 변경 불필요 | 확정 명단과 이미지·등급은 유지하고 결과와 반복 횟수 검증 |
+| `prototypes/opening-sequence/review.mjs` | 수정 | 단일·10장 무대 비교와 확정 결과 관리, 반복 중간 회차의 결과 창 생략 |
 | `tests/opening-sequence-single.test.mjs` | 수정 | 단일 획득 원본 참조·오류·중단·재진입·늦은 응답·익명 및 불명확한 결과의 분리 검증 |
-| `AGENTS.md` | 수정 | C140 보완 결과와 실기기 재개 조건 기록 |
-| `docs/ROADMAP.md` | 수정 | 8-2 브라우저 검증과 모바일 실기기 확인 구분 |
-| `docs/WORKPLAN.md` | 수정 | 실제 테스트·중단분 복구와 남은 작업 기록 |
-| `docs/FILE_SYNC.json` | 수정 | 그래픽 설정·패널·뷰어와 회귀 검사의 역할과 갱신 조건 확인 |
-| `docs/SIMULATOR_PLAN.md` | 수정 | 화면비·그리기 크기·장면 유형별 자동 설정 범위 반영 |
-| `docs/OPENING_3D.md` | 수정 | 29절에 현재 자동 화질과 두 렌더링 환경의 비교 결과 및 한계 기록 |
+| `AGENTS.md` | 수정 | 8-3 실기기 확인 범위와 기존 운영 경계 기록 |
+| `docs/ROADMAP.md` | 수정 | 8-3 반복 측정 구현과 모바일 실측 대기 반영 |
+| `docs/WORKPLAN.md` | 수정 | 실제 검증 결과와 실기기 재개 지점 기록 |
+| `docs/FILE_SYNC.json` | 수정 | 반복 측정 및 검사 등록과 연관 경로·갱신 조건 갱신 |
+| `docs/SIMULATOR_PLAN.md` | 수정 | 고정 명단 반복 측정 및 백그라운드 정지 범위 반영 |
+| `docs/OPENING_3D.md` | 수정 | 30절에 반복 측정·앱 전환 처리와 검증 환경 구분 |
 | `prototypes/opening-stage3/body.mjs` | 수정 | 기본 어깨·소매·팔꿈치 곡면과 팔·다리 중복 생성 없는 유니폼 추가 |
 | `prototypes/opening-stage3/build.mjs` | 검토 결과 변경 불필요 | 검사에 공용 GLB의 직렬화와 정점 변형을 그대로 사용 |
 | `prototypes/opening-stage3/rig.mjs` | 수정 | 공용 관절 42개와 팔꿈치 굽힘 가중치, 시험 동작 및 보행 회전 |
@@ -4465,9 +4478,11 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `tests/opening-sequence-volley-sampling.test.mjs` | 검토 결과 변경 불필요 | 발리·카메라와 기존 카드 투영·글꼴 검증 통과 |
 | `prototypes/opening-sequence/playback-metrics.mjs` | 수정 | 연속 프레임 시각의 간격과 발리·카드 공개 구간의 p95·최대·전환 중간 횟수 계산 |
 | `prototypes/opening-sequence/playback-quality.mjs` | 수정 | 3D 해상도와 같은 탭·화면 조건별 완주 기록에 따른 하향·회복 판단 |
-| `prototypes/opening-sequence/playback-panel.mjs` | 수정 | 고화질 초기화, 유효 회차와 수동 설정 구분, 다음 화질과 단계별 기록 표시·저장 |
+| `prototypes/opening-sequence/playback-panel.mjs` | 수정 | 환경별 자동 화질·일반 측정과 별도 반복 기록의 연결, 완료·취소 및 JSON 저장 |
 | `tests/opening-sequence-playback-metrics.test.mjs` | 수정 | 30·60Hz 간격, 긴 지연과 구간 교차, 전환 표본, 중복과 범위 검증 |
 | `tests/opening-sequence-playback-quality.test.mjs` | 수정 | 기기별 고화질 시작, 화질 하향·회복·환경 분리, 수동 고정 및 최근 20회 기록 검증 |
 | `prototypes/opening-sequence/aisle.mjs` | 수정 | 통로 분사 위치·점화 시각과 입장 중 그리기에 포함할 행 수 계산 |
 | `prototypes/opening-sequence/render-cost.mjs` | 수정 | 첫 화면 및 완주별 단계 시간과 그리기 요청 집계 및 동일 화면 판정 |
 | `tests/opening-sequence-render-cost.test.mjs` | 수정 | 프레임 비용·재사용·버퍼·점화·공 확대와 취소 시 기록 분리 검증 |
+| `prototypes/opening-sequence/playback-series.mjs` | 수정 | 21회 반복 측정의 시작·중단·조건별 재개·완료와 체감 발열 및 개별 기록 관리 |
+| `tests/opening-sequence-playback-series.test.mjs` | 수정 | 독립 반복 기록과 일반 회차 분리, 유효 표본·수동 중단 및 오류 시 보존 검증 |

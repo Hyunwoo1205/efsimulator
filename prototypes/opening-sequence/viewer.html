@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>STUDIO XI · 선수팩 개봉</title>
+<title>STUDIO XI · 선수팩 개봉 · C141</title>
 <style>
 :root{--tint:#92f8d0;--dim:#9caea9;--hair:#263632;--ink:#f3faf7;color-scheme:dark}
 *{box-sizing:border-box}
@@ -374,6 +374,29 @@ body:has(#batchDialog[open]){overflow:hidden}
  #meterSummary small{font-size:11px}
  #meterActions button{padding:0 8px;font-size:12px}
 }
+#repeatPanel{margin:12px 0;background:#0d1c18;border:1px solid #29463d;border-radius:12px;font-size:14px}
+#repeatPanel summary{padding:14px 16px;font-weight:600;cursor:pointer;color:var(--tint)}
+#repeatCount{float:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+#repeatBody{padding:0 16px 16px;display:grid;gap:10px}
+#repeatBody p{margin:0;color:#b3c9bf;line-height:1.6;font-size:13px}
+#repeatBody progress{width:100%;height:7px;accent-color:var(--tint)}
+#repeatState{font-weight:600}
+#repeatActions,#heatFields{display:flex;flex-wrap:wrap;gap:8px}
+#heatFields label{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:13px}
+#repeatBody select,#repeatBody button{height:42px;border:1px solid #38574d;padding:0 12px;font-weight:600}
+#repeatBody select{background:#122b23;color:var(--ink)}
+#repeatBody #repeatStart{background:var(--tint);color:#082315}
+#repeatBody #repeatPause{background:#ffd497;color:#271904}
+#repeatSummary{font-variant-numeric:tabular-nums;color:var(--tint)}
+#repeatSummary:empty{display:none}
+@media(max-width:680px){
+ #repeatActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #repeatActions button{padding:0 5px;font-size:13px}
+ #repeatBody{padding:0 12px 14px}
+ #heatFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #heatFields label{display:grid;gap:4px}
+ #heatFields select{width:100%;padding:0 5px;font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -500,6 +523,21 @@ body:has(#batchDialog[open]){overflow:hidden}
  <button data-at="13.63"><span>13.63</span>공 멈추기</button>
  <button data-at="14.8"><span>14.80</span>카드 공개</button>
 </nav>
+<details id="repeatPanel" hidden>
+ <summary><span id="repeatCount">0 / 21</span>모바일 반복 측정</summary>
+ <div id="repeatBody">
+  <progress id="repeatProgress" aria-label="완료한 회차" value="0" max="21"></progress>
+  <div id="repeatState" role="status"></div>
+  <div id="repeatSummary"></div>
+  <p>특수 3 · 일반 7 예시를 1배속으로 반복합니다. 결과 창은 마지막에 열립니다. 화면을 켜 두세요. 앱을 전환하면 측정이 멈추고 완료한 회차는 남습니다.</p>
+  <div id="heatFields">
+   <label>시작 전 발열<select id="heatStart"><option value="unknown">미기록</option><option value="cool">평소와 같음</option><option value="warm">따뜻함</option><option value="hot">뜨거움</option></select></label>
+   <label>종료 후 발열<select id="heatEnd"><option value="unknown">미기록</option><option value="cool">평소와 같음</option><option value="warm">따뜻함</option><option value="hot">뜨거움</option></select></label>
+  </div>
+  <div id="repeatActions"><button id="repeatStart">21회 측정 시작</button><button id="repeatPause" hidden>측정 일시정지</button><button id="repeatSave">기록 저장</button><button id="repeatClear">반복 기록 초기화</button></div>
+  <p>발열은 직접 느낀 정도를 선택합니다. 기록은 현재 탭에만 남으며 저장한 JSON은 비교표에서 열 수 있습니다.</p>
+ </div>
+</details>
 <details id="performancePanel" hidden>
  <summary><span id="meterSummary">재생 성능<small id="qualityInfo"></small><small id="raster"></small></span></summary>
  <div id="meterState" role="status">처음부터 1배속으로 끝까지 재생하면 기록됩니다.</div>
@@ -527,7 +565,7 @@ body:has(#batchDialog[open]){overflow:hidden}
  <p>자동은 모든 기기에서 고화질로 시작합니다. 처음부터 1배속으로 완주한 뒤 같은 화면 크기와 장면 유형에서만 다음 재생 화질을 조절합니다. 정지 화면은 고화질로 표시합니다.</p>
  <p>p95는 프레임 간격의 95%가 이 값 이하라는 뜻입니다. 목표는 33.3 ms입니다. 간격이 30개 이상일 때 p95가 35 ms를 넘으면 한 단계 낮추고, 2회 연속 25 ms 이하면 한 단계 올립니다.</p>
  <p>그래픽 설정은 3D 해상도만 조절합니다. 위 숫자는 현재 해상도이며, 정지 중에는 재생 때보다 높아질 수 있습니다. 측정 기록은 이 탭에만 남습니다.</p>
- <div id="meterActions"><span id="measurementCount"></span><button id="clearStats">초기화</button><button id="saveStats">기록 저장</button></div>
+ <div id="meterActions"><span id="measurementCount"></span><button id="clearStats">전체 기록 초기화</button><button id="saveStats">기록 저장</button></div>
 </details>
 <div id="cardStill"></div>
 <div id="resultLine"><div role="status" id="result" hidden>Lamine Yamal　·　RWF　·　OVR 88</div><button id="batchOpen" hidden>10장 결과 보기</button></div>
@@ -635,10 +673,11 @@ function mount(render) {
   const timeOf=button=>Number(button.dataset.at??button.dataset.cue);
   let limited=motion.matches,t=limited||pending?duration:0;
   let running=false,last=null,request=0,sizeRequest=0,scrubRequest=0;
+  let suspended=!!document.hidden,series=null;
   document.removeEventListener('keydown',earlyKey);
   const view=$('view');
   let profile=0,manual;
-  $('scene').addEventListener('contextlost',()=>{stop();failed(Error('WebGL context lost'));});
+  $('scene').addEventListener('contextlost',()=>abortScene(Error('WebGL context lost')));
   view.value='film';
   $('controller').hidden=false;
   $('marks').hidden=limited;
@@ -678,6 +717,14 @@ function mount(render) {
     running=false;last=null;
     cancelAnimationFrame(request);request=0;
     cancelAnimationFrame(scrubRequest);scrubRequest=0;
+    cancelAnimationFrame(sizeRequest);sizeRequest=0;
+  }
+  function abortScene(error){
+    if(ended)return;
+    stop();series?.fail();
+    cinema.classList.remove('expanded');
+    if(document.fullscreenElement===cinema)document.exitFullscreen()?.catch(()=>{});
+    failed(error);
   }
   const aspect=$('aspect'),cadence=$('cadence');
   const formats={'16:9':16/9,'4:3':4/3,'9:16':9/16,wide:894/398};
@@ -696,8 +743,14 @@ function mount(render) {
     return profile.standard?'standard':!profile.cardId?null:
       $('reviewSize').value==='10'?$('reviewBatch').value:'single';
   }
+  function updateLabel(id,value){
+    const element=$(id);
+    if(element.textContent===value)return;
+    if(element.firstChild?.nodeType===3)element.firstChild.nodeValue=value;
+    else element.textContent=value;
+  }
   function paint(scrubbing=false){
-    if(ended)return;
+    if(ended||suspended||document.hidden)return;
     const width=Math.max(1,Math.min(screen.clientWidth,screen.clientHeight*ratio));
     const {w,h}=panel.size(width,ratio,window.devicePixelRatio,running,scrubbing,openingMode());
     try{
@@ -705,21 +758,21 @@ function mount(render) {
       render(start+t,w,h,view.value,profile,linkedFace,review?.preview,ratio);
       // Omit paused repaints, including the high-resolution final still.
       if(running)panel.record(render.lastCost);
-    }catch(error){stop();failed(error);return;}
+    }catch(error){abortScene(error);return;}
     const progress=t/duration;
-    $('now').textContent=t.toFixed(2);
-    $('frameStep').textContent=(1000/rate()).toFixed(2)+' ms / 프레임';
+    updateLabel('now',t.toFixed(2));
+    updateLabel('frameStep',(1000/rate()).toFixed(2)+' ms / 프레임');
     seek.value=t.toFixed(3);
     seek.setAttribute('aria-valuetext',t.toFixed(3)+'초');
     $('fill').style.width=progress*100+'%';
     let chapter='';
     for(let i=0;i<marks.length;i++){
       const current=t>=timeOf(marks[i])&&(!marks[i+1]||t<timeOf(marks[i+1]));
-      marks[i].setAttribute('aria-current',String(current));
+      if(marks[i].getAttribute?.('aria-current')!==String(current))marks[i].setAttribute('aria-current',String(current));
       if(current)chapter=marks[i].lastChild.textContent;
     }
-    $('chapter').textContent=limited?'동작 줄이기':chapter;
-    if(!scrubbing&&t>=duration)review?.finish(limited?'reduced':'complete');
+    updateLabel('chapter',limited?'동작 줄이기':(series?.running?series.round+'/21 · ':'')+chapter);
+    if(!scrubbing&&t>=duration)review?.finish(limited?'reduced':series?.advance?'repeat':'complete');
     $('result').hidden=t<duration;
     $('prev').disabled=limited||t===0;
     $('next').disabled=$('skip').disabled=limited||t===duration;
@@ -744,7 +797,8 @@ function mount(render) {
     refresh();
   }
   function tick(ms){
-    if(!running||document.hidden||ended)return;
+    if(!running||ended||suspended)return;
+    if(document.hidden){suspend();return;}
     // Measure from a fixed clock origin. Repeated additions drift past
     // the 14.80 s reveal marker and the 19 s finish by one rAF at 30/60 Hz.
     if(last===null)last={ms,t};
@@ -752,14 +806,17 @@ function mount(render) {
     panel.sample(ms,Math.min(t,duration));
     if(t>=duration){
       jump(duration,true);
-      if(!ended)panel.complete();
+      if(!ended){
+        const record=panel.complete();
+        if(series?.finish(record))play(true);
+      }
       return;
     }
     paint();
     if(running)request=requestAnimationFrame(tick);
   }
   function play(restart){
-    if(limited||document.hidden||ended)return;
+    if(limited||suspended||document.hidden||ended)return;
     stop();
     if(restart||t===duration){
       t=0;
@@ -781,10 +838,12 @@ function mount(render) {
   aspect.onchange=()=>{panel.cancel();ratio=chooseFormat();paint();};
   cadence.onchange=()=>paint();
   function repaint(){
+    if(ended||suspended||document.hidden)return;
     cancelAnimationFrame(sizeRequest);
     sizeRequest=requestAnimationFrame(()=>{sizeRequest=0;if(!running)paint();});
   }
   function syncSize(){
+    if(ended)return;
     const large=Boolean(document.fullscreenElement)||cinema.classList.contains('expanded');
     describe('fullscreen',large?'전체 화면 종료':'전체 화면');
     $('sizeIcon').setAttribute('d',large?'M9 3v6H3m12-6v6h6m0 6h-6v6M3 15h6v6':'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6');
@@ -857,19 +916,48 @@ function mount(render) {
     else return;
     e.preventDefault();
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
-  window.addEventListener('pagehide',pause);
+  // Keep the last pixels intact in the background. In particular, avoid
+  // allocating the larger paused buffer while a mobile browser is freezing.
+  function suspend(){
+    if(ended||suspended)return;
+    suspended=true;
+    stop();
+  }
+  function restore(){
+    if(ended||!suspended||document.hidden)return;
+    suspended=false;
+    ratio=chooseFormat();
+    refresh();
+  }
+  document.addEventListener('visibilitychange',()=>document.hidden?suspend():restore());
+  window.addEventListener('pagehide',suspend);
+  window.addEventListener('pageshow',restore);
+  document.addEventListener('freeze',suspend);
+  document.addEventListener('resume',restore);
   motion.addEventListener('change',e=>{
     limited=e.matches;
     if(limited){review?.setReplay(false);finish('reduced');}else jump(duration);
   });
   window.addEventListener('resize',()=>{
+    if(suspended||ended||document.hidden)return;
     const before=ratio;
     ratio=chooseFormat();
     if(before!==ratio)panel.cancel();
     repaint();
   });
   if(window.ResizeObserver)new window.ResizeObserver(repaint).observe(screen);
+  if(review)series=panel.attachSeries({
+    condition(){
+      if(ended||suspended||document.hidden||limited)return {error:'화면을 표시하고 동작 줄이기 설정을 확인하세요.'};
+      if(running||$('batchDialog').open)return {error:'현재 재생을 멈추고 결과 창을 닫은 뒤 시작하세요.'};
+      if(openingMode()!=='mixed'||view.value!=='film'||Number(speed.value)!==1)
+        return {error:'10장에서 ‘특수 3 · 일반 7’을 고르고 개봉 연출과 1배속을 선택하세요.'};
+      const width=Math.min(screen.clientWidth,screen.clientHeight*ratio);
+      return {key:[ratio,width,window.devicePixelRatio,$('quality').value,review.preview].join('/')};
+    },
+    begin(){cinema.scrollIntoView?.({block:'start'});play(true);},
+    pause
+  });
   refresh();
   $('loading').hidden=true;
   if(!ended)panel.ready(clock()-boot,render.setup,render.firstCost);

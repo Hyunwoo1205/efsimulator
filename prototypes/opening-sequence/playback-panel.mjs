@@ -1,5 +1,6 @@
 import { createCostSummary } from './render-cost.mjs';
 import { createMeter } from './playback-metrics.mjs';
+import { createSeries } from './playback-series.mjs';
 import { drawingSize, createAdaptiveQuality } from './playback-quality.mjs';
 
 const labels={high:'고화질',balanced:'균형',low:'절전'};
@@ -14,7 +15,7 @@ export function createPlaybackPanel(doc,{now,resources,repaint}){
   let level='high',next='high',active=null,first=null,serial=0,readyMs=null;
   let playback=null;
   const history=[];
-  let startup=null;
+  let startup=null,series=null;
   select.value='auto';
 
   function message(text){$('meterState').textContent=text;}
@@ -59,6 +60,7 @@ export function createPlaybackPanel(doc,{now,resources,repaint}){
     playback=null;
     if(!active)return;
     active=null;
+    series?.interrupt();
     message('측정 제외 · 처음부터 1배속으로 다시 재생하세요.');
     status();
   }
@@ -125,14 +127,16 @@ export function createPlaybackPanel(doc,{now,resources,repaint}){
     const missed=record.mode!=='standard'&&!record.fadeFrames;
     message(notice+(missed?' · 카드 전환 중간 프레임 없음':''));
     status();
+    return record;
   }
   function report(){
-    return {version:1,readyMs,startup,total:serial,first,recent:history.slice()};
+    return {version:1,readyMs,startup,total:serial,first,recent:history.slice(),
+      ...(series?{series:series.report()}:{})};
   }
   clear.onclick=()=>{
     if(active)return;
     serial=0;history.length=0;first=null;
-    adaptive.clear();
+    adaptive.clear();series?.reset();
     if(select.value==='auto')level=next='high';
     present(null);message('기록을 지웠습니다.');status();repaint();
   };
@@ -152,6 +156,10 @@ export function createPlaybackPanel(doc,{now,resources,repaint}){
   };
   const panel={
     begin,cancel,complete,size,sample,report,
+    attachSeries(hooks){
+      series=createSeries(doc,{...hooks,save:save.onclick});
+      return series;
+    },
     record(frame){active?.cost.sample(frame);},
     ready(elapsed,setup,firstDraw){
       startup=setup&&firstDraw?{...setup,firstDraw}:null;
