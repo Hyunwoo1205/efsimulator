@@ -7,28 +7,49 @@ import { uniformBody } from '../opening-stage3/build.mjs';
 import { encodeGLB } from '../opening-stage3/export.mjs';
 import { validateMarks } from './marks.mjs';
 import { cardMetadata } from './card-input.mjs';
+import { findClub } from './uniforms.mjs';
 import { splitAssets } from './web-assets.mjs';
 
 const here=fileURLToPath(new URL('.',import.meta.url));
 const json=data=>JSON.stringify(data).replaceAll('<','\\u003c');
 
-// Generate the private module and both review pages outside of the app's
-// public directory. Keep fictitious preview entries out of the app module.
-export async function buildAppOpening(stadium,tools,license,marksFile){
+// The release uses only IDs in the published packs. Project only the exact
+// card's kit. Never ship a raw player record or infer a club from a name.
+export function releaseTeams(mappings,teams){
+  const table={};
+  for(const {memberIds} of mappings){
+    for(const id of memberIds){
+      if(typeof id!=='string'||!/^\d+$/.test(id))throw Error('Expected a string card ID');
+      const kit=findClub(teams[id]?.team);
+      if(kit)table[id]={team:kit.club};
+    }
+  }
+  if(!Object.keys(table).length)throw Error('No matching club kits');
+  return table;
+}
+
+// Keep both review pages and the raw inputs outside of the served tree.
+export async function buildAppOpening(stadium,tools,license,marksFile,teamFile){
   const {config,code,notices}=await bundleVenue(stadium,tools,license,new URL('app-entry.mjs',import.meta.url));
   delete config.models;
   config.model=encodeGLB(uniformBody()).toString('base64');
   if(marksFile)config.marks=validateMarks(JSON.parse(await readFile(marksFile,'utf8')));
   const source=new URL('../../data/research/current-catalog-observations.json',import.meta.url);
   config.teams=cardMetadata(JSON.parse(await readFile(source,'utf8')));
+  if(teamFile){
+    const packs=new URL('../../data/research/catalog-sale-mappings.json',import.meta.url);
+    const {mappings}=JSON.parse(await readFile(packs,'utf8'));
+    config.teams=releaseTeams(mappings,JSON.parse(await readFile(teamFile,'utf8')));
+  }
   const {config:web,files}=splitAssets(config);
-  const out=resolve(here,'../../artifacts/app-opening'),dir=resolve(out,'web/opening-3d');
-  await mkdir(resolve(dir,'assets'),{recursive:true});
-  for(const [name,bytes] of files)await writeFile(resolve(dir,'assets',name),bytes);
   const module=code+'\nconst env={location:{href:import.meta.url},crypto:globalThis.crypto,'+
     'get caches(){return globalThis.caches},fetch:globalThis.fetch.bind(globalThis)};\n'+
     'const {prepare,preload}=venueApp.createRuntime({data:'+json(web)+',env,start:venueApp.start,preload:venueApp.preload});\n'+
     'export {prepare,preload};\n';
+  if(teamFile)return {module,notices,files,config:web};
+  const out=resolve(here,'../../artifacts/app-opening'),dir=resolve(out,'web/opening-3d');
+  await mkdir(resolve(dir,'assets'),{recursive:true});
+  for(const [name,bytes] of files)await writeFile(resolve(dir,'assets',name),bytes);
   await writeFile(resolve(dir,'scene.mjs'),module);
   await writeFile(resolve(dir,'NOTICE.txt'),notices);
   const local=createRequire(resolve(tools,'package.json'));

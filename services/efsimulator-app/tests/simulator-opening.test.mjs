@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { getEventListeners } from 'node:events';
 import test from 'node:test';
 import { createOpeningInput, playOpening } from '../lib/simulator/opening.mjs';
-import { loadOpening, PRIVATE_OPENING_3D, warmOpening } from '../lib/simulator/opening-source.mjs';
+import { loadOpening, OPENING_3D, SCENE_PATH, warmOpening } from '../lib/simulator/opening-source.mjs';
 import { createSimulatorStore } from '../lib/simulator/storage.mjs';
 import { IDBFactory } from 'fake-indexeddb';
 import { prepareSimulatorPack } from '../lib/simulator/prepare.mjs';
@@ -42,10 +42,34 @@ function draw(count, sourceOnly = false) {
   return JSON.parse(JSON.stringify(next));
 }
 
-test('the public build never imports a scene or touches browser APIs on prefetch', async () => {
-  assert.equal(PRIVATE_OPENING_3D, false);
-  assert.equal(loadOpening, null);
+test('the public scene has a fixed version and never preloads on the server', async () => {
+  assert.equal(OPENING_3D, true);
+  assert.match(SCENE_PATH, /^\/studio-xi\/scene-c\d+\.js$/);
+  assert.equal(typeof loadOpening, 'function');
   await warmOpening();
+  await assert.rejects(loadOpening(), /3D unavailable/);
+});
+
+test('reduced motion, missing WebGL or missing digest avoid any speculative request', async () => {
+  let reads = 0;
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  try {
+    for (const [reduced, secure, gl, digest] of [
+      [true, true, true, true], [false, false, true, true],
+      [false, true, false, true], [false, true, true, false],
+    ]) {
+      globalThis.window = {
+        matchMedia: () => ({ matches: reduced }), isSecureContext: secure,
+        WebGL2RenderingContext: gl, crypto: { subtle: digest },
+        get location() { reads++; throw Error('unexpected module request'); },
+      };
+      await warmOpening();
+    }
+    assert.equal(reads, 0);
+  } finally {
+    if (original) Object.defineProperty(globalThis, 'window', original);
+    else delete globalThis.window;
+  }
 });
 
 test('replays across two storage connections preserve the pending batch, cost and entire remaining pool', async t => {

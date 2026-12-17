@@ -1,5 +1,12 @@
 # Sites 배포·DB API 운영 계획
 
+## T059 · C145–146 · 2026-12-17 KST · 기존 공개 앱 v21
+
+기존 public 앱 v21의 소스는 945ba6eedf01079f56f9f6f75eb229488b8493e3, 버전은 appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_413ca53440f88191b0de9be9ad654993, 배포는 appgdep_6b23a6ff7d088191811a62f9983ad12e다. 2026-12-17 18시 11분 KST에 succeeded와 환경 revision 1, public·active를 확인했다. [공개 시뮬레이터](https://efsimulator.hyunw09.chatgpt.site/simulator)
+
+v20에서 프레임 함수의 카메라 변수와 상태 확인 함수가 같은 이름을 사용해 첫 화면이 2D로 돌아갔다. v21은 함수를 ensureActive로 구분하고 scene-c146.js를 사용한다. 2D 대체 연출에서도 전원 일반 10장에 동일 그림을 보여 준다. 다음 앱 빌드는 Site의 public/studio-xi 파일 7개를 유지한다. GitHub에는 빌드 코드와 검사만 보관한다. 배포용 바이너리, 개인 검토 페이지와 원자료를 GitHub에 추가하지 않는다. 기존 API·검토 사이트의 접근 권한, 추첨·저장·정기 갱신과 T018은 유지한다. 검증과 복귀는 [34절](OPENING_3D.md)을 따른다.
+
+
 > T036 자동 갱신의 최신 공통 완료 절차는 [AUTOMATION](AUTOMATION.md)을 따른다. 정상 변경은 비공개 묶음 저장·원격 발행·API/두 소비 사이트 전체 대조·GitHub 요약 영수증/CI 확인까지 수행하고 미완료 단계만 재개한다. 아래 과거 작업의 정기 커밋 금지는 코드/규칙/관리문서에 유지하되 검증 요약 고정 파일은 최신 승인으로 허용한다. 미검토 상품/원본 충돌과 실제 자동 반영 범위를 구분한다.
 
 ## T036 자동 갱신 소비 화면 — 전달 완료

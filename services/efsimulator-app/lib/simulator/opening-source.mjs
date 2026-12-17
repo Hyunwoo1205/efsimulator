@@ -1,20 +1,21 @@
-// This switch is for an isolated private build. No URL, storage or session
-// value can opt a public visitor into the private scene.
-export const PRIVATE_OPENING_3D = false;
+// Ship the scene and this switch in the same Site version. The previous
+// 2D path remains available without changing a saved session.
+export const OPENING_3D = true;
+export const SCENE_PATH = '/studio-xi/scene-c146.js';
 
-async function loadPrivateScene() {
-  if (!window.isSecureContext || !window.WebGL2RenderingContext) throw Error('3D unavailable');
-  // The optional module and hashed assets are supplied together by the private
-  // build, never imported into the application bundle or read from catalog data.
-  const url = new URL('/opening-3d/scene.mjs', window.location.origin);
+async function loadScene() {
+  if (typeof window === 'undefined' || !window.isSecureContext ||
+      !window.WebGL2RenderingContext || !window.crypto?.subtle) throw Error('3D unavailable');
+  const url = new URL(SCENE_PATH, window.location.origin);
   return import(/* webpackIgnore: true */ /* @vite-ignore */ url.href);
 }
 
-export const loadOpening = PRIVATE_OPENING_3D ? loadPrivateScene : null;
+export const loadOpening = OPENING_3D ? loadScene : null;
 
 export async function warmOpening() {
-  if (!loadOpening || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!loadOpening || typeof window === 'undefined') return;
   try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const module = await loadOpening();
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) await module.preload();
   } catch { /* A speculative read must never disable a draw. */ }

@@ -7,7 +7,7 @@
 ## 현재 작업과 매 작업 갱신
 
 - 이전 작업: T048 — 단일 ‘선수팩 선택’ 버튼으로 통합하고 판매중/종료 전환은 창 안에 유지했다.539회귀·관리/타입/공식빌드·v17 실제 단일버튼/탭/선택복귀/초점·원격 동일tree와 구현CI2건 성공을 확인했다.
-- 현재 작업: T059 — C144에서 모바일 실기기 검증을 보류하고 9단계 운영 앱 연동을 준비했다. 기본 2D를 유지하며 로컬 통합 화면 확인이 남아 있다.
+- 현재 작업: T059 — C146에서 운영 앱 v21에 3D를 연결하고 공개했다. 일반 10장과 특수 1장, 동일 결과 및 재생 확인을 마쳤다. 모바일 실측은 보류한다.
 - 별도 연구 이력: T018 — 진행 중. Stage17에서 binding helper의 등록·인자·필드·원초기화 source18함수/2,278word와 원근거134개를 검증했다. 기존16package의 Blueprint script129개/91,144B·opcode53종·호출1,004개와 framing 오류 입력49건 거부 검사, 개봉 selector4호출·인덱스를 쓰는 원대안3개를 연결했다. 실제 분기·binding 입력은 미선택이며 새 원자산 raw0, 원본 실행·새 pose/GLB/영상0/BLOCKED다. 동결268canonical+4manifest=272논리파일/16,226,553B 중 nonempty264개를 각각 비공개 저장하고 원길이0 script8개는 고정 manifest의 정확한 빈파일 선언으로 보존했다. 별도 인계 파일을 저장했으며 새 통합ZIP의 최종 build·archive·복원은 미확정·새ZIP 저장0이다. 개별보존·문서 검토 뒤 Windows 연결이 해제돼 현재 로컬 확인/Git 정렬은 미완료다. 다음 한 작업: 현재 개봉 Blueprint의 원호출 인덱스 생산자와 native 획득 대상 목록의 writer를 정적으로 연결해 scene/actor 선택 입력 경로를 검증한다. 자동승인 거부된 수집의 재실행과 분리하고, 탐색 probe는 정식 수집·독립 검토 전 확정 근거로 승격하지 않는다.
 - 다음 작업: 없음 — 이후 단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
@@ -16,7 +16,11 @@
 - 미리보기 유지보수: T060 — Big Time과 Epic이 함께 있는 팩은 가운데에 Big Time 1장과 양옆에 Epic 최대 2장을 표시한다. 전체 명단의 첫 등급은 Big Time이다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
-### T059 재시작 · C144 앱 연동 준비
+### T059 재시작 · C146 운영 앱 v21
+
+[34절](OPENING_3D.md)과 아래 C145–146을 확인한다. 다음 앱 빌드는 Site의 public/studio-xi 파일 7개를 유지한다. GitHub에는 빌드 코드와 검사만 보관한다. 배포용 바이너리, 개인 검토 페이지와 원자료를 GitHub에 추가하지 않는다. 기존 API·검토 사이트의 접근 권한, 추첨·저장·정기 갱신과 T018은 유지한다.
+
+### C144 앱 연동 준비 당시 기록
 
 [33절](OPENING_3D.md)과 아래 T059 C144에서 이어 간다. 작업 브랜치 api-server-setup의 기준은 9ede710이며 T062 판매 자료를 보존했다. 3D는 기본 비활성이다. 다음은 개인용 웹 모듈과 실제 앱의 로컬 검토이며 모바일 실기기 검증은 보류한다.
 
@@ -143,6 +147,7 @@ C114는 11월5일 세 공식 상품과 EFHub 팩의 identity 확인 및 반영 �
 
 | 조건 ID | 최신 결정 | 영향 단계 / 선행 조건 / 처리 순서 | 상태 |
 | --- | --- | --- | --- |
+| C147 | 운영 앱에 즉시 통합·공개하고 기존 경기장·유니폼 자료와 2D 결과·일반 그림을 사용 | T059/R6. 사용자가 해당 자료 사용을 재확인 | [34절](OPENING_3D.md) v21 공개 및 실제 3D·결과 확인 |
 | C146 | 모바일 실기기 검증을 건너뛰고 운영 앱 연동 준비부터 진행 | T059/R6. 결과 창의 표시 구간에만 선택적으로 연결 | [33절](OPENING_3D.md) C144 검토본 완성, 운영 2D 유지 |
 | C145 | 팩 목록에 빠진 Epic도 자동 연결 | T062/R6. 동일 회차 전체 ID·원본 타입 대조 → 수집기 회귀 검사 → 잠금 채택과 발행 | 맨유 회차의 누락 3장 확인. 검증 범위는 T062에 기록 |
 | C144 | 실제 판매 회차의 팩 이름과 선수 구성을 대조해 연결 | T061/R6. 공식 종료·명단 검토 → 해당 회차 매핑 검증 → 고정 수집과 발행 | 두 POTW 회차 검토 완료, 맨유 후보의 후속 확인은 T062 |
@@ -4377,6 +4382,14 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 - **개인 산출물** eFsimulator 폴더에 eFsimulator_C144.html과 eFsimulator_C144_Web.zip을 저장하고 로컬 연결을 확인했다. 가상 카드 예시와 실제 앱이 동일한 제어 코드를 사용한다.
 - **다음** 로컬 검토용 앱 사본에서 실제 저장 결과로 단일·혼합·전원 일반과 2D 복귀를 확인한다. 모바일 실기기 검증은 사용자 지시로 보류한다.
 
+### C145–146 · 2026-12-17 KST · 공개 통합 (조건 C147)
+
+- **요청** 사용자가 기존 경기장과 유니폼 표식을 사용한 운영 통합과 공개를 명시했다. 저장이 끝난 1장·10장에만 3D를 적용한다. 기존 2D 결과 창과 정렬, 공통 일반 카드 170588을 공유한다. 모바일 실측은 요청에 따라 보류했다.
+- **구현** v20에서 프레임 함수의 카메라 변수와 상태 확인 함수가 같은 이름을 사용해 첫 화면이 2D로 돌아갔다. v21은 함수를 ensureActive로 구분하고 scene-c146.js를 사용한다. 2D 대체 연출에서도 전원 일반 10장에 동일 그림을 보여 준다.
+- **검증** 종료 팩 체험에서 Arsenal 일반 10장과 PSG 특수 1장을 3D로 재생했다. 170588 원본 PNG가 장면에 1장, 결과에 10장 표시됐다. PSG 엠블럼·스폰서, RB와 Achraf Hakimi의 동일 카드 그림을 확인했다. 이 브라우저에만 남는 각 팩의 누적 기록은 다시 보기 뒤에도 10회 900코인, 1회 100코인으로 유지됐다.
+- **배포** 기존 public 앱 v21의 소스는 945ba6eedf01079f56f9f6f75eb229488b8493e3, 버전은 appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_413ca53440f88191b0de9be9ad654993, 배포는 appgdep_6b23a6ff7d088191811a62f9983ad12e다. 2026-12-17 18시 11분 KST에 succeeded와 환경 revision 1, public·active를 확인했다.
+- **유지** 다음 앱 빌드는 Site의 public/studio-xi 파일 7개를 유지한다. GitHub에는 빌드 코드와 검사만 보관한다. 배포용 바이너리, 개인 검토 페이지와 원자료를 GitHub에 추가하지 않는다. 기존 API·검토 사이트의 접근 권한, 추첨·저장·정기 갱신과 T018은 유지한다. [34절](OPENING_3D.md)을 따른다.
+
 ### 파일 최신화 검토
 
 | 파일 | 결과 | 근거 |
@@ -4415,7 +4428,7 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `prototypes/opening-sequence/fountains.mjs` | 수정 | 등급별 분사 궤적·빛과 실제 점화된 행까지의 인스턴스 제출 |
 | `prototypes/opening-sequence/lights.mjs` | 검토 결과 변경 불필요 | 모델과 광원, 분사 및 전원 일반의 물리 장면은 그대로 유지 |
 | `prototypes/opening-sequence/motion.mjs` | 수정 | 입장·공 접촉·정지·공개 자세와 시선, 해당 시각의 관절 회전을 골격에 직접 전달 |
-| `prototypes/opening-sequence/scene.mjs` | 수정 | 장면 병렬 준비·공 재질과 개봉 렌더링, 취소 신호 및 WebGL 자원 수명 연결 |
+| `prototypes/opening-sequence/scene.mjs` | 수정 | 경기장·공용 선수와 카메라·조명 프레임 렌더링 및 수명 검사 |
 | `prototypes/opening-sequence/stadium.mjs` | 수정 | 객석 점광원과 경기장 지붕 조명, 녹색 전광판 폭과 밝기 조절 |
 | `prototypes/opening-sequence/viewer.html` | 수정 | 사전 준비 표시와 재생·중단·복귀 제어, 반복 개봉 경계의 중복 그리기 방지 |
 | `tests/opening-sequence.test.mjs` | 수정 | 낮은 입장 시선과 보행, 리프팅 추적·전광판·발리 컷 및 공·카드 여백 검증 |
@@ -4455,12 +4468,12 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `prototypes/opening-sequence/review-packs.mjs` | 수정 | 79장의 팀과 표시 정보를 분리하고 카드 ID와 구단이 일치하는 38장만 25/26 등번호를 적용 |
 | `prototypes/opening-sequence/review.mjs` | 수정 | 단일·10장 무대 비교와 확정 결과, 유니폼 표본 재사용과 반복 중간 회차 결과 창 생략 |
 | `tests/opening-sequence-single.test.mjs` | 수정 | 단일 획득 원본 참조·오류·중단·재진입·늦은 응답·익명 및 불명확한 결과의 분리 검증 |
-| `AGENTS.md` | 수정 | C144와 모바일 실측 보류, 운영 2D 유지 기록 |
-| `docs/ROADMAP.md` | 수정 | 9단계 준비와 기본 비활성 반영 |
-| `docs/WORKPLAN.md` | 수정 | C146 사용자 결정과 C144 구현 범위, 다음 검사 기록 |
-| `docs/FILE_SYNC.json` | 수정 | 장면과 실제 앱 표시·테스트 역할, 연결과 갱신 기준 반영 |
-| `docs/SIMULATOR_PLAN.md` | 수정 | 저장된 결과 표시와 실패 복귀 범위 반영 |
-| `docs/OPENING_3D.md` | 수정 | 33절에 연동 기준과 검증 범위, 복귀 경로 기록 |
+| `AGENTS.md` | 수정 | 운영 v21과 기존 자료 사용 결정 기록 |
+| `docs/ROADMAP.md` | 수정 | 9단계 운영 통합 반영 |
+| `docs/WORKPLAN.md` | 수정 | C147 지시와 C145–146 공개·검증 갱신 |
+| `docs/FILE_SYNC.json` | 수정 | T059 변경 파일·관계 등록 |
+| `docs/SIMULATOR_PLAN.md` | 수정 | 기존 결과와 3D 공개 기록 |
+| `docs/OPENING_3D.md` | 수정 | 34절 자료·구현·검증과 복귀 |
 | `prototypes/opening-stage3/body.mjs` | 수정 | 기본 어깨·소매·팔꿈치 곡면과 팔·다리 중복 생성 없는 유니폼 추가 |
 | `prototypes/opening-stage3/build.mjs` | 검토 결과 변경 불필요 | 검사에 공용 GLB의 직렬화와 정점 변형을 그대로 사용 |
 | `prototypes/opening-stage3/rig.mjs` | 수정 | 공용 관절 42개와 팔꿈치 굽힘 가중치, 시험 동작 및 보행 회전 |
@@ -4485,10 +4498,10 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `tests/opening-reference.test.mjs` | 수정 | 영상별 관측 범위·링크·전환 순서와 참조 무결성 검사 |
 | `data/research/simulator-ui-reference-T017.json` | 검토 결과 변경 불필요 | 과거 정지 화면과 당시 영상 재생 실패 이력을 보존 |
 | `docs/ARCHITECTURE.md` | 검토 결과 변경 불필요 | 운영 구조와 서버 책임 불변 |
-| `docs/DEPLOYMENT.md` | 검토 결과 변경 불필요 | 호스팅·접근 대상·배포 절차 변경 없음 |
-| `services/efsimulator-app/README.md` | 수정 | 실제 앱 조회·추첨·저장, 2D 유지와 비공개 3D 검토 및 복귀 안내 |
+| `docs/DEPLOYMENT.md` | 수정 | 기존 앱 v21 배포 정보와 후속 주의사항 |
+| `services/efsimulator-app/README.md` | 수정 | 운영 3D 자산 설치와 결과 연동 및 2D 복귀 안내 |
 | `services/efsimulator-app/app/components/simulator-page.tsx` | 수정 | 팩 선택·저장 세션·추첨·리셋·획득 내역과 결과 연결, 선택적 장면 사전 로딩 |
-| `services/efsimulator-app/app/components/simulator-results.tsx` | 수정 | 저장된 결과의 2D 및 비공개 3D 표시·건너뛰기·재생·결과 초점과 확인 처리 |
+| `services/efsimulator-app/app/components/simulator-results.tsx` | 수정 | 저장된 결과의 3D·2D 표시, 공통 카드·재생·건너뛰기·확인 처리 |
 | `services/efsimulator-app/lib/catalog-order.mjs` | 검토 결과 변경 불필요 | 기존 등급 함수를 단일 표시에 읽기 전용으로 재사용 |
 | `services/efsimulator-app/lib/simulator/prepare.mjs` | 검토 결과 변경 불필요 | 외형·모션 필드 없는 기존 선수 9필드 유지 |
 | `services/efsimulator-app/lib/simulator/result-order.mjs` | 검토 결과 변경 불필요 | 운영의 등급·오버롤 정렬과 획득 위치 보존 방식을 그대로 호출 |
@@ -4499,7 +4512,7 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `prototypes/opening-sequence/card-face.mjs` | 검토 결과 변경 불필요 | 확정 명단과 이미지·등급은 유지하고 결과와 반복 횟수 검증 |
 | `tests/opening-sequence-card-face.test.mjs` | 검토 결과 변경 불필요 | 발리·카메라와 기존 카드 투영·글꼴 검증 통과 |
 | `services/efsimulator-app/app/components/catalog-ui.tsx` | 검토 결과 변경 불필요 | 운영 카드의 글꼴과 규칙을 원본 그대로 읽어 독립 시안에서 대조 |
-| `services/efsimulator-app/app/globals.css` | 수정 | 실제 앱 메뉴·팩·명단·결과 카드와 2D·선택적 3D 장면, 반응형 배치 |
+| `services/efsimulator-app/app/globals.css` | 수정 | 앱 화면과 3D·2D, 일반 10장 동일 이미지 연출 및 반응형 결과 배치 |
 | `prototypes/opening-sequence/stage.mjs` | 검토 결과 변경 불필요 | 모델과 광원, 분사 및 전원 일반의 물리 장면은 그대로 유지 |
 | `tests/opening-sequence-stage.test.mjs` | 수정 | 자동 등급의 원본 숫자 타입과 미분류 처리, 여섯 무대의 분리와 비교 후 원복을 검증 |
 | `services/efsimulator-app/public/fonts/README.md` | 검토 결과 변경 불필요 | 운영 카드의 글꼴과 규칙을 원본 그대로 읽어 독립 시안에서 대조 |
@@ -4532,15 +4545,18 @@ C118의 다음 작업 지시에 따라 C117 무대의 단위와 신장·접지 �
 | `tests/opening-sequence-direct-pose.test.mjs` | 수정 | 관절 회전 직접 계산과 기존 보간의 일치, 임의 시각 탐색과 기존 동작 보존 검사 |
 | `prototypes/opening-sequence/app-entry.mjs` | 수정 | 비공개 연동용 장면 생성과 원본 사전 로딩 내보내기 |
 | `prototypes/opening-sequence/app-preview.html` | 수정 | 가상 1장·10장과 정상·2D·지연·실패의 비공개 연동 검토 화면 |
-| `prototypes/opening-sequence/build-app.mjs` | 수정 | 개인 단일 페이지와 해시 원본·앱 모듈 및 검토용 웹 페이지 생성 |
+| `prototypes/opening-sequence/build-app.mjs` | 수정 | 개별 검토본과 운영 모듈 분리 빌드, 카드 ID별 확인된 구단 정보 선별 |
 | `prototypes/opening-sequence/scene-dispose.mjs` | 수정 | 장면 초기화 실패·취소·문맥 유실·종료 때 그래픽 자원과 이벤트 정리 |
 | `prototypes/opening-sequence/app-runtime.mjs` | 수정 | 확정 결과로 특수·일반 장면과 앱 카드 위치를 동기화하고 재생 환경별 화질 조절 |
 | `services/efsimulator-app/.gitignore` | 수정 | 앱 의존성·비공개 3D 모듈·빌드·로컬 인증 설정 추적 제외 |
-| `services/efsimulator-app/lib/simulator/opening-source.mjs` | 수정 | 기본 비활성 3D 스위치와 동일 출처 고정 모듈 로딩 |
+| `services/efsimulator-app/lib/simulator/opening-source.mjs` | 수정 | 운영 장면 활성화와 같은 출처 모듈 경로, 사전 로딩 분기 |
 | `services/efsimulator-app/lib/simulator/opening.mjs` | 수정 | 표시용 입력 사본·3D 준비 기한·2D 전환·중단·결과 단일 완료 처리 |
-| `services/efsimulator-app/tests/simulator-opening.test.mjs` | 수정 | 두 저장 연결에서 결과·비용 불변과 재생·지연·오류·취소·복귀 검증 |
+| `services/efsimulator-app/tests/simulator-opening.test.mjs` | 수정 | 동작 줄이기·환경 제약·저장 상태·재생·시간 제한·복귀 회귀 검사 |
 | `tests/opening-sequence-dispose.test.mjs` | 수정 | 장면 실패·해제·늦은 로딩·WebGL 유실 후 자원 정리 회귀 검사 |
-| `tests/opening-sequence-runtime.test.mjs` | 수정 | 확정 결과와 장면 어댑터 간 선택·시계·위치·적응 화질과 해제 검증 |
+| `tests/opening-sequence-runtime.test.mjs` | 수정 | 저장 결과에 따른 장면 구성·시계·화질과 공개 유니폼 선별 검사 |
+| `prototypes/opening-sequence/release-app.mjs` | 수정 | 허용한 웹 자산 5개와 앱 전용 모듈·라이선스의 버전별 배포 준비 및 해시 검증 |
+| `prototypes/opening-sequence/verify-app.mjs` | 수정 | 공용 선수와 실제 장면을 이용한 첫 프레임·일반·특수·혼합 재생 회귀 검사 |
+| `services/efsimulator-app/tests/simulator-reveal.test.mjs` | 수정 | 대표 카드·일반 10장·대체 장면의 같은 이미지와 기존 결과 재사용 검사 |
 
 ## T060 — Big Time과 Epic 혼합 팩 미리보기
 

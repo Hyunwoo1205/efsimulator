@@ -87,19 +87,19 @@ export async function start(canvas,data,options={}){
 }
 
 async function buildScene(canvas,data,assets,now,started,life,signal){
-  const {renderer,own,check}=life;
+  const {renderer,own,check:ensureActive}=life;
   const scene=own(new THREE.Scene()),cam=new THREE.PerspectiveCamera(35,W/H,.02,315);
   const g=canvas.getContext('2d',{alpha:false}),mini=sheet(224,100),m=mini.getContext('2d');
   const glow=sheet(224,100),b=glow.getContext('2d');b.filter='contrast(215%) brightness(138%) blur(2.3px)';
   const loading=now();
   const {data:source,stats}=await assets;
-  check();
+  ensureActive();
   // Keep the GLTF worker and atlas decoder busy while parsing the player.
   const [venue,marks,model]=await Promise.all([
     readVenue(source).then(value=>{own(value.scene);return value;}),loadMarks(source.marks),
     Promise.resolve().then(()=>decode(source.model instanceof Uint8Array?source.model:unpackBase64(source.model)))
   ]);
-  check();
+  ensureActive();
   const building=now();
   const stadium=createStadium(scene,venue);
   // One skeleton, one animation clock and one physical body. Changing
@@ -130,7 +130,7 @@ async function buildScene(canvas,data,assets,now,started,life,signal){
     cost.copied();
   }
   function render(s,w,h,view='film',selection=0,linkedFace=false,preview='auto',aspect=original){
-    check();
+    ensureActive();
     if(renderer.getContext().isContextLost())throw Error('WebGL context lost');
     const profile=typeof selection==='number'?examples[selection]:selection;
     if(!profile)return null; // Missing or cancelled result.

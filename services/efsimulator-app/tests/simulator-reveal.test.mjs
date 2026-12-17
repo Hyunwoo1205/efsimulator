@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { drawFromPool } from '../lib/simulator/engine.mjs';
+import { createOpeningInput } from '../lib/simulator/opening.mjs';
+import { orderSimulatorResults } from '../lib/simulator/result-order.mjs';
+
+const players = [
+  { id: '9007199254740992', name: 'A', playerType: 5, overallRating: 99 },
+  { id: '9007199254740993', name: 'B', playerType: 7, overallRating: 84 },
+];
+
+test('an all-Standard ten and a mixed ten reveal the first 2D result without a second draw', () => {
+  for (const allStandard of [true, false]) {
+    let rolls = 0;
+    const pool = { remainingSpecialIds: players.map(p => p.id), remainingStandardCount: 10 };
+    const draw = drawFromPool(pool, 10, { randomInt: size => {
+      rolls++;
+      return allStandard || rolls <= 8 ? size - 1 : 0;
+    } });
+    const batch = { count: 10, results: draw.results };
+    const before = structuredClone(batch);
+    const grid = orderSimulatorResults(batch.results, players);
+    assert.deepEqual(grid.map(row => row.acquisitionIndex),
+      allStandard ? [0,1,2,3,4,5,6,7,8,9] : [9,8,0,1,2,3,4,5,6,7]);
+    for (const saved of [batch, structuredClone(batch)]) {
+      const input = createOpeningInput(saved, players);
+      assert.equal(input.leaderId, grid[0].player?.id ?? null);
+      assert.equal(grid[0].result.kind, allStandard ? 'standard' : 'special');
+      assert.deepEqual(orderSimulatorResults(input.results, players), grid);
+      assert.deepEqual(saved, before);
+    }
+    assert.equal(rolls, 10);
+  }
+});
+
+test('the scene and the results grid share the app’s original Standard artwork', () => {
+  const component = name => readFileSync(new URL('../app/components/' + name + '.tsx', import.meta.url), 'utf8');
+  const dialog = component('simulator-results');
+  assert.match(dialog, /const leader = orderedResults\[0\]/);
+  assert.match(dialog, /sim-scene-card[^]*?resultArtwork\(leader\)/);
+  assert.match(dialog, /batch\.count === 10 && leader\?\.result\.kind === "standard"[^]*?sim-standard-reveal">\{resultArtwork\(leader\)\}/);
+  assert.match(dialog, /sim-results-grid[^]*?resultArtwork\(row\)/);
+  assert.match(dialog, /result\.kind === "standard" \? <StandardCard \/>/);
+  assert.ok(component('standard-card').includes('src="/images/simulator/standard-card-170588-cdf8117dae82.png"'));
+});

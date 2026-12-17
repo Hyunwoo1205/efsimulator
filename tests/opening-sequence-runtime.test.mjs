@@ -1,10 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRuntime } from '../prototypes/opening-sequence/app-runtime.mjs';
+import { releaseTeams } from '../prototypes/opening-sequence/build-app.mjs';
 import { composedCard } from '../prototypes/opening-sequence/composition.mjs';
 import { createOpeningInput, playOpening } from '../services/efsimulator-app/lib/simulator/opening.mjs';
 
 const id='9007199254740993',other='9007199254740992';
+test('release projects known kits by exact card ID and discards all unrelated fields',()=>{
+  const rows=[{memberIds:[id,other]}];
+  const records={[id]:{team:'Barcelona',name:'unused'},[other]:{team:'Unknown'},'12':{team:'Arsenal FC'}};
+  assert.deepEqual(releaseTeams(rows,records),{[id]:{team:'FC Barcelona'}});
+  assert.throws(()=>releaseTeams(rows,{}),/No matching/);
+  assert.throws(()=>releaseTeams([{memberIds:[Number(id)]}],records),/string card ID/);
+});
 const players=[
   {id:other,name:'Player A',playerType:5,position:'GK',overallRating:99},
   {id,name:'Player B',playerType:7,position:'CF',overallRating:81},
