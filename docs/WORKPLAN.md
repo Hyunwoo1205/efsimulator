@@ -16,6 +16,8 @@
 - 미리보기 유지보수: T060 — Big Time과 Epic이 함께 있는 팩은 가운데에 Big Time 1장과 양옆에 Epic 최대 2장을 표시한다. 전체 명단의 첫 등급은 Big Time이다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
+- 도메인 유지보수: T063 — 기존 공개 주소의 페이지를 efsimulator.xyz.ci로 연결했다.
+
 ### T059 재시작 · C150 운영 앱 v26
 
 기존 결과 창의 첫 카드가 Big Time·Epic·Show Time일 때만 트래핑 뒤 발리슛을 재생한다. 하이라이트 등 다른 선수 장면은 카메라가 뒤로 빠진 다음 공 착지로 이어진다. 트렌드는 선수 입장 없이 푸른 조명의 스탠다드 장면을 사용한다. 트렌드는 스탠다드 공통 카드 170588 위에 오버롤 → 포지션 → 팀 엠블럼을 순서대로 더한다. 앞선 표시는 계속 보인다. 팀 연결이나 도안이 없으면 포지션에서 마친다. 이름과 선수 사진은 기존 결과 창에서 공개한다. [37절](OPENING_3D.md)을 확인한다.
@@ -159,6 +161,7 @@ C114는 11월5일 세 공식 상품과 EFHub 팩의 identity 확인 및 반영 �
 
 | 조건 ID | 최신 결정 | 영향 단계 / 선행 조건 / 처리 순서 | 상태 |
 | --- | --- | --- | --- |
+| C152 | 기존 chatgpt.site 주소에서 새 도메인으로 자동 이동 | T063/R6, DNS·HTTPS 확인 후 공개 페이지 이동 | 경로·쿼리·화면 위치와 원래 API 동작 검증 |
 | C151 | 세 등급만 발리슛, 다른 선수는 후퇴 뒤 착지, 트렌드는 일반 카드의 제자리에 오버롤·포지션·연결 팀 순차 공개 | T059/R6, 기존 결과와 카메라 유지 | [37절](OPENING_3D.md) v26 공개 |
 | C150 | 카메라 구도를 변경하지 않음 | T059/R6, 별도 확대와 화면비 보간 해제 | [36절](OPENING_3D.md) v21 구도 복원·v25 공개 |
 | C149 | 등번호와 선수 이름 누락 원인 확인, 실제 유니폼을 기준으로 등판 표기 적용 | T059/R6, 운영 빌드와 렌더링 확인 | [35절](OPENING_3D.md) 441장 이름과 번호 적용, 자료별 확인 범위 기록 |
@@ -4708,3 +4711,37 @@ C145에서 사용자는 현재 누락된 Epic 반영과 이후 팩에서의 자�
 | `services/catalog-api/scripts/lifecycle/run-cycle.mjs` | 검토 결과 변경 불필요 | 기존 매핑 검증과 단일 진입점 유지 |
 | `services/catalog-api/lib/catalog-lifecycle.mjs` | 검토 결과 변경 불필요 | 기존 출처 검증 보정과 원본·유효 인원 분리 지원 |
 | `services/catalog-api/scripts/lifecycle/rules.mjs` | 검토 결과 변경 불필요 | 기존 검토 해시와 승인된 전체 문자열 ID 조건 유지 |
+
+## T063 — 기존 공개 주소에서 새 도메인으로 자동 이동
+
+- 단계: R6
+- 상태: 완료
+- 이전: T059
+- 다음: 없음
+
+C152에서 사용자는 기존 공개 링크도 새 도메인으로 연결하도록 요청했다. 공식 주소는 [efsimulator.xyz.ci](https://efsimulator.xyz.ci)다. efsimulator.hyunw09.chatgpt.site의 첫 화면은 새 도메인의 /packs로 바로 이동한다. /packs, /players, /simulator와 하위 경로는 쿼리를 포함해 유지한다. GET 및 HEAD에 HTTP 308을 반환하고 이동 응답에는 no-store를 설정한다.
+
+API·3D 파일과 다른 호스트는 기존 처리를 사용한다. 도메인별 IndexedDB에 저장된 뽑기 기록은 자동 이관하지 않는다. DNS와 HTTPS가 활성화된 상태를 확인한 후 같은 공개 앱에 반영했다.
+
+앱 검사 135건 통과. Worker 진입점 검사에서 새 주소와 기존 API·3D 요청이 원래 환경과 실행 컨텍스트를 전달하는지 확인했다. 공개 브라우저에서 기존 첫 화면과 POTW 10월 22일 팩의 시뮬레이터 링크, 팩 상세, 선수 상세가 새 주소의 해당 화면으로 이동하는 것을 확인했다. 선택한 팩의 인코딩과 #main-content 앵커가 유지됐다.
+
+공개 앱 v27 소스 b34be7f8136b69a7a86b1b33cda40ef96c74999c, 버전 appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_de8d2c361644819195730febe85af4fb, 배포 appgdep_6b23bb2d8b78819194100b9b6e09e95a.
+
+### 파일 최신화 검토
+
+| 파일 | 결과 | 근거 |
+| --- | --- |
+| `services/efsimulator-app/worker/index.ts` | 수정 | 공개 페이지의 기존 호스트 검사 후 원래 요청·환경·실행 컨텍스트를 앱에 전달하는 Worker 진입점 |
+| `services/efsimulator-app/worker/legacy-domain.mjs` | 수정 | 기존 공개 주소에서 efsimulator.xyz.ci로 이동하는 페이지 경로와 쿼리 처리 |
+| `services/efsimulator-app/tests/legacy-domain.test.mjs` | 수정 | 기존 페이지의 308 응답과 새 도메인·미리보기·API·정적 파일·쓰기 요청의 제외 검증 |
+| `docs/WORKPLAN.md` | 수정 | 조건 C152와 운영 주소 전환 확인 |
+| `docs/ROADMAP.md` | 수정 | 운영 도메인 및 유지보수 내역 |
+| `docs/FILE_SYNC.json` | 수정 | 도메인 처리 모듈과 검사 등록 |
+| `docs/DEPLOYMENT.md` | 수정 | 대표 주소와 호스트별 동작 및 배포 기록 |
+| `services/efsimulator-app/README.md` | 수정 | 공식 주소와 기존 뽑기 기록의 저장 범위 안내 |
+| `services/efsimulator-app/app/page.tsx` | 검토 결과 변경 불필요 | 새 주소의 첫 화면은 기존 /packs 경로 유지 |
+| `services/efsimulator-app/lib/simulator/storage.mjs` | 검토 결과 변경 불필요 | 도메인별 IndexedDB 기록을 읽거나 변경하지 않음 |
+| `services/efsimulator-app/app/layout.tsx` | 검토 결과 변경 불필요 | 서버에서 처리하므로 브라우저의 별도 이동 코드 불필요 |
+| `services/efsimulator-app/package.json` | 검토 결과 변경 불필요 | 기존 빌드와 테스트 실행 경로 유지 |
+| `services/efsimulator-app/vite.config.ts` | 검토 결과 변경 불필요 | 기존 Worker 진입점 사용 |
+| `services/efsimulator-app/.openai/hosting.json` | 검토 결과 변경 불필요 | 운영 앱과 연결된 도메인 유지 |

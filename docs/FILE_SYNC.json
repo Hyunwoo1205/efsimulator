@@ -1005,12 +1005,14 @@
         "docs/sources/API_SELECTION_VALIDATION.md",
         "docs/MIGRATION_STATUS.md",
         "docs/API_SERVER_PREPARATION.md",
-        "docs/CATALOG_DATA_CONTRACT.md"
+        "docs/CATALOG_DATA_CONTRACT.md",
+        "services/efsimulator-app/worker/legacy-domain.mjs",
+        "services/efsimulator-app/tests/legacy-domain.test.mjs"
       ],
       "update_when": [
         "빌드 명령·출력·라우팅·배포 설정·공개 검증 결과 변경"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T063"
     },
     {
       "path": "docs/FILE_SYNC.json",
@@ -1089,7 +1091,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T063"
     },
     {
       "path": "docs/FILE_SYNC_AUDIT.md",
@@ -1205,7 +1207,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T063"
     },
     {
       "path": "docs/SIMULATOR_PLAN.md",
@@ -1399,7 +1401,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T063"
     },
     {
       "path": "docs/reference/ARCHITECTURE_BEFORE_PROBABILITY_SCOPE.md",
@@ -5019,14 +5021,16 @@
         "services/efsimulator-app/lib/simulator/opening.mjs",
         "services/efsimulator-app/.gitignore",
         "prototypes/opening-sequence/build-app.mjs",
-        "prototypes/opening-sequence/release-app.mjs"
+        "prototypes/opening-sequence/release-app.mjs",
+        "services/efsimulator-app/worker/legacy-domain.mjs",
+        "services/efsimulator-app/tests/legacy-domain.test.mjs"
       ],
       "update_when": [
         "실제 앱 페이지/데이터/API 연동·보안 경계·표시 metadata 또는 공식 Sites 빌드/배포 계약 변경",
         "비공개 장면 모듈·빌드 스위치·캐시 위치·검토 및 복귀 절차 변경 시",
         "운영 3D 장면·동일 카드 표시·사전 로딩·대체 동작 또는 배포 자료 변경 시"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T063"
     },
     {
       "path": "services/efsimulator-app/app/api/v1/[[...path]]/route.ts",
@@ -5975,6 +5979,20 @@
       "reviewed_in": "T033"
     },
     {
+      "path": "services/efsimulator-app/tests/legacy-domain.test.mjs",
+      "role": "기존 페이지의 308 응답과 새 도메인·미리보기·API·정적 파일·쓰기 요청의 제외 검증",
+      "priority": "P1",
+      "related_paths": [
+        "services/efsimulator-app/worker/index.ts",
+        "services/efsimulator-app/worker/legacy-domain.mjs",
+        "docs/DEPLOYMENT.md"
+      ],
+      "update_when": [
+        "공개 주소·이전 주소·페이지 경로 또는 Worker의 요청 분기 변경"
+      ],
+      "reviewed_in": "T063"
+    },
+    {
       "path": "services/efsimulator-app/tests/simulator-engine.test.mjs",
       "role": "잔여1n/매장제거·익명정수가중·고정난수/경계·입력불변엔진회귀",
       "priority": "P0",
@@ -6086,17 +6104,33 @@
     },
     {
       "path": "services/efsimulator-app/worker/index.ts",
-      "role": "실제 앱 공식 Worker 실행 진입점",
+      "role": "공개 페이지의 기존 호스트 검사 후 원래 요청·환경·실행 컨텍스트를 앱에 전달하는 Worker 진입점",
       "priority": "P0",
       "related_paths": [
         "services/efsimulator-app/README.md",
         "services/efsimulator-app/package.json",
-        "docs/DEPLOYMENT.md"
+        "docs/DEPLOYMENT.md",
+        "services/efsimulator-app/worker/legacy-domain.mjs",
+        "services/efsimulator-app/tests/legacy-domain.test.mjs"
       ],
       "update_when": [
         "실제 앱 페이지/데이터/API 연동·보안 경계·표시 metadata 또는 공식 Sites 빌드/배포 계약 변경"
       ],
-      "reviewed_in": "T032"
+      "reviewed_in": "T063"
+    },
+    {
+      "path": "services/efsimulator-app/worker/legacy-domain.mjs",
+      "role": "기존 공개 주소에서 efsimulator.xyz.ci로 이동하는 페이지 경로와 쿼리 처리",
+      "priority": "P0",
+      "related_paths": [
+        "services/efsimulator-app/worker/index.ts",
+        "services/efsimulator-app/tests/legacy-domain.test.mjs",
+        "docs/DEPLOYMENT.md"
+      ],
+      "update_when": [
+        "공개 주소·이전 주소·페이지 경로 또는 Worker의 요청 분기 변경"
+      ],
+      "reviewed_in": "T063"
     },
     {
       "path": "styles.css",

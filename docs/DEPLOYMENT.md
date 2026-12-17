@@ -1,5 +1,16 @@
 # Sites 배포·DB API 운영 계획
 
+## T063 · 2026-12-17 KST · 공개 도메인과 이전 주소 처리
+
+공식 주소는 [efsimulator.xyz.ci](https://efsimulator.xyz.ci)다. efsimulator.hyunw09.chatgpt.site의 첫 화면은 새 도메인의 /packs로 바로 이동한다. /packs, /players, /simulator와 하위 경로는 쿼리를 포함해 유지한다. GET 및 HEAD에 HTTP 308을 반환하고 이동 응답에는 no-store를 설정한다.
+
+API·3D 파일과 다른 호스트는 기존 처리를 사용한다. 도메인별 IndexedDB에 저장된 뽑기 기록은 자동 이관하지 않는다. DNS와 HTTPS가 활성화된 상태를 확인한 후 같은 공개 앱에 반영했다.
+
+공개 앱 v27 소스 b34be7f8136b69a7a86b1b33cda40ef96c74999c, 버전 appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_de8d2c361644819195730febe85af4fb, 배포 appgdep_6b23bb2d8b78819194100b9b6e09e95a.
+
+앱 검사 135건 통과. Worker 진입점 검사에서 새 주소와 기존 API·3D 요청이 원래 환경과 실행 컨텍스트를 전달하는지 확인했다. 공개 브라우저에서 기존 첫 화면과 POTW 10월 22일 팩의 시뮬레이터 링크, 팩 상세, 선수 상세가 새 주소의 해당 화면으로 이동하는 것을 확인했다. 선택한 팩의 인코딩과 #main-content 앵커가 유지됐다.
+
+
 ## T059 · C150 · 2026-12-17 KST · 운영 앱 v26
 
 [공개 시뮬레이터](https://efsimulator.hyunw09.chatgpt.site/simulator) v26에서 scene-c150.js를 사용한다. 소스 5120fc62da547a72bf02ebbc487960033238627c, 버전 appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_29d083cfc4b88191a993ffe7279d1a01, 배포 appgdep_6b23b60393f881918d12db633393e196의 공개 성공을 확인했다.
