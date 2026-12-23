@@ -282,7 +282,7 @@
         "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때",
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T066"
     },
     {
       "path": "README.md",
@@ -560,7 +560,7 @@
         "T053 11월 12일 승인 회차의 정확한 출처·문자열 카드 ID·공식 전체인원과 종료를 갱신할 때",
         "T054 대기 회차의 승인 매핑·검증·실제 발행 범위를 갱신할 때"
       ],
-      "reviewed_in": "T065"
+      "reviewed_in": "T066"
     },
     {
       "path": "data/research/current-catalog-observations.json",
@@ -903,7 +903,7 @@
       "update_when": [
         "자동 갱신 경로·완료 기준·검증·대상 또는 기록 schema 변경 시"
       ],
-      "reviewed_in": "T065"
+      "reviewed_in": "T066"
     },
     {
       "path": "docs/CATALOG_DATA_CONTRACT.md",
@@ -918,7 +918,7 @@
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경",
         "T051 검토된 section11/detail8 first-import 보정과 raw 원본 수/상세 관측 수 분리 계약을 변경할 때"
       ],
-      "reviewed_in": "T062"
+      "reviewed_in": "T066"
     },
     {
       "path": "docs/CHATGPT_WORK_HANDOFF.md",
@@ -1091,7 +1091,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T065"
+      "reviewed_in": "T066"
     },
     {
       "path": "docs/FILE_SYNC_AUDIT.md",
@@ -1207,7 +1207,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T065"
+      "reviewed_in": "T066"
     },
     {
       "path": "docs/SIMULATOR_PLAN.md",
@@ -1401,7 +1401,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T065"
+      "reviewed_in": "T066"
     },
     {
       "path": "docs/reference/ARCHITECTURE_BEFORE_PROBABILITY_SCOPE.md",
@@ -1963,7 +1963,7 @@
       "update_when": [
         "API 계약·schema·업로드/연동·배포 준비·공식 지원 source 갱신"
       ],
-      "reviewed_in": "T030"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/app/api/admin/[[...path]]/route.ts",
@@ -3251,12 +3251,15 @@
       "related_paths": [
         "docs/CATALOG_DATA_CONTRACT.md",
         "services/catalog-api/scripts/lifecycle/workspace.mjs",
-        "services/catalog-api/policy/rules.lock.json"
+        "services/catalog-api/policy/rules.lock.json",
+        "services/catalog-api/scripts/lifecycle/rules.mjs",
+        "data/research/catalog-sale-mappings.json"
       ],
       "update_when": [
-        "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경"
+        "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경",
+        "공식 판매 회차의 등록일 근거, 기존 가공 날짜 보존 또는 보관 회차 정정 기준이 바뀔 때"
       ],
-      "reviewed_in": "T017"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/lib/catalog-lifecycle.mjs",
@@ -3265,13 +3268,16 @@
       "related_paths": [
         "docs/CATALOG_DATA_CONTRACT.md",
         "services/catalog-api/README.md",
-        "services/catalog-api/scripts/lifecycle/workspace.mjs"
+        "services/catalog-api/scripts/lifecycle/workspace.mjs",
+        "services/catalog-api/scripts/lifecycle/rules.mjs",
+        "data/research/catalog-sale-mappings.json"
       ],
       "update_when": [
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경",
-        "T051 검토된 section11/detail8 first-import의 raw11/sourceReported8 가공 계약을 변경할 때"
+        "T051 검토된 section11/detail8 first-import의 raw11/sourceReported8 가공 계약을 변경할 때",
+        "공식 판매 회차의 등록일 근거, 기존 가공 날짜 보존 또는 보관 회차 정정 기준이 바뀔 때"
       ],
-      "reviewed_in": "T055"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/lib/connector-context.ts",
@@ -3456,7 +3462,7 @@
         "T053의 사용자 대응 확인과 독립 명단 검증을 승인 매핑 해시에 연결할 때",
         "T054 대기 회차의 승인 매핑·검증·실제 발행 범위를 갱신할 때"
       ],
-      "reviewed_in": "T065"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/policy/rules.lock.json",
@@ -3479,7 +3485,7 @@
         "T053 승인 레지스트리 해시·잠금 버전과 예상 CURRENT 채택을 갱신할 때",
         "T054 대기 회차의 승인 매핑·검증·실제 발행 범위를 갱신할 때"
       ],
-      "reviewed_in": "T065"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/postcss.config.mjs",
@@ -3800,7 +3806,7 @@
       "update_when": [
         "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경"
       ],
-      "reviewed_in": "T039"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/scripts/lifecycle/run-cycle.mjs",
@@ -3847,7 +3853,7 @@
       "update_when": [
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경"
       ],
-      "reviewed_in": "T055"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/scripts/npm-install.mjs",
@@ -4012,7 +4018,7 @@
       "update_when": [
         "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경"
       ],
-      "reviewed_in": "T027"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/tests/catalog-lifecycle.test.mjs",
@@ -4027,7 +4033,7 @@
       "update_when": [
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경"
       ],
-      "reviewed_in": "T055"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/tests/client.test.mjs",
@@ -4086,7 +4092,7 @@
       "update_when": [
         "추첨옵션 API 계약·소비·경계동작 변경"
       ],
-      "reviewed_in": "T042"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/tests/helpers/source-fixture.mjs",
@@ -4100,7 +4106,7 @@
       "update_when": [
         "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경"
       ],
-      "reviewed_in": "T027"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/tests/html-sources.test.mjs",
@@ -4203,7 +4209,7 @@
       "update_when": [
         "카드타입 계약·등급순서·OVR·팩날짜 정렬 변경"
       ],
-      "reviewed_in": "T041"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/tests/publication-admin.test.mjs",
@@ -4274,7 +4280,7 @@
       "update_when": [
         "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경"
       ],
-      "reviewed_in": "T028"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/tests/run-cycle.test.mjs",
@@ -4289,7 +4295,7 @@
       "update_when": [
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경"
       ],
-      "reviewed_in": "T041"
+      "reviewed_in": "T066"
     },
     {
       "path": "services/catalog-api/tests/verify-sites.test.mjs",

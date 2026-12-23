@@ -33,12 +33,13 @@
     },
     {
       "saleId": "italian-league-selection-attackers-26-oct-26::2026-10",
-      "mappingSha256": "94a67f5cbb4674db174f60936ee737f52aa24ad0ce83a84fd54a204046d52333",
+      "mappingSha256": "221f8ebc7d7bce2dc8fdb2d10fd51216febd45c0c5ed54c716988c582ef6259e",
       "reviewId": "T027-retained-T024-T026-evidence",
       "authority": "existing_verified_mapping_and_user_count_correction",
       "evidenceRefs": [
         "data/research/catalog-sale-mappings.json",
-        "docs/WORKPLAN.md#t026--예약-점검-html-중첩-섹션-파서-보완"
+        "docs/WORKPLAN.md#t026--예약-점검-html-중첩-섹션-파서-보완",
+        "T066 https://www.konami.com/efootball/zh-cn/topic/promotion/agent/1411/"
       ]
     },
     {
@@ -65,13 +66,14 @@
     },
     {
       "saleId": "trendyol-s-per-lig-selection-15-oct-26::2026-10",
-      "mappingSha256": "96a2e826526c4938a872a9e3d5932d626479e587fcd639bcf3fed92fc786981a",
+      "mappingSha256": "5b24add4ab2424287600389e8a444c330f1584258cb2d5d68daa8868644eb196",
       "reviewId": "T028-user-request-immediate-mapping-completion",
       "authority": "user_identity_confirmation_and_complete_cached_html_link_review",
       "evidenceRefs": [
         "data/research/catalog-sale-mappings.json",
         "docs/WORKPLAN.md#t028--사용자-요청에-따른-미확정-세-상품-즉시-확인api-반영",
-        "private catalog-runtime/reviewed-evidence/T028/reviewed-evidence.json SHA256 e671e76edbac19debd6e58e947dbcfa1ecd3b4986b3cbf060454a90de8f51bf9"
+        "private catalog-runtime/reviewed-evidence/T028/reviewed-evidence.json SHA256 e671e76edbac19debd6e58e947dbcfa1ecd3b4986b3cbf060454a90de8f51bf9",
+        "T066 https://www.konami.com/efootball/zh-cn/topic/promotion/agent/1405/"
       ]
     },
     {
@@ -124,14 +126,15 @@
     },
     {
       "saleId": "j-league-monthly-mvps-sep-26::2026-10",
-      "mappingSha256": "f77c5eae97a69a7f7d3ede5b2c09b65498e413d654b95bf36f67b2725a8dfbcc",
+      "mappingSha256": "31418c6ef2e5183671721a59df66ee9df955fbedc1686df7faad16b867a6a2f0",
       "reviewId": "T039-manual-six-product-source-review",
       "authority": "source_verified_manual_review",
       "evidenceRefs": [
         "data/research/catalog-sale-mappings.json",
         "docs/WORKPLAN.md#t039--미완료-신규-상품-수동-검토와-데이터-갱신",
         "private catalog-runtime/reviewed-evidence/T039/source-observations.json SHA256 39540a93c71871980a9234a06ab53a569df729062640e2753851af0e0d724571",
-        "https://efhub.com/packs/j-league-monthly-mvps-sep-26 DOM SHA256 cc82e9c7ee593a28c03a1cddf475914bfb8446bc2ba49612562295cc4bbd7597"
+        "https://efhub.com/packs/j-league-monthly-mvps-sep-26 DOM SHA256 cc82e9c7ee593a28c03a1cddf475914bfb8446bc2ba49612562295cc4bbd7597",
+        "T066 https://www.konami.com/efootball/ko/topic/promotion/agent/1413/"
       ]
     },
     {
@@ -213,14 +216,15 @@
     },
     {
       "saleId": "english-league-selection-midfielders-9-nov-26::2026-11",
-      "mappingSha256": "99d602e2e9c5f9fb73eae1851fbb84473ecea0820bb6ccec6caa96076aa64e72",
+      "mappingSha256": "2896e864e19b96f2db53e572653b5f7c5439087c8751c689d04fc4cf8aa34f5b",
       "reviewId": "T052-user-approved-Nov9-midfielders-correction",
       "authority": "user_approved_exact_sale_mapping_and_original_roster_correction_with_verified_browser_dom_membership",
       "evidenceRefs": [
         "data/research/catalog-sale-mappings.json",
         "docs/WORKPLAN.md#t052--11월-9일-미드필더-팩-검토와-반영",
         "private catalog-runtime/reviewed-evidence/T052/source-observations.json SHA256 0f9ac785f67dfdfe7ebe9a13cb8e4d77236f776c174bc6a343011fd757df9bb3",
-        "https://www.konami.com/efootball/en-us/topic/promotion/agent/1422/"
+        "https://www.konami.com/efootball/en-us/topic/promotion/agent/1422/",
+        "T066 https://www.konami.com/efootball/en-us/topic/promotion/agent/1422/"
       ]
     },
     {
@@ -329,13 +333,14 @@
     },
     {
       "saleId": "trendyol-s-per-lig-monthly-mvps-nov-26::2026-12",
-      "mappingSha256": "4357bbc3d12625f9051c2b3fbbef9cec6f108d739a48bfb9918739b1a6b2bbce",
+      "mappingSha256": "453203163300118551e8d23b418c0fef4fb2c8a33e0b4890e6eb9840acbb1dde",
       "reviewId": "T056-Dec14-active-round-roster-review",
       "authority": "user_authorized_mapping_with_complete_source_review",
       "evidenceRefs": [
         "private catalog-runtime/reviewed-evidence/T056/source-observations.json SHA256 ca4c71ba9f16ca2e2983591e009b43fdee67227e95de5bf5a88e053000433403",
         "https://efhub.com/packs/trendyol-s-per-lig-monthly-mvps-nov-26 DOM SHA256 c8c736e0c62cc243e4846b4d5556407973971512319861c7d8917ca2a4127bcd",
-        "https://pesdb.net/efootball/packs/trendyol-super-lig-monthly-mvps-2026-12-10"
+        "https://pesdb.net/efootball/packs/trendyol-super-lig-monthly-mvps-2026-12-10",
+        "T066 https://www.konami.com/efootball/ko/topic/promotion/agent/1465/"
       ]
     },
     {
@@ -375,22 +380,24 @@
       "saleId": "european-clubs-selection-10-dec-26::2026-12",
       "reviewId": "T057-Dec14-Munich-Alex-approved-counts",
       "authority": "direct_user_confirmation_with_verified_source_roster",
-      "mappingSha256": "f84ae232d2ed543fd20c8782e3f5a3484fd05cda9b7d3af90af856f48326e26b",
+      "mappingSha256": "c1d623f3afa78b3c8cec3bc75291c7cf3f223c223000113466a0de2bf6f01144",
       "evidenceRefs": [
         "private catalog-runtime/reviewed-evidence/T057/approval.json SHA256 c7225cd5b40468ed90b4b9cef21047f8171ba32d0a96b6ee3bd5f1b110e4447b",
         "https://efhub.com/packs/european-clubs-selection-10-dec-26 DOM SHA256 2764408697b6994fbba741c250827195a667d87e211a8de0fde4a0cfb6d1aaab",
-        "https://pesdb.net/efootball/packs/munchen-rw-2026-12-10"
+        "https://pesdb.net/efootball/packs/munchen-rw-2026-12-10",
+        "T066 https://www.konami.com/efootball/ko/topic/promotion/agent/1463/"
       ]
     },
     {
       "saleId": "trendyol-s-per-lig-selection-10-dec-26::2026-12",
       "reviewId": "T057-Dec14-Munich-Alex-approved-counts",
       "authority": "direct_user_confirmation_with_verified_source_roster",
-      "mappingSha256": "6b90d7da6a7e10838a698ccca5255daf636e0a48de962fe0a49a84cb6771be8d",
+      "mappingSha256": "f3623bc27235e149d78548e553b4457fd497660ab363e164c819c2fabd120b27",
       "evidenceRefs": [
         "private catalog-runtime/reviewed-evidence/T057/approval.json SHA256 c7225cd5b40468ed90b4b9cef21047f8171ba32d0a96b6ee3bd5f1b110e4447b",
         "https://efhub.com/packs/trendyol-s-per-lig-selection-10-dec-26 DOM SHA256 d75e7e4f6dd7d4134c369a10d90292dfb112260d9f26f9da27f0c63968712d4d",
-        "https://pesdb.net/efootball/packs/alex-2026-12-10"
+        "https://pesdb.net/efootball/packs/alex-2026-12-10",
+        "T066 https://www.konami.com/efootball/ko/topic/promotion/agent/1466/"
       ]
     },
     {
@@ -421,7 +428,7 @@
       "saleId": "european-clubs-selection-17-dec-26::2026-12",
       "reviewId": "T062-Epic-roster-supplement",
       "authority": "user_authorized_mapping_with_complete_source_review",
-      "mappingSha256": "33f65c4d9bae717c807a96105b92f30f213baf76bbb958ba9ac5eecae419aa04",
+      "mappingSha256": "b321be87423da01e5e60ece1e99e209f0961bf3f806cb6f229340f1cca2e43c8",
       "evidenceRefs": [
         "private catalog-runtime/reviewed-evidence/T062/source-observations.json SHA256 340f09b86d7686954805a8cc7f03551cca82f0c0b1ae83e8a8d326201ff80724",
         "https://efootball-web.konami.net/probability_kr.php DOM SHA256 6fae6ed23b90704bb1becbc9adbdc8ab9e877353cc23a0192dd9bdf374fa78c5",
@@ -431,14 +438,15 @@
         "https://pesdb.net/efootball/packs/manchester-united-2026-12-17 DOM SHA256 f7fff3e57511ef4689b0525e31f055789f44fed0d70fcf134a10cdb78edbc3d7",
         "https://efhub.com/players/88047634875188 DOM SHA256 2af79609a96ebda89a5bfaeab0d35b8326af83040840d132cfc9db8ca13a611e",
         "https://efhub.com/players/88047634878080 DOM SHA256 76fd12c18c36f022a3c56ba04aa89ac338aa1eaab4e66ee2fd52d58257ab63a9",
-        "https://efhub.com/players/88047634878520 DOM SHA256 66150ea6b245e89d9f5c9447970a1ba8416aac3d72f6bbe41efcf12df37fad50"
+        "https://efhub.com/players/88047634878520 DOM SHA256 66150ea6b245e89d9f5c9447970a1ba8416aac3d72f6bbe41efcf12df37fad50",
+        "T066 https://www.konami.com/efootball/ko/topic/promotion/agent/1469/"
       ]
     },
     {
       "saleId": "european-clubs-selection-attackers-21-dec-26::2026-12",
       "reviewId": "T065-Dec21-reviewed-Epic-rosters",
       "authority": "user_authorized_mapping_with_complete_source_review",
-      "mappingSha256": "f064270daa67c9218dd5fc8340a26e89c1e0eae54f584f3f884670476ab9f8b7",
+      "mappingSha256": "77d01000b9f2f2048ddb9df05908ff7e2d5bddb2b9737ed28084bb1b0b99f715",
       "evidenceRefs": [
         "private catalog-runtime/reviewed-evidence/T065/source-observations.json SHA256 b735290db0fafffa3e8efb1cabb8582ef01a0da5ca35156be72ff34b1bcda767",
         "https://efootball-web.konami.net/probability_kr.php DOM SHA256 32fdb406333d7da806da9df29302f665a7354185cddaa47c87cd8af2a5b538a0",
@@ -448,14 +456,15 @@
         "https://pesdb.net/efootball/packs/european-clubs-attackers-2026-12-21 DOM SHA256 e8fbde48f95c47904032439f01dca05039478dd30ff0e787a99b299c55d74d5d",
         "https://efhub.com/players/88046292699674 DOM SHA256 491f2948e3d6a02cc04e0f75fed6e8fb8fc4d5eb913626ddaade2dff6b4ee1c6",
         "https://efhub.com/players/88047634881812 DOM SHA256 618e66c972ea23312f3a81884306128ecadf169639e40fb718f18ac406b0906e",
-        "https://efhub.com/players/88047635009046 DOM SHA256 f01639828316c12b9d5a7cad81aedbe5c0a165bde72bd082300ca8c0d8a53895"
+        "https://efhub.com/players/88047635009046 DOM SHA256 f01639828316c12b9d5a7cad81aedbe5c0a165bde72bd082300ca8c0d8a53895",
+        "T066 https://www.konami.com/efootball/ko/topic/promotion/agent/1558/"
       ]
     },
     {
       "saleId": "japan-selection-21-dec-26::2026-12",
       "reviewId": "T065-Dec21-reviewed-Epic-rosters",
       "authority": "user_authorized_mapping_with_complete_source_review",
-      "mappingSha256": "58b8da80407d8e887d0b4e5404a2b46a161de2ffb3f3fbdf6b02fbca06fe9311",
+      "mappingSha256": "de09c53d29f4498b9e8ac2ca8f3917a5233ca3757da9702098bedbe374bca639",
       "evidenceRefs": [
         "private catalog-runtime/reviewed-evidence/T065/source-observations.json SHA256 b735290db0fafffa3e8efb1cabb8582ef01a0da5ca35156be72ff34b1bcda767",
         "https://efootball-web.konami.net/probability_kr.php DOM SHA256 32fdb406333d7da806da9df29302f665a7354185cddaa47c87cd8af2a5b538a0",
@@ -465,7 +474,8 @@
         "https://pesdb.net/efootball/packs/japan-2026-12-21 DOM SHA256 0f206b18191b657fb5b2e61426ceac11c6c2fdf94cb1a3b46153ff6405e9b325",
         "https://efhub.com/players/88047634874503 DOM SHA256 d8fd4c9d46a4cad83030f130ffd6446b8ec4237388e8658ee8cb2e1ee1323522",
         "https://efhub.com/players/88047634874523 DOM SHA256 a2e7766fa325b8efc9fac525f2058bb51b396682f8690881e5f3cb84a17a30ad",
-        "https://efhub.com/players/88047634874531 DOM SHA256 fdcf9490ba16d7b79f7cbb703496de797be82724b030959563f1f49a310146e3"
+        "https://efhub.com/players/88047634874531 DOM SHA256 fdcf9490ba16d7b79f7cbb703496de797be82724b030959563f1f49a310146e3",
+        "T066 https://www.konami.com/efootball/ko/topic/promotion/agent/1475/"
       ]
     }
   ]

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { fixtureRegistration } from './helpers/source-fixture.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
@@ -14,6 +15,7 @@ function fixture() {
   const rawPlayers = [rawPlayer('1', 5), rawPlayer('2', 6), rawPlayer('3', 8), rawPlayer('4', 3)];
   const rawPacks = [{ name: 'Mixed source pack', slug: 'mixed-pack', date: '2026-10-29', playerCount: rawPlayers.length }];
   const candidate = { saleId: 'mixed-sale', packSlug: rawPacks[0].slug, officialTitle: 'Epic: Mixed source pack', totalPlayerCount: 150, endsAt: END, memberIds: rawPlayers.map(p => p.id), expectedSpecialCount: rawPlayers.length, membershipComplete: true, matchVerified: true, evidence: { source: 'synthetic-type-regression' } };
+  candidate.evidence.match = { officialRelease: fixtureRegistration(candidate) };
   return { rawPlayers, rawPacks, candidates: [candidate], officialObservation: { status: 'ok', complete: true, observedAt: NOW, rows: [{ title: candidate.officialTitle, totalPlayerCount: 150, endsAt: END }] }, now: NOW };
 }
 

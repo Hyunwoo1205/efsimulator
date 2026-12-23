@@ -12,7 +12,7 @@
 - 다음 작업: 없음 — 이후 단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
-- 데이터 유지보수: T065 — T062의 누락 Epic 연결을 12월 21일 두 회차에 적용하고 기존 예약을 월요일 11시·목요일 17시(한국시간)로 변경했다.
+- 데이터 유지보수: T066 — 판매 회차별 공식 등록일을 가공 날짜에 반영하고 미확인 기존 날짜는 보존한다.
 - 미리보기 유지보수: T060 — Big Time과 Epic이 함께 있는 팩은 가운데에 Big Time 1장과 양옆에 Epic 최대 2장을 표시한다. 전체 명단의 첫 등급은 Big Time이다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
@@ -162,6 +162,7 @@ C114는 11월5일 세 공식 상품과 EFHub 팩의 identity 확인 및 반영 �
 
 | 조건 ID | 최신 결정 | 영향 단계 / 선행 조건 / 처리 순서 | 상태 |
 | --- | --- | --- | --- |
+| C155 | 공식 판매 사이트 등록일을 출시일로 쓰고 자동 갱신에도 명시. 미확인 기존 날짜는 유지하고 공식 근거가 확보되면 교체 | T066/R6. 회차별 공식 등록일 검토와 가공 계약, 기존 날짜 보존 및 정기 갱신 지침 | 완료 |
 | C154 | 현행 자료를 다시 갱신하고 매주 월요일 11시·목요일 17시에 자동 갱신 | T065/R6. 판매 회차와 전체 특수 카드 검토 → 잠금 채택 → 가공·종료·발행·검증 | 기존 예약 활성화와 다음 실행 시각 확인. 수동 갱신 단계는 T065와 모니터에 기록 |
 | C153 | 판매 종료 탭에서만 Big Time·Epic·Show Time을 최신 출시순으로 통합 | T064/R6, 공용 목록 보존 | 나머지 등급과 판매 중·시뮬레이터 순서 대조 |
 | C152 | 기존 chatgpt.site 주소에서 새 도메인으로 자동 이동 | T063/R6, DNS·HTTPS 확인 후 공개 페이지 이동 | 경로·쿼리·화면 위치와 원래 API 동작 검증 |
@@ -4785,7 +4786,7 @@ C153에 따라 [선수팩](https://efsimulator.xyz.ci/packs)의 판매 종료 �
 - 단계: R6
 - 상태: 완료
 - 이전: T064
-- 다음: 없음
+- 다음: T066
 
 사용자 결정 C154에 따라 기존 예약 하나를 한국시간 매주 월요일 11시와 목요일 17시에 실행하도록 활성화했다. 저장한 일정에서 첫 실행은 2026년 12월 24일 17시이며 다음은 28일 11시다. 예약을 저장한 시점에 향후 실행 결과를 미리 기록하지 않는다.
 
@@ -4818,3 +4819,55 @@ C153에 따라 [선수팩](https://efsimulator.xyz.ci/packs)의 판매 종료 �
 | `services/catalog-api/scripts/lifecycle/collect-cycle.mjs` | 검토 결과 변경 불필요 | 승인된 ID로 누락 Epic 연결 |
 | `services/catalog-api/scripts/lifecycle/html-sources.mjs` | 검토 결과 변경 불필요 | 기존 독립 명단 파서 사용 |
 | `services/catalog-api/scripts/lifecycle/run-cycle.mjs` | 검토 결과 변경 불필요 | 고정 진입점과 HTML 재실행 유지 |
+
+## T066 — 공식 판매 등록일 기준 출시일
+
+- 단계: R6
+- 상태: 완료
+- 이전: T065
+- 다음: 없음
+
+C155에 따라 회차별 KONAMI 판매 등록일을 적용했다. 현재 확인한 공지 4건과 보존된 공식 공지 근거 6건을 검토했다. 10건 중 7건은 날짜가 같아 공식 출처만 추가했다. 공식 근거를 확인하지 못한 30건은 기존 가공 날짜를 유지했다. 향후 같은 회차의 공식 근거를 검토하면 교체한다.
+
+| 팩 | 이전 날짜 | 공식 등록일 | 상태 |
+| --- | --- | --- | --- |
+| [Epic: European Clubs Attackers](https://www.konami.com/efootball/en/topic/promotion/agent/1558/) | 2026-12-17 | 2026-12-21 | 판매 중 |
+| [Epic: Japan](https://www.konami.com/efootball/ja/topic/promotion/agent/1475/) | 2026-12-17 | 2026-12-21 | 판매 중 |
+| [Epic: English League Midfielders](https://www.konami.com/efootball/en-us/topic/promotion/agent/1422/) | 2026-11-05 | 2026-11-09 | 판매 종료 유지 |
+
+현재 회차는 한국 확률표의 8개 상품·총원·종료 UTC를 대조했고 종료 회차는 보존된 증거를 사용했다. 원본 선수·팩, 카드 463장의 타입·명단, 가격, 판매 상태를 대조했다. 판매 중 8팩과 종료 32팩을 유지한다. 새 회차에 공식 근거와 기존 날짜가 모두 없으면 검토 대상으로 남긴다.
+
+규칙 1.12.0과 검토 해시를 확인한 뒤 직전 CURRENT를 지정해 채택했다. 고정 진입점을 같은 관측으로 독립 재실행해 세대·발행본·SQL 일치와 재적용 무변경을 확인했다. 전체 테스트 839개와 API 테스트 183개를 통과했다. 기존 예약 지침을 갱신하고 월요일 11시·목요일 17시의 활성 일정을 재확인했다. 실제 묶음 저장·API 발행·사이트 대조·요약 커밋과 CI 확인 결과는 모니터의 hosting.pipeline에서 단계별로 관리한다.
+
+### 파일 최신화 검토
+
+| 파일 | 결과 | 근거 |
+| --- | --- | --- |
+| `AGENTS.md` | 수정 | 공식 등록일 기준과 계약 연결 |
+| `data/research/catalog-sale-mappings.json` | 수정 | 동일 회차별 공식 등록일과 URL |
+| `docs/AUTOMATION.md` | 수정 | 정기 실행의 확인 및 보존 절차 |
+| `docs/CATALOG_DATA_CONTRACT.md` | 수정 | 가공 날짜와 공식 근거 계약 |
+| `docs/FILE_SYNC.json` | 수정 | 영향 파일과 동시 검토 조건 |
+| `docs/ROADMAP.md` | 수정 | 자료 유지보수 범위 |
+| `docs/WORKPLAN.md` | 수정 | C155 결정과 검토 결과 |
+| `services/catalog-api/README.md` | 수정 | 팩 날짜와 공식 출처의 의미 |
+| `services/catalog-api/lib/catalog-contract.mjs` | 수정 | 공식 등록일과 회차 바인딩 검증 |
+| `services/catalog-api/lib/catalog-lifecycle.mjs` | 수정 | 공식 날짜 적용과 미확인 기존 날짜 보존 |
+| `services/catalog-api/policy/approved-mappings.json` | 수정 | 등록일 근거를 포함한 검토 해시 |
+| `services/catalog-api/policy/rules.lock.json` | 수정 | 규칙 버전과 파일 해시 |
+| `services/catalog-api/scripts/lifecycle/rules.mjs` | 수정 | 검토 매핑 승인 전 공식 근거 검사 |
+| `services/catalog-api/scripts/lifecycle/workspace.mjs` | 수정 | 보존 데이터 및 재실행한 매핑 전달 |
+| `services/catalog-api/tests/catalog-contract.test.mjs` | 수정 | 등록일을 포함한 가공 계약 |
+| `services/catalog-api/tests/catalog-lifecycle.test.mjs` | 수정 | 기존 날짜 보존 및 보관 회차 보정 |
+| `services/catalog-api/tests/draw-options.test.mjs` | 수정 | 공식 날짜가 있는 가격 검증 자료 |
+| `services/catalog-api/tests/helpers/source-fixture.mjs` | 수정 | 독립적인 원본일 및 판매 등록일 예시 |
+| `services/catalog-api/tests/player-types.test.mjs` | 수정 | 등록일과 카드 타입 보존 |
+| `services/catalog-api/tests/rules.test.mjs` | 수정 | 잘못된 출처와 타 회차 근거 거부 |
+| `services/catalog-api/tests/run-cycle.test.mjs` | 수정 | 고정 진입점의 출시일 재실행 |
+| `config/catalog-automation.json` | 검토 결과 변경 불필요 | 사이트와 자동화 식별자 유지 |
+| `docs/DEPLOYMENT.md` | 검토 결과 변경 불필요 | 기존 발행 형식 호환 |
+| `services/efsimulator-app/lib/catalog-order.mjs` | 검토 결과 변경 불필요 | 가공 팩 날짜로 정렬 |
+| `services/catalog-view/lib/catalog-order.mjs` | 검토 결과 변경 불필요 | 가공 팩 날짜를 전달받아 정렬 |
+| `services/catalog-api/scripts/lifecycle/run-cycle.mjs` | 검토 결과 변경 불필요 | 기존 고정 진입점 사용 |
+| `services/catalog-api/scripts/lifecycle/collect-cycle.mjs` | 검토 결과 변경 불필요 | 매핑과 HTML 근거의 재실행 유지 |
+| `services/catalog-api/scripts/lifecycle/publication.mjs` | 검토 결과 변경 불필요 | 기존 발행본 검증 통과 |

@@ -1,5 +1,7 @@
 # efsimulator Catalog API
 
+팩의 `date`는 같은 회차의 KONAMI 공식 판매 등록일을 나타낸다. 공식 근거가 확인되면 `provenance.officialRelease`가 함께 제공된다. 근거가 없는 기존 팩은 이전 가공 날짜를 유지한다. [T066 계약](../../docs/CATALOG_DATA_CONTRACT.md#t066-공식-판매-등록일)을 참고한다.
+
 > T030 현재 상태: 이 API는 T025에서 owner-private Sites Worker+D1으로 실제 배포·가공 publication 적재/전체 원격 해시·조회·데이터 복구/재실행·서비스 인증을 검증했고 개발 완료 기준으로 고정한다. 아래 준비 단계 설명은 T023 당시 이력이다. 향후 오류는 유지보수하며 현재8필드/공식 상품 한정 가공 계약을 실제 앱 설계 때문에 임의로 확장하지 않는다. private API의 앱 서버 연동을 재사용할 수 있고 공개 audience 전환은 그 필수 조건이 아니다. 최신 상태는 [WORKPLAN](../../docs/WORKPLAN.md)과 [인수인계](../../docs/CHATGPT_WORK_HANDOFF.md)를 따른다.
 
 

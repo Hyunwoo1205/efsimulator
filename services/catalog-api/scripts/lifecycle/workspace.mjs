@@ -279,10 +279,11 @@ export async function applyCycle({ root, officialObservation, historicalOfficial
       candidates ??= []; officialObservation ??= null; historicalOfficial ??= {};
       const knownPacks = new Map(loaded.rawPacks.filter(pack => pack.slug).map(pack => [pack.slug, pack]));
       const enriched = candidates.map(candidate => ({ ...candidate, rawPack: candidate.rawPack ?? knownPacks.get(candidate.packSlug), rawPlayers: candidate.rawPlayers ?? [] }));
-      const rawPlan = planRawAppend({ rawPlayers: loaded.rawPlayers, rawPacks: loaded.rawPacks, candidates: enriched, officialObservation, historicalOfficial, now });
+      const rawPlan = planRawAppend({ rawPlayers: loaded.rawPlayers, rawPacks: loaded.rawPacks, retainedSales: loaded.state.packs, candidates: enriched, officialObservation, historicalOfficial, now });
       const rejected = new Set(rawPlan.pending.map(item => item.packSlug));
       const approved = enriched.filter(candidate => !rejected.has(candidate.packSlug));
-      const result = reconcileCatalog({ state: loaded.state, rawPlayers: rawPlan.rawPlayers, rawPacks: rawPlan.rawPacks, candidates: approved, officialObservation, historicalOfficial, now });
+      const result = reconcileCatalog({ state: loaded.state, rawPlayers: rawPlan.rawPlayers, rawPacks: rawPlan.rawPacks, candidates: approved,
+        releaseMappings: receipt?.mappingsDocument.mappings ?? [], officialObservation, historicalOfficial, now });
       const allPending = [...pending, ...rawPlan.pending, ...result.pending];
       const changed = rawPlan.addedPlayers.length > 0 || rawPlan.addedPacks.length > 0 || result.changes.length > 0;
       let current = loaded.current;

@@ -43,3 +43,18 @@ test('the retained review registry authorizes the current source mapping without
   assert.equal(approvalDigest(registry), approvalDigest({ ...registry, reviews: [...registry.reviews].reverse() }));
   assert.throws(() => assertApprovedMappings({ schemaVersion: 1, mappings: [{ ...mapping, saleId: 'unreviewed-sale' }] }), /Unreviewed/);
 });
+
+test('review locks an official registration to its exact source, calendar date and sale', () => {
+  const proof = { authority: 'konami_special_player_list', registeredOn: '2026-10-27',
+    sourceUrl: 'https://www.konami.com/efootball/ko/topic/promotion/agent/123/', saleId: mapping.saleId,
+    officialTitle: mapping.officialTitle, totalPlayerCount: mapping.expectedTotalPlayerCount, endsAt: mapping.expectedEndsAt };
+  const row = delta => ({ ...mapping, matchEvidence: { ...mapping.matchEvidence, officialRelease: { ...proof, ...delta } } });
+  const check = (value, trusted = value) => assertApprovedMappings({ schemaVersion: 1, mappings: [value] }, approval(trusted));
+  assert.doesNotThrow(() => check(row({})));
+  assert.throws(() => check(row({ registeredOn: '2026-10-26' }), row({})), /Unreviewed/);
+  for (const delta of [{ registeredOn: '2026-02-30' }, { registeredOn: '2026-11-03' }, { endsAt: '2026-11-03T01:59:59Z' },
+    { sourceUrl: 'https://efhub.com/new-players' }, { authority: 'efhub' }, { saleId: 'resale' },
+    { officialTitle: 'Other' }, { totalPlayerCount: 100 }, { sourceUrl: proof.sourceUrl + '?guess=1' }]) {
+    assert.throws(() => check(row(delta)), /official release|Official release|registration date/);
+  }
+});

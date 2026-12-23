@@ -105,10 +105,19 @@ function candidateProblem(candidate, observation, health, rawPlayers, rawPacks) 
   return null;
 }
 
-function processedPack(candidate, raw, observation) {
+function needsRegistration(candidate, previous) {
+  if (candidate.evidence?.match?.officialRelease) return false;
+  return !previous || previous.slug !== candidate.packSlug || previous.officialTitle !== candidate.officialTitle
+    || previous.totalPlayerCount !== candidate.totalPlayerCount || Date.parse(previous.endsAt) !== Date.parse(candidate.endsAt);
+}
+
+function processedPack(candidate, raw, observation, previous) {
   const sourceReportedPlayerCount = candidate.sourceReportedSpecialCount ?? raw.playerCount;
+  const officialRelease = candidate.evidence.match?.officialRelease ?? previous?.provenance.officialRelease;
+  const evidence = JSON.parse(canonical(candidate.evidence));
+  if (object(evidence.match)) delete evidence.match.officialRelease;
   return {
-    saleId: candidate.saleId, name: raw.name, slug: raw.slug, date: raw.date,
+    saleId: candidate.saleId, name: raw.name, slug: raw.slug, date: officialRelease?.registeredOn ?? previous.date,
     playerCount: candidate.expectedSpecialCount,
     sourceReportedPlayerCount,
     totalPlayerCount: candidate.totalPlayerCount,
@@ -117,7 +126,8 @@ function processedPack(candidate, raw, observation) {
     members: [],
     countCorrection: sourceReportedPlayerCount === candidate.expectedSpecialCount ? null : JSON.parse(canonical(candidate.countCorrection)),
     provenance: {
-      ...JSON.parse(canonical(candidate.evidence)),
+      ...evidence,
+      ...(officialRelease ? { officialRelease: JSON.parse(canonical(officialRelease)) } : {}),
       official: {
         url: observation.url ?? observation.sourceUrl ?? 'https://efootball-web.konami.net/probability_kr.php',
         observedAt: observation.observedAt, sha256: observation.sha256 ?? null,
@@ -127,6 +137,28 @@ function processedPack(candidate, raw, observation) {
     },
     drawOptions: createDrawOptions(candidate.totalPlayerCount),
   };
+}
+
+// The caller supplies only mappings from an approved, replayed receipt. Apply
+// date-only changes to retained sales too, without reopening archived sales.
+function applyReleaseMappings(packs, mappings, clock) {
+  for (const mapping of mappings) {
+    const pack = packs.get(mapping.saleId);
+    if (!pack) continue;
+    const release = mapping.matchEvidence.officialRelease;
+    if (!release) continue;
+    if (pack.slug !== mapping.packSlug || pack.officialTitle !== mapping.officialTitle
+      || pack.totalPlayerCount !== mapping.expectedTotalPlayerCount
+      || Date.parse(pack.endsAt) !== Date.parse(mapping.expectedEndsAt)
+      || !same(pack.members.map(m => m.id).sort(compareText), [...mapping.memberIds].sort(compareText))) {
+      fail('Cannot apply official release to a different sale or roster');
+    }
+    if (Date.parse(release.registeredOn) > clock) fail('Future official registration date');
+    if (same(pack.provenance.officialRelease ?? null, release)) continue;
+    const updated = { ...pack, date: release.registeredOn, provenance: { ...pack.provenance, officialRelease: JSON.parse(canonical(release)) } };
+    assertProcessedPack(updated);
+    packs.set(pack.saleId, updated);
+  }
 }
 
 function packData(pack) {
@@ -232,7 +264,7 @@ export function enrichPlayerTypes(state, rawPlayers, now) {
  * Only source-verified candidates may grow the cumulative processed catalogue.
  * Expiry uses an already verified UTC deadline even while either source fails.
  */
-export function reconcileCatalog({ state = createLifecycleState(), rawPlayers, rawPacks, candidates = [], officialObservation = null, historicalOfficial = {}, now = new Date().toISOString(), maxAgeMs = 2 * 60 * 60 * 1000 } = {}) {
+export function reconcileCatalog({ state = createLifecycleState(), rawPlayers, rawPacks, candidates = [], releaseMappings = [], officialObservation = null, historicalOfficial = {}, now = new Date().toISOString(), maxAgeMs = 2 * 60 * 60 * 1000 } = {}) {
   validateLifecycleState(state);
   if (!timestamp(now) || !integer(maxAgeMs)) fail('Invalid reconciliation clock/freshness');
   if (!Array.isArray(candidates)) fail('candidates must be an array');
@@ -249,6 +281,7 @@ export function reconcileCatalog({ state = createLifecycleState(), rawPlayers, r
   const clock = Date.parse(now);
   const at = new Date(now).toISOString();
   const health = officialHealth(officialObservation, clock, maxAgeMs);
+  applyReleaseMappings(packMap, releaseMappings, clock);
   const pending = [];
   const accepted = [];
   const conflicts = candidateConflicts(candidates);
@@ -264,7 +297,11 @@ export function reconcileCatalog({ state = createLifecycleState(), rawPlayers, r
     if (previous && previous.members.some(member => !candidate.memberIds.includes(member.id))) {
       pending.push({ saleId: candidate.saleId, packSlug: candidate.packSlug, reason: 'cumulative_membership_removal_requires_review' }); continue;
     }
-    const pack = processedPack(candidate, packRaw.get(candidate.packSlug), source.observation);
+    if (needsRegistration(candidate, previous)) {
+      pending.push({ saleId: candidate.saleId, packSlug: candidate.packSlug, reason: 'official_registration_unconfirmed' }); continue;
+    }
+    const pack = processedPack(candidate, packRaw.get(candidate.packSlug), source.observation, previous);
+    if (pack.date && Date.parse(pack.date) > clock) fail('Future official registration date');
     for (const id of [...candidate.memberIds].sort(compareText)) {
       const player = projectPlayer(playerRaw.get(id));
       playerMap.set(id, player);
@@ -353,9 +390,10 @@ function orderedCandidates(candidates) {
 }
 
 /** Plan append-only raw growth; existing raw entries and order are preserved. */
-export function planRawAppend({ rawPlayers, rawPacks, candidates = [], officialObservation, historicalOfficial = {}, now = new Date().toISOString(), maxAgeMs = 2 * 60 * 60 * 1000 }) {
+export function planRawAppend({ rawPlayers, rawPacks, retainedSales = [], candidates = [], officialObservation, historicalOfficial = {}, now = new Date().toISOString(), maxAgeMs = 2 * 60 * 60 * 1000 }) {
   if (!Array.isArray(candidates) || !timestamp(now) || !integer(maxAgeMs)) fail('Invalid raw append inputs');
   if (!object(historicalOfficial)) fail('historicalOfficial must be a plain mapping object');
+  const retained = indexUnique(retainedSales, 'saleId', 'retained sales');
   const players = copy(rawPlayers); const packs = copy(rawPacks);
   const playerMap = indexUnique(players, 'id', 'raw players');
   const packMap = indexUnique(packs.filter(pack => nonempty(pack?.slug) && pack.slug !== 'dummy'), 'slug', 'raw packs');
@@ -388,6 +426,7 @@ export function planRawAppend({ rawPlayers, rawPacks, candidates = [], officialO
     if (testPacks.has(candidate.packSlug) && !same(testPacks.get(candidate.packSlug), candidate.rawPack)) problem = 'raw_pack_conflict';
     testPacks.set(candidate.packSlug, candidate.rawPack);
     problem ??= candidateProblem(candidate, source.observation, source.health, testPlayers, testPacks);
+    if (!problem && needsRegistration(candidate, retained.get(candidate.saleId))) problem = 'official_registration_unconfirmed';
     const growsRaw = !problem && (suppliedPlayers.some(player => !playerMap.has(player.id)) || !packMap.has(candidate.packSlug));
     if (!problem && source.ended && !source.historical && growsRaw) problem = 'new_product_already_ended';
     if (problem) { pending.push({ packSlug: candidate.packSlug, reason: problem }); continue; }

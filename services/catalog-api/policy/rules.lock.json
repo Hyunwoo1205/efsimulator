@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "catalog-rules-1.11.1",
-  "reviewId": "T065-Dec21-reviewed-Epic-rosters",
+  "version": "catalog-rules-1.12.0",
+  "reviewId": "T066-official-sale-registration",
   "files": [
     {
       "path": "lib/catalog-contract.mjs",
-      "sha256": "fb73fd355bc4198f37901ae8d4e08080c812f78e19cbd332e148f544ed12912b"
+      "sha256": "61f83f7bfe3335efc9c4a47876908d95f99c9a083290e213caa48866c1c60580"
     },
     {
       "path": "lib/catalog-lifecycle.mjs",
-      "sha256": "4c25a688f195d393afb48b1e0d98132c5900ef4d80c844e5e5c9dd2d433f59fa"
+      "sha256": "3929c0807951be77fa883f73ef383fbea895034ea189a21390afe7226c562042"
     },
     {
       "path": "lib/catalog-api.mjs",
@@ -17,7 +17,7 @@
     },
     {
       "path": "scripts/lifecycle/rules.mjs",
-      "sha256": "9c5b8d6d7b850fce3fcbc966abe7df0847fbe15b258558d8836af2badbff4204"
+      "sha256": "63583537bf7fa454b70ba96f0141a4052372122270268c70840c957de86b5b3d"
     },
     {
       "path": "scripts/lifecycle/collect-cycle.mjs",
@@ -33,7 +33,7 @@
     },
     {
       "path": "scripts/lifecycle/workspace.mjs",
-      "sha256": "3d5e2ae0a35682ef613f3266df98f3d38fabc75ccb154dcba1a7d37659b83119"
+      "sha256": "f4ab0797864a864b309b14ce4d53bceafab86ddbeffb143c0650b07547961b95"
     },
     {
       "path": "scripts/lifecycle/run-cycle.mjs",
@@ -49,7 +49,7 @@
     },
     {
       "path": "policy/approved-mappings.json",
-      "sha256": "23d53665106c011fd0fd46f2dd837eff1732bd98896fa486ebe33d3b55531de6"
+      "sha256": "0fee26095669504028c70e8ec5e4f4637e584b910e6d51f81a24d622b140514e"
     }
   ]
 }

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { fixtureRegistration } from './helpers/source-fixture.mjs';
 import assert from 'node:assert/strict';
 import { CATALOG_FILES, PLAYER_FIELDS, createLifecycleState, planRawAppend, projectPlayer, reconcileCatalog, validateLifecycleState } from '../lib/catalog-lifecycle.mjs';
 
@@ -20,6 +21,7 @@ function fixture() {
     membershipComplete: true, matchVerified: true,
     evidence: { efhub: { url: 'https://efhub.com/new-players', sha256: 'html-hash' }, matching: 'same_round_explicit_card_ids' },
   };
+  candidate.evidence.match = { officialRelease: fixtureRegistration(candidate) };
   const officialObservation = { status: 'ok', complete: true, observedAt: NOW, sha256: 'official-hash', rows: [
     { title: candidate.officialTitle, totalPlayerCount: 150, endsAt: END },
   ] };
@@ -148,6 +150,7 @@ test('an ended first import requires its exact per-sale historical official rece
     endsAt: '2026-12-03T01:59:59.000Z', memberIds: [activePlayer.id], expectedSpecialCount: 1,
     evidence: { current: true }, rawPlayers: [activePlayer], rawPack: activeRawPack,
   };
+  activeCandidate.evidence.match = { officialRelease: fixtureRegistration(activeCandidate) };
   const currentOfficial = {
     status: 'ok', complete: true, observedAt: afterEnd, sha256: 'current-official-hash',
     rows: [{ title: activeCandidate.officialTitle, totalPlayerCount: activeCandidate.totalPlayerCount, endsAt: activeCandidate.endsAt }],
@@ -207,6 +210,7 @@ test('historical official input never relaxes ordinary current-source freshness 
 
   f.candidate.endsAt = '2026-12-03T01:59:59.000Z';
   f.officialObservation.rows[0].endsAt = f.candidate.endsAt;
+  f.candidate.evidence.match.officialRelease.endsAt = f.candidate.endsAt;
   f.candidate.evidence.historicalArchive = true;
   const staleCurrent = planRawAppend({
     rawPlayers: [], rawPacks: [], candidates: [f.candidate],
@@ -250,6 +254,7 @@ test('fresh complete absence archives, while a conflicting same-title observatio
 test('shared players occur once cumulatively and can be embedded simultaneously in active and archive', () => {
   const f = fixture();
   const second = { ...f.candidate, saleId: 'second-sale', packSlug: 'second-pack', officialTitle: 'Second product', memberIds: [f.rawPlayers[1].id], expectedSpecialCount: 1 };
+  second.evidence = { match: { officialRelease: fixtureRegistration(second) } };
   f.candidates.push(second);
   f.rawPacks.push(pack('second-pack', 1));
   f.officialObservation.rows.push({ title: 'Second product', totalPlayerCount: 150, endsAt: END });
@@ -324,4 +329,55 @@ test('invalid cumulative state and membership removals cannot publish inconsiste
   assert.equal(reduced.pending[0].reason, 'cumulative_membership_removal_requires_review');
   assert.deepEqual(reduced.state.packs, first.state.packs);
   assert.deepEqual(reduced.state.players, first.state.players);
+});
+
+test('unconfirmed dates keep a matching stored sale and never copy the raw date to new sales', () => {
+  const f = fixture(), state = ingest(f).state;
+  for (const p of [...state.packs, ...state.active]) {
+    delete p.provenance.officialRelease;
+    p.date = '2026-10-23';
+  }
+  delete f.candidate.evidence.match.officialRelease;
+  const result = ingest({ ...f, state });
+  assert.equal(result.state.packs[0].date, '2026-10-23');
+  assert.equal(result.state.active[0].date, '2026-10-23');
+  assert.deepEqual(result.changes, []);
+  assert.equal(f.rawPacks[0].date, '2026-10-26');
+  assert.equal(ingest(f).pending[0].reason, 'official_registration_unconfirmed');
+  const append = planRawAppend({ ...f, rawPacks: [], rawPlayers: [], candidates: [{ ...f.candidate, rawPack: f.rawPacks[0], rawPlayers: f.rawPlayers }] });
+  assert.equal(append.pending[0].reason, 'official_registration_unconfirmed');
+  assert.deepEqual([append.addedPlayers, append.addedPacks], [[], []]);
+  f.candidate.endsAt = f.officialObservation.rows[0].endsAt = '2026-11-03T01:59:59Z';
+  assert.equal(ingest({ ...f, state }).pending[0].reason, 'official_registration_unconfirmed');
+});
+
+test('a reviewed registration corrects archived packs without reopening or changing any player or raw record', () => {
+  const f = fixture(), c = f.candidate;
+  const { state } = ingest({ ...f, candidates: [c] });
+  const ended = ingest({ ...f, state, officialObservation: null, now: END }).state;
+  for (const p of [...ended.packs, ...ended.archive]) {
+    delete p.provenance.officialRelease;
+    p.date = f.rawPacks[0].date;
+  }
+  validateLifecycleState(ended);
+  const { saleId, officialTitle, endsAt, totalPlayerCount } = c;
+  const officialRelease = { authority: 'konami_special_player_list', saleId, officialTitle, endsAt, totalPlayerCount,
+    registeredOn: '2026-10-27', sourceUrl: 'https://www.konami.com/efootball/ko/topic/promotion/agent/123/' };
+  const mapping = { saleId, officialTitle, packSlug: c.packSlug, memberIds: c.memberIds, expectedTotalPlayerCount: totalPlayerCount,
+    expectedEndsAt: endsAt, matchEvidence: { officialRelease } };
+  const inputs = { ...f, state: ended, officialObservation: null, releaseMappings: [mapping], now: END };
+  const result = ingest(inputs);
+  assert.deepEqual(result.state.players, ended.players);
+  assert.deepEqual(result.state.rawUpdates, ended.rawUpdates);
+  assert.equal(result.state.archive[0].archivedAt, ended.archive[0].archivedAt);
+  assert.equal(result.state.archive[0].date, '2026-10-27');
+  assert.deepEqual(result.state.archive[0].provenance.officialRelease, officialRelease);
+  assert.deepEqual(result.transitions, []);
+  assert.deepEqual(result.changes.map(x => x.targetFile).sort(), ['archive.json', 'processed/packs.json']);
+  assert.deepEqual(ingest({ ...inputs, state: result.state }).changes, []);
+  assert.throws(() => ingest({ ...inputs, releaseMappings: [{ ...mapping, memberIds: ['9'] }] }), /different sale/);
+  assert.deepEqual(ingest({ ...inputs, state: result.state, releaseMappings: [{ ...mapping, matchEvidence: {} }] }).changes, []);
+  const altered = structuredClone(result.state);
+  altered.packs[0].date = '2026-10-26';
+  assert.throws(() => validateLifecycleState(altered), /differs from official/);
 });

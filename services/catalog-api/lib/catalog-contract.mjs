@@ -61,6 +61,20 @@ export function assertRawPack(pack) {
   requireValue(text(pack.name) && typeof pack.slug === 'string' && /^[a-z\d-]+$/.test(pack.slug) && pack.slug !== 'dummy' && date(pack.date) && integer(pack.playerCount) && pack.playerCount > 0, 'Invalid raw pack values');
   return pack;
 }
+
+/** The reviewed calendar date belongs to a single official sale, including reissues. */
+export function assertOfficialRelease(release, sale) {
+  keys(release, ['authority', 'registeredOn', 'sourceUrl', 'saleId', 'officialTitle', 'endsAt', 'totalPlayerCount'], undefined, 'official release');
+  requireValue(release.authority === 'konami_special_player_list'
+    && typeof release.sourceUrl === 'string'
+    && /^https:\/\/www\.konami\.com\/efootball\/[a-z]{2}(?:-[a-z]{2})?\/topic\/promotion\/agent\/[1-9]\d*\/$/.test(release.sourceUrl),
+  'Invalid official release source');
+  requireValue(release.saleId === sale.saleId && release.officialTitle === sale.officialTitle
+    && release.totalPlayerCount === sale.totalPlayerCount && timestamp(release.endsAt)
+    && Date.parse(release.endsAt) === Date.parse(sale.endsAt), 'Official release belongs to another sale');
+  requireValue(date(release.registeredOn) && Date.parse(release.registeredOn) < Date.parse(sale.endsAt), 'Invalid official registration date');
+  return release;
+}
 /** User-confirmed support rule and T042 fixed simulator coin prices. */
 export function createDrawOptions(totalPlayerCount) {
   requireValue(integer(totalPlayerCount) && totalPlayerCount > 0, 'Invalid draw option total player count');
@@ -92,6 +106,12 @@ export function assertProcessedPack(pack) {
   keys(pack, LEGACY_PACK_FIELDS, PROCESSED_PACK_FIELDS, 'processed pack');
   requireValue(text(pack.saleId) && text(pack.officialTitle), 'Invalid processed pack identity');
   assertRawPack({ name: pack.name, slug: pack.slug, date: pack.date, playerCount: pack.playerCount });
+  // Unmarked dates in pre-existing publications remain readable as retained values.
+  const release = pack.provenance?.officialRelease;
+  if (release !== undefined) {
+    assertOfficialRelease(release, pack);
+    requireValue(pack.date === release.registeredOn, 'Pack date differs from official registration');
+  }
   requireValue(timestamp(pack.endsAt) && /(?:Z|\+00:00)$/.test(pack.endsAt), 'Pack endsAt must be explicit UTC');
   requireValue(integer(pack.sourceReportedPlayerCount) && integer(pack.totalPlayerCount) && pack.totalPlayerCount > 0, 'Invalid processed pack source/total count');
   requireValue(Array.isArray(pack.members) && pack.members.length === pack.playerCount && pack.playerCount <= pack.totalPlayerCount, 'Effective special count must equal the verified linked cards');

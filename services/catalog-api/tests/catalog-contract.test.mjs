@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { fixtureRegistration } from './helpers/source-fixture.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { assertRawPlayer, assertRawPack, assertApiUpdateLog, assertRawUpdateLog, canonical } from '../lib/catalog-contract.mjs';
@@ -12,6 +13,7 @@ const rawPack = slug => ({ name: slug, slug, date: '2026-10-27', playerCount: 1 
 function fixture() {
   const baseline = rawPlayer('999');
   const candidates = ['b', 'a'].map((label, index) => ({ saleId: `sale-${label}`, packSlug: `pack-${label}`, officialTitle: `Official ${label}`, totalPlayerCount: 150, endsAt: END, memberIds: [String(index + 1)], expectedSpecialCount: 1, membershipComplete: true, matchVerified: true, evidence: { z: 'source', a: { y: 2, x: 1 } }, rawPack: rawPack(`pack-${label}`), rawPlayers: [rawPlayer(String(index + 1))] }));
+  for (const item of candidates) item.evidence.match = { officialRelease: fixtureRegistration(item) };
   const officialObservation = { status: 'ok', complete: true, observedAt: NOW, sha256: 'official-hash', rows: candidates.map(c => ({ title: c.officialTitle, totalPlayerCount: 150, endsAt: END })) };
   return { rawPlayers: [baseline], rawPacks: [], candidates, officialObservation, now: NOW };
 }

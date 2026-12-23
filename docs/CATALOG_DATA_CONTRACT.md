@@ -32,9 +32,18 @@
 
 가공 선수의 현행 필드는 `id`, `name`, `slug`, `position`, `overallRating`, `playingStyle`, `playingStyleDefensive`, `imageUrl`, `playerType`의9개다. `playerType`은 정확한 원본 카드 ID에 연결된 양의 안전 정수 코드를 그대로 복사한다. 일본어/중국어 이름·국적·팀·팩 역참조는 넣지 않는다. 없는 선택 필드는 null이며 원본 ID는 문자열을 유지한다. OVR의 레벨/부스터 조건은 이 계약에서 새로 추정하지 않는다.
 
-팩은 원본 이름·slug·date 외에 `saleId`, `officialTitle`, `playerCount`, `sourceReportedPlayerCount`, `totalPlayerCount`, `standardPlayerCount`, `endsAt`, `members:[{id,name}]`, `countCorrection`, `provenance`, `drawOptions`를 포함한다. `date`는 EFHub의 원본 날짜이며 판매 시작일로 해석하지 않는다. `saleId`는 검증한 상품 회차의 내부 식별자다. 같은 제목의 재판매는 자동으로 같은 회차로 합치지 않는다.
+가공 팩은 원본 이름·slug와 아래 T066 기준의 `date` 외에 `saleId`, `officialTitle`, `playerCount`, `sourceReportedPlayerCount`, `totalPlayerCount`, `standardPlayerCount`, `endsAt`, `members:[{id,name}]`, `countCorrection`, `provenance`, `drawOptions`를 포함한다. `date`는 EFHub의 원본 날짜이며 판매 시작일로 해석하지 않는다. `saleId`는 검증한 상품 회차의 내부 식별자다. 같은 제목의 재판매는 자동으로 같은 회차로 합치지 않는다.
 
 `playerCount`는 검증한 특수 인원, `sourceReportedPlayerCount`는 원본 표시값이다. 2026-10-26 Italian League Attackers는 원본 8과 사용자 확인 11을 모두 보존한다. 원본 파일을 11로 고치거나 카드 세 장을 버리지 않는다. 공식 전체 N과 검증한 전체 특수 S가 같은 회차에서 확인되어야 `standardPlayerCount=N−S`를 계산한다. 특수 명단 부족·중복·음수이면 새 상품 발행을 보류한다. 일반 선수의 실명/ID가 확보되지 않았다면 가짜 선수 레코드를 만들지 않는다. 중첩 `players`는 확인된 특수 카드 전체이며 N명 전원의 실명 명단이라는 뜻이 아니다.
+
+### T066 공식 판매 등록일
+
+판매 회차별 출시일은 KONAMI 공식 판매 사이트의 해당 SPECIAL PLAYER LIST 등록일이다. 공지의 달력 날짜를 `YYYY-MM-DD`로 보존한다. 한국 공식 확률표의 종료 UTC와 전체 인원은 회차를 대조하는 값이다. EFHub 원본의 `date`와 slug, 수집 시각, 종료일 역산값을 출시일로 쓰지 않는다.
+
+- 검토 매핑의 `matchEvidence.officialRelease`에 `authority=konami_special_player_list`, `sourceUrl`, `registeredOn`, `saleId`, `officialTitle`, `totalPlayerCount`, `endsAt`을 묶는다. 공지 URL·달력 날짜·판매 회차·전체 명단·검토 해시를 확인한다. 동명 재판매는 독립적으로 검토한다.
+- 승인된 근거를 재실행한 뒤 가공 팩, live, archive와 API의 `date`에 `registeredOn`을 쓰고 `provenance.officialRelease`에 근거를 보존한다. 날짜가 이미 같아도 근거는 한 번 반영한다. 미확인 기존 팩은 직전 가공 날짜를 그대로 유지하고 공식 근거가 승인되면 교체한다. 미확인 날짜에 공식 확인 표시를 붙이지 않는다.
+- 기존 날짜와 공식 근거가 모두 없는 신규 회차는 `official_registration_unconfirmed`로 검토를 요청한다. 미확인 값으로 신규 원본을 누적하거나 출시일을 만들지 않는다. 날짜 보정으로 보관 팩을 재개하지 않는다. 판매 종료는 기존 UTC 기준을 유지한다.
+- 두 소비 사이트는 가공 날짜를 사용한다. 등급 내 최신순, 판매 종료 탭의 기존 묶음 정렬과 동일 카드의 최초 팩 기준을 유지한다. raw와 이전 불변 발행본은 수정하지 않는다.
 
 ### T062 누락된 Epic 카드 자동 연결
 

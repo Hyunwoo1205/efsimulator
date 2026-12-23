@@ -4,6 +4,11 @@ import { mappingDigest } from '../../scripts/lifecycle/rules.mjs';
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const document = body => `<html><head></head><body>${body}</body></html>`;
 const flight = value => `<script>self.__next_f.push(${JSON.stringify([1, `a:${JSON.stringify(value)}\n`])})</script>`;
+export function fixtureRegistration({ saleId, officialTitle, endsAt, totalPlayerCount }, registeredOn = '2026-10-26') {
+  return { authority: 'konami_special_player_list', registeredOn, saleId, officialTitle, endsAt, totalPlayerCount,
+    sourceUrl: 'https://www.konami.com/efootball/ko/topic/promotion/agent/123/' };
+}
+
 export const fixtureApproval = mappings => ({ schemaVersion: 1, reviews: mappings.map(mapping => ({
   saleId: mapping.saleId, mappingSha256: mappingDigest(mapping), reviewId: `fixture-${mapping.saleId}`,
   authority: 'synthetic_test_fixture', evidenceRefs: ['Synthetic fixture: not a real source review'],
@@ -15,7 +20,7 @@ export async function sourceFixture({ rawPlayers = [], rawPacks = [], candidates
     packSlug: candidate.packSlug, newPlayersSection: `Fixture ${candidate.saleId}`,
     expectedEndsAt: candidate.endsAt, expectedTotalPlayerCount: candidate.totalPlayerCount,
     expectedSpecialCount: candidate.expectedSpecialCount, memberIds: candidate.memberIds,
-    matchEvidence: { fixture: 'Explicit synthetic source relation', input: candidate.evidence ?? {} },
+    matchEvidence: { officialRelease: fixtureRegistration(candidate), fixture: 'Explicit synthetic source relation', input: candidate.evidence ?? {} },
     ...(candidate.countCorrection ? { countCorrection: { ...candidate.countCorrection, effectiveCount: candidate.expectedSpecialCount } } : {}),
   }));
   const mappingsDocument = { schemaVersion: 1, mappings };

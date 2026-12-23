@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { canonical, compareText } from '../../lib/catalog-contract.mjs';
+import { assertOfficialRelease, canonical, compareText } from '../../lib/catalog-contract.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const RULE_LOCK_PATH = resolve(ROOT, 'policy/rules.lock.json');
@@ -51,6 +51,12 @@ export function assertApprovedMappings(document, approval = loadMappingApprovals
     requireValue(['expectedTotalPlayerCount', 'expectedSpecialCount'].every(key => Number.isSafeInteger(mapping[key]) && mapping[key] > 0) && mapping.expectedSpecialCount <= mapping.expectedTotalPlayerCount, 'Invalid reviewed mapping counts');
     requireValue(Array.isArray(mapping.memberIds) && mapping.memberIds.length === mapping.expectedSpecialCount && mapping.memberIds.every(id => typeof id === 'string' && /^\d+$/.test(id)) && new Set(mapping.memberIds).size === mapping.memberIds.length, 'Reviewed mapping needs complete unique string card IDs');
     requireValue(object(mapping.matchEvidence) && Object.keys(mapping.matchEvidence).length > 0, 'Reviewed mapping needs source evidence');
+    if (Object.hasOwn(mapping.matchEvidence, 'officialRelease')) {
+      assertOfficialRelease(mapping.matchEvidence.officialRelease, {
+        saleId: mapping.saleId, officialTitle: mapping.officialTitle,
+        endsAt: mapping.expectedEndsAt, totalPlayerCount: mapping.expectedTotalPlayerCount,
+      });
+    }
     if (mapping.countCorrection !== undefined) requireValue(object(mapping.countCorrection) && mapping.countCorrection.status === 'user_confirmed' && nonempty(mapping.countCorrection.reason) && mapping.countCorrection.effectiveCount === mapping.expectedSpecialCount && Object.keys(mapping.countCorrection).every(key => ['status', 'reason', 'effectiveCount'].includes(key)), 'Invalid reviewed count correction');
     requireValue(!ids.has(mapping.saleId) && !slugs.has(mapping.packSlug), 'Duplicate or conflicting sale/pack mapping');
     ids.add(mapping.saleId); slugs.add(mapping.packSlug);

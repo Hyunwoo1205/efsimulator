@@ -33,7 +33,10 @@ async function fixture(t) {
   const mappingsPath = join(temporary, 'mappings.json'); const dbPath = join(temporary, 'api.sqlite');
   await writeFile(playersPath, JSON.stringify([baselinePlayer]) + '\n');
   await writeFile(packsPath, JSON.stringify([baselinePack]) + '\n');
-  const mappingsDocument = { schemaVersion: 1, mappings: [{ saleId: 'new-pack-round-20261026', officialTitle: 'Official New Pack', packSlug: 'new-pack', newPlayersSection: 'New Section', expectedEndsAt: END, expectedTotalPlayerCount: 150, expectedSpecialCount: 1, memberIds: [ID], matchEvidence: { reviewed: 'same round and explicit source IDs' } }] };
+  const officialRelease = { authority: 'konami_special_player_list', registeredOn: '2026-10-27',
+    sourceUrl: 'https://www.konami.com/efootball/ko/topic/promotion/agent/123/',
+    saleId: 'new-pack-round-20261026', officialTitle: 'Official New Pack', endsAt: END, totalPlayerCount: 150 };
+  const mappingsDocument = { schemaVersion: 1, mappings: [{ saleId: officialRelease.saleId, officialTitle: officialRelease.officialTitle, packSlug: 'new-pack', newPlayersSection: 'New Section', expectedEndsAt: END, expectedTotalPlayerCount: 150, expectedSpecialCount: 1, memberIds: [ID], matchEvidence: { reviewed: 'same round and explicit source IDs', officialRelease } }] };
   await writeFile(mappingsPath, JSON.stringify(mappingsDocument));
   const initial = await initializeWorkspace({ root, playersPath, packsPath, now: NOW, approval: fixtureApproval(mappingsDocument.mappings) });
   return { temporary, root, mappingsPath, dbPath, baselinePlayer, baselinePack, initial };
@@ -113,6 +116,10 @@ test('HTML check → original raw append → immutable workspace → SQLite publ
   assert.equal(players.data[0].playerType, originalPlayer.playerType);
   const live = await apiGet(db, 'live', NOW, queries);
   assert.deepEqual(live.data, loaded.state.active);
+  assert.equal(live.data[0].date, '2026-10-27');
+  assert.equal(live.data[0].provenance.officialRelease.registeredOn, '2026-10-27');
+  assert.equal((await apiGet(db, 'packs', NOW, queries)).data[0].date, '2026-10-27');
+  assert.equal(loaded.rawPacks.at(-1).date, '2026-10-26');
   assert.equal(live.data[0].players[0].playerType, originalPlayer.playerType);
   assert.equal(live.data[0].totalPlayerCount, 150); assert.equal(live.data[0].playerCount, 1);
   assert.deepEqual(live.data[0].members, [{ id: ID, name: originalPlayer.name }]);

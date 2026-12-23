@@ -126,7 +126,16 @@
         "relationMethod": "Previously saved exact string card IDs; current readable new-players section checked for corresponding release. No ID derived from player name.",
         "liveRawHtmlCollectorStatus": "HTTP403; no new EFHub raw payload downloaded in this task",
         "newPlayersReadableCheckedOnKst": "2026-10-27",
-        "newPlayersReadableExactObservedAt": null
+        "newPlayersReadableExactObservedAt": null,
+        "officialRelease": {
+          "authority": "konami_special_player_list",
+          "registeredOn": "2026-10-26",
+          "sourceUrl": "https://www.konami.com/efootball/zh-cn/topic/promotion/agent/1411/",
+          "saleId": "italian-league-selection-attackers-26-oct-26::2026-10",
+          "officialTitle": "Epic: Italian League Attackers",
+          "endsAt": "2026-11-02T01:59:59.000Z",
+          "totalPlayerCount": 150
+        }
       },
       "countCorrection": {
         "status": "user_confirmed",
@@ -229,7 +238,16 @@
         "originObservedAt": null,
         "sourceKind": "reviewed_cached_html_extraction",
         "evidenceFile": "catalog-runtime/reviewed-evidence/T028/reviewed-evidence.json",
-        "retainedRawOnly": true
+        "retainedRawOnly": true,
+        "officialRelease": {
+          "authority": "konami_special_player_list",
+          "registeredOn": "2026-10-15",
+          "sourceUrl": "https://www.konami.com/efootball/zh-cn/topic/promotion/agent/1405/",
+          "saleId": "trendyol-s-per-lig-selection-15-oct-26::2026-10",
+          "officialTitle": "Epic: Ricardo Quaresma",
+          "endsAt": "2026-10-29T01:59:59.000Z",
+          "totalPlayerCount": 50
+        }
       }
     },
     {
@@ -457,7 +475,16 @@
         ],
         "membershipMethod": "Exact unique string-card ID and source-name equality across the complete new-players section and all pack roster pages; all original player records available from retained DOM. No name-derived IDs or count correction.",
         "evidenceFile": "catalog-runtime/reviewed-evidence/T039/source-observations.json",
-        "evidenceSha256": "39540a93c71871980a9234a06ab53a569df729062640e2753851af0e0d724571"
+        "evidenceSha256": "39540a93c71871980a9234a06ab53a569df729062640e2753851af0e0d724571",
+        "officialRelease": {
+          "authority": "konami_special_player_list",
+          "registeredOn": "2026-10-29",
+          "sourceUrl": "https://www.konami.com/efootball/ko/topic/promotion/agent/1413/",
+          "saleId": "j-league-monthly-mvps-sep-26::2026-10",
+          "officialTitle": "Show Time: J.LEAGUE Monthly MVPs",
+          "endsAt": "2026-11-05T01:59:59.000Z",
+          "totalPlayerCount": 100
+        }
       }
     },
     {
@@ -992,7 +1019,16 @@
             "observedAt": "2026-11-09T08:46:58.302Z"
           }
         ],
-        "rawDatePolicy": "Preserve EFHub's 2026-11-05 metadata separately from the 2026-11-09 official launch."
+        "rawDatePolicy": "Preserve EFHub's 2026-11-05 metadata separately from the 2026-11-09 official launch.",
+        "officialRelease": {
+          "authority": "konami_special_player_list",
+          "registeredOn": "2026-11-09",
+          "sourceUrl": "https://www.konami.com/efootball/en-us/topic/promotion/agent/1422/",
+          "saleId": "english-league-selection-midfielders-9-nov-26::2026-11",
+          "officialTitle": "Epic: English League Midfielders",
+          "endsAt": "2026-11-16T01:59:59.000Z",
+          "totalPlayerCount": 150
+        }
       }
     },
     {
@@ -1649,6 +1685,15 @@
         "independentRoster": {
           "url": "https://pesdb.net/efootball/packs/trendyol-super-lig-monthly-mvps-2026-12-10",
           "documentSha256": "c8cfc5c49b418180886f49593d7e8528e2a6b0c2a524b186a4b788f7aa69cad7"
+        },
+        "officialRelease": {
+          "authority": "konami_special_player_list",
+          "registeredOn": "2026-12-10",
+          "sourceUrl": "https://www.konami.com/efootball/ko/topic/promotion/agent/1465/",
+          "saleId": "trendyol-s-per-lig-monthly-mvps-nov-26::2026-12",
+          "officialTitle": "Show Time: Trendyol Süper Lig Monthly MVPs",
+          "endsAt": "2026-12-17T01:59:59.000Z",
+          "totalPlayerCount": 100
         }
       }
     },
@@ -1883,6 +1928,15 @@
           "userQuote": "그렇게 반영해. 뮌헨 11 알렉스 4",
           "reported": 8,
           "effectiveCount": 11
+        },
+        "officialRelease": {
+          "authority": "konami_special_player_list",
+          "registeredOn": "2026-12-10",
+          "sourceUrl": "https://www.konami.com/efootball/ko/topic/promotion/agent/1463/",
+          "saleId": "european-clubs-selection-10-dec-26::2026-12",
+          "officialTitle": "Epic: München RW",
+          "endsAt": "2026-12-17T01:59:59.000Z",
+          "totalPlayerCount": 150
         }
       },
       "countCorrection": {
@@ -1945,6 +1999,15 @@
           "userQuote": "그렇게 반영해. 뮌헨 11 알렉스 4",
           "reported": 3,
           "effectiveCount": 4
+        },
+        "officialRelease": {
+          "authority": "konami_special_player_list",
+          "registeredOn": "2026-12-10",
+          "sourceUrl": "https://www.konami.com/efootball/ko/topic/promotion/agent/1466/",
+          "saleId": "trendyol-s-per-lig-selection-10-dec-26::2026-12",
+          "officialTitle": "Epic: Alex",
+          "endsAt": "2026-12-24T01:59:59.000Z",
+          "totalPlayerCount": 50
         }
       },
       "countCorrection": {
@@ -2166,7 +2229,16 @@
           }
         ],
         "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T062/source-observations.json",
-        "sourceEvidenceSha256": "340f09b86d7686954805a8cc7f03551cca82f0c0b1ae83e8a8d326201ff80724"
+        "sourceEvidenceSha256": "340f09b86d7686954805a8cc7f03551cca82f0c0b1ae83e8a8d326201ff80724",
+        "officialRelease": {
+          "authority": "konami_special_player_list",
+          "registeredOn": "2026-12-17",
+          "sourceUrl": "https://www.konami.com/efootball/ko/topic/promotion/agent/1469/",
+          "saleId": "european-clubs-selection-17-dec-26::2026-12",
+          "officialTitle": "Epic: Manchester United",
+          "endsAt": "2026-12-24T01:59:59.000Z",
+          "totalPlayerCount": 150
+        }
       }
     },
     {
@@ -2273,7 +2345,16 @@
           }
         ],
         "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T065/source-observations.json",
-        "sourceEvidenceSha256": "b735290db0fafffa3e8efb1cabb8582ef01a0da5ca35156be72ff34b1bcda767"
+        "sourceEvidenceSha256": "b735290db0fafffa3e8efb1cabb8582ef01a0da5ca35156be72ff34b1bcda767",
+        "officialRelease": {
+          "authority": "konami_special_player_list",
+          "registeredOn": "2026-12-21",
+          "sourceUrl": "https://www.konami.com/efootball/ko/topic/promotion/agent/1558/",
+          "saleId": "european-clubs-selection-attackers-21-dec-26::2026-12",
+          "officialTitle": "Epic: European Clubs Attackers",
+          "endsAt": "2026-12-28T01:59:59.000Z",
+          "totalPlayerCount": 150
+        }
       }
     },
     {
@@ -2380,7 +2461,16 @@
           }
         ],
         "sourceEvidenceFile": "catalog-runtime/reviewed-evidence/T065/source-observations.json",
-        "sourceEvidenceSha256": "b735290db0fafffa3e8efb1cabb8582ef01a0da5ca35156be72ff34b1bcda767"
+        "sourceEvidenceSha256": "b735290db0fafffa3e8efb1cabb8582ef01a0da5ca35156be72ff34b1bcda767",
+        "officialRelease": {
+          "authority": "konami_special_player_list",
+          "registeredOn": "2026-12-21",
+          "sourceUrl": "https://www.konami.com/efootball/ko/topic/promotion/agent/1475/",
+          "saleId": "japan-selection-21-dec-26::2026-12",
+          "officialTitle": "Epic: Japan",
+          "endsAt": "2026-12-28T01:59:59.000Z",
+          "totalPlayerCount": 150
+        }
       }
     }
   ],

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { fixtureRegistration } from './helpers/source-fixture.mjs';
 import assert from 'node:assert/strict';
 import { assertProcessedPack, createDrawOptions } from '../lib/catalog-contract.mjs';
 import { enrichPackDrawOptions, reconcileCatalog } from '../lib/catalog-lifecycle.mjs';
@@ -10,6 +11,7 @@ function fixture(totalPlayerCount) {
   const rawPlayers = [{ id: '1', name: 'Player 1', slug: 'player-1', position: 'CF', overallRating: 85, imageUrl: 'https://efimg.com/1.png', playerType: 5 }];
   const rawPacks = [{ name: 'Test pack', slug: 'test-pack', date: '2026-10-29', playerCount: 1 }];
   const candidate = { saleId: 'test-sale', packSlug: 'test-pack', officialTitle: 'Official test pack', totalPlayerCount, endsAt: END, memberIds: ['1'], expectedSpecialCount: 1, membershipComplete: true, matchVerified: true, evidence: { source: 'synthetic-test' } };
+  candidate.evidence.match = { officialRelease: fixtureRegistration(candidate) };
   const officialObservation = { status: 'ok', complete: true, observedAt: NOW, sha256: 'official-test-hash', rows: [{ title: candidate.officialTitle, totalPlayerCount, endsAt: END }] };
   return { rawPlayers, rawPacks, candidates: [candidate], officialObservation, now: NOW };
 }
