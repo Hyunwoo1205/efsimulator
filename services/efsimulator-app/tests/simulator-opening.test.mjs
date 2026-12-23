@@ -509,3 +509,22 @@ test('synchronous context loss and skip during a draw cannot restart a closed sc
     }
   }
 });
+
+test('only the current leader receives a validated, immutable shirt without exposing sources or session state', () => {
+  const batch = { count:10, results:[special(epic), ...standards(8), special(big)] };
+  const kit = { club:'Japan', pattern:'piping', main:'#23242a',second:'#eeeeee',accent:'#acacac', shorts:'#151618',socks:'#111111' };
+  const raw = { [big]:{team:'Japan',shirtName:'ACE',number:23,kit:{...kit, url:'hidden'},evidence:'hidden'},
+    [epic]:{team:'Elsewhere',number:30} };
+  const original = structuredClone([batch,team,raw]);
+  const input = createOpeningInput(batch,team,raw);
+  assert.equal(input.leaderId,big);
+  assert.deepEqual(input.shirt,{id:big,team:'Japan',shirtName:'ACE',number:23,kit});
+  assert.ok(Object.isFrozen(input.shirt) && Object.isFrozen(input.shirt.kit));
+  assert.deepEqual([batch,team,raw],original);
+  raw[big].kit.main='url(unsafe)'; raw[big].number=0;
+  const invalid = createOpeningInput(batch,team,raw);
+  assert.equal(invalid.shirt.kit,null); assert.equal(invalid.shirt.number,null);
+  assert.equal(input.shirt.number,23);
+  assert.equal(createOpeningInput({count:1,results:standards(1)},team,raw).shirt,undefined);
+  assert.equal(createOpeningInput(batch,team,{[epic]:raw[epic]}).shirt,undefined);
+});

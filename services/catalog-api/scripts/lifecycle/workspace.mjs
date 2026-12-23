@@ -4,7 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createLifecycleState, enrichPackDrawOptions, enrichPlayerTypes, planRawAppend, reconcileCatalog, validateLifecycleState } from '../../lib/catalog-lifecycle.mjs';
 import { canonical, compareText } from '../../lib/catalog-contract.mjs';
-import { activeRules, loadMappingApprovals, approvalDigest } from './rules.mjs';
+import { activeRules, loadMappingApprovals, approvalDigest, loadOpeningBook } from './rules.mjs';
 import { replayCollectionReceipt } from './collection-receipt.mjs';
 
 const hash = data => createHash('sha256').update(data).digest('hex');
@@ -283,7 +283,7 @@ export async function applyCycle({ root, officialObservation, historicalOfficial
       const rejected = new Set(rawPlan.pending.map(item => item.packSlug));
       const approved = enriched.filter(candidate => !rejected.has(candidate.packSlug));
       const result = reconcileCatalog({ state: loaded.state, rawPlayers: rawPlan.rawPlayers, rawPacks: rawPlan.rawPacks, candidates: approved,
-        releaseMappings: receipt?.mappingsDocument.mappings ?? [], officialObservation, historicalOfficial, now });
+        releaseMappings: receipt?.mappingsDocument.mappings ?? [], openingBook: receipt ? loadOpeningBook() : null, officialObservation, historicalOfficial, now });
       const allPending = [...pending, ...rawPlan.pending, ...result.pending];
       const changed = rawPlan.addedPlayers.length > 0 || rawPlan.addedPacks.length > 0 || result.changes.length > 0;
       let current = loaded.current;

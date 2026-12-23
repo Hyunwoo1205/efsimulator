@@ -282,3 +282,22 @@ test('T059 app controller and private runtime complete one saved result despite 
     assert.equal(disposals[0].aborted,true);
   }
 });
+
+test('publication controls the leader shirt and profile even for clubs without licensed artwork',async()=>{
+  const kit={club:'Japan',pattern:'piping',main:'#12161b',second:'#f6f8ff',accent:'#818891',shorts:'#161821',socks:'#121212'};
+  const overlay={id,team:'Japan',shirtName:'EXAMPLE',number:23,kit};
+  for(const input of [single,mixed]){
+    const {prepare,frames}=fixture();
+    const play=await prepare({...input,shirt:overlay});play.draw(0);
+    const p=frames[0].profile;
+    assert.equal(p.club,'Japan');assert.equal(p.kit.id,'CAT');assert.equal(p.kit.main,kit.main);
+    assert.equal(p.shirtName,'EXAMPLE');assert.equal(p.number,23);assert.equal(p.cardId,id);
+    play.dispose();
+  }
+  const {prepare,frames}=fixture();
+  const play=await prepare({...single,shirt:{...overlay,id:other}});play.draw(0);
+  assert.equal(frames[0].profile.number,10);play.dispose();
+  const trend=fixture();
+  const reveal=await trend.prepare({...single,players:[{...players[1],playerType:3}],shirt:{...overlay,team:'FC Barcelona',kit:null}});
+  assert.deepEqual(trend.badges,[['BAR',true]]);reveal.dispose();
+});

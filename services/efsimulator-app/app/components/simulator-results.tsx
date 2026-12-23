@@ -39,13 +39,13 @@ function TrendCard({ player }: { player: Player }) {
 }
 
 /** Only replays a committed batch. Skipping and replaying never call the engine. */
-export function SimulatorResults({ batch, players, packTitle, animate, busy, onContinue }: {
-  batch: DrawBatch; players: Player[]; packTitle: string; animate: boolean; busy: boolean; onContinue: () => void;
+export function SimulatorResults({ batch, players, opening, packTitle, animate, busy, onContinue }: {
+  batch: DrawBatch; players: Player[]; opening?: Record<string, unknown>; packTitle: string; animate: boolean; busy: boolean; onContinue: () => void;
 }) {
   const [phase, setPhase] = useState<"opening" | "results">(animate ? "opening" : "results");
   // The parent keys this dialog by saved batch ID. A focus/storage refresh
   // may clone the same session while an animation is already playing.
-  const [input] = useState(() => loadOpening ? createOpeningInput(batch, players) : null);
+  const [input] = useState(() => loadOpening ? createOpeningInput(batch, players, opening) : null);
   const initial = input ? "loading" : "2d";
   const [visual, setVisual] = useState<Visual>(initial);
   const run = useRef<ReturnType<typeof playOpening> | null>(null);

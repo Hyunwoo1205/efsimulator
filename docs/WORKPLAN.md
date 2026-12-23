@@ -12,7 +12,7 @@
 - 다음 작업: 없음 — 이후 단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
-- 데이터 유지보수: T066 — 판매 회차별 공식 등록일을 가공 날짜에 반영하고 미확인 기존 날짜는 보존한다.
+- 데이터 유지보수: T067 — 카드 소속과 개봉 유니폼·마킹을 가공 팩과 연결했다.
 - 미리보기 유지보수: T060 — Big Time과 Epic이 함께 있는 팩은 가운데에 Big Time 1장과 양옆에 Epic 최대 2장을 표시한다. 전체 명단의 첫 등급은 Big Time이다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
@@ -162,6 +162,7 @@ C114는 11월5일 세 공식 상품과 EFHub 팩의 identity 확인 및 반영 �
 
 | 조건 ID | 최신 결정 | 영향 단계 / 선행 조건 / 처리 순서 | 상태 |
 | --- | --- | --- | --- |
+| C156 | 팩 수집에 선수의 카드 소속, 유니폼, 등판 이름과 등번호를 포함하고 현재 개봉에도 반영 | T067/R6. 전체 대조 → 개봉 정보 연결 → 공개 앱 적용 및 정기 갱신 지침 확인 | 완료 |
 | C155 | 공식 판매 사이트 등록일을 출시일로 쓰고 자동 갱신에도 명시. 미확인 기존 날짜는 유지하고 공식 근거가 확보되면 교체 | T066/R6. 회차별 공식 등록일 검토와 가공 계약, 기존 날짜 보존 및 정기 갱신 지침 | 완료 |
 | C154 | 현행 자료를 다시 갱신하고 매주 월요일 11시·목요일 17시에 자동 갱신 | T065/R6. 판매 회차와 전체 특수 카드 검토 → 잠금 채택 → 가공·종료·발행·검증 | 기존 예약 활성화와 다음 실행 시각 확인. 수동 갱신 단계는 T065와 모니터에 기록 |
 | C153 | 판매 종료 탭에서만 Big Time·Epic·Show Time을 최신 출시순으로 통합 | T064/R6, 공용 목록 보존 | 나머지 등급과 판매 중·시뮬레이터 순서 대조 |
@@ -4825,7 +4826,7 @@ C153에 따라 [선수팩](https://efsimulator.xyz.ci/packs)의 판매 종료 �
 - 단계: R6
 - 상태: 완료
 - 이전: T065
-- 다음: 없음
+- 다음: T067
 
 C155에 따라 회차별 KONAMI 판매 등록일을 적용했다. 현재 확인한 공지 4건과 보존된 공식 공지 근거 6건을 검토했다. 10건 중 7건은 날짜가 같아 공식 출처만 추가했다. 공식 근거를 확인하지 못한 30건은 기존 가공 날짜를 유지했다. 향후 같은 회차의 공식 근거를 검토하면 교체한다.
 
@@ -4871,3 +4872,58 @@ C155에 따라 회차별 KONAMI 판매 등록일을 적용했다. 현재 확인�
 | `services/catalog-api/scripts/lifecycle/run-cycle.mjs` | 검토 결과 변경 불필요 | 기존 고정 진입점 사용 |
 | `services/catalog-api/scripts/lifecycle/collect-cycle.mjs` | 검토 결과 변경 불필요 | 매핑과 HTML 근거의 재실행 유지 |
 | `services/catalog-api/scripts/lifecycle/publication.mjs` | 검토 결과 변경 불필요 | 기존 발행본 검증 통과 |
+
+## T067 — 카드별 개봉 정보 수집과 표시
+
+- 단계: R6
+- 상태: 완료
+- 이전: T066
+- 다음: 없음
+
+C156에 따라 이전 441장과 새 22장의 소속·표기·번호를 카드 ID와 대조했다. 홈 배색 127종과 특정 카드 예외 9건을 검토했다. 팀·시즌 고유의 번호와 명단 표기를 구분하고 단색 기본값 대신 검토된 홈 유니폼을 표시한다. 마킹은 인쇄 또는 명단 자료에 근거한다. 문장 그림은 기존 자료를 유지하며 모든 팀에 도안이 있는 것은 아니다. 일부 무늬와 하의·양말은 대표 색으로 표현했다.
+
+1. 기존 묶음 v44와 직전 CURRENT 및 검토 해시를 대조한 뒤 1.13.0 규칙을 명시적으로 채택했다. 동일 실행에서 보존한 7개 HTML의 실제 관측 시각과 내용을 유지했다. 고정 진입점의 독립 재실행으로 세대·SQL·발행본을 비교했고 다시 적용해도 추가 변경이 없었다. 40개 팩과 live 8개·archive 32개의 개봉 정보를 검증했다. 선수 9필드, 원본, 가격, 판매 상태 및 공식 등록일을 유지했다.
+2. 구현 검사는 전체 843개, API 185개, 앱 138개, 개봉 장면 196개를 통과했다. 일부 검사는 전체 검사에 포함된다. 카드 463장의 1회와 지원 대상 10회 등 753개 입력을 대조했다. GPU와 경기장 로딩을 대체한 장면 검사를 실기기 측정과 구분한다.
+3. 기존 모델과 경기장 등 자산 다섯 개 및 NOTICE를 유지했다. 공개 앱 v29에서 해당 회차의 대표 카드 데이터만 읽는다. 예약의 수집 범위를 변경하고 일정과 활성 상태를 보존했다. 묶음 v45 재다운로드 검증을 마쳤다. 원격 데이터 발행, 소비 사이트 전량 확인 및 요약 기록의 실제 결과는 모니터 hosting.pipeline을 따른다.
+
+### 파일 최신화 검토
+
+| 파일 | 결과 | 근거 |
+| --- | --- | --- |
+| `AGENTS.md` | 수정 | 개봉 자료 수집과 운영 기준 연결 |
+| `docs/AUTOMATION.md` | 수정 | 정기 수집과 검토 절차 |
+| `docs/CATALOG_DATA_CONTRACT.md` | 수정 | 카드 ID별 개봉 정보 계약 |
+| `docs/DEPLOYMENT.md` | 수정 | 공개 앱 배포 식별자와 자산 범위 |
+| `docs/FILE_SYNC.json` | 수정 | 검토 조건과 연관 파일 |
+| `docs/OPENING_3D.md` | 수정 | 실제 표시 범위와 대체 조건 |
+| `docs/ROADMAP.md` | 수정 | 개봉 자료 유지보수 |
+| `docs/WORKPLAN.md` | 수정 | 결정·검증 결과와 후속 확인 |
+| `tests/opening-sequence-runtime.test.mjs` | 수정 | 대표 선수와 트렌드의 발행본 우선 검사 |
+| `prototypes/opening-sequence/shirt-prints.json` | 수정 | 선수별 마킹과 소속·배색 출처 |
+| `prototypes/opening-sequence/app-runtime.mjs` | 수정 | 확정된 대표 카드의 현행 마킹과 팀 적용 |
+| `prototypes/opening-sequence/printing.mjs` | 수정 | 홈 상의 무늬와 등판 가독성 |
+| `prototypes/opening-sequence/uniforms.mjs` | 수정 | 구단 도안·대표팀과 카드별 배색 결합 |
+| `services/catalog-api/README.md` | 수정 | 수집 시 입력 및 역할 |
+| `services/catalog-api/lib/catalog-contract.mjs` | 수정 | 멤버와 동일한 개봉 정보 키 및 값 검증 |
+| `services/catalog-api/lib/catalog-lifecycle.mjs` | 수정 | 원본 소속과 승인된 마킹·유니폼 대조 |
+| `services/catalog-api/policy/rules.lock.json` | 수정 | 검토한 자료와 규칙의 해시 |
+| `services/catalog-api/scripts/lifecycle/rules.mjs` | 수정 | 검토 자료의 경로·구조·해시 검사 |
+| `services/catalog-api/scripts/lifecycle/workspace.mjs` | 수정 | 영수증 재실행과 검토 자료 연결 |
+| `services/catalog-api/tests/catalog-lifecycle.test.mjs` | 수정 | 팀 충돌 거부·미확인 번호·종료 팩 유지 |
+| `services/catalog-api/tests/rules.test.mjs` | 수정 | 개봉 자료 해시 변경 거부 |
+| `services/catalog-api/tests/run-cycle.test.mjs` | 수정 | 신규 카드의 소속 반영과 번호 생략 |
+| `services/efsimulator-app/README.md` | 수정 | 앱의 데이터 사용 범위 |
+| `services/efsimulator-app/app/components/catalog-data.tsx` | 수정 | 가공 팩의 선택적 개봉 정보 |
+| `services/efsimulator-app/app/components/simulator-page.tsx` | 수정 | 동일 회차의 정보 연결 |
+| `services/efsimulator-app/app/components/simulator-results.tsx` | 수정 | 시작 시 한 번만 표시 정보 확정 |
+| `services/efsimulator-app/lib/simulator/opening-source.mjs` | 수정 | 새 장면 모듈 배포 경로 |
+| `services/efsimulator-app/lib/simulator/opening.mjs` | 수정 | 대표 카드 표시값만 허용하고 동결 |
+| `services/efsimulator-app/tests/simulator-opening.test.mjs` | 수정 | 저장 불변과 표시값 검증 |
+| `config/catalog-automation.json` | 검토 결과 변경 불필요 | 기존 사이트와 예약 식별자 유지 |
+| `data/research/catalog-sale-mappings.json` | 검토 결과 변경 불필요 | 상품·회차·명단 불변 |
+| `services/catalog-api/policy/approved-mappings.json` | 검토 결과 변경 불필요 | 변경되지 않은 검토 매핑 |
+| `services/catalog-api/scripts/lifecycle/run-cycle.mjs` | 검토 결과 변경 불필요 | 고정 진입점 유지 |
+| `services/catalog-api/scripts/lifecycle/publication.mjs` | 검토 결과 변경 불필요 | 가공 팩 검증과 기존 발행 형식 유지 |
+| `prototypes/opening-sequence/build-app.mjs` | 검토 결과 변경 불필요 | 검토된 대체 마킹의 기존 빌드 절차 사용 |
+| `services/efsimulator-app/lib/simulator/session.mjs` | 검토 결과 변경 불필요 | 기존 세션과 저장 형식 유지 |
+| `services/efsimulator-app/lib/simulator/prepare.mjs` | 검토 결과 변경 불필요 | 현재 발행본과 지원 뽑기 검사 통과 |

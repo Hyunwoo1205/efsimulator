@@ -34,7 +34,7 @@ const originalKits=[
   home('ROM','AS 로마','AS Roma','Roma|Roma GR|로마','bands','#8f1c2f','#ad2734','#ffa72d',white,'#87112c',gold),
   home('NAP','나폴리','SSC Napoli','Napoli|Napoli A','piping','#148eea','#0555b0',white,white,'#148eea',white),
   home('LAZ','라치오','S.S. Lazio','Lazio|SS Lazio','chevron','#85cffa',white,'#244074',white,'#80c6e9'),
-  home('BAY','바이에른 뮌헨','FC Bayern München','Bayern Munich|FC Bayern Munich|Bayern München|뮌헨','ripple','#e22238','#9c1129',white,'#d91e30','#de2039'),
+  home('BAY','바이에른 뮌헨','FC Bayern München','Munchen RW|München RW|Bayern Munich|FC Bayern Munich|Bayern München|뮌헨','ripple','#e22238','#9c1129',white,'#d91e30','#de2039'),
   home('BVB','도르트문트','Borussia Dortmund','BVB|보루시아 도르트문트|Dortmund','slant','#ffda17','#171b22','#171b22','#171b22','#ffda17'),
   home('B04','레버쿠젠','Bayer Leverkusen','Bayer 04 Leverkusen|바이어 레버쿠젠','bands','#191a1e','#292b31','#e12e34','#151820','#191a1e'),
   home('PSG','파리 생제르맹','Paris Saint-Germain','PSG|Paris Saint Germain FC|Paris SG|파리 생제르망','centre','#132553','#d8223e',white,'#132553','#132553'),
@@ -105,6 +105,17 @@ for(const kit of clubKits)for(const n of [kit.club,kit.label,...kit.aliases.spli
 }
 export function findClub(name){
   return typeof name==='string'?byName.get(normal(name))??null:null;
+}
+
+// Retain existing badge artwork when the raw club has an atlas match.
+// Palette-only kits deliberately have no badge or sponsor substitute.
+export function withCatalogKit(profile,kit){
+  if(!kit)return profile;
+  const base=findClub(profile.club);
+  const {club,pattern,main,second,accent,shorts,socks}=kit;
+  const ink=base?.id==='BAR'||base?.id==='POR'?base.ink:textOn(main);
+  const outfit=home(base?.id??'CAT',club,club,'',pattern,main,second,accent,shorts,socks,ink);
+  return {...profile,club,source:'catalog',kit:outfit};
 }
 
 export function resolveUniform(input,{kitId,image,box,metadata}={}){

@@ -381,3 +381,31 @@ test('a reviewed registration corrects archived packs without reopening or chang
   altered.packs[0].date = '2026-10-26';
   assert.throws(() => validateLifecycleState(altered), /differs from official/);
 });
+
+test('opening shirts bind exact cards and teams in live and archive without changing saved player fields', () => {
+  const f = fixture(), [one,two] = f.rawPlayers;
+  one.team = 'A'; two.team = 'B'; two.name = one.name;
+  const row = ['A','Home A','split','#ffffff','#181818','#ff0000','#222222','#ababab','https://example.org/kit'];
+  const openingBook = { cards: { [one.id]: ['A','A. XI',23] }, cardKits: { [one.id]: row }, home: new Map() };
+  const first = ingest({ ...f, openingBook }), shirts = first.state.packs[0].provenance.opening;
+  assert.deepEqual(Object.keys(shirts).sort(), [one.id,two.id].sort());
+  assert.equal(shirts[one.id].kit.club, 'Home A');
+  assert.equal(shirts[one.id].number, 23);
+  assert.deepEqual(shirts[two.id], { team:'B', number:null, shirtName:null, kit:null });
+  assert.equal(JSON.stringify(shirts).includes('example.org'), false);
+  assert.deepEqual(first.state.active[0].provenance.opening, shirts);
+  assert.ok(first.state.players.every(p => Object.keys(p).length === 9));
+  const again = ingest({ ...f, state:first.state, openingBook });
+  assert.deepEqual(again.changes, []);
+  const later = { ...f, state:first.state, candidates:[], now:END, openingBook };
+  const archived = ingest(later).state;
+  assert.deepEqual(archived.archive[0].provenance.opening, shirts);
+  const updated = structuredClone(openingBook); updated.cards[one.id][2] = 19;
+  const fixed = ingest({ ...later, state:archived, openingBook:updated });
+  assert.equal(fixed.state.archive[0].provenance.opening[one.id].number,19);
+  assert.deepEqual(fixed.transitions, []);
+  assert.deepEqual(fixed.changes.map(x => x.targetFile), ['processed/packs.json','archive.json']);
+  updated.cards[one.id][0] = 'B';
+  assert.throws(() => ingest({ ...later, openingBook:updated }), /Opening team conflict/);
+  assert.equal(shirts[one.id].number, 23);
+});

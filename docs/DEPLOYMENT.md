@@ -1,5 +1,9 @@
 # Sites 배포·DB API 운영 계획
 
+## T067 · 개봉 장면용 카드 정보
+
+[공개 앱](https://efsimulator.xyz.ci/simulator) v29에서 `scene-c156.js`와 발행본의 카드별 개봉 정보를 연결했다. 사이트 소스 `df250cc9cd5b65bcb1e7f3e1a1d47a64e4d0b2a5`, 버전 `appgprj_6ae13ac0e9d88191978e6953f7286966~appgver_5a239ae7e130819187748fb30a6c8daf`, 배포 `appgdep_6b2b959996f88191b168f523834e84ae`를 확인했다. 장면 모듈 한 개, 기존 NOTICE와 동일 해시 자산 다섯 개를 유지한다. 공개 범위·환경 변수·도메인은 유지한다. 날짜·카드 마킹 등 같은 계약의 데이터 변경에는 앱 재배포가 필요 없다. 원격 데이터 반영과 소비 검증 결과는 모니터의 hosting.pipeline을 확인한다.
+
 ## T064 · 2026-12-17 KST · 판매 종료 팩 정렬
 
 [선수팩](https://efsimulator.xyz.ci/packs)의 판매 종료 탭에서만 Big Time·Epic·Show Time 팩을 한 그룹으로 묶어 최신 출시일 순으로 표시한다. 출시일이 같으면 기존 판매 회차 ID 순서로 정렬하고 날짜가 없으면 그룹 끝에 배치한다. 이후에는 트렌드, 하이라이트, 등급 미확인 순서가 유지된다.

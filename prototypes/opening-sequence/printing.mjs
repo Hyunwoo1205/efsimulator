@@ -29,9 +29,19 @@ function fabric(g,{id,pattern,main,second,accent,ink},rear){
         line(x-w,w*2,grad);
       }
     }
+  }else if(pattern==='checks'||pattern==='quarters'){
+    const w=pattern==='checks'?85:256,h=pattern==='checks'?89:320;
+    for(let i=0;i*w<512;i++)for(let j=0;j*h<640;j++){
+      if((i+j)%2===1)rect(second,i*w-256,j*h,w,h);
+    }
+  }else if(pattern==='diagonal'){
+    patch(g,second,[[-256,590],[256,52],[256,640],[-256,640]]);
+  }else if(pattern==='cross'||pattern==='nordic'){
+    if(pattern==='nordic'){line(-58,116,accent);rect(accent,-256,195,512,100);}
+    line(-39,78);rect(second,-256,213,512,64);
   }else if(pattern==='pins'){
     if(id==='BRU')for(let x=-188;x<200;x+=90)line(x,16,accent);
-    else for(let x=-240;x<256;x+=30)line(x,2,'#ffffff99');
+    else for(let x=-240;x<256;x+=30)line(x,2,id==='CAT'||id==='BHA'?second+'99':'#ffffff99');
   }else if(pattern==='venice'){
     for(const side of [-1,1]){
       g.save();g.scale(side,1);
@@ -89,7 +99,7 @@ function fabric(g,{id,pattern,main,second,accent,ink},rear){
     rect(accent,-256,558,512,4);rect('#0c15284d',-256,565,512,19);
   }
   // A quiet field behind lettering on high-contrast, banded shirts.
-  if(rear&&['stripes','thin','split','hoops','centre','panel','offset','sash'].includes(pattern)){
+  if(rear&&['stripes','thin','split','hoops','centre','panel','offset','sash','diagonal','checks','nordic','cross','quarters'].includes(pattern)){
     const base=contrast(main)===contrast(ink)?second:main;
     const grad=g.createLinearGradient(0,76,0,483);
     for(const [p,a] of [[0,'00'],[.14,'d4'],[.84,'e8'],[1,'00']])grad.addColorStop(p,base+a);

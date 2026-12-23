@@ -118,6 +118,7 @@ test('HTML check → original raw append → immutable workspace → SQLite publ
   assert.deepEqual(live.data, loaded.state.active);
   assert.equal(live.data[0].date, '2026-10-27');
   assert.equal(live.data[0].provenance.officialRelease.registeredOn, '2026-10-27');
+  assert.deepEqual(live.data[0].provenance.opening[ID], { team: originalPlayer.team, shirtName: null, number: null, kit: null });
   assert.equal((await apiGet(db, 'packs', NOW, queries)).data[0].date, '2026-10-27');
   assert.equal(loaded.rawPacks.at(-1).date, '2026-10-26');
   assert.equal(live.data[0].players[0].playerType, originalPlayer.playerType);

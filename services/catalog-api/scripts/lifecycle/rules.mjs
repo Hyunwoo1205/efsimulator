@@ -66,13 +66,38 @@ export function assertApprovedMappings(document, approval = loadMappingApprovals
   return document;
 }
 
+// The reviewed print/kit register belongs to the repository, outside the
+// deployed API. Only offline processing reads the file, never a request.
+const openingSource = new URL('../../../../prototypes/opening-sequence/shirt-prints.json', import.meta.url);
+export function loadOpeningBook(lock = JSON.parse(readFileSync(RULE_LOCK_PATH, 'utf8'))) {
+  const bytes = readFileSync(openingSource);
+  requireValue(sha(bytes) === lock.openingBookSha256, 'Opening register differs from reviewed hash');
+  const { cards, sources, homeKits, cardKits } = JSON.parse(bytes);
+  requireValue(object(cards) && Array.isArray(sources) && Array.isArray(homeKits) && object(cardKits), 'Invalid opening register');
+  const home = new Map(homeKits.map(row => [row[0], row]));
+  requireValue(home.size === homeKits.length, 'Ambiguous home uniform');
+  for (const [id, [team, name, number, basis, index]] of Object.entries(cards)) {
+    requireValue(/^\d+$/.test(id) && nonempty(team) && nonempty(name) && Number.isInteger(number) && number > 0 && number < 100
+      && ['shirt','roster'].includes(basis) && Number.isInteger(index) && sources[index]?.startsWith('https://'), 'Invalid reviewed print');
+  }
+  for (const [id, row] of Object.entries(cardKits)) requireValue(cards[id]?.[0] === row[0], 'Card kit team mismatch');
+  for (const row of [...homeKits, ...Object.values(cardKits)]) {
+    requireValue(row.length === 9 && nonempty(row[0]) && row[8]?.startsWith('https://'), 'Missing uniform reference');
+  }
+  return { cards, home, cardKits };
+}
+
 /** Read-only check: a routine cycle can never rewrite the rule lock. */
 export async function activeRules() {
-  return verifyRuleLock(JSON.parse(readFileSync(RULE_LOCK_PATH, 'utf8')), path => readFileSync(resolve(ROOT, path)));
+  const lock = JSON.parse(readFileSync(RULE_LOCK_PATH, 'utf8'));
+  const identity = verifyRuleLock(lock, path => readFileSync(resolve(ROOT, path)));
+  loadOpeningBook(lock);
+  return identity;
 }
 export function verifyRuleLock(lock, readBytes) {
   requireValue(lock.schemaVersion === 1 && nonempty(lock.version) && Array.isArray(lock.files) && lock.files.length > 0, 'Invalid rule lock');
   requireValue(lock.files.length === RULE_FILES.length && canonical(lock.files.map(entry => entry.path).sort(compareText)) === canonical([...RULE_FILES].sort(compareText)), 'Incomplete locked rule file set');
+  requireValue(/^[a-f0-9]{64}$/.test(lock.openingBookSha256), 'Missing reviewed opening register hash');
   const seen = new Set();
   for (const entry of lock.files) {
     requireValue(object(entry) && typeof entry.path === 'string' && /^[a-zA-Z0-9_./-]+$/.test(entry.path) && !entry.path.startsWith('/') && !entry.path.split('/').includes('..') && !seen.has(entry.path) && /^[a-f0-9]{64}$/.test(entry.sha256), 'Invalid locked rule path');

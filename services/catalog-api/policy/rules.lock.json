@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "catalog-rules-1.12.0",
-  "reviewId": "T066-official-sale-registration",
+  "version": "catalog-rules-1.13.0",
+  "reviewId": "T067-card-opening",
   "files": [
     {
       "path": "lib/catalog-contract.mjs",
-      "sha256": "61f83f7bfe3335efc9c4a47876908d95f99c9a083290e213caa48866c1c60580"
+      "sha256": "bffb22fe3d831b32ad9442c1048ce95b7004e34455fb8b545d77a96f9ec25b38"
     },
     {
       "path": "lib/catalog-lifecycle.mjs",
-      "sha256": "3929c0807951be77fa883f73ef383fbea895034ea189a21390afe7226c562042"
+      "sha256": "53304780e7141d03c6b4ab4dcc62ce34be2d7a45d4afef296c3d87aabbc458ae"
     },
     {
       "path": "lib/catalog-api.mjs",
@@ -17,7 +17,7 @@
     },
     {
       "path": "scripts/lifecycle/rules.mjs",
-      "sha256": "63583537bf7fa454b70ba96f0141a4052372122270268c70840c957de86b5b3d"
+      "sha256": "d5db365c3ea02504a6aadbd3867d75fe9939b121f67b4d1babf4f2751c0a2bbd"
     },
     {
       "path": "scripts/lifecycle/collect-cycle.mjs",
@@ -33,7 +33,7 @@
     },
     {
       "path": "scripts/lifecycle/workspace.mjs",
-      "sha256": "f4ab0797864a864b309b14ce4d53bceafab86ddbeffb143c0650b07547961b95"
+      "sha256": "4a5d2a035eec08c6c29035c87fd21d36d7b0eee9a29b188005982921dc959c69"
     },
     {
       "path": "scripts/lifecycle/run-cycle.mjs",
@@ -51,5 +51,6 @@
       "path": "policy/approved-mappings.json",
       "sha256": "0fee26095669504028c70e8ec5e4f4637e584b910e6d51f81a24d622b140514e"
     }
-  ]
+  ],
+  "openingBookSha256": "7e30391942dae8ced2507ddd8a941935102d26c2478d8fa6cd7f546b5da1939a"
 }

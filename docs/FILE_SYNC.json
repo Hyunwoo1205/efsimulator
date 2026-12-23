@@ -282,7 +282,7 @@
         "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때",
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "README.md",
@@ -903,7 +903,7 @@
       "update_when": [
         "자동 갱신 경로·완료 기준·검증·대상 또는 기록 schema 변경 시"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "docs/CATALOG_DATA_CONTRACT.md",
@@ -918,7 +918,7 @@
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경",
         "T051 검토된 section11/detail8 first-import 보정과 raw 원본 수/상세 관측 수 분리 계약을 변경할 때"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "docs/CHATGPT_WORK_HANDOFF.md",
@@ -1012,7 +1012,7 @@
       "update_when": [
         "빌드 명령·출력·라우팅·배포 설정·공개 검증 결과 변경"
       ],
-      "reviewed_in": "T064"
+      "reviewed_in": "T067"
     },
     {
       "path": "docs/FILE_SYNC.json",
@@ -1091,7 +1091,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "docs/FILE_SYNC_AUDIT.md",
@@ -1207,7 +1207,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "docs/SIMULATOR_PLAN.md",
@@ -1401,7 +1401,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "docs/reference/ARCHITECTURE_BEFORE_PROBABILITY_SCOPE.md",
@@ -1963,7 +1963,7 @@
       "update_when": [
         "API 계약·schema·업로드/연동·배포 준비·공식 지원 source 갱신"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/catalog-api/app/api/admin/[[...path]]/route.ts",
@@ -3259,7 +3259,7 @@
         "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경",
         "공식 판매 회차의 등록일 근거, 기존 가공 날짜 보존 또는 보관 회차 정정 기준이 바뀔 때"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/catalog-api/lib/catalog-lifecycle.mjs",
@@ -3270,14 +3270,16 @@
         "services/catalog-api/README.md",
         "services/catalog-api/scripts/lifecycle/workspace.mjs",
         "services/catalog-api/scripts/lifecycle/rules.mjs",
-        "data/research/catalog-sale-mappings.json"
+        "data/research/catalog-sale-mappings.json",
+        "prototypes/opening-sequence/shirt-prints.json"
       ],
       "update_when": [
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경",
         "T051 검토된 section11/detail8 first-import의 raw11/sourceReported8 가공 계약을 변경할 때",
-        "공식 판매 회차의 등록일 근거, 기존 가공 날짜 보존 또는 보관 회차 정정 기준이 바뀔 때"
+        "공식 판매 회차의 등록일 근거, 기존 가공 날짜 보존 또는 보관 회차 정정 기준이 바뀔 때",
+        "개봉용 문서 해시 또는 카드별 표시 계약을 변경할 때"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/catalog-api/lib/connector-context.ts",
@@ -3475,7 +3477,8 @@
         "services/catalog-api/scripts/lifecycle/collect-cycle.mjs",
         "services/catalog-api/scripts/lifecycle/collection-receipt.mjs",
         "services/catalog-api/scripts/lifecycle/run-cycle.mjs",
-        "services/catalog-api/policy/approved-mappings.json"
+        "services/catalog-api/policy/approved-mappings.json",
+        "prototypes/opening-sequence/shirt-prints.json"
       ],
       "update_when": [
         "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경",
@@ -3483,9 +3486,10 @@
         "C114/T050~T051 세 신규 상품의 identity·33명 명단/타입, European 원본11/상세누락3의 제한된 first-import 보정, 저장/API/세사이트/GitHub 상태를 갱신할 때",
         "T052의 승인 레지스트리 해시·잠금 버전과 명시적인 CURRENT 채택을 갱신할 때",
         "T053 승인 레지스트리 해시·잠금 버전과 예상 CURRENT 채택을 갱신할 때",
-        "T054 대기 회차의 승인 매핑·검증·실제 발행 범위를 갱신할 때"
+        "T054 대기 회차의 승인 매핑·검증·실제 발행 범위를 갱신할 때",
+        "개봉용 문서 해시 또는 카드별 표시 계약을 변경할 때"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/catalog-api/postcss.config.mjs",
@@ -3801,12 +3805,14 @@
       "related_paths": [
         "docs/CATALOG_DATA_CONTRACT.md",
         "services/catalog-api/scripts/lifecycle/workspace.mjs",
-        "services/catalog-api/policy/rules.lock.json"
+        "services/catalog-api/policy/rules.lock.json",
+        "prototypes/opening-sequence/shirt-prints.json"
       ],
       "update_when": [
-        "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경"
+        "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경",
+        "개봉용 문서 해시 또는 카드별 표시 계약을 변경할 때"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/catalog-api/scripts/lifecycle/run-cycle.mjs",
@@ -3853,7 +3859,7 @@
       "update_when": [
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/catalog-api/scripts/npm-install.mjs",
@@ -4033,7 +4039,7 @@
       "update_when": [
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/catalog-api/tests/client.test.mjs",
@@ -4280,7 +4286,7 @@
       "update_when": [
         "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/catalog-api/tests/run-cycle.test.mjs",
@@ -4295,7 +4301,7 @@
       "update_when": [
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경"
       ],
-      "reviewed_in": "T066"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/catalog-api/tests/verify-sites.test.mjs",
@@ -5036,7 +5042,7 @@
         "비공개 장면 모듈·빌드 스위치·캐시 위치·검토 및 복귀 절차 변경 시",
         "운영 3D 장면·동일 카드 표시·사전 로딩·대체 동작 또는 배포 자료 변경 시"
       ],
-      "reviewed_in": "T063"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/efsimulator-app/app/api/v1/[[...path]]/route.ts",
@@ -5074,7 +5080,7 @@
       "update_when": [
         "실제 앱 페이지/데이터/API 연동·보안 경계·표시 metadata 또는 공식 Sites 빌드/배포 계약 변경"
       ],
-      "reviewed_in": "T017"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/efsimulator-app/app/components/catalog-pages.tsx",
@@ -5140,7 +5146,7 @@
         "팩/세션상태·명령/복구·UI/접근성·잔여/획득표시흐름변경",
         "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/efsimulator-app/app/components/simulator-results.tsx",
@@ -5166,7 +5172,7 @@
         "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시",
         "운영 3D 장면·동일 카드 표시·사전 로딩·대체 동작 또는 배포 자료 변경 시"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/efsimulator-app/app/components/standard-card.tsx",
@@ -6467,7 +6473,7 @@
         "공 공개 시안의 장면 구성·개인 경기장 로딩·검증 기준 변경 시",
         "첫걸음·공의 접촉 및 전광판과 분사 효과의 비교 기준 변경 시"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T067"
     },
     {
       "path": "data/research/opening-reference-T059.json",
@@ -8298,7 +8304,7 @@
         "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T067"
     },
     {
       "path": "prototypes/opening-sequence/shirt-colour.mjs",
@@ -8336,7 +8342,7 @@
         "구단 문장·제조사·스폰서 배치나 로컬 표식 자료 형식·적용 조건 변경 시",
         "카드 그림·소속 대조·유니폼 표식이나 대응 검증 변경 시"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T067"
     },
     {
       "path": "tests/opening-sequence-colour.test.mjs",
@@ -9113,7 +9119,7 @@
       "update_when": [
         "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/efsimulator-app/lib/simulator/opening-source.mjs",
@@ -9133,7 +9139,7 @@
         "비공개 장면 모듈·빌드 스위치·캐시 위치·검토 및 복귀 절차 변경 시",
         "운영 3D 장면·동일 카드 표시·사전 로딩·대체 동작 또는 배포 자료 변경 시"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/efsimulator-app/lib/simulator/opening.mjs",
@@ -9145,12 +9151,14 @@
         "services/efsimulator-app/app/components/simulator-results.tsx",
         "services/efsimulator-app/lib/simulator/result-order.mjs",
         "services/efsimulator-app/tests/simulator-opening.test.mjs",
-        "prototypes/opening-sequence/app-runtime.mjs"
+        "prototypes/opening-sequence/app-runtime.mjs",
+        "prototypes/opening-sequence/shirt-prints.json"
       ],
       "update_when": [
-        "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시"
+        "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시",
+        "개봉용 문서 해시 또는 카드별 표시 계약을 변경할 때"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T067"
     },
     {
       "path": "services/efsimulator-app/tests/simulator-opening.test.mjs",
@@ -9168,7 +9176,7 @@
         "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시",
         "운영 3D 장면·동일 카드 표시·사전 로딩·대체 동작 또는 배포 자료 변경 시"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T067"
     },
     {
       "path": "tests/opening-sequence-dispose.test.mjs",
@@ -9200,7 +9208,7 @@
         "저장된 결과의 연출·재생·취소·시간 제한·대체 표시와 3D 연결 변경 시",
         "운영 3D 장면·동일 카드 표시·사전 로딩·대체 동작 또는 배포 자료 변경 시"
       ],
-      "reviewed_in": "T059"
+      "reviewed_in": "T067"
     },
     {
       "path": "prototypes/opening-sequence/release-app.mjs",
@@ -9250,19 +9258,23 @@
     },
     {
       "path": "prototypes/opening-sequence/shirt-prints.json",
-      "priority": "P1",
+      "priority": "P0",
       "related_paths": [
         "docs/OPENING_3D.md",
         "prototypes/opening-sequence/build-app.mjs",
         "prototypes/opening-sequence/app-runtime.mjs",
         "tests/opening-sequence-runtime.test.mjs",
-        "data/research/catalog-sale-mappings.json"
+        "data/research/catalog-sale-mappings.json",
+        "services/catalog-api/scripts/lifecycle/rules.mjs",
+        "services/catalog-api/policy/rules.lock.json",
+        "docs/CATALOG_DATA_CONTRACT.md"
       ],
       "update_when": [
-        "팩 구성, 카드별 구단이나 실제 유니폼 근거 변경 시"
+        "팩 구성, 카드별 구단이나 실제 유니폼 근거 변경 시",
+        "소속·마킹·카드별 배색 또는 홈 도안 근거를 검토할 때 규칙 잠금 해시와 함께 갱신"
       ],
-      "reviewed_in": "T059",
-      "role": "카드 원 소속·등판 표기·등번호와 근거 구분 및 출처 색인"
+      "reviewed_in": "T067",
+      "role": "카드 소속·시즌별 마킹과 대표 홈 유니폼 색상·무늬·근거 색인"
     }
   ]
 }

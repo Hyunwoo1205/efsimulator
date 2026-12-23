@@ -8,9 +8,28 @@ export const PREPARE_LIMIT_MS = 1500;
 // preload or 2D fallback must leave the full first-play budget available.
 const warmedWindows = new WeakSet();
 
+const patterns = new Set(['plain','piping','sleeves','stripes','thin','pins','split','hoops','sash','centre','panel','bands','chevron','slant','diagonal','quarters','checks','nordic','cross']);
+const label = (value, max) => typeof value === 'string' && value.trim() && [...value].length <= max && !/[<>\p{Cc}\p{Cf}\p{Cs}]/u.test(value);
+
+// The overlay is deliberately outside the pool and the persisted session.
+// A replay can pick up a corrected shirt without changing the saved result.
+function leaderShirt(opening, id) {
+  if (!id || !opening || !Object.hasOwn(opening, id)) return null;
+  const row = opening[id];
+  if (!label(row?.team, 64)) return null;
+  const { team, shirtName, number, kit } = row;
+  const colors = ['main','second','accent','shorts','socks'];
+  const uniform = kit && label(kit.club, 64) && patterns.has(kit.pattern)
+    && colors.every(key => typeof kit[key] === 'string' && /^#[a-f0-9]{6}$/i.test(kit[key]))
+    ? Object.freeze({ club: kit.club, pattern: kit.pattern, main: kit.main, second: kit.second,
+        accent: kit.accent, shorts: kit.shorts, socks: kit.socks }) : null;
+  return Object.freeze({ id, team, shirtName: label(shirtName, 36) ? shirtName : null,
+    number: Number.isSafeInteger(number) && number > 0 && number <= 99 ? number : null, kit: uniform });
+}
+
 // Copy only the fields a scene may see. Never pass prices, URLs, storage,
 // random sources, callbacks, or the rest of the pack to the renderer.
-export function createOpeningInput(batch, players) {
+export function createOpeningInput(batch, players, opening = {}) {
   const { count, results } = batch ?? {};
   if ((count !== 1 && count !== 10) || !Array.isArray(results) ||
       results.length !== count || !Array.isArray(players)) return null;
@@ -41,7 +60,8 @@ export function createOpeningInput(batch, players) {
   }
   if (seen.size !== ids.size) return null;
   const leaderId = orderSimulatorResults(display, rows)[0].player?.id ?? null;
-  return Object.freeze({ count, leaderId, results: Object.freeze(display), players: Object.freeze(rows) });
+  const shirt = leaderShirt(opening, leaderId);
+  return Object.freeze({ count, leaderId, ...(shirt ? { shirt } : {}), results: Object.freeze(display), players: Object.freeze(rows) });
 }
 
 // Each mount (including a replay) owns its timers, abort signal and callbacks.

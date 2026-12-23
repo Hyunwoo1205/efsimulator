@@ -99,6 +99,30 @@ export function assertDrawOptions(options, totalPlayerCount) {
   requireValue(encoded === canonical(current) || encoded === canonical(legacy), 'Pack draw options differ from the reviewed support or fixed-price contract');
   return options;
 }
+const openingPatterns = new Set(['plain','piping','sleeves','stripes','thin','pins','split','hoops','sash','centre','panel','bands','chevron','slant','diagonal','quarters','checks','nordic','cross']);
+const displayText = (value, max) => text(value) && value === value.trim() && [...value].length <= max && !/[<>\p{Cc}\p{Cf}\p{Cs}]/u.test(value);
+
+// Old publications can omit the entire map. New maps are exhaustive, have no
+// URLs or raw attributes and can never assign one card's print to a namesake.
+export function assertOpening(opening, ids) {
+  keys(opening, ids, ids, 'opening roster');
+  for (const id of ids) {
+    const row = opening[id];
+    keys(row, ['team','shirtName','number','kit'], undefined, 'opening player');
+    requireValue(row.team === null || displayText(row.team, 64), 'Invalid opening team');
+    requireValue(row.shirtName === null || displayText(row.shirtName, 36), 'Invalid opening shirt name');
+    requireValue(row.number === null || (integer(row.number) && row.number >= 1 && row.number <= 99), 'Invalid opening number');
+    requireValue(row.team || (row.shirtName === null && row.number === null && row.kit === null), 'Missing opening team');
+    if (row.kit !== null) {
+      const colors = ['main','second','accent','shorts','socks'];
+      keys(row.kit, ['club','pattern',...colors], undefined, 'opening kit');
+      requireValue(displayText(row.kit.club, 64) && openingPatterns.has(row.kit.pattern)
+        && colors.every(key => /^#[a-f0-9]{6}$/i.test(row.kit[key]) && typeof row.kit[key] === 'string'), 'Invalid opening kit');
+    }
+  }
+  return opening;
+}
+
 export function assertProcessedPack(pack) {
   // Existing immutable publications stay readable during staged deployment.
   // All newly materialized records include drawOptions; explicit migration
@@ -124,6 +148,7 @@ export function assertProcessedPack(pack) {
   }
   idList(ids, 'pack member', decimalId);
   requireValue(object(pack.provenance) && Object.keys(pack.provenance).length > 0, 'Missing processed pack provenance');
+  if (Object.hasOwn(pack.provenance, 'opening')) assertOpening(pack.provenance.opening, ids);
   if (pack.sourceReportedPlayerCount === pack.playerCount) requireValue(pack.countCorrection === null, 'Unnecessary count correction');
   else requireValue(object(pack.countCorrection) && ['user_confirmed', 'source_error_confirmed_by_user', 'verified_source_correction'].includes(pack.countCorrection.status) && text(pack.countCorrection.reason), 'Invalid processed pack count correction');
   return pack;

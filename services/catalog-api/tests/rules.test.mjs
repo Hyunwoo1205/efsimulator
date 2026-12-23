@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { activeRules, verifyRuleLock, RULE_LOCK_PATH, assertApprovedMappings, mappingDigest, approvalDigest, loadMappingApprovals } from '../scripts/lifecycle/rules.mjs';
+import { activeRules, loadOpeningBook, verifyRuleLock, RULE_LOCK_PATH, assertApprovedMappings, mappingDigest, approvalDigest, loadMappingApprovals } from '../scripts/lifecycle/rules.mjs';
 
 const root = new URL('../', import.meta.url);
 const mapping = { saleId: 'synthetic-sale', packSlug: 'synthetic-pack', officialTitle: 'Synthetic official', newPlayersSection: 'Synthetic section', expectedEndsAt: '2026-11-02T01:59:59.000Z', expectedTotalPlayerCount: 150, expectedSpecialCount: 2, memberIds: ['0002', '0001'], matchEvidence: { source: 'synthetic fixture' } };
@@ -57,4 +57,11 @@ test('review locks an official registration to its exact source, calendar date a
     { officialTitle: 'Other' }, { totalPlayerCount: 100 }, { sourceUrl: proof.sourceUrl + '?guess=1' }]) {
     assert.throws(() => check(row(delta)), /official release|Official release|registration date/);
   }
+});
+
+test('reviewed opening book hash protects all uniform and print evidence', () => {
+  assert.throws(() => loadOpeningBook({ openingBookSha256: '0'.repeat(64) }), /register differs/);
+  assert.throws(() => loadOpeningBook({}), /register differs/);
+  const book = loadOpeningBook();
+  assert.ok(book.home.size > 0 && Object.keys(book.cards).length > 0);
 });

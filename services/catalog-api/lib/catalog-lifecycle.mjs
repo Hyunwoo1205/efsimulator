@@ -161,6 +161,25 @@ function applyReleaseMappings(packs, mappings, clock) {
   }
 }
 
+// Project the exact raw card team even for a newly reviewed sale without
+// a print. Never substitute the current club, pack name or another card.
+function openingRoster(members, raw, book, prior) {
+  return Object.fromEntries(members.map(({ id }) => {
+    const source = raw.get(id);
+    if (!source || source.id !== id) fail('Missing opening source card');
+    const team = source.team && source.team !== '$undefined' ? source.team : null;
+    const print = team ? book.cards[id] : null;
+    const kitRow = team ? book.cardKits[id] ?? book.home.get(team) : null;
+    if ((print && print[0] !== team) || (kitRow && kitRow[0] !== team)
+      || (prior?.[id]?.team && prior[id].team !== team)) fail('Opening team conflict for ' + id);
+    if (prior?.[id]?.number != null && !print) fail('Previously reviewed opening print missing for ' + id);
+    const [, club, pattern, main, second, accent, shorts, socks] = kitRow ?? [];
+    const kit = kitRow ? { club, pattern, main, second, accent, shorts, socks } : null;
+    if (prior?.[id]?.kit && !kit) fail('Previously reviewed opening uniform missing for ' + id);
+    return [id, { team, shirtName: print?.[1] ?? null, number: print?.[2] ?? null, kit }];
+  }));
+}
+
 function packData(pack) {
   const { provenance, ...data } = pack;
   return data;
@@ -264,7 +283,7 @@ export function enrichPlayerTypes(state, rawPlayers, now) {
  * Only source-verified candidates may grow the cumulative processed catalogue.
  * Expiry uses an already verified UTC deadline even while either source fails.
  */
-export function reconcileCatalog({ state = createLifecycleState(), rawPlayers, rawPacks, candidates = [], releaseMappings = [], officialObservation = null, historicalOfficial = {}, now = new Date().toISOString(), maxAgeMs = 2 * 60 * 60 * 1000 } = {}) {
+export function reconcileCatalog({ state = createLifecycleState(), rawPlayers, rawPacks, candidates = [], releaseMappings = [], openingBook = null, officialObservation = null, historicalOfficial = {}, now = new Date().toISOString(), maxAgeMs = 2 * 60 * 60 * 1000 } = {}) {
   validateLifecycleState(state);
   if (!timestamp(now) || !integer(maxAgeMs)) fail('Invalid reconciliation clock/freshness');
   if (!Array.isArray(candidates)) fail('candidates must be an array');
@@ -316,7 +335,11 @@ export function reconcileCatalog({ state = createLifecycleState(), rawPlayers, r
   // revision into every referring pack and both materializations together.
   for (const [id, pack] of packMap) {
     const members = pack.members.map(member => ({ id: member.id, name: playerMap.get(member.id).name }));
-    if (!same(pack.members, members)) packMap.set(id, { ...pack, members });
+    if (openingBook) {
+      const prior = state.packs.find(item => item.saleId === id)?.provenance.opening;
+      const opening = openingRoster(members, playerRaw, openingBook, prior);
+      packMap.set(id, { ...pack, members, provenance: { ...pack.provenance, opening } });
+    } else if (!same(pack.members, members)) packMap.set(id, { ...pack, members });
   }
   const ownedPlayerIds = new Set([...packMap.values()].flatMap(pack => pack.members.map(member => member.id)));
   next.players = [...playerMap.values()].filter(player => ownedPlayerIds.has(player.id)).sort((a, b) => compareText(a.id, b.id));

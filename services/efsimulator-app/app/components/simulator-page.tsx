@@ -181,7 +181,7 @@ function SimulatorSelection({ chosenId }: { chosenId: string }) {
         </div>}
       </div>
     </section>
-    {result && session && <SimulatorResults key={result.id} batch={result} players={session.snapshot.players} packTitle={session.snapshot.packTitle} animate={animateId === result.id} busy={busy} onContinue={() => {
+    {result && session && <SimulatorResults key={result.id} batch={result} players={session.snapshot.players} opening={pack?.saleId === session.saleId ? pack.provenance?.opening : undefined} packTitle={session.snapshot.packTitle} animate={animateId === result.id} busy={busy} onContinue={() => {
       if (pending) void execute("acknowledge", undefined, pending.id); else { setReplayId(null); setAnimateId(null); }
       window.setTimeout(() => actionRef.current?.focus(), 0);
     }} />}

@@ -2,7 +2,7 @@ import { playerGrade } from '../../services/efsimulator-app/lib/catalog-order.mj
 import { orderSimulatorResults } from '../../services/efsimulator-app/lib/simulator/result-order.mjs';
 import { START, END, H, VOLLEY_AT, ease } from './camera.mjs';
 import { composedCard } from './composition.mjs';
-import { findClub, snapshotUniform } from './uniforms.mjs';
+import { findClub, snapshotUniform, withCatalogKit } from './uniforms.mjs';
 import { createAdaptiveQuality, drawingSize } from './playback-quality.mjs';
 import { createMeter } from './playback-metrics.mjs';
 
@@ -19,19 +19,23 @@ export function playerFilmTime(playerType,elapsedMs){
 
 // Use the same leader as the app's visible result. The app owns the picture
 // and the entire transaction; the scene only needs the selected shirt.
-function profileFor({count,results,players,leaderId},data){
+function profileFor({count,results,players,leaderId,shirt:overlay},data){
   if((count!==1&&count!==10)||results.length!==count)throw Error('Invalid draw count');
   if(leaderId===null&&results.every(r=>r.kind==='standard'))return {standard:true};
   const {result,player}=orderSimulatorResults(results,players)[0];
   if(result.kind!=='special'||!player||player.id!==leaderId)throw Error('Opening leader mismatch');
+  // A valid publication replaces the entire print. Never combine its team
+  // with an old number. Built-in data is only for legacy publications.
+  const current=overlay?.id===leaderId?overlay:null;
+  const details=current??{...data.teams?.[leaderId],...data.prints?.[leaderId]};
   if(player.playerType===3){
-    const club=findClub(data.teams?.[leaderId]?.team);
+    const club=findClub(details.team);
     return {trend:true,cardId:leaderId,playerType:3,teamId:club?.id??null};
   }
-  const metadata={[leaderId]:{...data.teams?.[leaderId],...data.prints?.[leaderId]}};
+  const metadata={[leaderId]:details};
   const shirt=snapshotUniform({players},result,{metadata});
   if(!shirt)throw Error('Unavailable opening uniform');
-  return {...shirt,cardId:leaderId,playerType:player.playerType,grade:playerGrade(player).label};
+  return {...withCatalogKit(shirt,current?.kit),cardId:leaderId,playerType:player.playerType,grade:playerGrade(player).label};
 }
 
 // The former dialog selected one of three films with CSS aspect queries.
