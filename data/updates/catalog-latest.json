@@ -1,10 +1,10 @@
 {
-  "observedAt": "2026-12-23T09:04:53.983Z",
-  "runtimeVersion": "6ac79030fae041d6ad8f830d7a6352e0ba2fd9e82ba1d3705c68e12747c5e483",
-  "publicationVersion": "eb1a89f22cc675cf1334ecc4c391d10bcf8b92ced74ab7d6278a73344d78dfec",
+  "observedAt": "2026-12-23T09:31:15.053Z",
+  "runtimeVersion": "069de1d27d3e11eea71293565f218d1f9359dd838eaf7285d79a2191d9a643fc",
+  "publicationVersion": "7d4a3e4ba71fb9bfc2d4f52ac4ba9cf99a789228491d63bac471dd82611822ef",
   "rulesIdentity": {
-    "version": "catalog-rules-1.12.0",
-    "sha256": "526b318f9e2bc41b67dbc89a91c70c26924dc208d70a81d444d27434753e96c7"
+    "version": "catalog-rules-1.13.0",
+    "sha256": "563d0efe32834da801af79fc9b2836dcf47d3641cb7a830cfe61d68ce48b9eb2"
   },
   "counts": {
     "rawPlayers": 47801,
@@ -20,7 +20,7 @@
     "playersAdded": 0,
     "playersUpdated": 0,
     "packsAdded": 0,
-    "packsUpdated": 10,
+    "packsUpdated": 40,
     "archivedPacks": 0,
     "targetFiles": [
       "archive.json",
@@ -31,7 +31,7 @@
   },
   "schemaVersion": 1,
   "operation": "data_update",
-  "sourceCommit": "4457d0b288e4e2a8b675ae52fa489852a218fb3b",
+  "sourceCommit": "182a0dff979518689328937d9a4ad3ba6c4e44bc",
   "phases": {
     "bundle": "verified",
     "api": "verified",
@@ -39,11 +39,11 @@
     "github": "pending"
   },
   "evidence": {
-    "bundleSha256": "fed1054e5fe13517cdee489513859c6c401c14b723fcbf46e871f04a7d0581c3",
-    "sourceReceiptSha256": "6cd5d8f4ba1012ba2bd10424f0021bc1e280fe4eb6b8aa7467875065da2cfa96",
-    "sitesReceiptSha256": "b659d81799300a40c21942255ec412a6b6d203e9355ce9d1101d94a9d784dc3a",
+    "bundleSha256": "04a163aa6cab2c1e2eadee12cb1b920221fbf401b0dc73d3a04c2c9603632d19",
+    "sourceReceiptSha256": "8d404df1864d6e9b2bc9a48abf48af3cd4e44d55530f03a7836fb5a85b1e9c9b",
+    "sitesReceiptSha256": "104717e0f9895130298dee455e14df5207ffada2d21f0406ff1d8d4c170daa1c",
     "officialHtmlSha256": "32fdb406333d7da806da9df29302f665a7354185cddaa47c87cd8af2a5b538a0",
     "efhubHtmlSha256": "30adc13a2b147ec4c0c0afcaea0f09aaf562dc92098bee7b9e6d012a6fe3495b"
   },
-  "runId": "8627ecc46cadac6d81bc343aa450d2ba0573c920820a02abf0e04874b76f1b40"
+  "runId": "ba6a5016a41330764fb4b21e1828dc805c85dfeedd19984e3476d80b18ac88e3"
 }
