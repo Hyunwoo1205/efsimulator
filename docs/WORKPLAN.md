@@ -12,7 +12,7 @@
 - 다음 작업: 없음 — 이후 단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
-- 데이터 유지보수: T062 — T061의 맨체스터 유나이티드 회차를 재검토하고 검토된 명단에서 누락된 Epic의 자동 연결을 검증한다.
+- 데이터 유지보수: T065 — T062의 누락 Epic 연결을 12월 21일 두 회차에 적용하고 기존 예약을 월요일 11시·목요일 17시(한국시간)로 변경했다.
 - 미리보기 유지보수: T060 — Big Time과 Epic이 함께 있는 팩은 가운데에 Big Time 1장과 양옆에 Epic 최대 2장을 표시한다. 전체 명단의 첫 등급은 Big Time이다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
@@ -162,6 +162,7 @@ C114는 11월5일 세 공식 상품과 EFHub 팩의 identity 확인 및 반영 �
 
 | 조건 ID | 최신 결정 | 영향 단계 / 선행 조건 / 처리 순서 | 상태 |
 | --- | --- | --- | --- |
+| C154 | 현행 자료를 다시 갱신하고 매주 월요일 11시·목요일 17시에 자동 갱신 | T065/R6. 판매 회차와 전체 특수 카드 검토 → 잠금 채택 → 가공·종료·발행·검증 | 기존 예약 활성화와 다음 실행 시각 확인. 수동 갱신 단계는 T065와 모니터에 기록 |
 | C153 | 판매 종료 탭에서만 Big Time·Epic·Show Time을 최신 출시순으로 통합 | T064/R6, 공용 목록 보존 | 나머지 등급과 판매 중·시뮬레이터 순서 대조 |
 | C152 | 기존 chatgpt.site 주소에서 새 도메인으로 자동 이동 | T063/R6, DNS·HTTPS 확인 후 공개 페이지 이동 | 경로·쿼리·화면 위치와 원래 API 동작 검증 |
 | C151 | 세 등급만 발리슛, 다른 선수는 후퇴 뒤 착지, 트렌드는 일반 카드의 제자리에 오버롤·포지션·연결 팀 순차 공개 | T059/R6, 기존 결과와 카메라 유지 | [37절](OPENING_3D.md) v26 공개 |
@@ -4753,7 +4754,7 @@ API·3D 파일과 다른 호스트는 기존 처리를 사용한다. 도메인�
 - 단계: R6
 - 상태: 완료
 - 이전: T063
-- 다음: 없음
+- 다음: T065
 
 C153에 따라 [선수팩](https://efsimulator.xyz.ci/packs)의 판매 종료 탭에서만 Big Time·Epic·Show Time 팩을 한 그룹으로 묶어 최신 출시일 순으로 표시한다. 출시일이 같으면 기존 판매 회차 ID 순서로 정렬하고 날짜가 없으면 그룹 끝에 배치한다. 이후에는 트렌드, 하이라이트, 등급 미확인 순서가 유지된다.
 
@@ -4778,3 +4779,42 @@ C153에 따라 [선수팩](https://efsimulator.xyz.ci/packs)의 판매 종료 �
 | `services/efsimulator-app/app/components/simulator-page.tsx` | 검토 결과 변경 불필요 | 시뮬레이터의 판매 중·종료 목록을 원본 그대로 전달 |
 | `services/efsimulator-app/app/components/pack-picker.tsx` | 검토 결과 변경 불필요 | 기존 등급별 순서와 검색 동작 유지 |
 | `services/efsimulator-app/lib/simulator/result-order.mjs` | 검토 결과 변경 불필요 | 개봉 결과의 등급·오버롤 순서 유지 |
+
+## T065 — 12월 21일 Epic 두 회차 검토와 예약 변경
+
+- 단계: R6
+- 상태: 완료
+- 이전: T064
+- 다음: 없음
+
+사용자 결정 C154에 따라 기존 예약 하나를 한국시간 매주 월요일 11시와 목요일 17시에 실행하도록 활성화했다. 저장한 일정에서 첫 실행은 2026년 12월 24일 17시이며 다음은 28일 11시다. 예약을 저장한 시점에 향후 실행 결과를 미리 기록하지 않는다.
+
+이번 수동 갱신은 기존의 누락 Epic 연결 요청과 T062의 검토 절차를 따른다. [일본](https://www.konami.com/efootball/ja/topic/promotion/agent/1475/)과 [유럽 클럽 공격수](https://www.konami.com/efootball/en/topic/promotion/agent/1558/) 모두 공지와 PESDB는 12월 21일, EFHub의 제목·slug는 21 Dec, 상세의 원본 date는 12월 17일이다. 원본 date는 유지한다. 두 회차의 공식 전체 인원은 각 150명이고 판매 종료는 2026-12-28 01:59:59 UTC다.
+
+| 공식 회차 | EFHub 상세 | 명단에서 추가 확인된 Epic |
+| --- | --- | --- |
+| Epic: Japan | `japan-selection-21-dec-26` | 나카무라 슌스케, 가와구치 요시카쓰, 나카자와 유지 |
+| Epic: European Clubs Attackers | `european-clubs-selection-attackers-21-dec-26` | 즐라탄 이브라히모비치, 마이클 오언, 다비드 비야 |
+
+각 회차의 EFHub 신규 목록 11명과 같은 회차 PESDB 11명의 문자열 카드 ID를 전량 대조했다. 상세에 표시된 8명은 모두 원본 타입 6이며 차집합 3명은 각 선수의 원본 타입 5로 확인했다. 상세 표시 인원과 유효 특수 인원을 구분하고 일반 선수 139명은 수량으로 보존한다. 두 회차의 검토 기록만 추가하고 규칙 버전 1.11.1에 검토 레지스트리 해시를 연결한다. 기존 파서·수집기·가공·가격 정책을 유지한다. 정기 실행 중 신규 회차를 임의 승인하지 않는다.
+
+이전 CURRENT를 지정해 규칙을 채택한 뒤 원본과 가공 데이터, 발행본을 대조했다. 전체 테스트 836개와 API 테스트 180개가 통과했다. 동일한 관측을 재실행해 같은 버전과 SQL을 확인했고 다시 적용해도 추가 변경이 없었다. 두 회차에서 특수 카드 22장을 추가하고 종료된 두 팩을 보관 목록으로 옮겼다. 실제 세대 저장과 원격 API, 세 사이트 대조, 고정 영수증 및 CI 결과는 모니터의 hosting.pipeline에 단계별로 기록한다.
+
+### 파일 최신화 검토
+
+| 파일 | 결과 | 근거 |
+| --- | --- | --- |
+| `docs/WORKPLAN.md` | 수정 | C154 요청과 회차 검토 근거, 저장·발행 절차 |
+| `docs/ROADMAP.md` | 수정 | 기존 3D 작업과 분리한 자료 유지보수 |
+| `docs/AUTOMATION.md` | 수정 | 한국시간 주 2회 실행으로 기존 일정 변경 |
+| `docs/FILE_SYNC.json` | 수정 | 영향 파일의 검토 작업 갱신 |
+| `data/research/catalog-sale-mappings.json` | 수정 | 두 판매 회차의 공식 기한 및 전체 특수 ID 대조 |
+| `services/catalog-api/policy/approved-mappings.json` | 수정 | 검토한 두 매핑의 해시와 근거 |
+| `services/catalog-api/policy/rules.lock.json` | 수정 | 검토 레지스트리의 변경 해시와 버전 |
+| `data/updates/catalog-latest.json` | 수정 | T036의 별도 발행 요약 영수증 |
+| `AGENTS.md` | 검토 결과 변경 불필요 | T062 검토 범위와 T036 완료 기준 유지 |
+| `config/catalog-automation.json` | 검토 결과 변경 불필요 | 예약과 사이트 식별자는 그대로 유지 |
+| `docs/CATALOG_DATA_CONTRACT.md` | 검토 결과 변경 불필요 | 기존 T062 명단 검증과 원본 인원 보존 |
+| `services/catalog-api/scripts/lifecycle/collect-cycle.mjs` | 검토 결과 변경 불필요 | 승인된 ID로 누락 Epic 연결 |
+| `services/catalog-api/scripts/lifecycle/html-sources.mjs` | 검토 결과 변경 불필요 | 기존 독립 명단 파서 사용 |
+| `services/catalog-api/scripts/lifecycle/run-cycle.mjs` | 검토 결과 변경 불필요 | 고정 진입점과 HTML 재실행 유지 |

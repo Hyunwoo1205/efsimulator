@@ -433,6 +433,40 @@
         "https://efhub.com/players/88047634878080 DOM SHA256 76fd12c18c36f022a3c56ba04aa89ac338aa1eaab4e66ee2fd52d58257ab63a9",
         "https://efhub.com/players/88047634878520 DOM SHA256 66150ea6b245e89d9f5c9447970a1ba8416aac3d72f6bbe41efcf12df37fad50"
       ]
+    },
+    {
+      "saleId": "european-clubs-selection-attackers-21-dec-26::2026-12",
+      "reviewId": "T065-Dec21-reviewed-Epic-rosters",
+      "authority": "user_authorized_mapping_with_complete_source_review",
+      "mappingSha256": "f064270daa67c9218dd5fc8340a26e89c1e0eae54f584f3f884670476ab9f8b7",
+      "evidenceRefs": [
+        "private catalog-runtime/reviewed-evidence/T065/source-observations.json SHA256 b735290db0fafffa3e8efb1cabb8582ef01a0da5ca35156be72ff34b1bcda767",
+        "https://efootball-web.konami.net/probability_kr.php DOM SHA256 32fdb406333d7da806da9df29302f665a7354185cddaa47c87cd8af2a5b538a0",
+        "https://efhub.com/new-players DOM SHA256 914916429ea809fe976a947b4033cb88d88c2c7e70da5e2e7f92bb465cdd0f03",
+        "https://efhub.com/packs/european-clubs-selection-attackers-21-dec-26 DOM SHA256 f62569156b1437ca3d152c8a7fbc27a3f6106ff3b70bafb57401e0a4fd17fda4",
+        "https://www.konami.com/efootball/en/topic/promotion/agent/1558/ DOM SHA256 d6c8f925154d1f7d4ae80653841c9c06b7a9dd786a2e3c9d233187389435d2a9",
+        "https://pesdb.net/efootball/packs/european-clubs-attackers-2026-12-21 DOM SHA256 e8fbde48f95c47904032439f01dca05039478dd30ff0e787a99b299c55d74d5d",
+        "https://efhub.com/players/88046292699674 DOM SHA256 491f2948e3d6a02cc04e0f75fed6e8fb8fc4d5eb913626ddaade2dff6b4ee1c6",
+        "https://efhub.com/players/88047634881812 DOM SHA256 618e66c972ea23312f3a81884306128ecadf169639e40fb718f18ac406b0906e",
+        "https://efhub.com/players/88047635009046 DOM SHA256 f01639828316c12b9d5a7cad81aedbe5c0a165bde72bd082300ca8c0d8a53895"
+      ]
+    },
+    {
+      "saleId": "japan-selection-21-dec-26::2026-12",
+      "reviewId": "T065-Dec21-reviewed-Epic-rosters",
+      "authority": "user_authorized_mapping_with_complete_source_review",
+      "mappingSha256": "58b8da80407d8e887d0b4e5404a2b46a161de2ffb3f3fbdf6b02fbca06fe9311",
+      "evidenceRefs": [
+        "private catalog-runtime/reviewed-evidence/T065/source-observations.json SHA256 b735290db0fafffa3e8efb1cabb8582ef01a0da5ca35156be72ff34b1bcda767",
+        "https://efootball-web.konami.net/probability_kr.php DOM SHA256 32fdb406333d7da806da9df29302f665a7354185cddaa47c87cd8af2a5b538a0",
+        "https://efhub.com/new-players DOM SHA256 914916429ea809fe976a947b4033cb88d88c2c7e70da5e2e7f92bb465cdd0f03",
+        "https://efhub.com/packs/japan-selection-21-dec-26 DOM SHA256 1e1d9668bb81fde8fd0fd305ed7edde582b7c61aca9f270d29628ef55a6f0a37",
+        "https://www.konami.com/efootball/ja/topic/promotion/agent/1475/ DOM SHA256 87fcbe86118cad03eb875a8457437522665ed5490d12af8eb55a419d50ffa737",
+        "https://pesdb.net/efootball/packs/japan-2026-12-21 DOM SHA256 0f206b18191b657fb5b2e61426ceac11c6c2fdf94cb1a3b46153ff6405e9b325",
+        "https://efhub.com/players/88047634874503 DOM SHA256 d8fd4c9d46a4cad83030f130ffd6446b8ec4237388e8658ee8cb2e1ee1323522",
+        "https://efhub.com/players/88047634874523 DOM SHA256 a2e7766fa325b8efc9fac525f2058bb51b396682f8690881e5f3cb84a17a30ad",
+        "https://efhub.com/players/88047634874531 DOM SHA256 fdcf9490ba16d7b79f7cbb703496de797be82724b030959563f1f49a310146e3"
+      ]
     }
   ]
 }

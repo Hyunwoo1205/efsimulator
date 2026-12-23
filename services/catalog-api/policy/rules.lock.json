@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "catalog-rules-1.11.0",
-  "reviewId": "T062-Epic-roster-supplement",
+  "version": "catalog-rules-1.11.1",
+  "reviewId": "T065-Dec21-reviewed-Epic-rosters",
   "files": [
     {
       "path": "lib/catalog-contract.mjs",
@@ -49,7 +49,7 @@
     },
     {
       "path": "policy/approved-mappings.json",
-      "sha256": "e0b42036caaee7173594658ca91f1e229e5b3004b454098903186ab1f49d3fcd"
+      "sha256": "23d53665106c011fd0fd46f2dd837eff1732bd98896fa486ebe33d3b55531de6"
     }
   ]
 }
