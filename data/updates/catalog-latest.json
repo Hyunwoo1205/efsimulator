@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
   "operation": "data_update",
-  "observedAt": "2026-12-25T00:12:49.388Z",
-  "sourceCommit": "53633936286ae188564859ddce4bf48404d81858",
+  "observedAt": "2026-12-25T02:27:00.194Z",
+  "sourceCommit": "98e6e192cb021205dd6b040828508c40d6e3fbb9",
   "rulesIdentity": {
-    "version": "catalog-rules-1.14.0",
-    "sha256": "ac8fbb531bd638ddd32a92e36dd03c6205cf009141b2342abd1dd312a45cf9bf"
+    "version": "catalog-rules-1.15.0",
+    "sha256": "3f94b1e4b8654f944c2563b7bbe67e105bcfec030fcfafe274c12d55967b3e31"
   },
-  "runtimeVersion": "069ba4b96fa07d97f6bde4d80cc84cfccee2b7b0d5a3728d0b29ecd7f0bf944e",
-  "publicationVersion": "46601089e6a2fdec29b65ebda243321bc29698cfa347f446d7a6eb3171bdb6b8",
+  "runtimeVersion": "f7b948c200e23dd1cc7c7170b023b005dd5922b8767b049680897aa570efdcee",
+  "publicationVersion": "1f550a7e7c4bcc4bd378e1c623cdb169b5c5ff5c091892f3fc864d38386609c4",
   "counts": {
-    "rawPlayers": 47813,
-    "rawPacks": 1733,
-    "players": 475,
-    "packs": 41,
-    "live": 5,
+    "rawPlayers": 47858,
+    "rawPacks": 1737,
+    "players": 520,
+    "packs": 45,
+    "live": 9,
     "archive": 36
   },
   "changes": {
-    "rawPlayersAdded": 12,
-    "rawPacksAdded": 1,
-    "playersAdded": 12,
+    "rawPlayersAdded": 45,
+    "rawPacksAdded": 4,
+    "playersAdded": 45,
     "playersUpdated": 0,
-    "packsAdded": 1,
-    "packsUpdated": 2,
+    "packsAdded": 4,
+    "packsUpdated": 7,
     "archivedPacks": 0,
     "targetFiles": [
       "archive.json",
@@ -44,11 +44,11 @@
     "github": "pending"
   },
   "evidence": {
-    "bundleSha256": "67e226e3c7ba4a57b3b56086ba7d9394a3a720b9b4e4cdee9ebf3ae069fc17bb",
-    "sourceReceiptSha256": "f7991aa343e52add9c6b4bb1a50fafcf120c908d4ff5e79dc0fa56c67c9cbe7a",
-    "sitesReceiptSha256": "480d69c6aef49c8d6f64cb58ad7710363187bba1c839cbfa24c011d7a8f2f0be",
-    "officialHtmlSha256": "d152af928570ce339e929bae88f2eae60b414db89ad1b7ff48246e27c4550ba5",
-    "efhubHtmlSha256": "1b8a8c57c4847402feb2ae99878747d974226c1a562946fc2030879eb36ee3ea"
+    "bundleSha256": "fdb812846c8a9a35e1c1500edb4eded71c800f5c98af7457ddf45aeb7fa2ec14",
+    "sourceReceiptSha256": "9e0d01d93695e58ab1fc5a17933af7fce0fc6e075bb15ed473c18ee729320cc6",
+    "sitesReceiptSha256": "f2729cbcf745ed8035db2ab1496e56c5ec950fea56579d35eb0d8e4706df477e",
+    "officialHtmlSha256": "a33d1063f18b58da9f3de2d8cbf3bcafac467a7a11ed8878dfc365dd035dc3a5",
+    "efhubHtmlSha256": "9b423a4561aa76e47e0c362bad54b1aa9a7bc7cd433db9e63ab8819590540b51"
   },
-  "runId": "aa8f36a77fcff1d74fdf4d31db1cc8c9972f407318ea74c21f0660b0bd4829e9"
+  "runId": "5a17513594d6851e464e0a651794bcb4771ddbbbb185a94d6ea6c7bf87ed85d8"
 }
