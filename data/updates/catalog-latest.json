@@ -1,34 +1,40 @@
 {
   "schemaVersion": 1,
   "operation": "data_update",
-  "observedAt": "2026-12-24T08:06:47.419Z",
-  "sourceCommit": "d6d3ef4519354c802f302ff992c68b4052401bab",
+  "observedAt": "2026-12-25T00:12:49.388Z",
+  "sourceCommit": "53633936286ae188564859ddce4bf48404d81858",
   "rulesIdentity": {
-    "version": "catalog-rules-1.13.0",
-    "sha256": "563d0efe32834da801af79fc9b2836dcf47d3641cb7a830cfe61d68ce48b9eb2"
+    "version": "catalog-rules-1.14.0",
+    "sha256": "ac8fbb531bd638ddd32a92e36dd03c6205cf009141b2342abd1dd312a45cf9bf"
   },
-  "runtimeVersion": "1872b3745c1c9fc8d412c060f1d834a084050e90a6c528f1ed1ffaab48d4c9ee",
-  "publicationVersion": "e6a5e65cc4ac74dfbcdfd2eea418e4aa6fa97074cedb7130dceb001ccab678e9",
+  "runtimeVersion": "069ba4b96fa07d97f6bde4d80cc84cfccee2b7b0d5a3728d0b29ecd7f0bf944e",
+  "publicationVersion": "46601089e6a2fdec29b65ebda243321bc29698cfa347f446d7a6eb3171bdb6b8",
   "counts": {
-    "rawPlayers": 47801,
-    "rawPacks": 1732,
-    "players": 463,
-    "packs": 40,
-    "live": 4,
+    "rawPlayers": 47813,
+    "rawPacks": 1733,
+    "players": 475,
+    "packs": 41,
+    "live": 5,
     "archive": 36
   },
   "changes": {
-    "rawPlayersAdded": 0,
-    "rawPacksAdded": 0,
-    "playersAdded": 0,
+    "rawPlayersAdded": 12,
+    "rawPacksAdded": 1,
+    "playersAdded": 12,
     "playersUpdated": 0,
-    "packsAdded": 0,
-    "packsUpdated": 0,
-    "archivedPacks": 4,
+    "packsAdded": 1,
+    "packsUpdated": 2,
+    "archivedPacks": 0,
     "targetFiles": [
       "archive.json",
       "live.json",
-      "logs/api_updates.jsonl"
+      "logs/api_updates.jsonl",
+      "logs/packs_raw_updates.jsonl",
+      "logs/players_raw_updates.jsonl",
+      "processed/packs.json",
+      "processed/players.json",
+      "raw/packs_raw.json",
+      "raw/players_raw.json"
     ]
   },
   "phases": {
@@ -38,11 +44,11 @@
     "github": "pending"
   },
   "evidence": {
-    "bundleSha256": "1186f43b01c4a078b6275994041b7d9c211b67ca4678ac007dd4046d0f003f67",
-    "sourceReceiptSha256": "449340216843b23aee1410399ec66d7e854e65c7c4c605f4c3100f979ce541ac",
-    "sitesReceiptSha256": "7833e0800db9b445d813e7f58d87c13f79649b615fe5c7d787976ae7f39d9eee",
-    "officialHtmlSha256": "08f7a94f4e2fd60b4ee01b6d582d103c7576213cc65a52f8f00aedaf8f280b46",
-    "efhubHtmlSha256": "5d5499e4297ab316117271ed1681bb9b22ffe257ef2abc41c5af2b35422cec4b"
+    "bundleSha256": "67e226e3c7ba4a57b3b56086ba7d9394a3a720b9b4e4cdee9ebf3ae069fc17bb",
+    "sourceReceiptSha256": "f7991aa343e52add9c6b4bb1a50fafcf120c908d4ff5e79dc0fa56c67c9cbe7a",
+    "sitesReceiptSha256": "480d69c6aef49c8d6f64cb58ad7710363187bba1c839cbfa24c011d7a8f2f0be",
+    "officialHtmlSha256": "d152af928570ce339e929bae88f2eae60b414db89ad1b7ff48246e27c4550ba5",
+    "efhubHtmlSha256": "1b8a8c57c4847402feb2ae99878747d974226c1a562946fc2030879eb36ee3ea"
   },
-  "runId": "86f589f2471bb40645c10a6ef0ab06c0ef18ab5df0fe9de15185794cd269cd5e"
+  "runId": "aa8f36a77fcff1d74fdf4d31db1cc8c9972f407318ea74c21f0660b0bd4829e9"
 }
