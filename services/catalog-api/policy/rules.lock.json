@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "version": "catalog-rules-1.14.0",
-  "reviewId": "T068-automatic-sales",
+  "version": "catalog-rules-1.15.0",
+  "reviewId": "T069-official-listing",
   "files": [
     {
       "path": "lib/catalog-contract.mjs",
-      "sha256": "bffb22fe3d831b32ad9442c1048ce95b7004e34455fb8b545d77a96f9ec25b38"
+      "sha256": "fd3d7b5798cee16f1e92b0f3dd5bcb6a7f77f980f5507122d90d4f857a27a77c"
     },
     {
       "path": "lib/catalog-lifecycle.mjs",
-      "sha256": "53304780e7141d03c6b4ab4dcc62ce34be2d7a45d4afef296c3d87aabbc458ae"
+      "sha256": "9c95b46fd4bce64ccf18bf96bb7c47739bae0d4ff296c7101d173405d6c47616"
     },
     {
       "path": "lib/catalog-api.mjs",
@@ -21,15 +21,15 @@
     },
     {
       "path": "scripts/lifecycle/collect-cycle.mjs",
-      "sha256": "7ed7069a270341edf663e0e9aa590542f517187e72a7ffb583dd93e711bdfe5b"
+      "sha256": "23816dbe7248938afb7ef68c60c6c17a08e4474ba8fef1460fbf714dc4a18cce"
     },
     {
       "path": "scripts/lifecycle/automatic-sales.mjs",
-      "sha256": "5eaf673a680101d0ceb59a286c5ee884b59cf4bdb8fd77a3dd6429b9ac293425"
+      "sha256": "77d7691445690793d13ecbbc9d06655b2beda83a45c67cda510051a423a255ab"
     },
     {
       "path": "scripts/lifecycle/collection-receipt.mjs",
-      "sha256": "5c1a3d3f3a7d0859e65769a7aea48fc2b9b1edcf99dafb78585c5fc1f7c5b920"
+      "sha256": "c39de5c956d11eee44aa4f9c7fa66e7352bd42b379348a0f813cb646c96ee81a"
     },
     {
       "path": "scripts/lifecycle/html-sources.mjs",
@@ -37,11 +37,11 @@
     },
     {
       "path": "scripts/lifecycle/workspace.mjs",
-      "sha256": "9ad3146e537f746f852ba6af41d089d9406e430000093a6560f55ed56e807677"
+      "sha256": "9f6c6ecfb1a8254f0128a73334b1dabef60a3a6937423b719cc4933614548608"
     },
     {
       "path": "scripts/lifecycle/run-cycle.mjs",
-      "sha256": "ffd2d6bf5c95847a9290de565d571c1aa4eea2d8f732faee565ee577d621217d"
+      "sha256": "c5602bd01c17a38743ea5fc7a2fde821fbe7aab6e8207fd8cf0c8fc22ae193a4"
     },
     {
       "path": "scripts/lifecycle/publication.mjs",
@@ -56,5 +56,5 @@
       "sha256": "0fee26095669504028c70e8ec5e4f4637e584b910e6d51f81a24d622b140514e"
     }
   ],
-  "openingBookSha256": "995269430f55ed3642d2a3c5ab5f584354968790f5ce2179d4dfac0939b5af1e"
+  "openingBookSha256": "f177fb5840662d8541e2e476ed95e1d53732c466fc9d91eedd5f1ee0c2eedc55"
 }

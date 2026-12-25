@@ -1,3 +1,4 @@
+import { readOfficialHistory } from './automatic-sales.mjs';
 import { createHash, randomUUID } from 'node:crypto';
 import { open, readFile, appendFile, mkdir, rename, rm, lstat } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -260,7 +261,8 @@ export async function applyCycle({ root, officialObservation, historicalOfficial
       let receiptSha256 = null;
       let releaseUpdates = [];
       if (receipt) {
-        const verified = await replayCollectionReceipt({ receipt, retained: loaded.state.packs, rawPlayers: loaded.rawPlayers, rawPacks: loaded.rawPacks, now, approval: policy.approval, rulesIdentity: policy.rulesIdentity });
+        const verified = await replayCollectionReceipt({ receipt,
+          history: receipt.discovery ? await readOfficialHistory(root,now) : [], retained: loaded.state.packs, rawPlayers: loaded.rawPlayers, rawPacks: loaded.rawPacks, now, approval: policy.approval, rulesIdentity: policy.rulesIdentity });
         if (candidates !== undefined && canonical(candidates) !== canonical(verified.candidates)) fail('Caller candidates differ from replayed HTML');
         if (officialObservation !== undefined && canonical(officialObservation) !== canonical(verified.officialObservation)) fail('Caller official observation differs from replayed HTML');
         const verifiedHistorical = verified.historicalOfficial ?? {};

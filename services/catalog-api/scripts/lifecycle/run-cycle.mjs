@@ -4,6 +4,7 @@ import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
+import { readOfficialHistory } from './automatic-sales.mjs';
 import { collectCycle } from './collect-cycle.mjs';
 import { loadWorkspace, applyCycle } from './workspace.mjs';
 import { generatePublication, assertPublicationRows } from './publication.mjs';
@@ -92,7 +93,8 @@ export async function runCycle({ root, mappingsPath, publicationOut = join(root,
   const source = reviewedCachePath
     ? await collectReviewedCache({ ...JSON.parse(await readFile(reviewedCachePath, 'utf8')), mappingsDocument: mappingFile,
       rulesIdentity: before.policy.rulesIdentity, approval: before.policy.approval, rawPlayers: before.rawPlayers, rawPacks: before.rawPacks, checkedAt: now })
-    : await collectCycle({ mappings, discovery, retained: before.state.packs, mappingsDocument: mappingFile, rulesIdentity: before.policy.rulesIdentity, rawPlayers: before.rawPlayers, rawPacks: before.rawPacks, fetchHtml, manualCollection, historicalArchive, maxRequests, now: () => new Date(now) });
+    : await collectCycle({ mappings, discovery, history: discovery ? await readOfficialHistory(root,now) : [],
+      retained: before.state.packs, mappingsDocument: mappingFile, rulesIdentity: before.policy.rulesIdentity, rawPlayers: before.rawPlayers, rawPacks: before.rawPacks, fetchHtml, manualCollection, historicalArchive, maxRequests, now: () => new Date(now) });
   const applied = await applyCycle({ root, candidates: source.candidates, officialObservation: source.officialObservation,
     historicalOfficial: source.historicalOfficial, pending: source.pending, sources: source.sources,
     receipt: source.receipt, now, expectedVersion: before.current.version });

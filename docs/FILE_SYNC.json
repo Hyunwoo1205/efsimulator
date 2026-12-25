@@ -282,7 +282,7 @@
         "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때",
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "README.md",
@@ -309,7 +309,7 @@
       "update_when": [
         "설치·실행·검증·표본 범위·진입 문서·공개 상태 변경"
       ],
-      "reviewed_in": "T038"
+      "reviewed_in": "T069"
     },
     {
       "path": "_headers",
@@ -905,7 +905,7 @@
         "자동 갱신 경로·완료 기준·검증·대상 또는 기록 schema 변경 시",
         "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "docs/CATALOG_DATA_CONTRACT.md",
@@ -922,7 +922,7 @@
         "T051 검토된 section11/detail8 first-import 보정과 raw 원본 수/상세 관측 수 분리 계약을 변경할 때",
         "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "docs/CHATGPT_WORK_HANDOFF.md",
@@ -1095,7 +1095,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "docs/FILE_SYNC_AUDIT.md",
@@ -1211,7 +1211,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "docs/SIMULATOR_PLAN.md",
@@ -1405,7 +1405,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "docs/reference/ARCHITECTURE_BEFORE_PROBABILITY_SCOPE.md",
@@ -1969,7 +1969,7 @@
         "API 계약·schema·업로드/연동·배포 준비·공식 지원 source 갱신",
         "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "services/catalog-api/app/api/admin/[[...path]]/route.ts",
@@ -3265,7 +3265,7 @@
         "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경",
         "공식 판매 회차의 등록일 근거, 기존 가공 날짜 보존 또는 보관 회차 정정 기준이 바뀔 때"
       ],
-      "reviewed_in": "T067"
+      "reviewed_in": "T069"
     },
     {
       "path": "services/catalog-api/lib/catalog-lifecycle.mjs",
@@ -3285,7 +3285,7 @@
         "공식 판매 회차의 등록일 근거, 기존 가공 날짜 보존 또는 보관 회차 정정 기준이 바뀔 때",
         "개봉용 문서 해시 또는 카드별 표시 계약을 변경할 때"
       ],
-      "reviewed_in": "T067"
+      "reviewed_in": "T069"
     },
     {
       "path": "services/catalog-api/lib/connector-context.ts",
@@ -3497,7 +3497,7 @@
         "개봉용 문서 해시 또는 카드별 표시 계약을 변경할 때",
         "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "services/catalog-api/postcss.config.mjs",
@@ -3729,7 +3729,7 @@
         "T062 승인 회차의 누락 Epic 자동 연결·원본 표시 인원·카드 타입 검증 조건 변경",
         "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "services/catalog-api/tests/automatic-sales.test.mjs",
@@ -3745,23 +3745,26 @@
       "update_when": [
         "신규 회차 자동 연결, 독립 근거 또는 누락 카드 판정이 달라질 때"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "services/catalog-api/scripts/lifecycle/automatic-sales.mjs",
-      "role": "공식 판매 회차와 독립 명단을 대조하는 자동 연결 및 충돌 판정",
+      "role": "공식 확률표 이력과 명단을 대조해 회차·업데이트일과 카드 구성을 검증",
       "priority": "P0",
       "related_paths": [
+        "docs/CATALOG_DATA_CONTRACT.md",
         "services/catalog-api/scripts/lifecycle/collect-cycle.mjs",
         "services/catalog-api/scripts/lifecycle/collection-receipt.mjs",
         "services/catalog-api/scripts/lifecycle/html-sources.mjs",
-        "docs/CATALOG_DATA_CONTRACT.md",
+        "services/catalog-api/scripts/lifecycle/run-cycle.mjs",
+        "services/catalog-api/scripts/lifecycle/workspace.mjs",
         "services/catalog-api/tests/automatic-sales.test.mjs"
       ],
       "update_when": [
-        "신규 회차 자동 연결, 독립 근거 또는 누락 카드 판정이 달라질 때"
+        "신규 회차 자동 연결, 독립 근거 또는 누락 카드 판정이 달라질 때",
+        "공식 행 변경일 또는 실명 Epic 자동 검증 조건 변경"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "services/catalog-api/scripts/lifecycle/collection-receipt.mjs",
@@ -3779,7 +3782,7 @@
         "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경",
         "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "services/catalog-api/scripts/lifecycle/html-sources.mjs",
@@ -3880,7 +3883,7 @@
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경",
         "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "services/catalog-api/scripts/lifecycle/verify-sites.mjs",
@@ -3911,7 +3914,7 @@
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경",
         "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T068"
+      "reviewed_in": "T069"
     },
     {
       "path": "services/catalog-api/scripts/npm-install.mjs",
@@ -9325,7 +9328,7 @@
         "팩 구성, 카드별 구단이나 실제 유니폼 근거 변경 시",
         "소속·마킹·카드별 배색 또는 홈 도안 근거를 검토할 때 규칙 잠금 해시와 함께 갱신"
       ],
-      "reviewed_in": "T068",
+      "reviewed_in": "T069",
       "role": "카드 소속·시즌별 마킹과 대표 홈 유니폼 색상·무늬·근거 색인"
     }
   ]

@@ -62,6 +62,24 @@ export function assertRawPack(pack) {
   return pack;
 }
 
+// The update date is a verified KR probability-table observation, not
+// the date on which an announcement was published or an EFHub card created.
+export function assertOfficialListing(listing, sale) {
+  const proof = x => object(x) && timestamp(x.observedAt) && /^[a-f0-9]{64}$/.test(x.sha256)
+    && (x.receiptSha256 === null || /^[a-f0-9]{64}$/.test(x.receiptSha256));
+  requireValue(proof(listing) && listing.authority === 'konami_kr_probability_first_seen'
+    && listing.sourceUrl === 'https://efootball-web.konami.net/probability_kr.php'
+    && listing.officialTitle === sale.officialTitle && listing.totalPlayerCount === sale.totalPlayerCount
+    && timestamp(listing.endsAt) && Date.parse(listing.endsAt) === Date.parse(sale.endsAt)
+    && Date.parse(listing.observedAt) < Date.parse(sale.endsAt)
+    && listing.observedOn === new Date(Date.parse(listing.observedAt) + 9*3600000).toISOString().slice(0,10),
+    'Invalid official listing observation');
+  const absent = listing.previousAbsence;
+  requireValue(absent === undefined || (proof(absent) && absent.receiptSha256
+    && Date.parse(absent.observedAt) < Date.parse(listing.observedAt)), 'Invalid previous official listing');
+  return listing;
+}
+
 /** The reviewed calendar date belongs to a single official sale, including reissues. */
 export function assertOfficialRelease(release, sale) {
   keys(release, ['authority', 'registeredOn', 'sourceUrl', 'saleId', 'officialTitle', 'endsAt', 'totalPlayerCount'], undefined, 'official release');
@@ -131,6 +149,11 @@ export function assertProcessedPack(pack) {
   requireValue(text(pack.saleId) && text(pack.officialTitle), 'Invalid processed pack identity');
   assertRawPack({ name: pack.name, slug: pack.slug, date: pack.date, playerCount: pack.playerCount });
   // Unmarked dates in pre-existing publications remain readable as retained values.
+  const listing = pack.provenance?.match?.officialListing;
+  if (listing !== undefined) {
+    assertOfficialListing(listing, pack);
+    requireValue(pack.date === listing.observedOn, 'Pack date differs from official listing');
+  }
   const release = pack.provenance?.officialRelease;
   if (release !== undefined) {
     assertOfficialRelease(release, pack);

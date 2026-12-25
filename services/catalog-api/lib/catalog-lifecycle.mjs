@@ -2,7 +2,7 @@
  * Pure application catalogue reconciliation. Raw JSON is never queried by the
  * HTTP API: it is input to this materialization step only.
  */
-import { PLAYER_FIELDS, PROCESSED_PACK_FIELDS, createDrawOptions, assertProcessedPlayer, assertRawPlayer, assertRawPack, assertProcessedPack, assertApiUpdateLog, assertRawUpdateLog, canonical as canonicalJson, compareText } from './catalog-contract.mjs';
+import { PLAYER_FIELDS, PROCESSED_PACK_FIELDS, createDrawOptions, assertProcessedPlayer, assertRawPlayer, assertRawPack, assertOfficialListing, assertProcessedPack, assertApiUpdateLog, assertRawUpdateLog, canonical as canonicalJson, compareText } from './catalog-contract.mjs';
 export { PLAYER_FIELDS } from './catalog-contract.mjs';
 export const CATALOG_FILES = Object.freeze({ players: 'processed/players.json', packs: 'processed/packs.json', active: 'live.json', archive: 'archive.json' });
 const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
@@ -105,7 +105,15 @@ function candidateProblem(candidate, observation, health, rawPlayers, rawPacks) 
   return null;
 }
 
-function needsRegistration(candidate, previous) {
+function needsRegistration(candidate, previous, observation) {
+  const match = candidate.evidence?.match;
+  if (!previous && match?.method === 'automatic_roster_v1' && match.officialListing) {
+    const listing = assertOfficialListing(match.officialListing, candidate);
+    if (listing.receiptSha256 === null) {
+      return listing.observedAt !== observation.observedAt || listing.sha256 !== observation.sha256;
+    }
+    return Date.parse(listing.observedAt) >= Date.parse(observation.observedAt);
+  }
   if (candidate.evidence?.match?.officialRelease) return false;
   return !previous || previous.slug !== candidate.packSlug || previous.officialTitle !== candidate.officialTitle
     || previous.totalPlayerCount !== candidate.totalPlayerCount || Date.parse(previous.endsAt) !== Date.parse(candidate.endsAt);
@@ -117,7 +125,7 @@ function processedPack(candidate, raw, observation, previous) {
   const evidence = JSON.parse(canonical(candidate.evidence));
   if (object(evidence.match)) delete evidence.match.officialRelease;
   return {
-    saleId: candidate.saleId, name: raw.name, slug: raw.slug, date: officialRelease?.registeredOn ?? previous.date,
+    saleId: candidate.saleId, name: raw.name, slug: raw.slug, date: evidence.match?.officialListing?.observedOn ?? officialRelease?.registeredOn ?? previous.date,
     playerCount: candidate.expectedSpecialCount,
     sourceReportedPlayerCount,
     totalPlayerCount: candidate.totalPlayerCount,
@@ -316,11 +324,11 @@ export function reconcileCatalog({ state = createLifecycleState(), rawPlayers, r
     if (previous && previous.members.some(member => !candidate.memberIds.includes(member.id))) {
       pending.push({ saleId: candidate.saleId, packSlug: candidate.packSlug, reason: 'cumulative_membership_removal_requires_review' }); continue;
     }
-    if (needsRegistration(candidate, previous)) {
+    if (needsRegistration(candidate, previous, source.observation)) {
       pending.push({ saleId: candidate.saleId, packSlug: candidate.packSlug, reason: 'official_registration_unconfirmed' }); continue;
     }
     const pack = processedPack(candidate, packRaw.get(candidate.packSlug), source.observation, previous);
-    if (pack.date && Date.parse(pack.date) > clock) fail('Future official registration date');
+    if (pack.date && (pack.provenance.match?.officialListing ? Date.parse(pack.provenance.match.officialListing.observedAt) > clock + 60_000 : Date.parse(pack.date) > clock)) fail('Future official registration date');
     for (const id of [...candidate.memberIds].sort(compareText)) {
       const player = projectPlayer(playerRaw.get(id));
       playerMap.set(id, player);
@@ -449,7 +457,7 @@ export function planRawAppend({ rawPlayers, rawPacks, retainedSales = [], candid
     if (testPacks.has(candidate.packSlug) && !same(testPacks.get(candidate.packSlug), candidate.rawPack)) problem = 'raw_pack_conflict';
     testPacks.set(candidate.packSlug, candidate.rawPack);
     problem ??= candidateProblem(candidate, source.observation, source.health, testPlayers, testPacks);
-    if (!problem && needsRegistration(candidate, retained.get(candidate.saleId))) problem = 'official_registration_unconfirmed';
+    if (!problem && needsRegistration(candidate, retained.get(candidate.saleId), source.observation)) problem = 'official_registration_unconfirmed';
     const growsRaw = !problem && (suppliedPlayers.some(player => !playerMap.has(player.id)) || !packMap.has(candidate.packSlug));
     if (!problem && source.ended && !source.historical && growsRaw) problem = 'new_product_already_ended';
     if (problem) { pending.push({ packSlug: candidate.packSlug, reason: problem }); continue; }

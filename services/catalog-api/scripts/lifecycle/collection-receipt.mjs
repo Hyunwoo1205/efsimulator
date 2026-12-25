@@ -17,12 +17,12 @@ export function receiptResultHash(result) {
   const { receipt: _receipt, ...value } = result;
   return digest(canonical(value));
 }
-export function makeCollectionReceipt({ checkedAt, rulesIdentity, mappingsDocument, rawPlayers, rawPacks, maxRequests, manualCollection = false, requests, discovery = null, retained = [], historicalArchive = null, resultSha256 }) {
+export function makeCollectionReceipt({ checkedAt, rulesIdentity, mappingsDocument, rawPlayers, rawPacks, maxRequests, manualCollection = false, requests, discovery = null, retained = [], history = [], historicalArchive = null, resultSha256 }) {
   const historical = historicalArchive !== null && historicalArchive !== undefined;
   return structuredClone({ schemaVersion: discovery ? 5 : historical ? 4 : manualCollection ? 3 : 1,
     ...(manualCollection ? { mode: 'manual' } : {}), checkedAt, rulesIdentity, mappingsDocument,
     baselineSha256: baselineFingerprint(rawPlayers, rawPacks), maxRequests, requests,
-    ...(discovery ? { discovery, retainedSha256: digest(canonical(retained)) } : {}),
+    ...(discovery ? { discovery, historySha256: digest(canonical(history)), retainedSha256: digest(canonical(retained)) } : {}),
     ...(historical ? { historicalArchive } : {}), resultSha256 });
 }
 
@@ -31,7 +31,7 @@ export function makeCollectionReceipt({ checkedAt, rulesIdentity, mappingsDocume
  * This is an integrity/reproducibility receipt, not a signature by the source site.
  * Approval and rules identities come from the workspace's separately pinned policy.
  */
-export async function replayCollectionReceipt({ receipt, rawPlayers, rawPacks, now, approval, retained = [], rulesIdentity: expectedRules } = {}) {
+export async function replayCollectionReceipt({ receipt, rawPlayers, rawPacks, now, approval, retained = [], history = [], rulesIdentity: expectedRules } = {}) {
   if (receipt?.schemaVersion === 2) {
     const { replayReviewedCacheReceipt } = await import('./reviewed-cache.mjs');
     return replayReviewedCacheReceipt({ receipt, rawPlayers, rawPacks, now, approval, rulesIdentity: expectedRules });
@@ -39,9 +39,10 @@ export async function replayCollectionReceipt({ receipt, rawPlayers, rawPacks, n
   const automatic = receipt?.schemaVersion === 5;
   const historical = receipt?.schemaVersion === 4;
   if (automatic) assert(object(receipt.discovery) && receipt.retainedSha256 === digest(canonical(retained)), 'invalid discovery or different retained sales');
+  if (automatic) assert(receipt.historySha256 === digest(canonical(history)), 'official history differs');
   const manualCollection = (receipt?.schemaVersion === 3 || historical || automatic) && receipt.mode === 'manual';
   assert(exact(receipt, ['schemaVersion', 'checkedAt', 'rulesIdentity', 'mappingsDocument', 'baselineSha256', 'maxRequests', 'requests', 'resultSha256',
-    ...(manualCollection ? ['mode'] : []), ...(historical ? ['historicalArchive'] : []), ...(automatic ? ['discovery', 'retainedSha256'] : [])])
+    ...(manualCollection ? ['mode'] : []), ...(historical ? ['historicalArchive'] : []), ...(automatic ? ['discovery', 'retainedSha256', 'historySha256'] : [])])
     && (receipt.schemaVersion === 1 || automatic || manualCollection), 'unsupported schema');
   assert(!historical || object(receipt.historicalArchive), 'historical archive envelope is absent');
   assert(iso(receipt.checkedAt) && typeof now === 'string' && Number.isFinite(Date.parse(now)) && new Date(now).toISOString() === receipt.checkedAt, 'execution clock differs');
@@ -83,7 +84,7 @@ export async function replayCollectionReceipt({ receipt, rawPlayers, rawPacks, n
     return structuredClone(request.snapshot);
   };
   const { collectCycle } = await import('./collect-cycle.mjs');
-  const replay = await collectCycle({ discovery: receipt.discovery ?? null, retained, mappings: receipt.mappingsDocument.mappings, mappingsDocument: receipt.mappingsDocument,
+  const replay = await collectCycle({ discovery: receipt.discovery ?? null, history, retained, mappings: receipt.mappingsDocument.mappings, mappingsDocument: receipt.mappingsDocument,
     rawPlayers, rawPacks, now: () => new Date(receipt.checkedAt), maxRequests: receipt.maxRequests, manualCollection,
     historicalArchive: historical ? receipt.historicalArchive : null, rulesIdentity: rules, fetchHtml });
   assert(cursor === receipt.requests.length, 'unused source evidence');

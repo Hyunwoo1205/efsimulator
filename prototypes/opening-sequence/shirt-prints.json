@@ -458,7 +458,11 @@
     "https://internacional.com.br/noticias/masculino/alerrandro-e-apresentado-e-recebe-a-camisa-9",
     "https://ge.globo.com/futebol/times/vasco/elenco/",
     "https://www.transfermarkt.com/erick-noriega/transfers/spieler/723853/transfer_id/5883072",
-    "https://ge.globo.com/futebol/times/sao-paulo/elenco/"
+    "https://ge.globo.com/futebol/times/sao-paulo/elenco/",
+    "https://www.intershirtshistory.it/maglie_inter_1990-1991.html",
+    "https://sscnapoli.it/en/stagione/rosa/matteo-politano",
+    "https://www.sassuolocalcio.it/wp-content/uploads/match-program/2026-27/261_Sassuolo-Genoa.pdf#page=9",
+    "https://www.uefa.com/uefachampionsleague/clubs/players/250173127/"
   ],
   "cards": {
     "52904333543847": ["Manchester B","HAALAND",9,"shirt",0],
@@ -976,7 +980,11 @@
     "105888392272388": ["SC Internacional","ALERRANDRO",9,"roster",454],
     "105888392283717": ["CR Vasco da Gama","PUMA RODRÍGUEZ",2,"roster",455],
     "105888392286305": ["Gremio FBPA","NORIEGA",19,"roster",456],
-    "105888392302185": ["Sao Paulo F.C.","DANIELZINHO",94,"roster",457]
+    "105888392302185": ["Sao Paulo F.C.","DANIELZINHO",94,"roster",457],
+    "88046292831717": ["Internazionale Milano","MATTHÄUS",10,"roster",458],
+    "105933757843724": ["Napoli A","POLITANO",21,"roster",459],
+    "105933757872597": ["Sassuolo NV","ESPOSITO",94,"roster",460],
+    "105933757885731": ["Villarreal A","BUCHANAN",17,"roster",461]
   },
   "kitColumns": ["observedTeam","club","pattern","main","second","accent","shorts","socks","source"],
   "homeKits": [
@@ -1118,7 +1126,9 @@
     ["Fluminense FC","Fluminense","stripes","#701f32","#126141","#fcfcff","#fcfcff","#fcfcff","https://www.footballkitarchive.com/fluminense-2026-home-kit-435447/"],
     ["Chapecoense AF","Chapecoense","stripes","#08783e","#f8f8fb","#c8a04b","#ffffff","#0a8246","https://www.footballkitarchive.com/chapecoense-2026-home-kit-437039/"],
     ["EC Vitoria","Vitória","stripes","#141315","#c82334","#fafafa","#13151a","#141417","https://www.footballkitarchive.com/vitoria-2026-home-v2-kit-528932/"],
-    ["Cruzeiro EC","Cruzeiro EC","piping","#0b419f","#f4f6ff","#f6f7ff","#f7f8fa","#0b419f","https://www.footyheadlines.com/2026/01/cruzeiro-2026-home-kit.html"]
+    ["Cruzeiro EC","Cruzeiro EC","piping","#0b419f","#f4f6ff","#f6f7ff","#f7f8fa","#0b419f","https://www.footyheadlines.com/2026/01/cruzeiro-2026-home-kit.html"],
+    ["Napoli A","SSC Napoli","piping","#37a9dc","#f7f9ff","#d5b86e","#f7f9ff","#37a9dc","https://legacy.sscnapoli.it/en/ssc-napoli-and-ea7-unveil-the-2026-27-home-jersey/"],
+    ["Villarreal A","Villarreal CF","piping","#ffdf13","#233c74","#233c74","#ffdf13","#ffdf13","https://villarrealcf.es/en/feta-per-a-fluir/"]
   ],
   "cardKits": {
     "88047634874523": ["Japan","Japan","piping","#12161b","#f6f8ff","#808991","#151a21","#11151b","https://www.footballkitarchive.com/japan-2004-gk-home-kit-5714/"],
@@ -1132,6 +1142,7 @@
     "105910940889956": ["Valencia BN","Valencia CF","piping","#f9fafc","#76132e","#7c1529","#121318","#16191c","https://www.footyheadlines.com/2026/05/new-valencia-26-27-home-kit.html"],
     "52906749445890": ["Piemonte BN","Juventus","piping","#f77735","#f6f7ff","#674073","#f77735","#f77735","https://www.footballkitarchive.com/juventus-fc-2026-27-gk-home-kit-466471/"],
     "55073828919042": ["Cruzeiro EC","Cruzeiro EC","piping","#b4babe","#182845","#fbfbfd","#b4babe","#b4babe","https://www.footballkitarchive.com/cruzeiro-ec-2026-gk-1-kit-471898/"],
-    "105888392209796": ["Mirassol FC","Mirassol FC","pins","#f6f6f4","#b0b7bf","#172942","#f6f6f4","#f6f6f4","https://www.footballkitarchive.com/mirassol-fc-2026-gk-1-kit-454301/"]
+    "105888392209796": ["Mirassol FC","Mirassol FC","pins","#f6f6f4","#b0b7bf","#172942","#f6f6f4","#f6f6f4","https://www.footballkitarchive.com/mirassol-fc-2026-gk-1-kit-454301/"],
+    "88046292831717": ["Internazionale Milano","Inter Milan","stripes","#1984cb","#11141a","#f6f7ff","#11141a","#11141a","https://www.footballkitarchive.com/inter-milan-1990-91-home-kit-2057/"]
   }
 }
