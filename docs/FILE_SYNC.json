@@ -282,7 +282,7 @@
         "T059 독립 무대·구도 검증이나 모델 단계의 범위를 바꿀 때",
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때"
       ],
-      "reviewed_in": "T067"
+      "reviewed_in": "T068"
     },
     {
       "path": "README.md",
@@ -898,12 +898,14 @@
         "AGENTS.md",
         "docs/WORKPLAN.md",
         "services/catalog-api/scripts/lifecycle/verify-sites.mjs",
-        "scripts/catalog-update-record.mjs"
+        "scripts/catalog-update-record.mjs",
+        "services/catalog-api/scripts/lifecycle/automatic-sales.mjs"
       ],
       "update_when": [
-        "자동 갱신 경로·완료 기준·검증·대상 또는 기록 schema 변경 시"
+        "자동 갱신 경로·완료 기준·검증·대상 또는 기록 schema 변경 시",
+        "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T067"
+      "reviewed_in": "T068"
     },
     {
       "path": "docs/CATALOG_DATA_CONTRACT.md",
@@ -912,13 +914,15 @@
       "related_paths": [
         "services/catalog-api/README.md",
         "services/catalog-api/lib/catalog-lifecycle.mjs",
-        "services/catalog-api/scripts/lifecycle/workspace.mjs"
+        "services/catalog-api/scripts/lifecycle/workspace.mjs",
+        "services/catalog-api/scripts/lifecycle/automatic-sales.mjs"
       ],
       "update_when": [
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경",
-        "T051 검토된 section11/detail8 first-import 보정과 raw 원본 수/상세 관측 수 분리 계약을 변경할 때"
+        "T051 검토된 section11/detail8 first-import 보정과 raw 원본 수/상세 관측 수 분리 계약을 변경할 때",
+        "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T067"
+      "reviewed_in": "T068"
     },
     {
       "path": "docs/CHATGPT_WORK_HANDOFF.md",
@@ -1091,7 +1095,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T067"
+      "reviewed_in": "T068"
     },
     {
       "path": "docs/FILE_SYNC_AUDIT.md",
@@ -1207,7 +1211,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T067"
+      "reviewed_in": "T068"
     },
     {
       "path": "docs/SIMULATOR_PLAN.md",
@@ -1401,7 +1405,7 @@
         "공용 선수 GLB·관절 동작·인수인계 범위가 바뀔 때",
         "T059 단계 판정·동기 뷰어·의상 검사 범위 변경 시"
       ],
-      "reviewed_in": "T067"
+      "reviewed_in": "T068"
     },
     {
       "path": "docs/reference/ARCHITECTURE_BEFORE_PROBABILITY_SCOPE.md",
@@ -1958,12 +1962,14 @@
         "services/catalog-api/.openai/hosting.json",
         "services/catalog-api/package.json",
         "docs/API_SERVER_PREPARATION.md",
-        "docs/CATALOG_DATA_CONTRACT.md"
+        "docs/CATALOG_DATA_CONTRACT.md",
+        "services/catalog-api/scripts/lifecycle/automatic-sales.mjs"
       ],
       "update_when": [
-        "API 계약·schema·업로드/연동·배포 준비·공식 지원 source 갱신"
+        "API 계약·schema·업로드/연동·배포 준비·공식 지원 source 갱신",
+        "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T067"
+      "reviewed_in": "T068"
     },
     {
       "path": "services/catalog-api/app/api/admin/[[...path]]/route.ts",
@@ -3478,7 +3484,8 @@
         "services/catalog-api/scripts/lifecycle/collection-receipt.mjs",
         "services/catalog-api/scripts/lifecycle/run-cycle.mjs",
         "services/catalog-api/policy/approved-mappings.json",
-        "prototypes/opening-sequence/shirt-prints.json"
+        "prototypes/opening-sequence/shirt-prints.json",
+        "services/catalog-api/scripts/lifecycle/automatic-sales.mjs"
       ],
       "update_when": [
         "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경",
@@ -3487,9 +3494,10 @@
         "T052의 승인 레지스트리 해시·잠금 버전과 명시적인 CURRENT 채택을 갱신할 때",
         "T053 승인 레지스트리 해시·잠금 버전과 예상 CURRENT 채택을 갱신할 때",
         "T054 대기 회차의 승인 매핑·검증·실제 발행 범위를 갱신할 때",
-        "개봉용 문서 해시 또는 카드별 표시 계약을 변경할 때"
+        "개봉용 문서 해시 또는 카드별 표시 계약을 변경할 때",
+        "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T067"
+      "reviewed_in": "T068"
     },
     {
       "path": "services/catalog-api/postcss.config.mjs",
@@ -3712,14 +3720,48 @@
         "services/catalog-api/scripts/lifecycle/workspace.mjs",
         "services/catalog-api/tests/manual-collection-support.test.mjs",
         "services/catalog-api/scripts/lifecycle/html-sources.mjs",
-        "services/catalog-api/scripts/lifecycle/collection-receipt.mjs"
+        "services/catalog-api/scripts/lifecycle/collection-receipt.mjs",
+        "services/catalog-api/scripts/lifecycle/automatic-sales.mjs"
       ],
       "update_when": [
         "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경",
         "T051 검토된 section11/detail8 부분집합·승인명단·공식N 조건 또는 first-import 보정 범위를 변경할 때",
-        "T062 승인 회차의 누락 Epic 자동 연결·원본 표시 인원·카드 타입 검증 조건 변경"
+        "T062 승인 회차의 누락 Epic 자동 연결·원본 표시 인원·카드 타입 검증 조건 변경",
+        "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T062"
+      "reviewed_in": "T068"
+    },
+    {
+      "path": "services/catalog-api/tests/automatic-sales.test.mjs",
+      "role": "자동 판매 연결, 기존 승인 보호, 변조와 동률 거부 회귀 시험",
+      "priority": "P1",
+      "related_paths": [
+        "services/catalog-api/scripts/lifecycle/collect-cycle.mjs",
+        "services/catalog-api/scripts/lifecycle/collection-receipt.mjs",
+        "services/catalog-api/scripts/lifecycle/html-sources.mjs",
+        "docs/CATALOG_DATA_CONTRACT.md",
+        "services/catalog-api/scripts/lifecycle/automatic-sales.mjs"
+      ],
+      "update_when": [
+        "신규 회차 자동 연결, 독립 근거 또는 누락 카드 판정이 달라질 때"
+      ],
+      "reviewed_in": "T068"
+    },
+    {
+      "path": "services/catalog-api/scripts/lifecycle/automatic-sales.mjs",
+      "role": "공식 판매 회차와 독립 명단을 대조하는 자동 연결 및 충돌 판정",
+      "priority": "P0",
+      "related_paths": [
+        "services/catalog-api/scripts/lifecycle/collect-cycle.mjs",
+        "services/catalog-api/scripts/lifecycle/collection-receipt.mjs",
+        "services/catalog-api/scripts/lifecycle/html-sources.mjs",
+        "docs/CATALOG_DATA_CONTRACT.md",
+        "services/catalog-api/tests/automatic-sales.test.mjs"
+      ],
+      "update_when": [
+        "신규 회차 자동 연결, 독립 근거 또는 누락 카드 판정이 달라질 때"
+      ],
+      "reviewed_in": "T068"
     },
     {
       "path": "services/catalog-api/scripts/lifecycle/collection-receipt.mjs",
@@ -3730,12 +3772,14 @@
         "services/catalog-api/scripts/lifecycle/workspace.mjs",
         "services/catalog-api/policy/rules.lock.json",
         "services/catalog-api/tests/manual-collection-support.test.mjs",
-        "services/catalog-api/scripts/lifecycle/collect-cycle.mjs"
+        "services/catalog-api/scripts/lifecycle/collect-cycle.mjs",
+        "services/catalog-api/scripts/lifecycle/automatic-sales.mjs"
       ],
       "update_when": [
-        "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경"
+        "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경",
+        "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T055"
+      "reviewed_in": "T068"
     },
     {
       "path": "services/catalog-api/scripts/lifecycle/html-sources.mjs",
@@ -3747,12 +3791,14 @@
         "services/catalog-api/lib/catalog-lifecycle.mjs",
         "services/catalog-api/scripts/lifecycle/workspace.mjs",
         "services/catalog-api/tests/pack-visible-metadata.test.mjs",
-        "services/catalog-api/scripts/lifecycle/collect-cycle.mjs"
+        "services/catalog-api/scripts/lifecycle/collect-cycle.mjs",
+        "services/catalog-api/scripts/lifecycle/automatic-sales.mjs"
       ],
       "update_when": [
-        "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경"
+        "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경",
+        "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T062"
+      "reviewed_in": "T068"
     },
     {
       "path": "services/catalog-api/scripts/lifecycle/publication.mjs",
@@ -3806,13 +3852,15 @@
         "docs/CATALOG_DATA_CONTRACT.md",
         "services/catalog-api/scripts/lifecycle/workspace.mjs",
         "services/catalog-api/policy/rules.lock.json",
-        "prototypes/opening-sequence/shirt-prints.json"
+        "prototypes/opening-sequence/shirt-prints.json",
+        "services/catalog-api/scripts/lifecycle/automatic-sales.mjs"
       ],
       "update_when": [
         "데이터 형식·가공 규칙·HTML 증거·매핑 검토·반복 실행 계약 변경",
-        "개봉용 문서 해시 또는 카드별 표시 계약을 변경할 때"
+        "개봉용 문서 해시 또는 카드별 표시 계약을 변경할 때",
+        "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T067"
+      "reviewed_in": "T068"
     },
     {
       "path": "services/catalog-api/scripts/lifecycle/run-cycle.mjs",
@@ -3825,12 +3873,14 @@
         "services/catalog-api/scripts/lifecycle/workspace.mjs",
         "services/catalog-api/tests/manual-collection-support.test.mjs",
         "services/catalog-api/scripts/lifecycle/collect-cycle.mjs",
-        "services/catalog-api/scripts/lifecycle/collection-receipt.mjs"
+        "services/catalog-api/scripts/lifecycle/collection-receipt.mjs",
+        "services/catalog-api/scripts/lifecycle/automatic-sales.mjs"
       ],
       "update_when": [
-        "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경"
+        "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경",
+        "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T055"
+      "reviewed_in": "T068"
     },
     {
       "path": "services/catalog-api/scripts/lifecycle/verify-sites.mjs",
@@ -3854,12 +3904,14 @@
       "related_paths": [
         "docs/CATALOG_DATA_CONTRACT.md",
         "services/catalog-api/README.md",
-        "services/catalog-api/lib/catalog-lifecycle.mjs"
+        "services/catalog-api/lib/catalog-lifecycle.mjs",
+        "services/catalog-api/scripts/lifecycle/automatic-sales.mjs"
       ],
       "update_when": [
-        "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경"
+        "HTML 수집·raw 형식·공식 상품 매핑·가공/live/archive·로그·발행 계약 변경",
+        "T068 공식 판매 자동 연결과 근거 재실행 조건이 달라질 때"
       ],
-      "reviewed_in": "T067"
+      "reviewed_in": "T068"
     },
     {
       "path": "services/catalog-api/scripts/npm-install.mjs",
@@ -9273,7 +9325,7 @@
         "팩 구성, 카드별 구단이나 실제 유니폼 근거 변경 시",
         "소속·마킹·카드별 배색 또는 홈 도안 근거를 검토할 때 규칙 잠금 해시와 함께 갱신"
       ],
-      "reviewed_in": "T067",
+      "reviewed_in": "T068",
       "role": "카드 소속·시즌별 마킹과 대표 홈 유니폼 색상·무늬·근거 색인"
     }
   ]

@@ -12,7 +12,7 @@
 - 다음 작업: 없음 — 이후 단계도 T059 안에서 진행한다.
 - 이전 유지보수: T051 — 사용자가 European Clubs Selection 5 Nov '26의 원본 명단도11명이며 팩 상세에서 Raphael Varane·Gennaro Gattuso·Albert Ferrer 세 명이 누락됐음을 직접 확인했다. 정확한 section11/상세8 부분집합·기존 승인 명단·공식N150이 모두 일치할 때만 적용되는 검토 보정으로 rules1.9.0을 채택하고 raw11·가공11을 반영했다. raw47,553/1,710·가공215/18·판매중7/종료11, 멱등 재실행까지 반영한 데이터묶음v26과 publication `3aac2de69fc91d3e6ef7b160cbac49bf0ed9a2df273154bea233bc0807ac10f0`의 private API·private viewer/public 실제앱 전량 대조를 완료했다. GitHub 고정영수증·원격ref·실제CI 확인은 최종 단계이며 제품 T018/C109~C113·Stage17 미해결과 재시작 블록은 보존한다.
 - 최근 유지보수: T052 — 11월 9일 공식 미드필더 회차의 사용자 승인 매핑과 특수 카드 11장 보정을 진행 중이다. 공식 N150·종료 UTC와 신규 목록 11장·상세 8장 부분집합, 전체 원본 카드 ID와 타입을 확인했다. 저장·발행·GitHub 검증 상태는 T052에 기록한다.
-- 데이터 유지보수: T067 — 카드 소속과 개봉 유니폼·마킹을 가공 팩과 연결했다.
+- 데이터 유지보수: T068 — 원문으로 확인된 신규 판매 회차를 연결한다.
 - 미리보기 유지보수: T060 — Big Time과 Epic이 함께 있는 팩은 가운데에 Big Time 1장과 양옆에 Epic 최대 2장을 표시한다. 전체 명단의 첫 등급은 Big Time이다.
 - 현재 조건: T058은 T041/T043/T045의 등급 우선순위를 Big Time(7) → Epic(5) → Show Time(8) → Trend(3) → Highlight(6) → 미분류로 갱신한다. T043은 화면 범위별 정렬을 구분한다. 팩 안 선수는 등급 안 OVR순, 전체 선수는 등급 안 확인 날짜 최신순→OVR순이며 최초 연결팩 날짜를 사용한다. 팩은 등급 안 날짜 최신순이다. exact raw 타입·원본·가공/API 계약·가격100/900·팩 구성/카드 표시와 실제 앱 public·API/admin/viewer owner-private 경계를 보존한다.
 
@@ -162,6 +162,7 @@ C114는 11월5일 세 공식 상품과 EFHub 팩의 identity 확인 및 반영 �
 
 | 조건 ID | 최신 결정 | 영향 단계 / 선행 조건 / 처리 순서 | 상태 |
 | --- | --- | --- | --- |
+| C157 | 정기 작업의 신규 회차 자동 연결, 기존 요청과 모델 확인 | T068/R6. 승인 이력 대조, 명단 기반 매핑과 재실행, 등록일·개봉 정보와 서비스 점검 | 진행 중 |
 | C156 | 팩 수집에 선수의 카드 소속, 유니폼, 등판 이름과 등번호를 포함하고 현재 개봉에도 반영 | T067/R6. 전체 대조 → 개봉 정보 연결 → 공개 앱 적용 및 정기 갱신 지침 확인 | 완료 |
 | C155 | 공식 판매 사이트 등록일을 출시일로 쓰고 자동 갱신에도 명시. 미확인 기존 날짜는 유지하고 공식 근거가 확보되면 교체 | T066/R6. 회차별 공식 등록일 검토와 가공 계약, 기존 날짜 보존 및 정기 갱신 지침 | 완료 |
 | C154 | 현행 자료를 다시 갱신하고 매주 월요일 11시·목요일 17시에 자동 갱신 | T065/R6. 판매 회차와 전체 특수 카드 검토 → 잠금 채택 → 가공·종료·발행·검증 | 기존 예약 활성화와 다음 실행 시각 확인. 수동 갱신 단계는 T065와 모니터에 기록 |
@@ -4878,7 +4879,7 @@ C155에 따라 회차별 KONAMI 판매 등록일을 적용했다. 현재 확인�
 - 단계: R6
 - 상태: 완료
 - 이전: T066
-- 다음: 없음
+- 다음: T068
 
 C156에 따라 이전 441장과 새 22장의 소속·표기·번호를 카드 ID와 대조했다. 홈 배색 127종과 특정 카드 예외 9건을 검토했다. 팀·시즌 고유의 번호와 명단 표기를 구분하고 단색 기본값 대신 검토된 홈 유니폼을 표시한다. 마킹은 인쇄 또는 명단 자료에 근거한다. 문장 그림은 기존 자료를 유지하며 모든 팀에 도안이 있는 것은 아니다. 일부 무늬와 하의·양말은 대표 색으로 표현했다.
 
@@ -4927,3 +4928,46 @@ C156에 따라 이전 441장과 새 22장의 소속·표기·번호를 카드 ID
 | `prototypes/opening-sequence/build-app.mjs` | 검토 결과 변경 불필요 | 검토된 대체 마킹의 기존 빌드 절차 사용 |
 | `services/efsimulator-app/lib/simulator/session.mjs` | 검토 결과 변경 불필요 | 기존 세션과 저장 형식 유지 |
 | `services/efsimulator-app/lib/simulator/prepare.mjs` | 검토 결과 변경 불필요 | 현재 발행본과 지원 뽑기 검사 통과 |
+
+## T068 — 신규 판매 회차 자동 연결
+
+- 단계: R6
+- 상태: 진행 중
+- 이전: T067
+- 다음: 없음
+
+C157. 직전 고정 규칙과 CURRENT, 검토 해시 및 일반 HTML을 확인했다. 원문 기반 판매 회차 자동 연결과 오프라인 재실행을 고정 수집기에 추가했다. 기존 매핑과 보정은 바꾸지 않았다. 수동 검토 대상인 신규 판매를 일괄 생성하던 동작을 명단과 등록일의 별도 검증으로 변경했다.
+
+격리한 복사본에서 4개 명단 53장을 비교했다. 공식 등록일이 확인된 회차는 12장으로 보완했다. 다른 3개는 등록일 근거가 필요하다. 53장의 등판은 유니폼 표기 11장과 명단 기준 42장으로 구분했다. 이번에 추가한 팀별 홈킷 12종과 골키퍼 예외 3종의 색상과 무늬는 근사 표현이다. 확인되지 않은 문장은 추가하지 않았다.
+
+로컬 전체 시험 848개와 그중 API 190개, 규칙 잠금 및 기존 검토 40건을 확인했다. 같은 시각과 입력의 반복 적용에서 데이터 세대와 발행 버전이 유지됐다. 운영 저장·발행·사이트 및 실제 CI 검증 결과는 별도 모니터에서 관리한다. 예약 모델 변경과 다음 예약 실행은 이 구현 시험의 검증 범위에 포함되지 않는다.
+
+### 파일 최신화 검토
+
+| 파일 | 결과 | 근거 |
+|---|---|---|
+| `AGENTS.md` | 수정 | 신규 회차 일괄 보류 지침의 적용 범위와 우선순위 |
+| `docs/AUTOMATION.md` | 수정 | 정기 실행의 근거 입력, 무변경과 재개 조건 |
+| `docs/CATALOG_DATA_CONTRACT.md` | 수정 | 신규 판매 근거, 누락 ID와 명단 해시의 검증 조건 |
+| `docs/FILE_SYNC.json` | 수정 | 수집기와 회귀 시험의 관계 및 검토 기록 |
+| `docs/ROADMAP.md` | 수정 | T059 유지와 T068 운영 절차 연결 |
+| `docs/WORKPLAN.md` | 수정 | C157 검토 범위와 결과 |
+| `prototypes/opening-sequence/shirt-prints.json` | 수정 | 당시 팀과 번호, 유니폼 근거 및 GK 예외 |
+| `services/catalog-api/README.md` | 수정 | 새 일반 HTML 근거 입력 경로 |
+| `services/catalog-api/policy/rules.lock.json` | 수정 | 검토된 수집기와 개봉 자료의 해시 |
+| `services/catalog-api/scripts/lifecycle/automatic-sales.mjs` | 수정 | 공식 판매 회차와 독립 명단을 대조하는 자동 연결 및 충돌 판정 |
+| `services/catalog-api/scripts/lifecycle/collect-cycle.mjs` | 수정 | 신규 회차의 완전한 명단과 보완 카드 원본 검증 |
+| `services/catalog-api/scripts/lifecycle/collection-receipt.mjs` | 수정 | 새 영수증의 원문, 기존 회차와 재연산 결과 검증 |
+| `services/catalog-api/scripts/lifecycle/html-sources.mjs` | 수정 | 독립 명단과 공식 공지 및 신규 목록 타입 해석 |
+| `services/catalog-api/scripts/lifecycle/rules.mjs` | 수정 | 필수 잠금 대상에 자동 연결 수집기 포함 |
+| `services/catalog-api/scripts/lifecycle/run-cycle.mjs` | 수정 | 공식 공지와 독립 명단의 입력 및 충돌 차단 |
+| `services/catalog-api/scripts/lifecycle/workspace.mjs` | 수정 | 보존 판매 기준 및 검증된 등록일 전달 |
+| `services/catalog-api/tests/automatic-sales.test.mjs` | 수정 | 자동 판매 연결, 기존 승인 보호, 변조와 동률 거부 회귀 시험 |
+| `config/catalog-automation.json` | 검토 결과 변경 불필요 | 기존 예약 식별자와 역할별 접근 정책 유지 |
+| `data/research/catalog-sale-mappings.json` | 검토 결과 변경 불필요 | 기존 승인 회차 유지 |
+| `services/catalog-api/policy/approved-mappings.json` | 검토 결과 변경 불필요 | 검토 해시 전량 유지 |
+| `services/catalog-api/lib/catalog-contract.mjs` | 검토 결과 변경 불필요 | 기존 타입, 가격과 보정 계약 사용 |
+| `services/catalog-api/lib/catalog-lifecycle.mjs` | 검토 결과 변경 불필요 | 기존 공식 등록일, 개봉 정보와 종료 단계 유지 |
+| `services/catalog-api/scripts/lifecycle/verify-sites.mjs` | 검토 결과 변경 불필요 | 기존 역할별 전체 대조 경로 사용 |
+| `services/catalog-api/scripts/lifecycle/publish-remote.mjs` | 검토 결과 변경 불필요 | 기존 CAS 활성화와 전체 내용 검증 사용 |
+| `docs/DEPLOYMENT.md` | 검토 결과 변경 불필요 | 소스 배포나 공개 범위 변경 없음 |

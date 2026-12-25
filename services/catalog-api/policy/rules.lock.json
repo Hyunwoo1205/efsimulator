@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "catalog-rules-1.13.0",
-  "reviewId": "T067-card-opening",
+  "version": "catalog-rules-1.14.0",
+  "reviewId": "T068-automatic-sales",
   "files": [
     {
       "path": "lib/catalog-contract.mjs",
@@ -17,27 +17,31 @@
     },
     {
       "path": "scripts/lifecycle/rules.mjs",
-      "sha256": "d5db365c3ea02504a6aadbd3867d75fe9939b121f67b4d1babf4f2751c0a2bbd"
+      "sha256": "226e75e112e34199d674ae495a80301ed32788d97ace8154c006bd4dba57600e"
     },
     {
       "path": "scripts/lifecycle/collect-cycle.mjs",
-      "sha256": "7e7f6cee485ecb4781a9a9419d8103cda2d20c031b67a3bb6d4cb02909ebe7ea"
+      "sha256": "7ed7069a270341edf663e0e9aa590542f517187e72a7ffb583dd93e711bdfe5b"
+    },
+    {
+      "path": "scripts/lifecycle/automatic-sales.mjs",
+      "sha256": "5eaf673a680101d0ceb59a286c5ee884b59cf4bdb8fd77a3dd6429b9ac293425"
     },
     {
       "path": "scripts/lifecycle/collection-receipt.mjs",
-      "sha256": "74bb04b014cb068c454e1e1d3fe6ef4ad8be2b472742c425f012122996a5390f"
+      "sha256": "5c1a3d3f3a7d0859e65769a7aea48fc2b9b1edcf99dafb78585c5fc1f7c5b920"
     },
     {
       "path": "scripts/lifecycle/html-sources.mjs",
-      "sha256": "c46697f0a6733f4af2c76560e56da0c85f2298145a5895398929e4e45948354e"
+      "sha256": "c6bc5b0ea9b8a61be1702d82b912d0434efccb5e9c519c0b16a49536729e3202"
     },
     {
       "path": "scripts/lifecycle/workspace.mjs",
-      "sha256": "4a5d2a035eec08c6c29035c87fd21d36d7b0eee9a29b188005982921dc959c69"
+      "sha256": "9ad3146e537f746f852ba6af41d089d9406e430000093a6560f55ed56e807677"
     },
     {
       "path": "scripts/lifecycle/run-cycle.mjs",
-      "sha256": "14a71f7036533bf8c1fcf194ca3e5b2c27fb75502bdabc9da61460ffcc0f29c0"
+      "sha256": "ffd2d6bf5c95847a9290de565d571c1aa4eea2d8f732faee565ee577d621217d"
     },
     {
       "path": "scripts/lifecycle/publication.mjs",
@@ -52,5 +56,5 @@
       "sha256": "0fee26095669504028c70e8ec5e4f4637e584b910e6d51f81a24d622b140514e"
     }
   ],
-  "openingBookSha256": "7e30391942dae8ced2507ddd8a941935102d26c2478d8fa6cd7f546b5da1939a"
+  "openingBookSha256": "995269430f55ed3642d2a3c5ab5f584354968790f5ce2179d4dfac0939b5af1e"
 }

@@ -127,15 +127,22 @@ export function parseOfficialHtml(html, options = {}) {
  * Offline evidence review only. This URL is deliberately outside the collector's
  * fetch allowlist. A roster proves a set of IDs, never the missing cards' types.
  */
-export function parseEpicRosterHtml(html, { sourceUrl, finalUrl = sourceUrl, observedAt, officialTitle, date, expectedSpecialCount, reportedIds } = {}) {
-  const url = typeof sourceUrl === 'string' && /^https:\/\/pesdb\.net\/efootball\/packs\/[a-z0-9]+(?:-[a-z0-9]+)*-(\d{4}-\d{2}-\d{2})$/.exec(sourceUrl);
+export function parseEpicRosterHtml(html, options = {}) {
+  requireThat(/^(?:Big Time & )?Epic: /.test(options.officialTitle), 'Missing official Epic title.');
+  return parseRoster(html, options);
+}
+
+// Keep the independent source offline. A pack with the same name as another
+// tier may have a site-generated eight-character disambiguation suffix.
+function parseRoster(html, { sourceUrl, finalUrl = sourceUrl, observedAt, officialTitle, date, expectedSpecialCount, reportedIds } = {}) {
+  const url = typeof sourceUrl === 'string' && /^https:\/\/pesdb\.net\/efootball\/packs\/[a-z0-9]+(?:-[a-z0-9]+)*-(\d{4}-\d{2}-\d{2})(?:-[a-f0-9]{8})?$/.exec(sourceUrl);
   requireThat(url && finalUrl === sourceUrl && url[1] === date && Number.isFinite(Date.parse(date))
     && new Date(date).toISOString().slice(0, 10) === date, 'Independent roster URL or release date differs.', 'invalid_source_url');
   requireThat(typeof observedAt === 'string' && Number.isFinite(Date.parse(observedAt))
     && new Date(observedAt).toISOString() === observedAt.replace(/(\d\d:\d\d:\d\d)Z$/, '$1.000Z'),
     'A UTC roster observation timestamp is required.', 'invalid_timestamp');
-  const title = typeof officialTitle === 'string' && /^(Epic|Big Time & Epic): (\S.*)$/.exec(officialTitle);
-  requireThat(title && Number.isSafeInteger(expectedSpecialCount) && expectedSpecialCount > 0, 'Missing official Epic title or special count.');
+  const title = typeof officialTitle === 'string' && /^([^:]+): (\S.*)$/.exec(officialTitle);
+  requireThat(title && Number.isSafeInteger(expectedSpecialCount) && expectedSpecialCount > 0, 'Missing official title or special count.');
   requireThat(Array.isArray(reportedIds) && reportedIds.length > 0 && new Set(reportedIds).size === reportedIds.length
     && reportedIds.every(id => typeof id === 'string' && /^\d+$/.test(id)), 'Reported membership needs unique string IDs.');
   requireThat(typeof html === 'string' && Buffer.byteLength(html) <= 8 * 1024 * 1024
@@ -185,6 +192,53 @@ export function parseEpicRosterHtml(html, { sourceUrl, finalUrl = sourceUrl, obs
   const reported = new Set(reportedIds);
   requireThat(members.size === expectedSpecialCount && reportedIds.every(id => members.has(id)), 'Independent roster has duplicate or conflicting IDs.');
   return { source_url: sourceUrl, observed_at: observedAt, sha256: digest(html), playerIds, missingIds: playerIds.filter(id => !reported.has(id)) };
+}
+
+// The collector does not grant these hosts network access. Re-parse each
+// externally observed DOM under its own source contract on every replay.
+export function readIndependentRoster(snapshot) {
+  const { html, source_url: sourceUrl, observed_at: observedAt } = snapshot;
+  const dom = tree(html);
+  const titles = descendants(dom, n => n.tag === 'title');
+  const head = titles.length === 1 && /^(.+?: .+) — Player packs \| pesdb\.net$/.exec(nodeText(titles[0]).trim());
+  const meta = descendants(dom, n => hasClass(n, 'pack-detail-meta'));
+  requireThat(head && meta.length === 1, 'Missing independent pack heading.');
+  const date = descendants(meta[0], n => n.tag === 'time')[0]?.attrs.datetime;
+  const expectedSpecialCount = Number(/^(\d+) Players$/.exec(nodeText(descendants(meta[0], n => n.tag === 'span')[0] ?? '').trim())?.[1]);
+  const first = descendants(dom, n => hasClass(n, 'home-player-card'))[0];
+  const firstId = first && /-(\d+)$/.exec(descendants(first, n => n.tag === 'a')[0]?.attrs.href)?.[1];
+  const roster = parseRoster(html, { sourceUrl, observedAt, date, officialTitle: head[1], expectedSpecialCount, reportedIds: [firstId] });
+  return { title: head[1], date, playerIds: roster.playerIds, sourceUrl, sha256: roster.sha256 };
+}
+
+export function readRegistration(snapshot) {
+  const { html, source_url: sourceUrl } = snapshot;
+  requireThat(/^https:\/\/www\.konami\.com\/efootball\/[a-z]{2}(?:-[a-z]{2})?\/topic\/promotion\/agent\/[1-9]\d*\/$/.test(sourceUrl),
+    'Invalid registration URL.', 'invalid_source_url');
+  htmlDocument(html);
+  const dom = tree(html);
+  const only = (parent, tag, name) => {
+    const nodes = descendants(parent, n => n.tag === tag && hasClass(n, name));
+    requireThat(nodes.length === 1, 'Missing or ambiguous sales announcement.');
+    return nodes[0];
+  };
+  const title = nodeText(only(dom, 'dt', 'info_title')).trim();
+  const meta = only(dom, 'dd', 'info_data');
+  const time = only(meta, 'time', 'date');
+  const printed = nodeText(time).trim();
+  const raw = time.attrs.datetime?.replaceAll('/', '-');
+  const reverse = raw?.split('-').reverse().join('-');
+  requireThat(title && nodeText(only(meta, 'span', 'category')).trim() === 'SPECIAL PLAYER LIST'
+    && /^20\d\d-\d\d-\d\d$/.test(raw) && Number.isFinite(Date.parse(raw)) && new Date(raw).toISOString().startsWith(raw)
+    && [raw, reverse].includes(printed.replaceAll('/', '-')), 'Invalid KONAMI registration.');
+  return { title, registeredOn: raw, sourceUrl, sha256: digest(html) };
+}
+
+export function listingCardFacts(html, ids) {
+  const wanted = new Set(ids);
+  const rows = embeddedObjects(html, 'player').filter(p => wanted.has(p.id))
+    .map(({id, name, team, position, overallRating, playerType}) => ({id, name, team, position, overallRating, playerType}));
+  return new Map(uniqueObjects(rows, 'id').map(row => [row.id, row]));
 }
 
 function arrayLiteral(source, start) {

@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
-import { fetchHtmlSnapshot, parseNewPlayersHtml, parseOfficialHtml, parsePackMembershipHtml, parsePlayerHtml, validateHtmlSourceUrl } from './html-sources.mjs';
+import { listingCardFacts, fetchHtmlSnapshot, parseNewPlayersHtml, parseOfficialHtml, parsePackMembershipHtml, parsePlayerHtml, validateHtmlSourceUrl } from './html-sources.mjs';
 import { assertRawPlayer, assertRawPack, canonical, compareText } from '../../lib/catalog-contract.mjs';
 import { makeCollectionReceipt, receiptResultHash } from './collection-receipt.mjs';
+import { discoverSales, readEvidence } from './automatic-sales.mjs';
 import { activeRules } from './rules.mjs';
 
 const OFFICIAL = 'https://efootball-web.konami.net/probability_kr.php';
@@ -33,7 +34,7 @@ function expectedSpecialCount(mapping, pack) {
 // The full set is bound to the reviewed mapping digest by runCycle and by
 // receipt replay. A shorter *complete* source is evidence for a subset only.
 // Never fill an arbitrary gap up to N or substitute a different edition.
-function completeEpicRoster(mapping, section, detail, retainedPack) {
+function completeEpicRoster(mapping, section, detail, retainedPack, automatic = false) {
   const { memberIds, expectedSpecialCount: count, matchEvidence: { pack: proof } } = mapping;
   const { pack, members } = detail;
   ensure(Array.isArray(memberIds) && memberIds.length === count && new Set(memberIds).size === count
@@ -42,7 +43,7 @@ function completeEpicRoster(mapping, section, detail, retainedPack) {
   ensure(detail.membershipComplete && members.length === pack.playerCount && pack.playerCount === proof.originalPlayerCount
     && (!proof.name || pack.name === proof.name) && (!proof.rawDate || pack.date === proof.rawDate), 'epic_detail_guard_mismatch');
   const effectivePack = { ...pack, playerCount: count };
-  if (retainedPack) ensure(canonical(retainedPack) === canonical(effectivePack), 'raw_pack_conflict');
+  if (retainedPack) ensure(canonical(retainedPack) === canonical(automatic ? pack : effectivePack), 'raw_pack_conflict');
   if (proof.reportedMemberIds) ensure(canonical([...proof.reportedMemberIds].sort(compareText))
     === canonical(members.map(row => row.id).sort(compareText)), 'epic_detail_membership_changed');
   const byId = new Map();
@@ -158,7 +159,7 @@ function prepareHistoricalArchive({ historicalArchive, mappings, startedAt }) {
  * Check one bounded source cycle and produce append candidates, never write a DB.
  * mappings are explicit reviewed joins; names or heading slugs are never guessed.
  */
-export async function collectCycle({ mappings, rawPlayers, rawPacks, fetchHtml = fetchHtmlSnapshot, now = () => new Date(), maxRequests = 30, manualCollection = false, mappingsDocument = null, rulesIdentity = null, historicalArchive = null } = {}) {
+export async function collectCycle({ mappings, retained = [], discovery = null, rawPlayers, rawPacks, fetchHtml = fetchHtmlSnapshot, now = () => new Date(), maxRequests = 30, manualCollection = false, mappingsDocument = null, rulesIdentity = null, historicalArchive = null } = {}) {
   ensure(Array.isArray(mappings) && Array.isArray(rawPlayers) && Array.isArray(rawPacks), 'invalid_collection_inputs');
   ensure(typeof manualCollection === 'boolean', 'invalid_collection_mode');
   ensure(Number.isSafeInteger(maxRequests) && maxRequests >= 2 && maxRequests <= 30, 'invalid_request_budget');
@@ -167,13 +168,15 @@ export async function collectCycle({ mappings, rawPlayers, rawPacks, fetchHtml =
   // Map and roster iteration order must never affect request budgets or append order.
   mappings = structuredClone(mappings).sort((a, b) => compareText(a.saleId ?? '', b.saleId ?? ''));
   ensure(historicalArchive === null || historicalArchive === undefined || manualCollection, 'historical_archive_requires_manual_collection');
+  ensure(!discovery || !historicalArchive, 'mixed_historical_discovery');
+  const staticMappings = mappingsDocument ?? { schemaVersion: 1, mappings };
   const historical = prepareHistoricalArchive({ historicalArchive, mappings, startedAt });
   const requestsEvidence = [];
   const finish = () => {
     result.requestCount = requests;
     result.candidates.sort((a, b) => compareText(a.saleId, b.saleId));
     result.pending.sort((a, b) => compareText(canonical(a), canonical(b)));
-    result.receipt = makeCollectionReceipt({ checkedAt: startedAt, rulesIdentity, mappingsDocument: mappingsDocument ?? { schemaVersion: 1, mappings }, rawPlayers, rawPacks, maxRequests, manualCollection, requests: requestsEvidence, historicalArchive, resultSha256: receiptResultHash(result) });
+    result.receipt = makeCollectionReceipt({ checkedAt: startedAt, rulesIdentity, mappingsDocument: staticMappings, discovery, retained, rawPlayers, rawPacks, maxRequests, manualCollection, requests: requestsEvidence, historicalArchive, resultSha256: receiptResultHash(result) });
     return result;
   };
   const result = { checkedAt: startedAt, officialObservation: { status: 'error', complete: false, observedAt: startedAt, rows: [] },
@@ -276,22 +279,54 @@ export async function collectCycle({ mappings, rawPlayers, rawPacks, fetchHtml =
     result.officialObservation = { ...result.officialObservation, code: error.code ?? 'official_source_failed', message: error.message };
   }
 
-  let efhub;
+  let efhub, listingHtml;
   try {
     const snapshot = await get(NEW_PLAYERS);
+    listingHtml = snapshot.html;
     efhub = parseNewPlayersHtml(snapshot.html, { sourceUrl: NEW_PLAYERS, observedAt: snapshot.observed_at ?? startedAt });
   } catch (error) {
     result.pending.push({ reason: error.code ?? 'efhub_source_failed', sourceUrl: NEW_PLAYERS, message: error.message });
   }
 
   const knownTitles = new Set(mappings.map(mapping => mapping.officialTitle));
-  if (result.officialObservation.status === 'ok') for (const row of result.officialObservation.rows) {
-    if (!knownTitles.has(row.title)) result.pending.push({ officialTitle: row.title, endsAt: row.endsAt, reason: 'unmapped_official_product' });
+  const retainedSale = row => discovery && retained.some(p => p.officialTitle === row.title
+    && p.totalPlayerCount === row.totalPlayerCount && Date.parse(p.endsAt) === Date.parse(row.endsAt));
+  if ((!discovery || !efhub) && result.officialObservation.status === 'ok') for (const row of result.officialObservation.rows) {
+    if (!knownTitles.has(row.title) && !retainedSale(row)) result.pending.push({ officialTitle: row.title, endsAt: row.endsAt, reason: 'unmapped_official_product' });
   }
 
   if (!efhub || result.officialObservation.status !== 'ok') {
     for (const mapping of mappings) result.pending.push({ saleId: mapping.saleId, packSlug: mapping.packSlug, reason: !efhub ? 'efhub_source_unavailable' : 'official_source_unavailable' });
     return finish();
+  }
+
+  const planAdditions = new Set();
+  let facts;
+  if (discovery) {
+    // Read only explicitly supplied detail URLs. No inferred network path.
+    const evidence = readEvidence(discovery, startedAt);
+    const details = [];
+    for (const url of evidence.packUrls) {
+      try {
+        const mapping = { packSlug: new URL(url).pathname.split('/').at(-1) };
+        details.push(await getPackDetail(url, { mapping }));
+      } catch (error) {
+        result.pending.push({sourceUrl:url,reason:error.code ?? 'invalid_pack_html'});
+        if (error.code === 'source_denied' || deniedEfhub) { deniedEfhub = true; break; }
+      }
+    }
+    const plan = discoverSales({ evidence, rows:result.officialObservation.rows, listing:efhub, details,
+      mappings, retained, now:startedAt });
+    for (const item of plan.additions) planAdditions.add(item);
+    result.pending.push(...plan.pending);
+    result.releaseUpdates = plan.corrections;
+    const ids = plan.additions.flatMap(m => m.memberIds);
+    facts = listingCardFacts(listingHtml, ids);
+    // Retained offers are already hash-checked in CURRENT. Keep the reviewed
+    // catalogue intact and do not spend the new batch on expired details.
+    mappings = [...mappings.filter(m => !retained.some(p=>p.saleId===m.saleId)
+      && result.officialObservation.rows.some(row=>row.title===m.officialTitle && Date.parse(row.endsAt)===Date.parse(m.expectedEndsAt))),
+      ...plan.additions].sort((a,b)=>compareText(a.saleId,b.saleId));
   }
 
   for (const mapping of mappings) {
@@ -328,7 +363,8 @@ export async function collectCycle({ mappings, rawPlayers, rawPacks, fetchHtml =
         && Number.isSafeInteger(originalCount) && originalCount > 0
         && Number.isSafeInteger(mapping.expectedSpecialCount) && mapping.expectedSpecialCount <= official.totalPlayerCount
         && originalCount <= mapping.expectedSpecialCount;
-      const shorterDetail = epic && originalCount < mapping.expectedSpecialCount;
+      const automatic = planAdditions.has(mapping);
+      const shorterDetail = (epic || automatic) && originalCount < mapping.expectedSpecialCount;
       const shorterListing = epic && section && section.players.length < mapping.expectedSpecialCount;
       if (historicalSale) {
         const correctedPack = { ...historicalSale.detail.pack, playerCount: historicalSale.specialCount };
@@ -345,7 +381,7 @@ export async function collectCycle({ mappings, rawPlayers, rawPacks, fetchHtml =
         const url = `https://efhub.com/packs/${mapping.packSlug}`;
         const detail = await getPackDetail(url, { mapping });
         if (observedPack) ensure(canonical(observedPack) === canonical(detail.pack), 'raw_pack_conflict');
-        const joined = completeEpicRoster(mapping, section, detail, retainedPack);
+        const joined = completeEpicRoster(mapping, section, detail, retainedPack, automatic);
         pack = joined.effectivePack;
         supplemental = joined.missing;
         detailPlayers = detail.players;
@@ -387,20 +423,44 @@ export async function collectCycle({ mappings, rawPlayers, rawPacks, fetchHtml =
         ? originalCount
         : pack.playerCount;
       const sourceReportedSpecialCount = reviewedReportedCount;
-      const rawPack = correctedFirstImport ? { ...pack, playerCount: specialCount } : pack;
+      const rawPack = automatic && shorterDetail ? { ...pack, playerCount: originalCount }
+        : correctedFirstImport ? { ...pack, playerCount: specialCount } : pack;
       const countCorrection = mapping.countCorrection ?? (shorterDetail ? {
         status: 'verified_source_correction', effectiveCount: specialCount,
-        reason: 'Exact reviewed round IDs supplemented the listed cards with verified Epic cards.',
+        reason: automatic ? 'Independent roster and verified card IDs complete the original pack detail.'
+          : 'Exact reviewed round IDs supplemented the listed cards with verified Epic cards.',
       } : null);
 
       const newPlayers = [];
+      const supplementalEpicIds = [], supplementalCardIds = [];
+      const compareListing = (id, player) => {
+        const fact = facts?.get(id);
+        if (supplemental.has(id)) {
+          if (epic && player.playerType === 5) supplementalEpicIds.push(id);
+          else {
+            // Only the official Big Time edition or a listed Highlight can
+            // supplement a short detail without being an Epic. Both need
+            // the independent roster AND a matching New Players card.
+            const isBigTime = player.playerType === 7 && /^Big Time(?: & |: )/.test(official.title);
+            ensure(automatic && fact && (isBigTime || player.playerType === 6)
+              && mapping.matchEvidence.independent && listing.sections.find(x => x.title === mapping.newPlayersSection)
+                ?.players.some(p => p.id === id), epic ? 'supplement_not_epic' : 'unverified_missing_card_type');
+            supplementalCardIds.push(id);
+          }
+        }
+        if (!fact) return;
+        ensure(Number.isSafeInteger(fact.playerType) && fact.playerType > 0 && fact.playerType === player.playerType,
+          'listing_type_conflict');
+        ensure(['name','position','team','overallRating'].every(k => fact[k] === undefined || fact[k] === player[k]),
+          'listing_card_conflict');
+      };
       for (const member of members) {
         const listed = listing.rawPlayers.find(player => player.id === member.id);
         const detailed = detailPlayers.find(player => player.id === member.id);
-        if (supplemental.size && listed && detailed) ensure(canonical(listed) === canonical(detailed), 'conflicting_source_player');
+        if ((automatic || supplemental.size) && listed && detailed) ensure(canonical(listed) === canonical(detailed), 'conflicting_source_player');
         if (existingPlayers.has(member.id)) {
           const previous = existingPlayers.get(member.id);
-          if (supplemental.has(member.id)) ensure(previous.playerType === 5, 'supplement_not_epic');
+          compareListing(member.id, previous);
           if (member.name) ensure(previous.name === member.name, 'existing_member_name_conflict');
           const observed = listed ?? detailed ?? historicalSale?.historicalPlayers.get(member.id);
           if (observed) ensure(canonical(previous) === canonical(observed), 'existing_raw_player_conflict');
@@ -412,13 +472,14 @@ export async function collectCycle({ mappings, rawPlayers, rawPacks, fetchHtml =
           player = parsePlayerHtml(snapshot.html, { sourceUrl: member.detailUrl, observedAt: snapshot.observed_at ?? startedAt, expectedId: member.id }).player;
         }
         assertRawPlayer(player, member.id);
-        if (supplemental.has(member.id)) ensure(player.playerType === 5, 'supplement_not_epic');
+        compareListing(member.id, player);
         if (member.name) ensure(player.name === member.name, 'member_detail_name_mismatch');
         newPlayers.push(player);
       }
       const officialEvidence = historicalSale?.historicalOfficial ?? result.officialObservation;
       result.candidates.push({ saleId: mapping.saleId, officialTitle: official.title, packSlug: pack.slug, endsAt: official.endsAt, totalPlayerCount: official.totalPlayerCount, specialCount, expectedSpecialCount: specialCount, sourceReportedSpecialCount, memberIds, rawPlayers: newPlayers, rawPack, matchVerified: true, membershipComplete: true, countCorrection, evidence: { match: mapping.matchEvidence,
-        ...(supplemental.size ? { supplementalEpicIds: [...supplemental].sort(compareText) } : {}),
+        ...(supplementalEpicIds.length ? { supplementalEpicIds: supplementalEpicIds.sort(compareText) } : {}),
+        ...(supplementalCardIds.length ? { supplementalCardIds: supplementalCardIds.sort(compareText) } : {}),
         ...(historicalSale ? { historicalArchive: true } : {}),
         official: { sourceUrl: officialEvidence.sourceUrl, observedAt: officialEvidence.observedAt, sha256: officialEvidence.sha256 },
         efhub: { sourceUrl: membershipSource.source_url, observedAt: membershipSource.observed_at, sha256: membershipSource.sha256, section: section.title }, memberIds } });
@@ -431,6 +492,7 @@ export async function collectCycle({ mappings, rawPlayers, rawPacks, fetchHtml =
   if (deniedEfhub) {
     for (const candidate of result.candidates) result.pending.push({ saleId: candidate.saleId, packSlug: candidate.packSlug, reason: 'efhub_cycle_blocked' });
     result.candidates = [];
+    if (discovery) result.releaseUpdates = [];
   }
   return finish();
 }

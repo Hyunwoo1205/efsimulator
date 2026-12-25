@@ -258,8 +258,9 @@ export async function applyCycle({ root, officialObservation, historicalOfficial
       const policy = await readPolicy(root, true);
       if (expectedVersion !== null && expectedVersion !== loaded.current.version) fail('Workspace revision changed; expectedVersion does not match CURRENT');
       let receiptSha256 = null;
+      let releaseUpdates = [];
       if (receipt) {
-        const verified = await replayCollectionReceipt({ receipt, rawPlayers: loaded.rawPlayers, rawPacks: loaded.rawPacks, now, approval: policy.approval, rulesIdentity: policy.rulesIdentity });
+        const verified = await replayCollectionReceipt({ receipt, retained: loaded.state.packs, rawPlayers: loaded.rawPlayers, rawPacks: loaded.rawPacks, now, approval: policy.approval, rulesIdentity: policy.rulesIdentity });
         if (candidates !== undefined && canonical(candidates) !== canonical(verified.candidates)) fail('Caller candidates differ from replayed HTML');
         if (officialObservation !== undefined && canonical(officialObservation) !== canonical(verified.officialObservation)) fail('Caller official observation differs from replayed HTML');
         const verifiedHistorical = verified.historicalOfficial ?? {};
@@ -267,6 +268,7 @@ export async function applyCycle({ root, officialObservation, historicalOfficial
         if (historicalOfficial !== undefined && canonical(historicalOfficial) !== canonical(verifiedHistorical)) fail('Caller historical official observations differ from replayed HTML');
         candidates = verified.candidates; officialObservation = verified.officialObservation;
         historicalOfficial = verifiedHistorical;
+        releaseUpdates = verified.releaseUpdates ?? [];
         pending = verified.pending; sources = verified.sources;
         const receiptBytes = Buffer.from(canonical(receipt) + '\n'); receiptSha256 = hash(receiptBytes);
         const receiptPath = join(root, 'receipts', `${receiptSha256}.json`);
@@ -283,7 +285,7 @@ export async function applyCycle({ root, officialObservation, historicalOfficial
       const rejected = new Set(rawPlan.pending.map(item => item.packSlug));
       const approved = enriched.filter(candidate => !rejected.has(candidate.packSlug));
       const result = reconcileCatalog({ state: loaded.state, rawPlayers: rawPlan.rawPlayers, rawPacks: rawPlan.rawPacks, candidates: approved,
-        releaseMappings: receipt?.mappingsDocument.mappings ?? [], openingBook: receipt ? loadOpeningBook() : null, officialObservation, historicalOfficial, now });
+        releaseMappings: [...(receipt?.mappingsDocument.mappings ?? []), ...releaseUpdates], openingBook: receipt ? loadOpeningBook() : null, officialObservation, historicalOfficial, now });
       const allPending = [...pending, ...rawPlan.pending, ...result.pending];
       const changed = rawPlan.addedPlayers.length > 0 || rawPlan.addedPacks.length > 0 || result.changes.length > 0;
       let current = loaded.current;

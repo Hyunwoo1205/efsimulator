@@ -81,17 +81,18 @@ export async function preparePublication({ state, out, dbPath, now = new Date().
   } finally { db?.close(); }
 }
 
-export async function runCycle({ root, mappingsPath, publicationOut = join(root, 'publications'), dbPath, fetchHtml, reviewedCachePath, manualCollection = false, historicalArchive = null, maxRequests = 30, now = new Date().toISOString() }) {
+export async function runCycle({ root, mappingsPath, publicationOut = join(root, 'publications'), dbPath, fetchHtml, discovery = null, reviewedCachePath, manualCollection = false, historicalArchive = null, maxRequests = 30, now = new Date().toISOString() }) {
   const before = await loadWorkspace(root);
   const mappingFile = JSON.parse(await readFile(mappingsPath, 'utf8'));
   if (!before.policy?.approval || !before.policy?.rulesIdentity) throw new Error('Workspace has no pinned rules/mapping policy; explicitly adopt the reviewed policy before a cycle');
   assertApprovedMappings(mappingFile, before.policy.approval);
   if (historicalArchive && (!manualCollection || reviewedCachePath)) throw new Error('Historical archive input requires manual collection and cannot be combined with reviewed cache input');
+  if (discovery && (historicalArchive || reviewedCachePath)) throw new Error('Discovery cannot be combined with historical sources');
   const mappings = mappingFile.mappings;
   const source = reviewedCachePath
     ? await collectReviewedCache({ ...JSON.parse(await readFile(reviewedCachePath, 'utf8')), mappingsDocument: mappingFile,
       rulesIdentity: before.policy.rulesIdentity, approval: before.policy.approval, rawPlayers: before.rawPlayers, rawPacks: before.rawPacks, checkedAt: now })
-    : await collectCycle({ mappings, mappingsDocument: mappingFile, rulesIdentity: before.policy.rulesIdentity, rawPlayers: before.rawPlayers, rawPacks: before.rawPacks, fetchHtml, manualCollection, historicalArchive, maxRequests, now: () => new Date(now) });
+    : await collectCycle({ mappings, discovery, retained: before.state.packs, mappingsDocument: mappingFile, rulesIdentity: before.policy.rulesIdentity, rawPlayers: before.rawPlayers, rawPacks: before.rawPacks, fetchHtml, manualCollection, historicalArchive, maxRequests, now: () => new Date(now) });
   const applied = await applyCycle({ root, candidates: source.candidates, officialObservation: source.officialObservation,
     historicalOfficial: source.historicalOfficial, pending: source.pending, sources: source.sources,
     receipt: source.receipt, now, expectedVersion: before.current.version });
@@ -104,12 +105,13 @@ async function main() {
   const args = process.argv.slice(2);
   const options = {};
   for (let index = 0; index < args.length; index += 2) {
-    if (!['--root', '--mappings', '--publication-out', '--db', '--now', '--reviewed-cache', '--manual'].includes(args[index]) || !args[index + 1]) throw new Error('Use --root DIR --mappings FILE [--publication-out DIR] [--db LOCAL_SQLITE] [--now ISO] [--reviewed-cache FILE] [--manual true]');
+    if (!['--root', '--mappings', '--publication-out', '--db', '--now', '--reviewed-cache', '--manual', '--discovery'].includes(args[index]) || !args[index + 1]) throw new Error('Use --root DIR --mappings FILE [--publication-out DIR] [--db LOCAL_SQLITE] [--now ISO] [--reviewed-cache FILE] [--manual true] [--discovery EVIDENCE.json]');
     options[args[index]] = args[index + 1];
   }
   if (options['--manual'] !== undefined && options['--manual'] !== 'true') throw new Error('--manual must be the literal true');
   if (!options['--root'] || !options['--mappings']) throw new Error('--root and --mappings are required');
   const result = await runCycle({ root: resolve(options['--root']), mappingsPath: resolve(options['--mappings']),
+    discovery: options['--discovery'] ? JSON.parse(await readFile(resolve(options['--discovery']), 'utf8')) : null,
     publicationOut: options['--publication-out'] && resolve(options['--publication-out']), dbPath: options['--db'] && resolve(options['--db']), now: options['--now'], reviewedCachePath: options['--reviewed-cache'] && resolve(options['--reviewed-cache']), manualCollection: options['--manual'] === 'true', maxRequests: 30 });
   console.log(JSON.stringify(result, null, 2));
 }
